@@ -1,0 +1,851 @@
+{
+  "synthetic_development": {
+    "protocol": "Synthetic development-only fixture, 19 known printed word occurrences.",
+    "baseline": "global-only Tesseract pass at 2400px maximum side, same local engine",
+    "engine_sha256": "29c81b2dd34a9bcf53205d5312742de874b9b5395aa51145c2735af7973c6d62",
+    "tesseract": "tesseract 5.5.0",
+    "configured_languages": "eng",
+    "results": [
+      {
+        "file": "ocr-highres.png",
+        "sha256": "738c6a808d922bf553cee21a65a019c698865b42dc8f1ddbfc86863e8232889a",
+        "size": [
+          6000,
+          4000
+        ],
+        "source": null,
+        "license": null,
+        "selected_targets": 19,
+        "baseline_matched": 2,
+        "candidate_matched": 19,
+        "baseline_word_count": 2,
+        "candidate_word_count": 19,
+        "baseline_seconds": 0.8319473830000561,
+        "candidate_seconds": 6.6378236739999465,
+        "candidate_analysis": {
+          "mode": "global_and_overlapping_detail",
+          "detail_passes_planned": 12,
+          "detail_passes_completed": 12,
+          "detail_complete": true,
+          "global_sparse_completed": true,
+          "raw_detail_words": 25,
+          "corroborated_detail_words": 19,
+          "local_readbacks_attempted": 13,
+          "verification_budget_reached": false,
+          "hypothesis_limit_reached": false,
+          "detail_word_limit_reached": false,
+          "word_limit_reached": false,
+          "raw_scores_calibrated": false
+        },
+        "baseline_matches": [
+          {
+            "target": "BICYCLE",
+            "matched": false
+          },
+          {
+            "target": "REPAIR",
+            "matched": false
+          },
+          {
+            "target": "FRESH",
+            "matched": false
+          },
+          {
+            "target": "FLOWERS",
+            "matched": false
+          },
+          {
+            "target": "CLOSED",
+            "matched": false
+          },
+          {
+            "target": "MONDAY",
+            "matched": false
+          },
+          {
+            "target": "STATION",
+            "matched": false
+          },
+          {
+            "target": "EAST",
+            "matched": false
+          },
+          {
+            "target": "COFFEE",
+            "matched": false
+          },
+          {
+            "target": "HOUSE",
+            "matched": false
+          },
+          {
+            "target": "BOOKS",
+            "matched": false
+          },
+          {
+            "target": "AND",
+            "matched": false
+          },
+          {
+            "target": "MAPS",
+            "matched": false
+          },
+          {
+            "target": "ANTIQUE",
+            "matched": false
+          },
+          {
+            "target": "CLOCKS",
+            "matched": false
+          },
+          {
+            "target": "MUSEUM",
+            "matched": false
+          },
+          {
+            "target": "NORTH",
+            "matched": false
+          },
+          {
+            "target": "MARKET",
+            "matched": true,
+            "word": {
+              "text": "MARKET",
+              "confidence": 0.9649265300000001,
+              "confidence_type": "raw_tesseract_score",
+              "box": [
+                0.36833333333333335,
+                0.04,
+                0.43166666666666664,
+                0.056875
+              ],
+              "line": [
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          {
+            "target": "GUIDE",
+            "matched": true,
+            "word": {
+              "text": "GUIDE",
+              "confidence": 0.9636515,
+              "confidence_type": "raw_tesseract_score",
+              "box": [
+                0.4375,
+                0.039375,
+                0.48583333333333334,
+                0.0575
+              ],
+              "line": [
+                1,
+                1,
+                1
+              ]
+            }
+          }
+        ],
+        "candidate_matches": [
+          {
+            "target": "BICYCLE",
+            "matched": true,
+            "word": {
+              "text": "BICYCLE",
+              "confidence": 0.96567108,
+              "confidence_type": "raw_tesseract_score",
+              "box": [
+                0.033666666666666664,
+                0.0485,
+                0.04666666666666667,
+                0.05225
+              ],
+              "line": [
+                1000001,
+                1,
+                1
+              ],
+              "source": "detail",
+              "source_pass": 1,
+              "evidence": "localized_reading_agreement"
+            }
+          },
+          {
+            "target": "REPAIR",
+            "matched": true,
+            "word": {
+              "text": "REPAIR",
+              "confidence": 0.9634522200000001,
+              "confidence_type": "raw_tesseract_score",
+              "box": [
+                0.04833333333333333,
+                0.0485,
+                0.059666666666666666,
+                0.05225
+              ],
+              "line": [
+                1000001,
+                1,
+                1
+              ],
+              "source": "detail",
+              "source_pass": 1,
+              "evidence": "localized_reading_agreement"
+            }
+          },
+          {
+            "target": "FRESH",
+            "matched": true,
+            "word": {
+              "text": "FRESH",
+              "confidence": 0.96958214,
+              "confidence_type": "raw_tesseract_score",
+              "box": [
+                0.30033333333333334,
+                0.201,
+                0.30966666666666665,
+                0.20425
+              ],
+              "line": [
+                2000002,
+                1,
+                1
+              ],
+              "source": "detail",
+              "source_pass": 2,
+              "evidence": "localized_reading_agreement"
+            }
+          },
+          {
+            "target": "FLOWERS",
+            "matched": true,
+            "word": {
+              "text": "FLOWERS",
+              "confidence": 0.96576797,
+              "confidence_type": "raw_tesseract_score",
+              "box": [
+                0.31116666666666665,
+                0.201,
+                0.32516666666666666,
+                0.20425
+              ],
+              "line": [
+                2000002,
+                1,
+                1
+              ],
+              "source": "detail",
+              "source_pass": 2,
+              "evidence": "localized_reading_agreement"
+            }
+          },
+          {
+            "target": "CLOSED",
+            "matched": true,
+            "word": {
+              "text": "CLOSED",
+              "confidence": 0.95311996,
+              "confidence_type": "raw_tesseract_score",
+              "box": [
+                0.5735,
+                0.33825,
+                0.5838333333333333,
+                0.34125
+              ],
+              "line": [
+                3000002,
+                1,
+                1
+              ],
+              "source": "detail",
+              "source_pass": 3,
+              "evidence": "cross_scale_reading_agreement"
+            }
+          },
+          {
+            "target": "MONDAY",
+            "matched": true,
+            "word": {
+              "text": "MONDAY",
+              "confidence": 0.9674623099999999,
+              "confidence_type": "raw_tesseract_score",
+              "box": [
+                0.5853333333333334,
+                0.33825,
+                0.5965,
+                0.34125
+              ],
+              "line": [
+                3000002,
+                1,
+                1
+              ],
+              "source": "detail",
+              "source_pass": 3,
+              "evidence": "cross_scale_reading_agreement"
+            }
+          },
+          {
+            "target": "STATION",
+            "matched": true,
+            "word": {
+              "text": "STATION",
+              "confidence": 0.96040138,
+              "confidence_type": "raw_tesseract_score",
+              "box": [
+                0.8718333333333333,
+                0.12575,
+                0.8813333333333333,
+                0.12825
+              ],
+              "line": [
+                4000001,
+                1,
+                1
+              ],
+              "source": "detail",
+              "source_pass": 4,
+              "evidence": "localized_reading_agreement"
+            }
+          },
+          {
+            "target": "EAST",
+            "matched": true,
+            "word": {
+              "text": "EAST.",
+              "confidence": 0.70539047,
+              "confidence_type": "raw_tesseract_score",
+              "box": [
+                0.8823333333333333,
+                0.12575,
+                0.8883333333333333,
+                0.12825
+              ],
+              "line": [
+                4000001,
+                1,
+                1
+              ],
+              "source": "detail",
+              "source_pass": 4,
+              "evidence": "localized_reading_agreement"
+            }
+          },
+          {
+            "target": "COFFEE",
+            "matched": true,
+            "word": {
+              "text": "COFFEE",
+              "confidence": 0.96310837,
+              "confidence_type": "raw_tesseract_score",
+              "box": [
+                0.03849999999999999,
+                0.651,
+                0.049833333333333334,
+                0.65425
+              ],
+              "line": [
+                5000001,
+                1,
+                1
+              ],
+              "source": "detail",
+              "source_pass": 5,
+              "evidence": "cross_scale_reading_agreement"
+            }
+          },
+          {
+            "target": "HOUSE",
+            "matched": true,
+            "word": {
+              "text": "HOUSE",
+              "confidence": 0.96108482,
+              "confidence_type": "raw_tesseract_score",
+              "box": [
+                0.051333333333333335,
+                0.651,
+                0.06133333333333333,
+                0.65425
+              ],
+              "line": [
+                5000001,
+                1,
+                1
+              ],
+              "source": "detail",
+              "source_pass": 5,
+              "evidence": "cross_scale_reading_agreement"
+            }
+          },
+          {
+            "target": "BOOKS",
+            "matched": true,
+            "word": {
+              "text": "BOOKS",
+              "confidence": 0.9663344600000001,
+              "confidence_type": "raw_tesseract_score",
+              "box": [
+                0.31366666666666665,
+                0.866,
+                0.32316666666666666,
+                0.869
+              ],
+              "line": [
+                10000001,
+                1,
+                1
+              ],
+              "source": "detail",
+              "source_pass": 10,
+              "evidence": "localized_reading_agreement"
+            }
+          },
+          {
+            "target": "AND",
+            "matched": true,
+            "word": {
+              "text": "AND",
+              "confidence": 0.9663344600000001,
+              "confidence_type": "raw_tesseract_score",
+              "box": [
+                0.32416666666666666,
+                0.866,
+                0.3303333333333333,
+                0.869
+              ],
+              "line": [
+                10000001,
+                1,
+                1
+              ],
+              "source": "detail",
+              "source_pass": 10,
+              "evidence": "localized_reading_agreement"
+            }
+          },
+          {
+            "target": "MAPS",
+            "matched": true,
+            "word": {
+              "text": "MAPS",
+              "confidence": 0.9635772699999999,
+              "confidence_type": "raw_tesseract_score",
+              "box": [
+                0.33166666666666667,
+                0.866,
+                0.33916666666666667,
+                0.869
+              ],
+              "line": [
+                10000001,
+                1,
+                1
+              ],
+              "source": "detail",
+              "source_pass": 10,
+              "evidence": "localized_reading_agreement"
+            }
+          },
+          {
+            "target": "ANTIQUE",
+            "matched": true,
+            "word": {
+              "text": "ANTIQUE",
+              "confidence": 0.96628212,
+              "confidence_type": "raw_tesseract_score",
+              "box": [
+                0.64,
+                0.77575,
+                0.6518333333333334,
+                0.77925
+              ],
+              "line": [
+                11000001,
+                1,
+                1
+              ],
+              "source": "detail",
+              "source_pass": 11,
+              "evidence": "localized_reading_agreement"
+            }
+          },
+          {
+            "target": "CLOCKS",
+            "matched": true,
+            "word": {
+              "text": "CLOCKS",
+              "confidence": 0.96243561,
+              "confidence_type": "raw_tesseract_score",
+              "box": [
+                0.653,
+                0.77575,
+                0.6633333333333333,
+                0.77875
+              ],
+              "line": [
+                11000001,
+                1,
+                1
+              ],
+              "source": "detail",
+              "source_pass": 11,
+              "evidence": "localized_reading_agreement"
+            }
+          },
+          {
+            "target": "MUSEUM",
+            "matched": true,
+            "word": {
+              "text": "MUSEUM",
+              "confidence": 0.96674904,
+              "confidence_type": "raw_tesseract_score",
+              "box": [
+                0.8835,
+                0.91325,
+                0.8935,
+                0.91575
+              ],
+              "line": [
+                12000001,
+                1,
+                1
+              ],
+              "source": "detail",
+              "source_pass": 12,
+              "evidence": "localized_reading_agreement"
+            }
+          },
+          {
+            "target": "NORTH",
+            "matched": true,
+            "word": {
+              "text": "NORTH",
+              "confidence": 0.9700831599999999,
+              "confidence_type": "raw_tesseract_score",
+              "box": [
+                0.8946666666666667,
+                0.91325,
+                0.9025,
+                0.91575
+              ],
+              "line": [
+                12000001,
+                1,
+                1
+              ],
+              "source": "detail",
+              "source_pass": 12,
+              "evidence": "localized_reading_agreement"
+            }
+          },
+          {
+            "target": "MARKET",
+            "matched": true,
+            "word": {
+              "text": "MARKET",
+              "confidence": 0.9649265300000001,
+              "confidence_type": "raw_tesseract_score",
+              "box": [
+                0.36833333333333335,
+                0.04,
+                0.43166666666666664,
+                0.056875
+              ],
+              "line": [
+                1,
+                1,
+                1
+              ],
+              "source": "global",
+              "evidence": "single_global_reading"
+            }
+          },
+          {
+            "target": "GUIDE",
+            "matched": true,
+            "word": {
+              "text": "GUIDE",
+              "confidence": 0.96782158,
+              "confidence_type": "raw_tesseract_score",
+              "box": [
+                0.43733333333333335,
+                0.03925,
+                0.4856666666666667,
+                0.05725
+              ],
+              "line": [
+                1,
+                1,
+                1
+              ],
+              "source": "detail",
+              "source_pass": 2,
+              "evidence": "cross_scale_reading_agreement"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "independent_selected_real": {
+    "protocol": "Fresh selected readable English printed-word targets frozen before OCR. Exact case/punctuation/diacritic-insensitive token at region center. Entire annotated subsets are selected/non-exhaustive. No thresholds changed after holdout.",
+    "baseline": "global-only Tesseract pass at 2400px maximum side, same local engine",
+    "engine_sha256": "29c81b2dd34a9bcf53205d5312742de874b9b5395aa51145c2735af7973c6d62",
+    "tesseract": "tesseract 5.5.0",
+    "configured_languages": "eng",
+    "results": [
+      {
+        "file": "portobello.jpg",
+        "sha256": "de4e05afe171d70ac05d19fbeec7926c32504e71148c323dd76d9ac2499546f6",
+        "size": [
+          6000,
+          4000
+        ],
+        "source": "https://commons.wikimedia.org/wiki/File:Twinning_Antiques_Shop,_The_Red_Teapot_Arcade,_Portobello_Road,_London_2022-08-18.jpg",
+        "license": "CC BY 2.0",
+        "selected_targets": 3,
+        "baseline_matched": 0,
+        "candidate_matched": 0,
+        "baseline_word_count": 0,
+        "candidate_word_count": 1,
+        "baseline_seconds": 2.3217449070000384,
+        "candidate_seconds": 20.443075422999982,
+        "candidate_analysis": {
+          "mode": "global_and_overlapping_detail",
+          "detail_passes_planned": 12,
+          "detail_passes_completed": 12,
+          "detail_complete": true,
+          "global_sparse_completed": true,
+          "raw_detail_words": 71,
+          "corroborated_detail_words": 1,
+          "local_readbacks_attempted": 15,
+          "verification_budget_reached": false,
+          "hypothesis_limit_reached": false,
+          "detail_word_limit_reached": false,
+          "word_limit_reached": false,
+          "raw_scores_calibrated": false
+        },
+        "baseline_matches": [
+          {
+            "target": "ANTIQUE",
+            "matched": false
+          },
+          {
+            "target": "101",
+            "matched": false
+          },
+          {
+            "target": "ARCADE",
+            "matched": false
+          }
+        ],
+        "candidate_matches": [
+          {
+            "target": "ANTIQUE",
+            "matched": false
+          },
+          {
+            "target": "101",
+            "matched": false
+          },
+          {
+            "target": "ARCADE",
+            "matched": false
+          }
+        ]
+      },
+      {
+        "file": "joes.jpg",
+        "sha256": "a81c94452c726fbd843d85ac1df180f2aacc2fcbd6ff8115c167f15116a9ccc2",
+        "size": [
+          6000,
+          4000
+        ],
+        "source": "https://commons.wikimedia.org/wiki/File:Joe%27s_Shanghai_-_Flickr_-_Marcela_McGreal.jpg",
+        "license": "CC BY 2.0",
+        "selected_targets": 7,
+        "baseline_matched": 0,
+        "candidate_matched": 2,
+        "baseline_word_count": 15,
+        "candidate_word_count": 17,
+        "baseline_seconds": 1.909350485999994,
+        "candidate_seconds": 26.32071540100003,
+        "candidate_analysis": {
+          "mode": "global_and_overlapping_detail",
+          "detail_passes_planned": 12,
+          "detail_passes_completed": 12,
+          "detail_complete": true,
+          "global_sparse_completed": true,
+          "raw_detail_words": 272,
+          "corroborated_detail_words": 2,
+          "local_readbacks_attempted": 64,
+          "verification_budget_reached": true,
+          "hypothesis_limit_reached": false,
+          "detail_word_limit_reached": false,
+          "word_limit_reached": false,
+          "raw_scores_calibrated": false
+        },
+        "baseline_matches": [
+          {
+            "target": "Joe's",
+            "matched": false
+          },
+          {
+            "target": "Shanghai",
+            "matched": false
+          },
+          {
+            "target": "FOR",
+            "matched": false
+          },
+          {
+            "target": "Bethel",
+            "matched": false
+          },
+          {
+            "target": "ZAGAT",
+            "matched": false
+          },
+          {
+            "target": "RATED",
+            "matched": false
+          },
+          {
+            "target": "VOICE",
+            "matched": false
+          }
+        ],
+        "candidate_matches": [
+          {
+            "target": "Joe's",
+            "matched": false
+          },
+          {
+            "target": "Shanghai",
+            "matched": false
+          },
+          {
+            "target": "FOR",
+            "matched": false
+          },
+          {
+            "target": "Bethel",
+            "matched": false
+          },
+          {
+            "target": "ZAGAT",
+            "matched": true,
+            "word": {
+              "text": "ZAGAT",
+              "confidence": 0.96113342,
+              "confidence_type": "raw_tesseract_score",
+              "box": [
+                0.4785,
+                0.5545,
+                0.4915,
+                0.55875
+              ],
+              "line": [
+                7000060,
+                1,
+                1
+              ],
+              "source": "detail",
+              "source_pass": 7,
+              "evidence": "cross_scale_reading_agreement"
+            }
+          },
+          {
+            "target": "RATED",
+            "matched": true,
+            "word": {
+              "text": "RATED",
+              "confidence": 0.9658530399999999,
+              "confidence_type": "raw_tesseract_score",
+              "box": [
+                0.47833333333333333,
+                0.55925,
+                0.49166666666666664,
+                0.5655
+              ],
+              "line": [
+                6000076,
+                1,
+                1
+              ],
+              "source": "detail",
+              "source_pass": 6,
+              "evidence": "cross_scale_reading_agreement"
+            }
+          },
+          {
+            "target": "VOICE",
+            "matched": false
+          }
+        ]
+      }
+    ]
+  },
+  "real_development_diagnostic": [
+    {
+      "file": "munich.jpg",
+      "baseline_seconds": 2.19989951499997,
+      "candidate_seconds": 31.746430489999966,
+      "selected_total": 13,
+      "baseline_matched": 0,
+      "candidate_matched": 0,
+      "baseline_word_count": 5,
+      "candidate_word_count": 17,
+      "candidate_analysis": {
+        "mode": "global_and_overlapping_detail",
+        "detail_passes_planned": 12,
+        "detail_passes_completed": 12,
+        "detail_complete": true,
+        "global_sparse_completed": true,
+        "raw_detail_words": 238,
+        "corroborated_detail_words": 12,
+        "local_readbacks_attempted": 64,
+        "hypothesis_limit_reached": false,
+        "word_limit_reached": false,
+        "raw_scores_calibrated": false
+      },
+      "notes": "Development diagnostic from equivalent earlier unindexed candidate grouping; not an independent holdout."
+    },
+    {
+      "file": "leicester.jpg",
+      "baseline_seconds": 2.4859389719999854,
+      "candidate_seconds": 15.474494964999963,
+      "selected_total": 10,
+      "baseline_matched": 0,
+      "candidate_matched": 0,
+      "baseline_word_count": 2,
+      "candidate_word_count": 2,
+      "candidate_analysis": {
+        "mode": "global_and_overlapping_detail",
+        "detail_passes_planned": 6,
+        "detail_passes_completed": 6,
+        "detail_complete": true,
+        "global_sparse_completed": true,
+        "raw_detail_words": 71,
+        "corroborated_detail_words": 0,
+        "local_readbacks_attempted": 12,
+        "hypothesis_limit_reached": false,
+        "word_limit_reached": false,
+        "raw_scores_calibrated": false
+      },
+      "notes": "Development diagnostic from equivalent earlier unindexed candidate grouping; not an independent holdout."
+    }
+  ],
+  "independent_additional_word_review": {
+    "correct_full_words": [
+      "ZAGAT",
+      "RATED"
+    ],
+    "incorrect_fragment": [
+      "AN"
+    ],
+    "uncertain": 0,
+    "note": "Three newly emitted word occurrences on two independent photographs reviewed at their actual box. Not general OCR precision; prior baseline words retained and not reviewed exhaustively."
+  }
+}

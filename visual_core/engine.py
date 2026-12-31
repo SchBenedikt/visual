@@ -119,6 +119,10 @@ class Options:
 
     def pipeline(self):
         value = {"options": asdict(self), "taxonomy": VERSION, "models": MODELS, "pipeline": 8}
+        # OCR behavior changed independently; don't invalidate non-OCR media
+        # or reuse the earlier global-only OCR result for an OCR-enabled job.
+        if self.ocr:
+            value["ocr_pipeline"] = 2
         return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
 
 
