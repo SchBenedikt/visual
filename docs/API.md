@@ -71,3 +71,22 @@ scene candidates are uncertain alternatives, not confirmed co-occurrence.
 Detector scores and scene ranking scores should not be compared as calibrated
 probabilities. The incremental cursor is tenant-local, preventing exposure
 of other tenants' activity through sequence gaps.
+
+## Revision 2 additions
+
+Analyze options: detector (detector / detector_fast / detector_v2), tiling
+(auto/off/on), tile_size (128–2048), tile_budget (1–16), tile_overlap (0–.5),
+object_threshold (.05–.99 or null for profile default), custom_labels (at most
+16 short strings), retain_preview (false by default). Detection boxes remain
+normalized xyxy; source, tile, sources and edge_truncated annotate localization.
+
+- GET /api/v1/media?after=&limit=12&state=done: tenant scoped general keyset page.
+- GET /api/v1/media/{id}/preview: opt-in JPEG, no-store, 404 if absent/foreign.
+- GET /api/v1/media/{id}/correction-history?after=0&limit=50
+- GET /api/v1/search/keyword?text=dog&limit=20: keyword/OCR/category aliases without model load.
+- GET /api/v1/overview: counts, bounded category list and bounded duration sample.
+- GET /api/v1/settings: safe nonsecret runtime limits.
+
+SQLite schema 4 is additive. Existing results have no preview; resubmit with
+retain_preview enabled to create one. Older binaries reject schema 4; back up
+the SQLite database and spool before upgrade if rollback is required.

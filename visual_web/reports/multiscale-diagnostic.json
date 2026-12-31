@@ -1,0 +1,4392 @@
+{
+  "dataset": "COCO 2017 val pinned shard cf0b22332314a937e9dc8a1957b21725430bb41d",
+  "image_ids": [
+    5600,
+    34873,
+    50828,
+    86483,
+    87038,
+    88462,
+    156278,
+    166642,
+    187990,
+    190853,
+    221155,
+    286422
+  ],
+  "sample": 12,
+  "seed": 2027,
+  "protocol": "Paired class-aware greedy one-to-one IoU>=.5. Crowd flag absent; not official AP. Raw candidates at .05, fixed post-fusion threshold sweep.",
+  "occlusion_protocol": "Opaque rectangle covering left 25% of largest annotated box; not measured visible area.",
+  "hardware": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "threads": 4,
+    "processor": "",
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "visible_logical_cpus": 9
+  },
+  "tile_size": 320,
+  "tile_budget": 4,
+  "detectors": {
+    "detector": {
+      "load_warmup_seconds": 5.291851528999985,
+      "global": {
+        "metrics": [
+          {
+            "threshold": 0.35,
+            "tp": 62,
+            "fp": 44,
+            "fn": 32,
+            "precision": 0.5849056603773585,
+            "recall": 0.6595744680851063,
+            "f1": 0.62,
+            "image_coverage": 1.0,
+            "categories": {
+              "object.accessory.suitcase": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.animal.cow": {
+                "tp": 2,
+                "fp": 2,
+                "fn": 0,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              "object.animal.dog": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.animal.elephant": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.electronics.remote": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.electronics.tv": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.food.apple": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 3,
+                "precision": 1.0,
+                "recall": 0.25,
+                "f1": 0.4
+              },
+              "object.food.banana": {
+                "tp": 1,
+                "fp": 9,
+                "fn": 0,
+                "precision": 0.1,
+                "recall": 1.0,
+                "f1": 0.18181818181818182
+              },
+              "object.food.carrot": {
+                "tp": 0,
+                "fp": 2,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.furniture.bed": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.furniture.chair": {
+                "tp": 6,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.8571428571428571,
+                "recall": 1.0,
+                "f1": 0.923076923076923
+              },
+              "object.furniture.dining_table": {
+                "tp": 0,
+                "fp": 3,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.bottle": {
+                "tp": 0,
+                "fp": 3,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.bowl": {
+                "tp": 8,
+                "fp": 2,
+                "fn": 0,
+                "precision": 0.8,
+                "recall": 1.0,
+                "f1": 0.888888888888889
+              },
+              "object.household.clock": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.household.cup": {
+                "tp": 0,
+                "fp": 3,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.knife": {
+                "tp": 1,
+                "fp": 1,
+                "fn": 13,
+                "precision": 0.5,
+                "recall": 0.07142857142857142,
+                "f1": 0.125
+              },
+              "object.household.oven": {
+                "tp": 0,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.refrigerator": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.sink": {
+                "tp": 3,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.household.spoon": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.household.wine_glass": {
+                "tp": 0,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.other.bench": {
+                "tp": 0,
+                "fp": 2,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.other.book": {
+                "tp": 0,
+                "fp": 1,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.other.person": {
+                "tp": 17,
+                "fp": 9,
+                "fn": 4,
+                "precision": 0.6538461538461539,
+                "recall": 0.8095238095238095,
+                "f1": 0.7234042553191489
+              },
+              "object.other.stop_sign": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.sports.skateboard": {
+                "tp": 2,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.6666666666666666,
+                "recall": 1.0,
+                "f1": 0.8
+              },
+              "object.vehicle.bicycle": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666
+              },
+              "object.vehicle.boat": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.vehicle.bus": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666
+              },
+              "object.vehicle.car": {
+                "tp": 11,
+                "fp": 3,
+                "fn": 4,
+                "precision": 0.7857142857142857,
+                "recall": 0.7333333333333333,
+                "f1": 0.7586206896551724
+              }
+            },
+            "small_relative_recall": {
+              "0.01": {
+                "matched": 39,
+                "total": 67,
+                "recall": 0.582089552238806
+              },
+              "0.001": {
+                "matched": 6,
+                "total": 25,
+                "recall": 0.24
+              },
+              "0.0001": {
+                "matched": 0,
+                "total": 0,
+                "recall": null
+              }
+            },
+            "controlled_occlusion": {
+              "objects": 4,
+              "matched_clear": 3,
+              "matched_masked": 4
+            }
+          },
+          {
+            "threshold": 0.55,
+            "tp": 50,
+            "fp": 13,
+            "fn": 44,
+            "precision": 0.7936507936507936,
+            "recall": 0.5319148936170213,
+            "f1": 0.6369426751592357,
+            "image_coverage": 1.0,
+            "categories": {
+              "object.accessory.suitcase": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.animal.cow": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.animal.dog": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.animal.elephant": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.electronics.remote": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.electronics.tv": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.food.apple": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 4,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.food.banana": {
+                "tp": 0,
+                "fp": 2,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.furniture.bed": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.furniture.chair": {
+                "tp": 6,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.8571428571428571,
+                "recall": 1.0,
+                "f1": 0.923076923076923
+              },
+              "object.furniture.dining_table": {
+                "tp": 0,
+                "fp": 2,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.bottle": {
+                "tp": 0,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.bowl": {
+                "tp": 6,
+                "fp": 1,
+                "fn": 2,
+                "precision": 0.8571428571428571,
+                "recall": 0.75,
+                "f1": 0.7999999999999999
+              },
+              "object.household.clock": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.household.cup": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.knife": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 14,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.oven": {
+                "tp": 0,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.refrigerator": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.sink": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 2,
+                "precision": 1.0,
+                "recall": 0.3333333333333333,
+                "f1": 0.5
+              },
+              "object.household.spoon": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.other.book": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.other.person": {
+                "tp": 15,
+                "fp": 3,
+                "fn": 6,
+                "precision": 0.8333333333333334,
+                "recall": 0.7142857142857143,
+                "f1": 0.7692307692307692
+              },
+              "object.other.stop_sign": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.sports.skateboard": {
+                "tp": 2,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.6666666666666666,
+                "recall": 1.0,
+                "f1": 0.8
+              },
+              "object.vehicle.bicycle": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666
+              },
+              "object.vehicle.boat": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.vehicle.bus": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666
+              },
+              "object.vehicle.car": {
+                "tp": 8,
+                "fp": 1,
+                "fn": 7,
+                "precision": 0.8888888888888888,
+                "recall": 0.5333333333333333,
+                "f1": 0.6666666666666667
+              }
+            },
+            "small_relative_recall": {
+              "0.01": {
+                "matched": 30,
+                "total": 67,
+                "recall": 0.44776119402985076
+              },
+              "0.001": {
+                "matched": 2,
+                "total": 25,
+                "recall": 0.08
+              },
+              "0.0001": {
+                "matched": 0,
+                "total": 0,
+                "recall": null
+              }
+            },
+            "controlled_occlusion": {
+              "objects": 4,
+              "matched_clear": 3,
+              "matched_masked": 3
+            }
+          },
+          {
+            "threshold": 0.75,
+            "tp": 37,
+            "fp": 1,
+            "fn": 57,
+            "precision": 0.9736842105263158,
+            "recall": 0.39361702127659576,
+            "f1": 0.5606060606060607,
+            "image_coverage": 0.9166666666666666,
+            "categories": {
+              "object.accessory.suitcase": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.animal.cow": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.animal.dog": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.animal.elephant": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.electronics.remote": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.electronics.tv": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.food.apple": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 4,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.food.banana": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.furniture.bed": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.furniture.chair": {
+                "tp": 6,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.furniture.dining_table": {
+                "tp": 0,
+                "fp": 1,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.bowl": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 7,
+                "precision": 1.0,
+                "recall": 0.125,
+                "f1": 0.2222222222222222
+              },
+              "object.household.clock": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.household.cup": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.knife": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 14,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.refrigerator": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.sink": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 3,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.spoon": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.other.book": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.other.person": {
+                "tp": 9,
+                "fp": 0,
+                "fn": 12,
+                "precision": 1.0,
+                "recall": 0.42857142857142855,
+                "f1": 0.6
+              },
+              "object.other.stop_sign": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.sports.skateboard": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.vehicle.bicycle": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666
+              },
+              "object.vehicle.boat": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.vehicle.bus": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666
+              },
+              "object.vehicle.car": {
+                "tp": 7,
+                "fp": 0,
+                "fn": 8,
+                "precision": 1.0,
+                "recall": 0.4666666666666667,
+                "f1": 0.6363636363636364
+              }
+            },
+            "small_relative_recall": {
+              "0.01": {
+                "matched": 19,
+                "total": 67,
+                "recall": 0.2835820895522388
+              },
+              "0.001": {
+                "matched": 0,
+                "total": 25,
+                "recall": 0.0
+              },
+              "0.0001": {
+                "matched": 0,
+                "total": 0,
+                "recall": null
+              }
+            },
+            "controlled_occlusion": {
+              "objects": 4,
+              "matched_clear": 2,
+              "matched_masked": 3
+            }
+          },
+          {
+            "threshold": 0.9,
+            "tp": 16,
+            "fp": 0,
+            "fn": 78,
+            "precision": 1.0,
+            "recall": 0.1702127659574468,
+            "f1": 0.2909090909090909,
+            "image_coverage": 0.75,
+            "categories": {
+              "object.accessory.suitcase": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.animal.cow": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.animal.dog": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.animal.elephant": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.electronics.remote": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.electronics.tv": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.food.apple": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 4,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.food.banana": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.furniture.bed": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.furniture.chair": {
+                "tp": 4,
+                "fp": 0,
+                "fn": 2,
+                "precision": 1.0,
+                "recall": 0.6666666666666666,
+                "f1": 0.8
+              },
+              "object.furniture.dining_table": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.bowl": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 8,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.clock": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.cup": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.knife": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 14,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.refrigerator": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.sink": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 3,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.spoon": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.other.book": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.other.person": {
+                "tp": 4,
+                "fp": 0,
+                "fn": 17,
+                "precision": 1.0,
+                "recall": 0.19047619047619047,
+                "f1": 0.32
+              },
+              "object.other.stop_sign": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.sports.skateboard": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666
+              },
+              "object.vehicle.bicycle": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666
+              },
+              "object.vehicle.boat": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.vehicle.bus": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666
+              },
+              "object.vehicle.car": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 13,
+                "precision": 1.0,
+                "recall": 0.13333333333333333,
+                "f1": 0.23529411764705882
+              }
+            },
+            "small_relative_recall": {
+              "0.01": {
+                "matched": 4,
+                "total": 67,
+                "recall": 0.05970149253731343
+              },
+              "0.001": {
+                "matched": 0,
+                "total": 25,
+                "recall": 0.0
+              },
+              "0.0001": {
+                "matched": 0,
+                "total": 0,
+                "recall": null
+              }
+            },
+            "controlled_occlusion": {
+              "objects": 4,
+              "matched_clear": 1,
+              "matched_masked": 2
+            }
+          }
+        ],
+        "passes": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "latency_ms": {
+          "p50": 1068.1311584999946,
+          "p95": 1150.991143750008,
+          "p99": 1152.3697055499872
+        },
+        "images_per_minute": 56.40196970511963
+      },
+      "tiled": {
+        "metrics": [
+          {
+            "threshold": 0.35,
+            "tp": 67,
+            "fp": 81,
+            "fn": 27,
+            "precision": 0.4527027027027027,
+            "recall": 0.7127659574468085,
+            "f1": 0.5537190082644627,
+            "image_coverage": 1.0,
+            "categories": {
+              "object.accessory.backpack": {
+                "tp": 0,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.accessory.handbag": {
+                "tp": 0,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.accessory.suitcase": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.animal.bird": {
+                "tp": 0,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.animal.cow": {
+                "tp": 2,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.6666666666666666,
+                "recall": 1.0,
+                "f1": 0.8
+              },
+              "object.animal.dog": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.animal.elephant": {
+                "tp": 1,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              "object.electronics.remote": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.electronics.tv": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.food.apple": {
+                "tp": 1,
+                "fp": 1,
+                "fn": 3,
+                "precision": 0.5,
+                "recall": 0.25,
+                "f1": 0.3333333333333333
+              },
+              "object.food.banana": {
+                "tp": 1,
+                "fp": 7,
+                "fn": 0,
+                "precision": 0.125,
+                "recall": 1.0,
+                "f1": 0.2222222222222222
+              },
+              "object.food.carrot": {
+                "tp": 0,
+                "fp": 3,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.furniture.bed": {
+                "tp": 1,
+                "fp": 2,
+                "fn": 0,
+                "precision": 0.3333333333333333,
+                "recall": 1.0,
+                "f1": 0.5
+              },
+              "object.furniture.chair": {
+                "tp": 6,
+                "fp": 2,
+                "fn": 0,
+                "precision": 0.75,
+                "recall": 1.0,
+                "f1": 0.8571428571428571
+              },
+              "object.furniture.dining_table": {
+                "tp": 0,
+                "fp": 3,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.furniture.toilet": {
+                "tp": 0,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.bottle": {
+                "tp": 0,
+                "fp": 6,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.bowl": {
+                "tp": 8,
+                "fp": 4,
+                "fn": 0,
+                "precision": 0.6666666666666666,
+                "recall": 1.0,
+                "f1": 0.8
+              },
+              "object.household.clock": {
+                "tp": 1,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              "object.household.cup": {
+                "tp": 0,
+                "fp": 5,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.knife": {
+                "tp": 1,
+                "fp": 1,
+                "fn": 13,
+                "precision": 0.5,
+                "recall": 0.07142857142857142,
+                "f1": 0.125
+              },
+              "object.household.oven": {
+                "tp": 0,
+                "fp": 2,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.refrigerator": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.sink": {
+                "tp": 3,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.75,
+                "recall": 1.0,
+                "f1": 0.8571428571428571
+              },
+              "object.household.spoon": {
+                "tp": 1,
+                "fp": 4,
+                "fn": 0,
+                "precision": 0.2,
+                "recall": 1.0,
+                "f1": 0.33333333333333337
+              },
+              "object.household.wine_glass": {
+                "tp": 0,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.other.bench": {
+                "tp": 0,
+                "fp": 4,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.other.book": {
+                "tp": 0,
+                "fp": 1,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.other.person": {
+                "tp": 18,
+                "fp": 18,
+                "fn": 3,
+                "precision": 0.5,
+                "recall": 0.8571428571428571,
+                "f1": 0.631578947368421
+              },
+              "object.other.stop_sign": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.other.traffic_light": {
+                "tp": 0,
+                "fp": 2,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.sports.skateboard": {
+                "tp": 2,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.6666666666666666,
+                "recall": 1.0,
+                "f1": 0.8
+              },
+              "object.vehicle.bicycle": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.vehicle.boat": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.vehicle.bus": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.vehicle.car": {
+                "tp": 12,
+                "fp": 5,
+                "fn": 3,
+                "precision": 0.7058823529411765,
+                "recall": 0.8,
+                "f1": 0.7500000000000001
+              },
+              "object.vehicle.truck": {
+                "tp": 0,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              }
+            },
+            "small_relative_recall": {
+              "0.01": {
+                "matched": 44,
+                "total": 67,
+                "recall": 0.6567164179104478
+              },
+              "0.001": {
+                "matched": 7,
+                "total": 25,
+                "recall": 0.28
+              },
+              "0.0001": {
+                "matched": 0,
+                "total": 0,
+                "recall": null
+              }
+            },
+            "controlled_occlusion": {
+              "objects": 4,
+              "matched_clear": 4,
+              "matched_masked": 4
+            }
+          },
+          {
+            "threshold": 0.55,
+            "tp": 55,
+            "fp": 23,
+            "fn": 39,
+            "precision": 0.7051282051282052,
+            "recall": 0.5851063829787234,
+            "f1": 0.6395348837209303,
+            "image_coverage": 1.0,
+            "categories": {
+              "object.accessory.suitcase": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.animal.cow": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.animal.dog": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.animal.elephant": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.electronics.remote": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.electronics.tv": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.food.apple": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 3,
+                "precision": 1.0,
+                "recall": 0.25,
+                "f1": 0.4
+              },
+              "object.food.banana": {
+                "tp": 0,
+                "fp": 2,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.food.carrot": {
+                "tp": 0,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.furniture.bed": {
+                "tp": 1,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              "object.furniture.chair": {
+                "tp": 6,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.8571428571428571,
+                "recall": 1.0,
+                "f1": 0.923076923076923
+              },
+              "object.furniture.dining_table": {
+                "tp": 0,
+                "fp": 2,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.bottle": {
+                "tp": 0,
+                "fp": 3,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.bowl": {
+                "tp": 6,
+                "fp": 2,
+                "fn": 2,
+                "precision": 0.75,
+                "recall": 0.75,
+                "f1": 0.75
+              },
+              "object.household.clock": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.household.cup": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.knife": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 14,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.oven": {
+                "tp": 0,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.refrigerator": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.sink": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 2,
+                "precision": 1.0,
+                "recall": 0.3333333333333333,
+                "f1": 0.5
+              },
+              "object.household.spoon": {
+                "tp": 1,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              "object.other.bench": {
+                "tp": 0,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.other.book": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.other.person": {
+                "tp": 15,
+                "fp": 6,
+                "fn": 6,
+                "precision": 0.7142857142857143,
+                "recall": 0.7142857142857143,
+                "f1": 0.7142857142857143
+              },
+              "object.other.stop_sign": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.sports.skateboard": {
+                "tp": 2,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.6666666666666666,
+                "recall": 1.0,
+                "f1": 0.8
+              },
+              "object.vehicle.bicycle": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666
+              },
+              "object.vehicle.boat": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.vehicle.bus": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.vehicle.car": {
+                "tp": 10,
+                "fp": 1,
+                "fn": 5,
+                "precision": 0.9090909090909091,
+                "recall": 0.6666666666666666,
+                "f1": 0.7692307692307692
+              }
+            },
+            "small_relative_recall": {
+              "0.01": {
+                "matched": 35,
+                "total": 67,
+                "recall": 0.5223880597014925
+              },
+              "0.001": {
+                "matched": 5,
+                "total": 25,
+                "recall": 0.2
+              },
+              "0.0001": {
+                "matched": 0,
+                "total": 0,
+                "recall": null
+              }
+            },
+            "controlled_occlusion": {
+              "objects": 4,
+              "matched_clear": 3,
+              "matched_masked": 3
+            }
+          },
+          {
+            "threshold": 0.75,
+            "tp": 41,
+            "fp": 2,
+            "fn": 53,
+            "precision": 0.9534883720930233,
+            "recall": 0.43617021276595747,
+            "f1": 0.5985401459854015,
+            "image_coverage": 0.9166666666666666,
+            "categories": {
+              "object.accessory.suitcase": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.animal.cow": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.animal.dog": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.animal.elephant": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.electronics.remote": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.electronics.tv": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.food.apple": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 4,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.food.banana": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.furniture.bed": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.furniture.chair": {
+                "tp": 6,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.furniture.dining_table": {
+                "tp": 0,
+                "fp": 1,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.bowl": {
+                "tp": 4,
+                "fp": 0,
+                "fn": 4,
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666
+              },
+              "object.household.clock": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.household.cup": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.knife": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 14,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.refrigerator": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.sink": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 3,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.spoon": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.other.book": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.other.person": {
+                "tp": 9,
+                "fp": 1,
+                "fn": 12,
+                "precision": 0.9,
+                "recall": 0.42857142857142855,
+                "f1": 0.5806451612903225
+              },
+              "object.other.stop_sign": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.sports.skateboard": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.vehicle.bicycle": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666
+              },
+              "object.vehicle.boat": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.vehicle.bus": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666
+              },
+              "object.vehicle.car": {
+                "tp": 8,
+                "fp": 0,
+                "fn": 7,
+                "precision": 1.0,
+                "recall": 0.5333333333333333,
+                "f1": 0.6956521739130436
+              }
+            },
+            "small_relative_recall": {
+              "0.01": {
+                "matched": 23,
+                "total": 67,
+                "recall": 0.34328358208955223
+              },
+              "0.001": {
+                "matched": 1,
+                "total": 25,
+                "recall": 0.04
+              },
+              "0.0001": {
+                "matched": 0,
+                "total": 0,
+                "recall": null
+              }
+            },
+            "controlled_occlusion": {
+              "objects": 4,
+              "matched_clear": 2,
+              "matched_masked": 3
+            }
+          },
+          {
+            "threshold": 0.9,
+            "tp": 23,
+            "fp": 0,
+            "fn": 71,
+            "precision": 1.0,
+            "recall": 0.24468085106382978,
+            "f1": 0.39316239316239315,
+            "image_coverage": 0.8333333333333334,
+            "categories": {
+              "object.accessory.suitcase": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.animal.cow": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.animal.dog": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.animal.elephant": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.electronics.remote": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.electronics.tv": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.food.apple": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 4,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.food.banana": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.furniture.bed": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.furniture.chair": {
+                "tp": 4,
+                "fp": 0,
+                "fn": 2,
+                "precision": 1.0,
+                "recall": 0.6666666666666666,
+                "f1": 0.8
+              },
+              "object.furniture.dining_table": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.bowl": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 7,
+                "precision": 1.0,
+                "recall": 0.125,
+                "f1": 0.2222222222222222
+              },
+              "object.household.clock": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.household.cup": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.knife": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 14,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.refrigerator": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.sink": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 3,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.spoon": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.other.book": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.other.person": {
+                "tp": 5,
+                "fp": 0,
+                "fn": 16,
+                "precision": 1.0,
+                "recall": 0.23809523809523808,
+                "f1": 0.3846153846153846
+              },
+              "object.other.stop_sign": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.sports.skateboard": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666
+              },
+              "object.vehicle.bicycle": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666
+              },
+              "object.vehicle.boat": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.vehicle.bus": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666
+              },
+              "object.vehicle.car": {
+                "tp": 5,
+                "fp": 0,
+                "fn": 10,
+                "precision": 1.0,
+                "recall": 0.3333333333333333,
+                "f1": 0.5
+              }
+            },
+            "small_relative_recall": {
+              "0.01": {
+                "matched": 10,
+                "total": 67,
+                "recall": 0.14925373134328357
+              },
+              "0.001": {
+                "matched": 0,
+                "total": 25,
+                "recall": 0.0
+              },
+              "0.0001": {
+                "matched": 0,
+                "total": 0,
+                "recall": null
+              }
+            },
+            "controlled_occlusion": {
+              "objects": 4,
+              "matched_clear": 1,
+              "matched_masked": 2
+            }
+          }
+        ],
+        "passes": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "latency_ms": {
+          "p50": 5158.643275499998,
+          "p95": 5259.267118899998,
+          "p99": 5259.652445379976
+        },
+        "images_per_minute": 11.603454076873911
+      }
+    },
+    "detector_fast": {
+      "load_warmup_seconds": 0.7028587080000079,
+      "global": {
+        "metrics": [
+          {
+            "threshold": 0.35,
+            "tp": 53,
+            "fp": 58,
+            "fn": 41,
+            "precision": 0.4774774774774775,
+            "recall": 0.5638297872340425,
+            "f1": 0.5170731707317073,
+            "image_coverage": 1.0,
+            "categories": {
+              "object.accessory.handbag": {
+                "tp": 0,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.accessory.suitcase": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.animal.cow": {
+                "tp": 2,
+                "fp": 3,
+                "fn": 0,
+                "precision": 0.4,
+                "recall": 1.0,
+                "f1": 0.5714285714285715
+              },
+              "object.animal.dog": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.animal.elephant": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.electronics.remote": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.electronics.tv": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.food.apple": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 4,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.food.banana": {
+                "tp": 0,
+                "fp": 2,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.food.carrot": {
+                "tp": 0,
+                "fp": 4,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.food.orange": {
+                "tp": 0,
+                "fp": 5,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.furniture.bed": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.furniture.chair": {
+                "tp": 4,
+                "fp": 5,
+                "fn": 2,
+                "precision": 0.4444444444444444,
+                "recall": 0.6666666666666666,
+                "f1": 0.5333333333333333
+              },
+              "object.furniture.dining_table": {
+                "tp": 0,
+                "fp": 4,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.bottle": {
+                "tp": 0,
+                "fp": 5,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.bowl": {
+                "tp": 8,
+                "fp": 7,
+                "fn": 0,
+                "precision": 0.5333333333333333,
+                "recall": 1.0,
+                "f1": 0.6956521739130436
+              },
+              "object.household.clock": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.household.cup": {
+                "tp": 0,
+                "fp": 4,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.knife": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 14,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.oven": {
+                "tp": 0,
+                "fp": 2,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.refrigerator": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.sink": {
+                "tp": 2,
+                "fp": 1,
+                "fn": 1,
+                "precision": 0.6666666666666666,
+                "recall": 0.6666666666666666,
+                "f1": 0.6666666666666666
+              },
+              "object.household.spoon": {
+                "tp": 0,
+                "fp": 2,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.wine_glass": {
+                "tp": 0,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.other.bench": {
+                "tp": 0,
+                "fp": 2,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.other.book": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.other.person": {
+                "tp": 16,
+                "fp": 8,
+                "fn": 5,
+                "precision": 0.6666666666666666,
+                "recall": 0.7619047619047619,
+                "f1": 0.7111111111111111
+              },
+              "object.other.stop_sign": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.sports.skateboard": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.vehicle.bicycle": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666
+              },
+              "object.vehicle.boat": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.vehicle.bus": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666
+              },
+              "object.vehicle.car": {
+                "tp": 9,
+                "fp": 2,
+                "fn": 6,
+                "precision": 0.8181818181818182,
+                "recall": 0.6,
+                "f1": 0.6923076923076923
+              }
+            },
+            "small_relative_recall": {
+              "0.01": {
+                "matched": 34,
+                "total": 67,
+                "recall": 0.5074626865671642
+              },
+              "0.001": {
+                "matched": 2,
+                "total": 25,
+                "recall": 0.08
+              },
+              "0.0001": {
+                "matched": 0,
+                "total": 0,
+                "recall": null
+              }
+            },
+            "controlled_occlusion": {
+              "objects": 4,
+              "matched_clear": 4,
+              "matched_masked": 4
+            }
+          },
+          {
+            "threshold": 0.55,
+            "tp": 42,
+            "fp": 5,
+            "fn": 52,
+            "precision": 0.8936170212765957,
+            "recall": 0.44680851063829785,
+            "f1": 0.5957446808510637,
+            "image_coverage": 0.9166666666666666,
+            "categories": {
+              "object.accessory.suitcase": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.animal.cow": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.animal.dog": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.animal.elephant": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.electronics.remote": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.electronics.tv": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.food.apple": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 4,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.food.banana": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.furniture.bed": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.furniture.chair": {
+                "tp": 4,
+                "fp": 2,
+                "fn": 2,
+                "precision": 0.6666666666666666,
+                "recall": 0.6666666666666666,
+                "f1": 0.6666666666666666
+              },
+              "object.furniture.dining_table": {
+                "tp": 0,
+                "fp": 2,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.bowl": {
+                "tp": 6,
+                "fp": 0,
+                "fn": 2,
+                "precision": 1.0,
+                "recall": 0.75,
+                "f1": 0.8571428571428571
+              },
+              "object.household.clock": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.household.cup": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.knife": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 14,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.oven": {
+                "tp": 0,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.refrigerator": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.sink": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 1,
+                "precision": 1.0,
+                "recall": 0.6666666666666666,
+                "f1": 0.8
+              },
+              "object.household.spoon": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.other.book": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.other.person": {
+                "tp": 10,
+                "fp": 0,
+                "fn": 11,
+                "precision": 1.0,
+                "recall": 0.47619047619047616,
+                "f1": 0.6451612903225806
+              },
+              "object.other.stop_sign": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.sports.skateboard": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.vehicle.bicycle": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666
+              },
+              "object.vehicle.boat": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.vehicle.bus": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666
+              },
+              "object.vehicle.car": {
+                "tp": 8,
+                "fp": 0,
+                "fn": 7,
+                "precision": 1.0,
+                "recall": 0.5333333333333333,
+                "f1": 0.6956521739130436
+              }
+            },
+            "small_relative_recall": {
+              "0.01": {
+                "matched": 25,
+                "total": 67,
+                "recall": 0.373134328358209
+              },
+              "0.001": {
+                "matched": 1,
+                "total": 25,
+                "recall": 0.04
+              },
+              "0.0001": {
+                "matched": 0,
+                "total": 0,
+                "recall": null
+              }
+            },
+            "controlled_occlusion": {
+              "objects": 4,
+              "matched_clear": 3,
+              "matched_masked": 3
+            }
+          },
+          {
+            "threshold": 0.75,
+            "tp": 33,
+            "fp": 0,
+            "fn": 61,
+            "precision": 1.0,
+            "recall": 0.35106382978723405,
+            "f1": 0.5196850393700788,
+            "image_coverage": 0.9166666666666666,
+            "categories": {
+              "object.accessory.suitcase": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.animal.cow": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.animal.dog": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.animal.elephant": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.electronics.remote": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.electronics.tv": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.food.apple": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 4,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.food.banana": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.furniture.bed": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.furniture.chair": {
+                "tp": 4,
+                "fp": 0,
+                "fn": 2,
+                "precision": 1.0,
+                "recall": 0.6666666666666666,
+                "f1": 0.8
+              },
+              "object.furniture.dining_table": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.bowl": {
+                "tp": 4,
+                "fp": 0,
+                "fn": 4,
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666
+              },
+              "object.household.clock": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.household.cup": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.knife": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 14,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.refrigerator": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.sink": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 3,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.spoon": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.other.book": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.other.person": {
+                "tp": 7,
+                "fp": 0,
+                "fn": 14,
+                "precision": 1.0,
+                "recall": 0.3333333333333333,
+                "f1": 0.5
+              },
+              "object.other.stop_sign": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.sports.skateboard": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.vehicle.bicycle": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666
+              },
+              "object.vehicle.boat": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.vehicle.bus": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666
+              },
+              "object.vehicle.car": {
+                "tp": 7,
+                "fp": 0,
+                "fn": 8,
+                "precision": 1.0,
+                "recall": 0.4666666666666667,
+                "f1": 0.6363636363636364
+              }
+            },
+            "small_relative_recall": {
+              "0.01": {
+                "matched": 16,
+                "total": 67,
+                "recall": 0.23880597014925373
+              },
+              "0.001": {
+                "matched": 0,
+                "total": 25,
+                "recall": 0.0
+              },
+              "0.0001": {
+                "matched": 0,
+                "total": 0,
+                "recall": null
+              }
+            },
+            "controlled_occlusion": {
+              "objects": 4,
+              "matched_clear": 3,
+              "matched_masked": 3
+            }
+          },
+          {
+            "threshold": 0.9,
+            "tp": 12,
+            "fp": 0,
+            "fn": 82,
+            "precision": 1.0,
+            "recall": 0.1276595744680851,
+            "f1": 0.22641509433962262,
+            "image_coverage": 0.75,
+            "categories": {
+              "object.accessory.suitcase": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.animal.cow": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.animal.dog": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.animal.elephant": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.electronics.remote": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.electronics.tv": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.food.apple": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 4,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.food.banana": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.furniture.bed": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.furniture.chair": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 4,
+                "precision": 1.0,
+                "recall": 0.3333333333333333,
+                "f1": 0.5
+              },
+              "object.furniture.dining_table": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.bowl": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 7,
+                "precision": 1.0,
+                "recall": 0.125,
+                "f1": 0.2222222222222222
+              },
+              "object.household.clock": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.cup": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.knife": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 14,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.refrigerator": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.sink": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 3,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.spoon": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.other.book": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.other.person": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 19,
+                "precision": 1.0,
+                "recall": 0.09523809523809523,
+                "f1": 0.17391304347826084
+              },
+              "object.other.stop_sign": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.sports.skateboard": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 2,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.vehicle.bicycle": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 2,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.vehicle.boat": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.vehicle.bus": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666
+              },
+              "object.vehicle.car": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 14,
+                "precision": 1.0,
+                "recall": 0.06666666666666667,
+                "f1": 0.125
+              }
+            },
+            "small_relative_recall": {
+              "0.01": {
+                "matched": 1,
+                "total": 67,
+                "recall": 0.014925373134328358
+              },
+              "0.001": {
+                "matched": 0,
+                "total": 25,
+                "recall": 0.0
+              },
+              "0.0001": {
+                "matched": 0,
+                "total": 0,
+                "recall": null
+              }
+            },
+            "controlled_occlusion": {
+              "objects": 4,
+              "matched_clear": 2,
+              "matched_masked": 2
+            }
+          }
+        ],
+        "passes": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "latency_ms": {
+          "p50": 488.3995040000002,
+          "p95": 703.7857193500058,
+          "p99": 797.4501046700022
+        },
+        "images_per_minute": 115.13263909815822
+      },
+      "tiled": {
+        "metrics": [
+          {
+            "threshold": 0.35,
+            "tp": 62,
+            "fp": 85,
+            "fn": 32,
+            "precision": 0.4217687074829932,
+            "recall": 0.6595744680851063,
+            "f1": 0.5145228215767634,
+            "image_coverage": 1.0,
+            "categories": {
+              "object.accessory.backpack": {
+                "tp": 0,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.accessory.handbag": {
+                "tp": 0,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.accessory.suitcase": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.animal.cow": {
+                "tp": 2,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.6666666666666666,
+                "recall": 1.0,
+                "f1": 0.8
+              },
+              "object.animal.dog": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.animal.elephant": {
+                "tp": 1,
+                "fp": 2,
+                "fn": 0,
+                "precision": 0.3333333333333333,
+                "recall": 1.0,
+                "f1": 0.5
+              },
+              "object.electronics.remote": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.electronics.tv": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.food.apple": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 4,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.food.banana": {
+                "tp": 0,
+                "fp": 2,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.food.carrot": {
+                "tp": 0,
+                "fp": 4,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.food.orange": {
+                "tp": 0,
+                "fp": 7,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.furniture.bed": {
+                "tp": 1,
+                "fp": 2,
+                "fn": 0,
+                "precision": 0.3333333333333333,
+                "recall": 1.0,
+                "f1": 0.5
+              },
+              "object.furniture.chair": {
+                "tp": 5,
+                "fp": 5,
+                "fn": 1,
+                "precision": 0.5,
+                "recall": 0.8333333333333334,
+                "f1": 0.625
+              },
+              "object.furniture.dining_table": {
+                "tp": 0,
+                "fp": 3,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.furniture.toilet": {
+                "tp": 0,
+                "fp": 2,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.bottle": {
+                "tp": 0,
+                "fp": 5,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.bowl": {
+                "tp": 8,
+                "fp": 10,
+                "fn": 0,
+                "precision": 0.4444444444444444,
+                "recall": 1.0,
+                "f1": 0.6153846153846153
+              },
+              "object.household.clock": {
+                "tp": 1,
+                "fp": 3,
+                "fn": 0,
+                "precision": 0.25,
+                "recall": 1.0,
+                "f1": 0.4
+              },
+              "object.household.cup": {
+                "tp": 0,
+                "fp": 5,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.knife": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 14,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.oven": {
+                "tp": 0,
+                "fp": 2,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.refrigerator": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.sink": {
+                "tp": 3,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.75,
+                "recall": 1.0,
+                "f1": 0.8571428571428571
+              },
+              "object.household.spoon": {
+                "tp": 0,
+                "fp": 3,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.wine_glass": {
+                "tp": 0,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.other.bench": {
+                "tp": 0,
+                "fp": 4,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.other.book": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.other.person": {
+                "tp": 18,
+                "fp": 14,
+                "fn": 3,
+                "precision": 0.5625,
+                "recall": 0.8571428571428571,
+                "f1": 0.6792452830188678
+              },
+              "object.other.stop_sign": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.sports.skateboard": {
+                "tp": 2,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.6666666666666666,
+                "recall": 1.0,
+                "f1": 0.8
+              },
+              "object.vehicle.bicycle": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.vehicle.boat": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.vehicle.bus": {
+                "tp": 2,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.6666666666666666,
+                "recall": 1.0,
+                "f1": 0.8
+              },
+              "object.vehicle.car": {
+                "tp": 12,
+                "fp": 3,
+                "fn": 3,
+                "precision": 0.8,
+                "recall": 0.8,
+                "f1": 0.8000000000000002
+              },
+              "object.vehicle.train": {
+                "tp": 0,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.vehicle.truck": {
+                "tp": 0,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              }
+            },
+            "small_relative_recall": {
+              "0.01": {
+                "matched": 41,
+                "total": 67,
+                "recall": 0.6119402985074627
+              },
+              "0.001": {
+                "matched": 5,
+                "total": 25,
+                "recall": 0.2
+              },
+              "0.0001": {
+                "matched": 0,
+                "total": 0,
+                "recall": null
+              }
+            },
+            "controlled_occlusion": {
+              "objects": 4,
+              "matched_clear": 4,
+              "matched_masked": 4
+            }
+          },
+          {
+            "threshold": 0.55,
+            "tp": 51,
+            "fp": 21,
+            "fn": 43,
+            "precision": 0.7083333333333334,
+            "recall": 0.5425531914893617,
+            "f1": 0.6144578313253012,
+            "image_coverage": 0.9166666666666666,
+            "categories": {
+              "object.accessory.suitcase": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.animal.cow": {
+                "tp": 2,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.6666666666666666,
+                "recall": 1.0,
+                "f1": 0.8
+              },
+              "object.animal.dog": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.animal.elephant": {
+                "tp": 1,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              "object.electronics.remote": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.electronics.tv": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.food.apple": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 4,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.food.banana": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.furniture.bed": {
+                "tp": 1,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              "object.furniture.chair": {
+                "tp": 4,
+                "fp": 2,
+                "fn": 2,
+                "precision": 0.6666666666666666,
+                "recall": 0.6666666666666666,
+                "f1": 0.6666666666666666
+              },
+              "object.furniture.dining_table": {
+                "tp": 0,
+                "fp": 2,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.furniture.toilet": {
+                "tp": 0,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.bottle": {
+                "tp": 0,
+                "fp": 2,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.bowl": {
+                "tp": 7,
+                "fp": 3,
+                "fn": 1,
+                "precision": 0.7,
+                "recall": 0.875,
+                "f1": 0.7777777777777777
+              },
+              "object.household.clock": {
+                "tp": 1,
+                "fp": 2,
+                "fn": 0,
+                "precision": 0.3333333333333333,
+                "recall": 1.0,
+                "f1": 0.5
+              },
+              "object.household.cup": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.knife": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 14,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.oven": {
+                "tp": 0,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.refrigerator": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.sink": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 1,
+                "precision": 1.0,
+                "recall": 0.6666666666666666,
+                "f1": 0.8
+              },
+              "object.household.spoon": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.wine_glass": {
+                "tp": 0,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.other.book": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.other.person": {
+                "tp": 14,
+                "fp": 3,
+                "fn": 7,
+                "precision": 0.8235294117647058,
+                "recall": 0.6666666666666666,
+                "f1": 0.7368421052631577
+              },
+              "object.other.stop_sign": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.sports.skateboard": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.vehicle.bicycle": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666
+              },
+              "object.vehicle.boat": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.vehicle.bus": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666
+              },
+              "object.vehicle.car": {
+                "tp": 10,
+                "fp": 0,
+                "fn": 5,
+                "precision": 1.0,
+                "recall": 0.6666666666666666,
+                "f1": 0.8
+              },
+              "object.vehicle.truck": {
+                "tp": 0,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              }
+            },
+            "small_relative_recall": {
+              "0.01": {
+                "matched": 33,
+                "total": 67,
+                "recall": 0.4925373134328358
+              },
+              "0.001": {
+                "matched": 2,
+                "total": 25,
+                "recall": 0.08
+              },
+              "0.0001": {
+                "matched": 0,
+                "total": 0,
+                "recall": null
+              }
+            },
+            "controlled_occlusion": {
+              "objects": 4,
+              "matched_clear": 3,
+              "matched_masked": 3
+            }
+          },
+          {
+            "threshold": 0.75,
+            "tp": 35,
+            "fp": 3,
+            "fn": 59,
+            "precision": 0.9210526315789473,
+            "recall": 0.3723404255319149,
+            "f1": 0.5303030303030303,
+            "image_coverage": 0.9166666666666666,
+            "categories": {
+              "object.accessory.suitcase": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.animal.cow": {
+                "tp": 2,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.6666666666666666,
+                "recall": 1.0,
+                "f1": 0.8
+              },
+              "object.animal.dog": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.animal.elephant": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.electronics.remote": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.electronics.tv": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.food.apple": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 4,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.food.banana": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.furniture.bed": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.furniture.chair": {
+                "tp": 4,
+                "fp": 0,
+                "fn": 2,
+                "precision": 1.0,
+                "recall": 0.6666666666666666,
+                "f1": 0.8
+              },
+              "object.furniture.dining_table": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.bowl": {
+                "tp": 4,
+                "fp": 0,
+                "fn": 4,
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666
+              },
+              "object.household.clock": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.household.cup": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.knife": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 14,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.oven": {
+                "tp": 0,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.refrigerator": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.sink": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 3,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.spoon": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.other.book": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.other.person": {
+                "tp": 8,
+                "fp": 1,
+                "fn": 13,
+                "precision": 0.8888888888888888,
+                "recall": 0.38095238095238093,
+                "f1": 0.5333333333333333
+              },
+              "object.other.stop_sign": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.sports.skateboard": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.vehicle.bicycle": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666
+              },
+              "object.vehicle.boat": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.vehicle.bus": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666
+              },
+              "object.vehicle.car": {
+                "tp": 7,
+                "fp": 0,
+                "fn": 8,
+                "precision": 1.0,
+                "recall": 0.4666666666666667,
+                "f1": 0.6363636363636364
+              }
+            },
+            "small_relative_recall": {
+              "0.01": {
+                "matched": 17,
+                "total": 67,
+                "recall": 0.2537313432835821
+              },
+              "0.001": {
+                "matched": 0,
+                "total": 25,
+                "recall": 0.0
+              },
+              "0.0001": {
+                "matched": 0,
+                "total": 0,
+                "recall": null
+              }
+            },
+            "controlled_occlusion": {
+              "objects": 4,
+              "matched_clear": 3,
+              "matched_masked": 3
+            }
+          },
+          {
+            "threshold": 0.9,
+            "tp": 19,
+            "fp": 0,
+            "fn": 75,
+            "precision": 1.0,
+            "recall": 0.20212765957446807,
+            "f1": 0.33628318584070793,
+            "image_coverage": 0.75,
+            "categories": {
+              "object.accessory.suitcase": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.animal.cow": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.animal.dog": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.animal.elephant": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.electronics.remote": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.electronics.tv": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.food.apple": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 4,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.food.banana": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.furniture.bed": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.furniture.chair": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 4,
+                "precision": 1.0,
+                "recall": 0.3333333333333333,
+                "f1": 0.5
+              },
+              "object.furniture.dining_table": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.bowl": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 7,
+                "precision": 1.0,
+                "recall": 0.125,
+                "f1": 0.2222222222222222
+              },
+              "object.household.clock": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.household.cup": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.knife": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 14,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.refrigerator": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.sink": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 3,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.household.spoon": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.other.book": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.other.person": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 19,
+                "precision": 1.0,
+                "recall": 0.09523809523809523,
+                "f1": 0.17391304347826084
+              },
+              "object.other.stop_sign": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "object.sports.skateboard": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666
+              },
+              "object.vehicle.bicycle": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666
+              },
+              "object.vehicle.boat": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "object.vehicle.bus": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666
+              },
+              "object.vehicle.car": {
+                "tp": 4,
+                "fp": 0,
+                "fn": 11,
+                "precision": 1.0,
+                "recall": 0.26666666666666666,
+                "f1": 0.4210526315789474
+              }
+            },
+            "small_relative_recall": {
+              "0.01": {
+                "matched": 7,
+                "total": 67,
+                "recall": 0.1044776119402985
+              },
+              "0.001": {
+                "matched": 0,
+                "total": 25,
+                "recall": 0.0
+              },
+              "0.0001": {
+                "matched": 0,
+                "total": 0,
+                "recall": null
+              }
+            },
+            "controlled_occlusion": {
+              "objects": 4,
+              "matched_clear": 2,
+              "matched_masked": 2
+            }
+          }
+        ],
+        "passes": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "latency_ms": {
+          "p50": 2346.1036230000045,
+          "p95": 2659.3633564499896,
+          "p99": 2777.4070672899916
+        },
+        "images_per_minute": 25.51167635230371
+      }
+    }
+  },
+  "peak_rss_kib": 1882896,
+  "software": {
+    "python": "3.12.16",
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1"
+  },
+  "model_revisions": {
+    "detector": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+    "detector_fast": "ac77a11ff0170a41b771c03264987f8ce2b0d753"
+  }
+}

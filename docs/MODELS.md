@@ -40,3 +40,20 @@ alone is not evidence that the scene exists. The original absolute threshold
 was rejected on diagnostic evidence; ambiguous alternatives are flagged.
 Known exact English/German taxonomy aliases normalize to the English query,
 otherwise free text is processed unchanged; no general translation is claimed.
+
+## Optional detector registry (revision 2)
+
+The following checkpoints were pinned from the official Hugging Face model
+repository metadata (all report Apache-2.0 licenses). Optional downloads use
+the same safetensors manifest verification and are excluded from default
+download/readiness. Explicit selectors: `detector_fast`, `detector_v2` and
+`open_vocabulary`. R18 and R50 paired results are in [REVISION_REPORT.md](REVISION_REPORT.md).
+
+| Selector | Model | Revision |
+|---|---|---|
+| detector_fast | PekingU/rtdetr_r18vd | ac77a11ff0170a41b771c03264987f8ce2b0d753 |
+| detector_v2 | PekingU/rtdetr_v2_r50vd | 282494075698cab9faa1096ae26856890030c817 |
+| open_vocabulary | IDEA-Research/grounding-dino-tiny | a2bb814dd30d776dcf7e30523b00659f4f141c71 |
+
+Open-vocabulary masks/categories are not ground-truth labels; this option emits
+raw detector boxes for supplied English phrases and marks all results uncertain.
