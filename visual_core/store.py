@@ -295,7 +295,8 @@ class Store:
                 c.execute(
                     """UPDATE media_details SET (analysis,preview,duration)=
                     (SELECT analysis,preview,duration FROM media_details WHERE tenant=? AND media_id=?)
-                    WHERE tenant=? AND media_id=?""", (tenant, cached["id"], tenant, id),
+                    WHERE tenant=? AND media_id=?""",
+                    (tenant, cached["id"], tenant, id),
                 )
                 self._refresh_keywords(c, tenant, id)
                 self.metric(c, "cache_hits")
@@ -396,7 +397,9 @@ class Store:
                 ),
             )
             preview = result.get("preview")
-            if preview is not None and (not isinstance(preview, bytes) or len(preview) > 256 * 1024):
+            if preview is not None and (
+                not isinstance(preview, bytes) or len(preview) > 256 * 1024
+            ):
                 raise ValueError("Invalid preview")
             c.execute(
                 """UPDATE media_details SET analysis=?,preview=?,duration=? WHERE tenant=? AND media_id=?""",
@@ -578,7 +581,8 @@ class Store:
             )
             c.execute(
                 """INSERT INTO correction_history(tenant,media_id,category,action,payload,updated)
-                VALUES(?,?,?,?,?,?)""", (tenant, id, category, action, dumps(payload), time.time()),
+                VALUES(?,?,?,?,?,?)""",
+                (tenant, id, category, action, dumps(payload), time.time()),
             )
             self._refresh_keywords(c, tenant, id)
             c.execute(
@@ -599,7 +603,8 @@ class Store:
             out = dict(row)
             detail = c.execute(
                 """SELECT display_name,suffix,profile,analysis,duration,preview IS NOT NULL AS has_preview
-                FROM media_details WHERE tenant=? AND media_id=?""", (tenant, id),
+                FROM media_details WHERE tenant=? AND media_id=?""",
+                (tenant, id),
             ).fetchone()
             if detail:
                 out.update(dict(detail))
@@ -737,17 +742,23 @@ class Store:
         if not expression:
             return []
         with self.connect() as c:
-            return [dict(r) for r in c.execute(
-                """SELECT m.id,m.state,d.display_name FROM keyword
+            return [
+                dict(r)
+                for r in c.execute(
+                    """SELECT m.id,m.state,d.display_name FROM keyword
                 JOIN media m ON m.tenant=keyword.tenant AND m.id=keyword.media_id
                 LEFT JOIN media_details d ON d.tenant=m.tenant AND d.media_id=m.id
                 WHERE keyword.tenant=? AND keyword MATCH ? AND m.state='done'
-                ORDER BY rank LIMIT ?""", (tenant, expression, min(limit, 100)),
-            )]
+                ORDER BY rank LIMIT ?""",
+                    (tenant, expression, min(limit, 100)),
+                )
+            ]
 
     def correction_log(self, tenant, id, after=0, limit=50):
         with self.connect() as c:
-            if not c.execute("SELECT 1 FROM media WHERE tenant=? AND id=?", (tenant, id)).fetchone():
+            if not c.execute(
+                "SELECT 1 FROM media WHERE tenant=? AND id=?", (tenant, id)
+            ).fetchone():
                 raise Missing()
             return [
                 dict(seq=r[0], category=r[1], action=r[2], **json.loads(r[3]), updated=r[4])
@@ -761,16 +772,21 @@ class Store:
     def overview(self, tenant):
         data = self.stats(tenant)
         with self.connect() as c:
-            data["categories"] = [dict(r) for r in c.execute(
-                """SELECT category,count FROM category_counts WHERE tenant=? ORDER BY count DESC,category LIMIT 20""",
-                (tenant,),
-            )]
+            data["categories"] = [
+                dict(r)
+                for r in c.execute(
+                    """SELECT category,count FROM category_counts WHERE tenant=? ORDER BY count DESC,category LIMIT 20""",
+                    (tenant,),
+                )
+            ]
             data["embedding_count"] = c.execute(
-                "SELECT count(*) FROM media WHERE tenant=? AND state='done' AND embedding_version IS NOT NULL", (tenant,)
+                "SELECT count(*) FROM media WHERE tenant=? AND state='done' AND embedding_version IS NOT NULL",
+                (tenant,),
             ).fetchone()[0]
             sample = c.execute(
                 """SELECT duration FROM media_details WHERE tenant=? AND duration IS NOT NULL
-                ORDER BY media_id DESC LIMIT 1000""", (tenant,)
+                ORDER BY media_id DESC LIMIT 1000""",
+                (tenant,),
             ).fetchall()
             data["duration_sample"] = len(sample)
             data["mean_seconds"] = sum(r[0] for r in sample) / len(sample) if sample else None

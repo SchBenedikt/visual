@@ -137,7 +137,11 @@ class Engine:
                     if old != key:
                         self.models.pop(old, None)
                 proc = AutoImageProcessor.from_pretrained(path, use_fast=False, **common)
-                cls = RTDetrForObjectDetection if key != "detector_v2" else AutoModelForObjectDetection
+                cls = (
+                    RTDetrForObjectDetection
+                    if key != "detector_v2"
+                    else AutoModelForObjectDetection
+                )
                 model = cls.from_pretrained(path, use_safetensors=True, **common)
             elif key == "open_vocabulary":
                 proc = AutoProcessor.from_pretrained(path, **common)
@@ -213,33 +217,54 @@ class Engine:
     def detect_multiscale(self, image, options):
         """Global pass and affordable full-coverage overlapping crops."""
         profile = PROFILES[options.profile]
-        threshold = profile["object"] if options.object_threshold is None else options.object_threshold
+        threshold = (
+            profile["object"] if options.object_threshold is None else options.object_threshold
+        )
         rows = [dict(r, source="global") for r in self._detect(image, threshold, options.detector)]
         global_count = len(rows)
         long_side = max(image.size)
         small_or_uncertain = not rows or any(
-            r["uncertain"] or (r["box"][2]-r["box"][0]) * (r["box"][3]-r["box"][1]) < 0.01
+            r["uncertain"] or (r["box"][2] - r["box"][0]) * (r["box"][3] - r["box"][1]) < 0.01
             for r in rows
         )
         auto = (
-            options.profile == "balanced" and long_side >= 1200 and small_or_uncertain
-            or options.profile == "accurate" and long_side >= 480
-            or options.profile == "maximum" and long_side >= 320
+            options.profile == "balanced"
+            and long_side >= 1200
+            and small_or_uncertain
+            or options.profile == "accurate"
+            and long_side >= 480
+            or options.profile == "maximum"
+            and long_side >= 320
         )
         tiles = []
         if options.tiling == "on" or (options.tiling == "auto" and auto):
-            size = options.tile_size or {"fast": 640, "balanced": 768, "accurate": 384, "maximum": 256}[options.profile]
-            budget = options.tile_budget or {"fast": 2, "balanced": 4, "accurate": 9, "maximum": 16}[options.profile]
+            size = (
+                options.tile_size
+                or {"fast": 640, "balanced": 768, "accurate": 384, "maximum": 256}[options.profile]
+            )
+            budget = (
+                options.tile_budget
+                or {"fast": 2, "balanced": 4, "accurate": 9, "maximum": 16}[options.profile]
+            )
             tiles = tile_grid(*image.size, size, options.tile_overlap, budget)
         for tile in tiles:
             with image.crop(tile.bounds()) as crop:
-                rows.extend(remap(row, tile, *image.size) for row in self._detect(crop, threshold, options.detector))
-        custom = self.detect_custom(image, options.custom_labels, threshold) if options.custom_labels else []
+                rows.extend(
+                    remap(row, tile, *image.size)
+                    for row in self._detect(crop, threshold, options.detector)
+                )
+        custom = (
+            self.detect_custom(image, options.custom_labels, threshold)
+            if options.custom_labels
+            else []
+        )
         merged = fuse(rows) if tiles else rows
         merged += custom
         return merged, {
-            "global_detections": global_count, "pre_merge": len(rows),
-            "post_merge": len(merged), "tiles": [t.normalized(*image.size) for t in tiles],
+            "global_detections": global_count,
+            "pre_merge": len(rows),
+            "post_merge": len(merged),
+            "tiles": [t.normalized(*image.size) for t in tiles],
             "detector_passes": 1 + len(tiles) + bool(custom or options.custom_labels),
             "custom_detections": len(custom),
         }
@@ -255,7 +280,10 @@ class Engine:
         with torch.inference_mode():
             outputs = model(**{k: v.to(self.device) for k, v in inputs.items()})
         result = proc.post_process_grounded_object_detection(
-            outputs, inputs["input_ids"], threshold=threshold, text_threshold=0.25,
+            outputs,
+            inputs["input_ids"],
+            threshold=threshold,
+            text_threshold=0.25,
             target_sizes=[(image.height, image.width)],
         )[0]
         rows = []
@@ -263,13 +291,25 @@ class Engine:
             normalized = re.sub(r"[^a-z0-9]+", "_", label.lower()).strip("_")[:48]
             if not normalized:
                 normalized = hashlib.sha256(label.encode()).hexdigest()[:12]
-            coords = np.clip(box.cpu().numpy() / [image.width,image.height,image.width,image.height],0,1).tolist()
+            coords = np.clip(
+                box.cpu().numpy() / [image.width, image.height, image.width, image.height], 0, 1
+            ).tolist()
             if coords[2] <= coords[0] or coords[3] <= coords[1]:
                 continue
-            rows.append({"kind":"object","category":"object.custom."+normalized,
-                         "label":label,"box":coords,"score":float(score),
-                         "uncertain":True,"score_type":"open_vocabulary_raw_score","source":"open_vocabulary",
-                         "model":MODELS["open_vocabulary"][0],"revision":MODELS["open_vocabulary"][1]})
+            rows.append(
+                {
+                    "kind": "object",
+                    "category": "object.custom." + normalized,
+                    "label": label,
+                    "box": coords,
+                    "score": float(score),
+                    "uncertain": True,
+                    "score_type": "open_vocabulary_raw_score",
+                    "source": "open_vocabulary",
+                    "model": MODELS["open_vocabulary"][0],
+                    "revision": MODELS["open_vocabulary"][1],
+                }
+            )
         return rows
 
     def analyze_image(self, image, options):
@@ -414,8 +454,13 @@ class Engine:
             "device": self.device or "not_loaded",
             "loaded": list(self.models),
             "models": {
-                k: {"id": v[0], "revision": v[1],
-                    "manifest_present": (self.settings.models / v[0].split("/")[-1] / "visual-manifest.json").is_file()}
+                k: {
+                    "id": v[0],
+                    "revision": v[1],
+                    "manifest_present": (
+                        self.settings.models / v[0].split("/")[-1] / "visual-manifest.json"
+                    ).is_file(),
+                }
                 for k, v in MODELS.items()
             },
         }

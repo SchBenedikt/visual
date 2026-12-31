@@ -1,4 +1,5 @@
 """Bounded deterministic whole-image slicing and class-aware duplicate suppression."""
+
 import math
 from dataclasses import dataclass
 
@@ -33,33 +34,52 @@ def tile_grid(width: int, height: int, size: int, overlap: float, budget: int) -
         return (max(w / size, h / size), abs(math.log(w / h)), -c * r, c, r)
 
     cols, rows = min(
-        ((c, r) for c in range(1, min(ideal_cols, budget) + 1)
-         for r in range(1, min(ideal_rows, budget // c) + 1)), key=loss)
+        (
+            (c, r)
+            for c in range(1, min(ideal_cols, budget) + 1)
+            for r in range(1, min(ideal_rows, budget // c) + 1)
+        ),
+        key=loss,
+    )
     if cols == rows == 1:
         return []
     crop_width, crop_height = extent(width, cols), extent(height, rows)
 
     def starts(length, crop, count):
-        return [round(i * (length - crop) / (count - 1)) for i in range(count)] if count > 1 else [0]
+        return (
+            [round(i * (length - crop) / (count - 1)) for i in range(count)] if count > 1 else [0]
+        )
 
-    return [Tile(x, y, x + crop_width, y + crop_height)
-            for y in starts(height, crop_height, rows)
-            for x in starts(width, crop_width, cols)]
+    return [
+        Tile(x, y, x + crop_width, y + crop_height)
+        for y in starts(height, crop_height, rows)
+        for x in starts(width, crop_width, cols)
+    ]
 
 
 def remap(row, tile: Tile, width, height):
     x1, y1, x2, y2 = row["box"]
     cw, ch = tile.right - tile.left, tile.bottom - tile.top
     box = [
-        (tile.left + x1 * cw) / width, (tile.top + y1 * ch) / height,
-        (tile.left + x2 * cw) / width, (tile.top + y2 * ch) / height,
+        (tile.left + x1 * cw) / width,
+        (tile.top + y1 * ch) / height,
+        (tile.left + x2 * cw) / width,
+        (tile.top + y2 * ch) / height,
     ]
     clipped = (
-        (x1 <= 0.015 and tile.left > 0) or (y1 <= 0.015 and tile.top > 0)
-        or (x2 >= 0.985 and tile.right < width) or (y2 >= 0.985 and tile.bottom < height)
+        (x1 <= 0.015 and tile.left > 0)
+        or (y1 <= 0.015 and tile.top > 0)
+        or (x2 >= 0.985 and tile.right < width)
+        or (y2 >= 0.985 and tile.bottom < height)
     )
-    return dict(row, box=box, source="tile", tile=tile.normalized(width, height),
-                edge_truncated=clipped, uncertain=row["uncertain"] or clipped)
+    return dict(
+        row,
+        box=box,
+        source="tile",
+        tile=tile.normalized(width, height),
+        edge_truncated=clipped,
+        uncertain=row["uncertain"] or clipped,
+    )
 
 
 def area(box):
@@ -76,7 +96,9 @@ def fuse(rows, iou_threshold=0.5):
     Scores are not averaged or treated as independent calibrated evidence.
     """
     out = []
-    for row in sorted(rows, key=lambda x: (not x.get("edge_truncated", False), x["score"]), reverse=True):
+    for row in sorted(
+        rows, key=lambda x: (not x.get("edge_truncated", False), x["score"]), reverse=True
+    ):
         candidate = None
         a = row["box"]
         for kept in out:
