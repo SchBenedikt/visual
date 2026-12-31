@@ -1,0 +1,56 @@
+{
+  "protocol": "Selected visible object instances annotated manually before seeing any inference results. Boxes in reviewed thumbnail pixel coordinates, scaled by the listed review size to normalized original-image geometry. Visible region for partially occluded instances. Category aliases predeclared; same-category/alias greedy one-to-one IoU >= 0.5. This is a small non-exhaustive diagnostic, not dataset AP, precision or generalized recall. No person/identity annotations.",
+  "images": [
+    {
+      "file": "kallio.jpg", "author": "JIP", "date": "2023-08-05",
+      "title": "Crowd at Kallio Block Party 2023",
+      "source": "https://commons.wikimedia.org/wiki/File:Crowd_at_Kallio_Block_Party_2023.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/7/79/Crowd_at_Kallio_Block_Party_2023.jpg",
+      "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sha256": "ebbee9714178ba957044b0c00452a73a574d6ea0126c69a7ce0384c2ae161aea",
+      "original_size": [4608,3456], "review_size": [960,720],
+      "targets": [
+        {"object":"tree","categories":["object.nature.tree"],"box":[278,185,355,309]},
+        {"object":"purple event tent/canopy","categories":["object.structure.tent","object.structure.canopy"],"box":[256,286,301,325]},
+        {"object":"blue backpack","categories":["object.accessory.backpack"],"box":[506,335,591,453]},
+        {"object":"black cap","categories":["object.accessory.hat","object.accessory.cap"],"box":[489,285,541,322]},
+        {"object":"partly visible green bottle","categories":["object.household.bottle"],"box":[383,516,405,570]},
+        {"object":"curved building","categories":["object.structure.building","object.extra.building"],"box":[137,0,281,292]}
+      ]
+    },
+    {
+      "file": "vienna.jpg", "author": "Sandor Somkuti", "date": "2025-07-20",
+      "title": "Wiener Rathausplatz Film Festival",
+      "source": "https://commons.wikimedia.org/wiki/File:Wiener_Rathausplatz_Film_Festival.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Wiener_Rathausplatz_Film_Festival.jpg",
+      "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sha256": "571a5066701500c073f46a5d8da52eb4b1d47a71c496aa4b631e30b4499f0f49",
+      "original_size": [7525,5017], "review_size": [960,640],
+      "targets": [
+        {"object":"central event canopy","categories":["object.structure.tent","object.structure.canopy"],"box":[132,226,722,371]},
+        {"object":"right white umbrella","categories":["object.accessory.umbrella"],"box":[746,341,959,420]},
+        {"object":"visible central tower","categories":["object.structure.tower","object.structure.building","object.extra.building"],"box":[420,22,475,234]},
+        {"object":"right tree","categories":["object.nature.tree"],"box":[671,30,959,365]},
+        {"object":"front right red chair (occluded)","categories":["object.furniture.chair"],"box":[743,511,817,606]},
+        {"object":"left white umbrella","categories":["object.accessory.umbrella"],"box":[135,372,284,413]}
+      ]
+    },
+    {
+      "file": "market.jpg", "author": "PattayaPatrol", "date": "2025-07-03",
+      "title": "DSCF0971 Busy outdoor market scene with vendors and shoppers under colorful tarps - a blue motorbike and a standing fan sit in the foreground as people browse stalls",
+      "source": "https://commons.wikimedia.org/wiki/File:DSCF0971_Busy_outdoor_market_scene_with_vendors_and_shoppers_under_colorful_tarps_-_a_blue_motorbike_and_a_standing_fan_sit_in_the_foreground_as_people_browse_stalls.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/e/ea/DSCF0971_Busy_outdoor_market_scene_with_vendors_and_shoppers_under_colorful_tarps_-_a_blue_motorbike_and_a_standing_fan_sit_in_the_foreground_as_people_browse_stalls.jpg",
+      "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sha256": "a2b2143346d465bae3e493ec220c376cc93ee59e5ff2b84c70ff242907c4e9eb",
+      "original_size": [6240,4160], "review_size": [960,640],
+      "targets": [
+        {"object":"standing fan","categories":["object.electronics.fan","object.household.fan","object.household.standing_fan"],"box":[136,321,284,639]},
+        {"object":"visible motorbike/scooter","categories":["object.vehicle.motorcycle","object.vehicle.scooter"],"box":[408,222,959,639]},
+        {"object":"gray plastic chair","categories":["object.furniture.chair"],"box":[286,330,424,530]},
+        {"object":"blue canopy","categories":["object.structure.tent","object.structure.canopy"],"box":[0,0,558,184]},
+        {"object":"green canopy","categories":["object.structure.tent","object.structure.canopy"],"box":[555,78,788,206]},
+        {"object":"metal bowl","categories":["object.household.bowl"],"box":[25,329,129,374]}
+      ]
+    }
+  ]
+}
