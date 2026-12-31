@@ -37,7 +37,76 @@ def color_for(category):
     return tuple(90 + x % 166 for x in digest[:3])
 
 
-def boxes_on_preview(data, predictions, *, show_boxes=True, show_labels=True, tiles=()):
+def decode_preview(value):
+    """Bounded, validated base64 JPEG delivered in the private gallery response."""
+    if not value:
+        return None
+    if not isinstance(value, str) or len(value) > 350_000:
+        raise ValueError("Invalid preview size")
+    data = base64.b64decode(value, validate=True)
+    if len(data) > 256 * 1024:
+        raise ValueError("Invalid preview size")
+    with Image.open(io.BytesIO(data)) as im:
+        if im.format != "JPEG" or max(im.size) > 960:
+            raise ValueError("Invalid retained preview")
+        im.verify()
+    return data
+
+
+def raw_score_label(p):
+    """Keep distinct model score scales explicit; never present a probability."""
+    labels = {
+        "open_vocabulary_raw_score": "Grounding DINO raw",
+        "detector_score": "RT-DETR raw",
+        "raw_sigmoid": "SigLIP raw",
+        "relative_taxonomy_softmax": "Relative scene ranking",
+    }
+    score = p.get("score")
+    return (
+        f"{labels.get(p.get('score_type'), 'Raw model score')} {score:.2f}"
+        if isinstance(score, (int, float))
+        else "Score unavailable"
+    )
+
+
+def evidence_label(p):
+    if not p.get("box"):
+        return "Image-level hypothesis (not localized)"
+    sources = set(p.get("sources") or [p.get("source", "global")])
+    closed = bool(sources & {"global", "tile"})
+    open_vocab = bool(sources & {"open_vocabulary", "open_vocabulary_tile"})
+    if closed and open_vocab:
+        support = "Two detector families localized the same category"
+    elif len(sources) > 1:
+        support = "Consistent across source passes"
+    else:
+        support = "Single-source candidate"
+    if p.get("edge_truncated"):
+        support += "; crop edge"
+    if p.get("competing_labels"):
+        alternatives = ", ".join(
+            x["category"].rsplit(".", 1)[-1].replace("_", " ") for x in p["competing_labels"]
+        )
+        support += "; competing labels: " + alternatives
+    if p.get("uncertain") or p.get("competing_labels"):
+        support += "; review suggested"
+    return support
+
+
+def _dashed_rectangle(draw, box, color, width):
+    x1, y1, x2, y2 = box
+    step = max(6, width * 4)
+    for x in range(int(x1), int(x2), step):
+        draw.line((x, y1, min(x + step * 0.6, x2), y1), fill=color, width=width)
+        draw.line((x, y2, min(x + step * 0.6, x2), y2), fill=color, width=width)
+    for y in range(int(y1), int(y2), step):
+        draw.line((x1, y, x1, min(y + step * 0.6, y2)), fill=color, width=width)
+        draw.line((x2, y, x2, min(y + step * 0.6, y2)), fill=color, width=width)
+
+
+def boxes_on_preview(
+    data, predictions, *, show_boxes=True, show_labels=True, tiles=(), highlight_category=None
+):
     image = Image.open(io.BytesIO(data)).convert("RGB")
     draw = ImageDraw.Draw(image)
     w, h = image.size
@@ -47,14 +116,24 @@ def boxes_on_preview(data, predictions, *, show_boxes=True, show_labels=True, ti
         )
     if show_boxes:
         for p in predictions:
-            if not p.get("box"):
+            if not p.get("box") or (
+                highlight_category is not None and p.get("category") != highlight_category
+            ):
                 continue
             category = p.get("label") or p["category"].split(".")[-1].replace("_", " ")
-            color = color_for(p["category"])
+            color = "#ffc247" if highlight_category else color_for(p["category"])
             x1, y1, x2, y2 = p["box"][0] * w, p["box"][1] * h, p["box"][2] * w, p["box"][3] * h
-            draw.rectangle((x1, y1, x2, y2), outline=color, width=max(2, w // 400))
+            width = max(3, w // 220) if highlight_category else max(2, w // 400)
+            if highlight_category:
+                draw.rectangle((x1, y1, x2, y2), outline="#1b1b1b", width=width + 2)
+            if p.get("uncertain") or p.get("competing_labels"):
+                _dashed_rectangle(draw, (x1, y1, x2, y2), color, width)
+            else:
+                draw.rectangle((x1, y1, x2, y2), outline=color, width=width)
             if show_labels:
-                label = f"{category} {p['score']:.2f}" + (" ?" if p.get("uncertain") else "")
+                label = f"{category} raw {p['score']:.2f}" + (
+                    " ?" if p.get("uncertain") or p.get("competing_labels") else ""
+                )
                 left, top, right, bottom = draw.textbbox((0, 0), label)
                 y = max(0, y1 - (bottom - top) - 7)
                 draw.rectangle(

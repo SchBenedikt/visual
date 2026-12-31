@@ -24,6 +24,7 @@ class Settings:
     ocr_languages: str = "eng+deu"
     poll: float = 0.2
     max_attempts: int = 3
+    admin_token: str | None = field(default=None, repr=False)
 
     def __post_init__(self):
         if not self.tokens or len(set(self.tokens.values())) != len(self.tokens):
@@ -38,6 +39,12 @@ class Settings:
             raise ValueError(
                 "Each tenant needs a valid identifier and token of at least 32 characters"
             )
+        if self.admin_token is not None and (
+            not isinstance(self.admin_token, str)
+            or len(self.admin_token) < 32
+            or self.admin_token in self.tokens.values()
+        ):
+            raise ValueError("Configure a separate administrator token of at least 32 characters")
         if self.device not in {"auto", "cpu", "cuda", "mps"}:
             raise ValueError("Unsupported device")
         if (
@@ -76,6 +83,7 @@ class Settings:
             max_frames=number("MAX_FRAMES", 12),
             video_seconds=number("MAX_VIDEO_SECONDS", 3600),
             ocr_languages=os.environ.get("VISUAL_OCR_LANGUAGES", "eng+deu"),
+            admin_token=os.environ.get("VISUAL_ADMIN_TOKEN") or None,
         )
 
     def tenant(self, token: str):
@@ -84,3 +92,8 @@ class Settings:
             if secrets.compare_digest(expected.encode(), token.encode()):
                 result = tenant
         return result
+
+    def model_admin(self, token: str):
+        return bool(self.admin_token) and secrets.compare_digest(
+            self.admin_token.encode(), token.encode()
+        )

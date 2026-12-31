@@ -53,7 +53,7 @@ after changes, with exact fallback. A continuously updated ANN engine and
 PostgreSQL/pgvector or Qdrant may be preferable for active multi-million-item
 deployments. Vector indexing is not a substitute for media-specific ACL checks.
 
-## Automatic understanding stage (taxonomy 2 / pipeline 5)
+## Automatic understanding stage (taxonomy 3 / pipeline 6)
 
 1. SigLIP computes one global image vector and ranks a bounded concept catalog;
    the same vector is reused for semantic tagging and retrieval.
@@ -87,3 +87,26 @@ resurrecting records deleted or reset during transfer. Set-based tombstones
 preserve sequence continuity without materializing a full tenant library.
 Camera snapshots use the same local Engine under its inference lock, a
 single global live slot, strict request bounds, and no store writes.
+
+### Visual gallery and explicit uncertainty
+
+The gallery endpoint uses the tenant/category/media_id covering index and
+keyset cursor. It obtains at most twelve previews and bounded selected
+prediction payloads from a single SQLite read snapshot. Category counts
+come from transactional category_members/category_counts. JSON timestamp
+matching prevents a later video-frame location from being drawn on the
+first retained preview. Other categories are not rendered. Gallery cards
+show missing previews rather than synthesizing originals.
+
+The default automatic pipeline adds one general infrastructure grounding
+group (bounded by twelve extended passes). Overlapping explicitly competing
+whole-object labels are flagged, not automatically merged or re-scored.
+Source evidence comes from actual class/geometric fusion. A low raw score
+may name an actual object, and a high raw score can be wrong. Independent
+labeled calibration is still required for a probability estimate.
+
+Settings and model cards are human-readable. Session preferences only
+change new/reindexed jobs; deployment resource limits are read-only to
+tenants. An optional separate admin credential enables one explicit pinned
+verify/install-missing maintenance operation at a time. Shared model
+mutation is never authorized by a tenant token alone.

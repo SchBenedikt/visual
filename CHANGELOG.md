@@ -43,3 +43,15 @@
   concurrency, no persistent frame index, and explicit Stop.
 - Measured synthetic 100,000-record management benchmark and actual
   synthetic-camera browser validation.
+
+## Unreleased — visual galleries and real-event diagnostics
+
+- Visual-first bounded gallery pages, exact category counts, actual
+  selected-category preview boxes, optional filenames and direct review.
+- English settings and model cards, real session defaults, optional separate
+  administrator-pinned model verification/install-missing controls.
+- Model-specific raw score labels, actual source support and competing-label
+  evidence instead of confidence percentages.
+- General public-space vocabulary group, one additional bounded grounding
+  pass, and frozen real-photo event baseline/development retest plus
+  supplementary predeclared accessory holdout. No universal accuracy claims.

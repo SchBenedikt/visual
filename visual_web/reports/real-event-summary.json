@@ -1,0 +1,79 @@
+{
+  "protocol": "Frozen selected visible-target diagnostic on three real event photographs. Retest informed by baseline failures (development set, not independent AP/calibration). Independent supplementary holdout has three selected accessory targets, no tuning after holdout.",
+  "rows": [
+    {
+      "Photo": "Crowd at Kallio Block Party 2023",
+      "Source": "https://commons.wikimedia.org/wiki/File:Crowd_at_Kallio_Block_Party_2023.jpg",
+      "Author": "JIP",
+      "License": "CC BY-SA 4.0",
+      "Selected targets": 6,
+      "Baseline matches": 6,
+      "Retest matches": 6,
+      "Baseline seconds": 21.6,
+      "Retest seconds": 20.08,
+      "Retest candidates": 47
+    },
+    {
+      "Photo": "Wiener Rathausplatz Film Festival",
+      "Source": "https://commons.wikimedia.org/wiki/File:Wiener_Rathausplatz_Film_Festival.jpg",
+      "Author": "Sandor Somkuti",
+      "License": "CC BY-SA 4.0",
+      "Selected targets": 6,
+      "Baseline matches": 2,
+      "Retest matches": 4,
+      "Baseline seconds": 14.09,
+      "Retest seconds": 15.37,
+      "Retest candidates": 76
+    },
+    {
+      "Photo": "Busy outdoor market",
+      "Source": "https://commons.wikimedia.org/wiki/File:DSCF0971_Busy_outdoor_market_scene_with_vendors_and_shoppers_under_colorful_tarps_-_a_blue_motorbike_and_a_standing_fan_sit_in_the_foreground_as_people_browse_stalls.jpg",
+      "Author": "PattayaPatrol",
+      "License": "CC BY-SA 4.0",
+      "Selected targets": 6,
+      "Baseline matches": 3,
+      "Retest matches": 5,
+      "Baseline seconds": 14.94,
+      "Retest seconds": 15.16,
+      "Retest candidates": 43
+    }
+  ],
+  "holdout": {
+    "Photo": "DJ performance accessory holdout",
+    "Source": "https://commons.wikimedia.org/wiki/File:Afrojack_at_Hangout_Music_Festival_2013.jpg",
+    "Author": "Mark Runyon / ConcertTour.net",
+    "License": "CC BY 4.0",
+    "Selected targets": 3,
+    "Matched": 3,
+    "Seconds": 20.8
+  },
+  "gallery": {
+    "protocol": "Synthetic SQLite metadata, 64x64 JPEG previews and one selected box per matching record; local store query plus base64 encoding, not HTTP/network/browser rendering.",
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "media": 200000,
+    "matching": 50000,
+    "page_max": 12,
+    "repeats": 50,
+    "seed_seconds": 1.3164682909846306,
+    "query_plan": [
+      "SEARCH category_members USING COVERING INDEX category_members_lookup (tenant=? AND category=? AND media_id>?)"
+    ],
+    "timings": {
+      "first": {
+        "median_ms": 0.5685626529157162,
+        "p95_ms": 0.7731248624622822,
+        "min_ms": 0.49512507393956184,
+        "max_ms": 1.4590839855372906,
+        "response_bytes": 16756
+      },
+      "deep": {
+        "median_ms": 0.5583337042480707,
+        "p95_ms": 0.7169162854552269,
+        "min_ms": 0.5044997669756413,
+        "max_ms": 0.8005420677363873,
+        "response_bytes": 16756
+      }
+    },
+    "thumbnail_bytes": 691
+  }
+}

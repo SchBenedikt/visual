@@ -1,8 +1,10 @@
 """SQLite is authoritative. Foreign keys, tenant-prefixed indexes and fenced job commits."""
 
+import base64
 import hashlib
 import heapq
 import json
+import math
 import re
 import sqlite3
 import time
@@ -995,6 +997,173 @@ class Store:
         sql += " ORDER BY m.id LIMIT ?"
         with self.connect() as c:
             return [dict(r) for r in c.execute(sql, (*args, limit))]
+
+    def gallery(self, tenant, after="", limit=12, category=None, state="done"):
+        """Bounded keyset gallery: thumbnails and selected-object boxes in one read snapshot.
+
+        Images without retained previews are still returned. A material/scene
+        match, a manual tag, or a detection only on a later video frame never
+        receives a fabricated thumbnail box.
+        """
+        if not 1 <= limit <= 12:
+            raise ValueError("Gallery page size must be 1–12")
+        if category and state != "done":
+            raise ValueError("Category gallery uses completed media")
+        columns = """m.id,m.state,m.captured,m.frames,d.display_name,d.suffix,
+                     CASE WHEN length(d.preview)<=262144 THEN d.preview END AS preview"""
+        with self.connect() as c:
+            c.execute("BEGIN")
+            if category:
+                total_row = c.execute(
+                    "SELECT count FROM category_counts WHERE tenant=? AND category=?",
+                    (tenant, category),
+                ).fetchone()
+                total = int(total_row[0]) if total_row else 0
+                # category_members_lookup supports the tenant/category/media_id keyset.
+                rows = c.execute(
+                    f"""SELECT {columns},p.score AS match_score
+                    FROM category_members p
+                    JOIN media m ON m.tenant=p.tenant AND m.id=p.media_id
+                    LEFT JOIN media_details d ON d.tenant=m.tenant AND d.media_id=m.id
+                    WHERE p.tenant=? AND p.category=? AND p.media_id>? AND m.state='done'
+                    ORDER BY p.media_id LIMIT ?""",
+                    (tenant, category, after, limit + 1),
+                ).fetchall()
+            else:
+                total = c.execute(
+                    "SELECT count(*) FROM media WHERE tenant=? AND state=?", (tenant, state)
+                ).fetchone()[0]
+                rows = c.execute(
+                    f"""SELECT {columns},NULL AS match_score FROM media m
+                    LEFT JOIN media_details d ON d.tenant=m.tenant AND d.media_id=m.id
+                    WHERE m.tenant=? AND m.state=? AND m.id>? ORDER BY m.id LIMIT ?""",
+                    (tenant, state, after, limit + 1),
+                ).fetchall()
+            next_cursor = rows[limit - 1]["id"] if len(rows) > limit else None
+            page = rows[:limit]
+            ids = [r["id"] for r in page]
+            counts = {}
+            selected = {}
+            if category and ids:
+                marks = ",".join("?" for _ in ids)
+                # Compare the selected detection timestamp to the first sampled
+                # frame (the only image the retained preview represents).
+                where = f"p.tenant=? AND p.category=? AND p.media_id IN ({marks}) AND json_type(p.payload,'$.box')='array'"
+                join = "FROM predictions p JOIN media m ON m.tenant=p.tenant AND m.id=p.media_id"
+                same_frame = (
+                    "json_extract(p.payload,'$.timestamp') IS json_extract(m.frames,'$[0]')"
+                )
+                for r in c.execute(
+                    f"""SELECT p.media_id,count(*) AS localized_total,
+                    sum(CASE WHEN {same_frame} THEN 1 ELSE 0 END) AS preview_box_count
+                    {join} WHERE {where} GROUP BY p.media_id""",
+                    (tenant, category, *ids),
+                ):
+                    counts[r["media_id"]] = (r["localized_total"], r["preview_box_count"])
+                # Bound returned predictions per card even if an image or sampled
+                # video contains many instances; total count remains exact.
+                for r in c.execute(
+                    f"""SELECT media_id,payload FROM (
+                    SELECT p.media_id,p.payload,row_number() OVER(PARTITION BY p.media_id ORDER BY p.score DESC,p.seq) AS rn
+                    {join} WHERE {where} AND {same_frame}) WHERE rn<=128
+                    ORDER BY media_id,rn""",
+                    (tenant, category, *ids),
+                ):
+                    pred = json.loads(r["payload"])
+                    box = pred.get("box")
+                    if (
+                        not isinstance(box, list)
+                        or len(box) != 4
+                        or not all(
+                            isinstance(v, (float, int)) and math.isfinite(v) and 0 <= v <= 1
+                            for v in box
+                        )
+                    ):
+                        continue
+                    if not box[0] < box[2] or not box[1] < box[3]:
+                        continue
+                    # Select only the actual matching category, not corrections,
+                    # other objects or image-level semantic hypotheses.
+                    selected.setdefault(r["media_id"], []).append(
+                        {
+                            k: pred.get(k)
+                            for k in (
+                                "category",
+                                "box",
+                                "score",
+                                "uncertain",
+                                "timestamp",
+                                "source",
+                                "sources",
+                                "model",
+                                "score_type",
+                                "edge_truncated",
+                                "competing_labels",
+                            )
+                        }
+                    )
+            result = []
+            for row in page:
+                item = dict(row)
+                preview = item.pop("preview")
+                frames = json.loads(item.pop("frames") or "[]")
+                item["preview_base64"] = (
+                    base64.b64encode(preview).decode("ascii") if preview else None
+                )
+                item["preview_timestamp"] = frames[0] if frames else None
+                total_boxes, current_boxes = counts.get(item["id"], (0, 0))
+                item["localized_total"] = total_boxes
+                item["preview_box_count"] = current_boxes
+                item["boxes"] = selected.get(item["id"], [])
+                item["preview_boxes_truncated"] = current_boxes > len(item["boxes"])
+                result.append(item)
+            return {
+                "results": result,
+                "total": total,
+                "next_cursor": next_cursor,
+                "category": category,
+                "limit": limit,
+            }
+
+    def category_directory(self, tenant, kind="all", query="", after="", limit=50):
+        """Tenant-only indexed taxonomy entries with exact media counts."""
+        prefixes = {"objects": "object.", "scenes": "scene.", "materials": "material.", "all": ""}
+        if kind not in {*prefixes, "context"} or not 1 <= limit <= 100:
+            raise ValueError("Invalid category directory query")
+        normalized = re.sub(r"[^a-z0-9]+", "_", query.casefold()).strip("_")
+        sql = "SELECT category,count FROM category_counts WHERE tenant=? AND category>?"
+        args = [tenant, after]
+        if kind == "context":
+            sql += " AND (category LIKE 'scene.%' OR category LIKE 'activity.%' OR category LIKE 'event.%' OR category LIKE 'attribute.%' OR category LIKE 'material.%')"
+        elif prefixes[kind]:
+            sql += " AND category LIKE ?"
+            args.append(prefixes[kind] + "%")
+        if normalized:
+            from .vocabulary import ALIASES
+
+            alias = ALIASES.get(query.casefold().strip().replace("_", " "))
+            sql += " AND (instr(category,?)>0 OR category=?)"
+            args.extend((normalized, alias or ""))
+        sql += " ORDER BY category LIMIT ?"
+        with self.connect() as c:
+            rows = c.execute(sql, (*args, limit + 1)).fetchall()
+        from .taxonomy import CATEGORIES
+
+        result = []
+        for r in rows[:limit]:
+            info = CATEGORIES.get(r["category"], {})
+            result.append(
+                {
+                    "category": r["category"],
+                    "label": info.get("en", r["category"].rsplit(".", 1)[-1].replace("_", " ")),
+                    "parent": info.get("parent", r["category"].rsplit(".", 1)[0]),
+                    "count": r["count"],
+                }
+            )
+        return {
+            "results": result,
+            "next_cursor": result[-1]["category"] if len(rows) > limit else None,
+        }
 
     def preview(self, tenant, id):
         with self.connect() as c:

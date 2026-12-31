@@ -1,0 +1,29 @@
+{
+  "protocol": "Synthetic SQLite metadata, 64x64 JPEG previews and one selected box per matching record; local store query plus base64 encoding, not HTTP/network/browser rendering.",
+  "platform": "macOS-27.0-arm64-arm-64bit",
+  "media": 200000,
+  "matching": 50000,
+  "page_max": 12,
+  "repeats": 50,
+  "seed_seconds": 1.3164682909846306,
+  "query_plan": [
+    "SEARCH category_members USING COVERING INDEX category_members_lookup (tenant=? AND category=? AND media_id>?)"
+  ],
+  "timings": {
+    "first": {
+      "median_ms": 0.5685626529157162,
+      "p95_ms": 0.7731248624622822,
+      "min_ms": 0.49512507393956184,
+      "max_ms": 1.4590839855372906,
+      "response_bytes": 16756
+    },
+    "deep": {
+      "median_ms": 0.5583337042480707,
+      "p95_ms": 0.7169162854552269,
+      "min_ms": 0.5044997669756413,
+      "max_ms": 0.8005420677363873,
+      "response_bytes": 16756
+    }
+  },
+  "thumbnail_bytes": 691
+}

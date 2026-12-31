@@ -27,6 +27,10 @@ class LiveBusy(Exception):
     pass
 
 
+class ModelAdminBusy(Exception):
+    pass
+
+
 class VisualService:
     def __init__(self, settings: Settings, engine=None):
         self.settings = settings
@@ -44,6 +48,8 @@ class VisualService:
         self.lockfile = None
         self.upload_slots = threading.BoundedSemaphore(settings.max_batch)
         self.live_slot = threading.BoundedSemaphore(1)
+        self.model_admin_lock = threading.Lock()
+        self.model_admin_state = {"state": "idle"}
 
     def start(self):
         # Single owner avoids duplicate claims and concurrent crash recovery.
@@ -266,3 +272,53 @@ class VisualService:
             }
         finally:
             self.live_slot.release()
+
+    def model_operation_status(self):
+        with self.model_admin_lock:
+            return dict(self.model_admin_state)
+
+    def start_model_operation(self, key, action):
+        """One process-local pinned admin operation; no arbitrary model URLs,
+        code, overwrites of installed weights or deletions of loaded models.
+        """
+        from visual_core.model_registry import MODELS, ensure, verify
+
+        if key not in MODELS or action not in {"verify", "ensure"}:
+            raise ValueError("Unsupported model operation")
+        with self.model_admin_lock:
+            if self.model_admin_state["state"] in {"verifying", "downloading"}:
+                raise ModelAdminBusy()
+            manifest = self.settings.models / MODELS[key][0].split("/")[-1] / "visual-manifest.json"
+            present = manifest.is_file()
+            if action == "ensure" and not present and key in getattr(self.engine, "models", {}):
+                raise ValueError("Loaded model requires offline maintenance")
+            state = "verifying" if action == "verify" or present else "downloading"
+            self.model_admin_state = {
+                "state": state,
+                "model": key,
+                "action": action,
+                "started": time.time(),
+            }
+            initial = dict(self.model_admin_state)
+
+        def run():
+            try:
+                if action == "verify":
+                    verify(self.settings.models, key)
+                else:
+                    # Missing only; existing tampered manifests fail verification.
+                    ensure(self.settings.models, key)
+                outcome = {"state": "done", "verified": True}
+            except Exception:
+                # Model/provider exceptions may contain local paths; don't put
+                # their contents in tenant or administrator responses.
+                outcome = {
+                    "state": "failed",
+                    "verified": False,
+                    "error": "model_unavailable_or_invalid",
+                }
+            with self.model_admin_lock:
+                self.model_admin_state.update(outcome, finished=time.time())
+
+        threading.Thread(target=run, name="visual-model-maintenance", daemon=True).start()
+        return initial

@@ -165,3 +165,49 @@ def suppress_conflicts(rows):
         if not contradiction:
             output.append(row)
     return output, rejected
+
+
+# Explicitly confusable whole-object labels. We flag, rather than automatically
+# remove, near-overlap alternatives. Different objects can genuinely overlap,
+# and scores from two different prompts are not comparable probabilities.
+COMPETING_LABELS = {
+    ("object.animal.dog", "object.animal.cat"),
+    ("object.vehicle.motorcycle", "object.vehicle.boat"),
+    ("object.vehicle.motorcycle", "object.vehicle.tractor"),
+    ("object.vehicle.scooter", "object.vehicle.boat"),
+    ("object.vehicle.scooter", "object.vehicle.tractor"),
+    ("object.structure.tower", "object.structure.lighthouse"),
+    ("object.structure.building", "object.structure.lighthouse"),
+    ("object.structure.canopy", "object.structure.bridge"),
+    ("object.household.standing_fan", "object.electronics.audio_mixer"),
+    ("object.household.standing_fan", "object.sports.basketball_hoop"),
+}
+
+
+def flag_competing_labels(rows):
+    by_category = {}
+    result = [dict(row) for row in rows]
+    for row in result:
+        if row.get("box"):
+            by_category.setdefault(row["category"], []).append(row)
+    for left, right in sorted(COMPETING_LABELS):
+        for a in by_category.get(left, []):
+            for b in by_category.get(right, []):
+                common = overlap(a["box"], b["box"])
+                smaller = min(area(a["box"]), area(b["box"]))
+                union = area(a["box"]) + area(b["box"]) - common
+                if union and smaller and common / union >= 0.45 and common / smaller >= 0.75:
+                    for current, other in ((a, b), (b, a)):
+                        alts = current.setdefault("competing_labels", [])
+                        if len(alts) < 8 and not any(
+                            x["category"] == other["category"] for x in alts
+                        ):
+                            alts.append(
+                                {
+                                    "category": other["category"],
+                                    "raw_score": other["score"],
+                                    "score_type": other.get("score_type"),
+                                    "overlap_iou": common / union,
+                                }
+                            )
+    return result

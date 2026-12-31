@@ -97,6 +97,26 @@ GROUPS = (
             "object.household.trash_can": ("trash can", "bin"),
         },
     ),
+    (
+        "public_space_infrastructure",
+        {
+            "object.household.standing_fan": (
+                "standing fan",
+                "pedestal fan",
+                "electric fan",
+                "fan",
+            ),
+            "object.structure.canopy": ("event canopy", "canopy", "market canopy"),
+            "object.structure.tower": ("tower", "clock tower"),
+            "object.structure.awning": ("awning",),
+            "object.structure.stage": ("stage",),
+            "object.structure.market_stall": ("market stall",),
+            "object.structure.street_lamp": ("street lamp", "streetlight"),
+            "object.structure.barrier": ("crowd barrier", "barrier"),
+            "object.structure.scaffolding": ("scaffolding",),
+            "object.structure.bollard": ("bollard",),
+        },
+    ),
 )
 
 # The global semantic model reports these as unlocalized material hypotheses.
@@ -253,7 +273,7 @@ DISCOVERY = {
     for label in labels
 }
 
-DEFAULT_PASSES = 11
+DEFAULT_PASSES = 12
 MAX_PASSES = 12
 DISCOVERY_LIMIT = 8
 

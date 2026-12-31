@@ -131,7 +131,7 @@ def main():
                     "device": "cpu",
                     "options": "automatic, extended required, generic person output off",
                     "timing": "first image includes model loading; subsequent images warm; RSS process cumulative peak, native units",
-                    "license_notice": "Source photos remain CC BY-SA 4.0 with individual attribution in annotations. This repository does not redistribute the photos.",
+                    "license_notice": "Source photographs retain the licenses and individual attribution recorded in annotations (CC BY-SA 4.0 or CC BY 4.0); no source photos are redistributed.",
                     "results": results,
                 },
                 indent=2,

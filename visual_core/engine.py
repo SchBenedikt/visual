@@ -10,7 +10,7 @@ import numpy as np
 from .media import frames, ocr
 from .model_registry import DETECTORS, MODELS, verify
 from .taxonomy import CATEGORIES, VERSION, object_id, prompt
-from .tiling import Tile, area, fuse, remap, suppress_conflicts, tile_grid
+from .tiling import Tile, area, flag_competing_labels, fuse, remap, suppress_conflicts, tile_grid
 from .vocabulary import (
     DEFAULT_PASSES,
     DISCOVERY,
@@ -92,7 +92,7 @@ class Options:
             raise ValueError("At least one capability required")
 
     def pipeline(self):
-        value = {"options": asdict(self), "taxonomy": VERSION, "models": MODELS, "pipeline": 5}
+        value = {"options": asdict(self), "taxonomy": VERSION, "models": MODELS, "pipeline": 6}
         return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
 
 
@@ -293,6 +293,7 @@ class Engine:
             merged = fuse(merged)
         merged, suppressed = suppress_conflicts(merged)
         merged += custom
+        merged = flag_competing_labels(merged)
         return merged, {
             "global_detections": global_count,
             "pre_merge": len(rows),

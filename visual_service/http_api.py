@@ -21,7 +21,7 @@ from visual_core.media import image_rgb
 from visual_core.store import Conflict, Missing, QueueFull, dumps, valid_id
 from visual_core.taxonomy import CATEGORIES, VERSION
 
-from .service import LIVE_FRAME_BYTES, LIVE_FRAME_PIXELS, LiveBusy, VisualService
+from .service import LIVE_FRAME_BYTES, LIVE_FRAME_PIXELS, LiveBusy, ModelAdminBusy, VisualService
 
 
 class AnalyzeOptions(BaseModel):
@@ -72,6 +72,11 @@ class ResetIndex(BaseModel):
     plan_token: str = Field(pattern=r"^[a-f0-9]{64}$")
     confirmation: Literal["RESET INDEX"]
     clear_exclusions: bool = False
+
+
+class ModelOperation(BaseModel):
+    model: Literal["detector", "semantic", "detector_fast", "detector_v2", "open_vocabulary"]
+    action: Literal["verify", "ensure"]
 
 
 class SearchRequest(BaseModel):
@@ -142,6 +147,12 @@ class Gate:
             if len(history) >= 600:
                 return await JSONResponse({"error": "rate_limited"}, 429)(scope, receive, send)
             history.append(now)
+            if path.startswith("/api/v1/admin/"):
+                token = headers.get(b"x-visual-admin-token", b"").decode("latin1")
+                if not self.settings.model_admin(token):
+                    return await JSONResponse({"error": "model_admin_required"}, 403)(
+                        scope, receive, send
+                    )
             if path.endswith(("/analyze", "/analyze/batch")):
                 scope["state"]["admission"] = await run_in_threadpool(
                     self.store.admission_fence, key
@@ -228,6 +239,10 @@ def create_app(settings=None, service=None):
     async def live_busy(request, exc):
         return JSONResponse({"error": "recognition_busy"}, 429, headers={"Retry-After": "5"})
 
+    @app.exception_handler(ModelAdminBusy)
+    async def model_busy(request, exc):
+        return JSONResponse({"error": "model_maintenance_busy"}, 409)
+
     @app.exception_handler(ValueError)
     async def invalid(request, exc):
         return JSONResponse({"error": "invalid_request"}, 422)
@@ -305,6 +320,14 @@ def create_app(settings=None, service=None):
     @app.get("/api/v1/models/status")
     def models():
         return svc.engine.status()
+
+    @app.get("/api/v1/admin/models/operation")
+    def model_operation_status(request: Request):
+        return svc.model_operation_status()
+
+    @app.post("/api/v1/admin/models/operation", status_code=202)
+    def model_operation(request: Request, body: ModelOperation):
+        return svc.start_model_operation(body.model, body.action)
 
     @app.post("/api/v1/analyze", status_code=202)
     def analyze(
@@ -420,6 +443,26 @@ def create_app(settings=None, service=None):
         if request.headers.get("if-none-match") == tag:
             return Response(status_code=304, headers=headers)
         return Response(body, media_type="application/json", headers=headers)
+
+    @app.get("/api/v1/gallery")
+    def gallery(
+        request: Request,
+        after: Annotated[str, Query(max_length=160)] = "",
+        limit: Annotated[int, Query(ge=1, le=12)] = 12,
+        category: Annotated[str | None, Query(max_length=120)] = None,
+        state: Literal["done", "pending", "running", "failed", "cancelled"] = "done",
+    ):
+        return svc.store.gallery(tenant(request), after, limit, category, state)
+
+    @app.get("/api/v1/category-directory")
+    def category_directory(
+        request: Request,
+        kind: Literal["all", "objects", "scenes", "materials", "context"] = "all",
+        q: Annotated[str, Query(max_length=80)] = "",
+        after: Annotated[str, Query(max_length=120)] = "",
+        limit: Annotated[int, Query(ge=1, le=100)] = 50,
+    ):
+        return svc.store.category_directory(tenant(request), kind, q, after, limit)
 
     @app.get("/api/v1/media/{id}/preview")
     def preview(request: Request, id: str):
@@ -637,6 +680,7 @@ def create_app(settings=None, service=None):
             "quality_mode": "automatic",
             "automatic_limits": QUALITY,
             "backend": "pytorch",
+            "model_admin_enabled": bool(settings.admin_token),
         }
 
     @app.get("/api/v1/stats")

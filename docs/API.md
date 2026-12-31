@@ -96,7 +96,7 @@ the SQLite database and spool before upgrade if rollback is required.
 ## Automatic broad recognition
 
 - `extended_vocabulary`: auto (default), required (fail if missing) or off
-  for explicit diagnostics; `extended_budget` 1–12, default eleven;
+  for explicit diagnostics; `extended_budget` 1–12, default twelve;
   `extended_threshold` .10–.95, default .30 (uncalibrated raw score).
 - `detect_people`: true for backwards-compatible API callers, false by default
   in the web app. Generic person proposals may guide accessory-region sampling.
@@ -106,8 +106,8 @@ the SQLite database and spool before upgrade if rollback is required.
   their source object category; they are not independent physical assessments.
 - Per-frame `analysis.extended_vocabulary` records status, actual passes, groups,
   proposal scores, warnings and detections. No silently missing model.
-- Old profile values map to the same pipeline and hash. Taxonomy version 2 and
-  pipeline revision 5 invalidate old analysis on resubmission; embeddings retain
+- Old profile values map to the same pipeline and hash. Taxonomy version 3 and
+  pipeline revision 6 invalidate old analysis on resubmission; embeddings retain
   their version and existing databases remain usable. Model installation status
   affects cache compatibility. No automatic wholesale reindex.
 
@@ -162,3 +162,32 @@ written to indexed media or the staging spool. Multipart temporaries are
 closed, and the request-scoped decoded image is discarded. The response is
 private/no-store. The browser camera mode is explicit manual samples, not
 continuously streamed video, with the same automatic recognition quality.
+
+## Visual-first gallery and model administration
+
+- GET /api/v1/gallery?category=object.accessory.sunglasses&after=&limit=12
+  returns a tenant-only keyset page with an exact `total`, `next_cursor`,
+  bounded inline `preview_base64` JPEGs and actual selected-category
+  normalized `boxes` for the retained first frame. `localized_total` counts
+  all selected-category model boxes across sampled frames; `preview_box_count`
+  counts matching first-frame boxes (at most 128 returned, truncation
+  explicitly indicated). Missing previews, corrected categories and
+  image-level tags are results too, without fabricated locations.
+- GET /api/v1/gallery?state=done&after=&limit=12 returns general visual
+  library pages without unrelated object overlays.
+- GET /api/v1/category-directory?kind=objects&q=sunglasses&after=&limit=50
+  returns English category labels and exact media counts, with bounded search
+  and pagination. Kinds: objects, scenes, materials, context, all.
+- Raw model score type, source(s), truncation and actual competing labels
+  are preserved. No rescaling to confidence percentages or probability.
+- Optional deployment admin: configure `VISUAL_ADMIN_TOKEN` to a separate
+  unique secret of at least 32 characters, distinct from tenant tokens.
+  GET/POST /api/v1/admin/models/operation require both an ordinary tenant bearer
+  token and `X-Visual-Admin-Token`. POST body:
+  `{"model":"open_vocabulary","action":"verify"}` or `"action":"ensure"`.
+  One process-local operation at a time (409 when busy). Ensure downloads only
+  missing fixed pinned checkpoints; existing invalid manifest verification
+  fails closed rather than silently replacing weights. No arbitrary URLs,
+  model deletion, loaded-model overwrite or global configuration edits.
+  Status is process-local, not a durable job; a backend restart may interrupt
+  a download. Normal inference never contacts a model provider.
