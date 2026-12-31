@@ -22,8 +22,11 @@ crops from a single detector do not count as independent models. Conflicting
 independent crop evidence prevents automatic promotion. The strongest eight
 non-person candidates and at most 24 further ambiguous/competing candidates
 are assessed in batches of eight; the remaining raw candidates are unassessed,
-not asserted false. Raw scores and original boxes remain accessible. Manual
-correction is optional, not part of the automatic pipeline.
+not asserted false. Raw scores and original boxes remain accessible. Strong primary RT-DETR raw-score-only results (existing >= .75 convention,
+without competing labels, crop-edge truncation or contradictory evidence) are
+shown in a distinct always-visible table, not labeled independently supported.
+Other raw candidates are accessible through the separate hypotheses section.
+Manual correction is optional, not part of the automatic pipeline.
 
 A supported view can lose true positives and retain false positives. Do not
 interpret a margin or a SAM quality score as a probability, identity or proof.
@@ -94,7 +97,7 @@ segmentation ground truth. The synthetic photo is unchanged outside the overlay.
 The final production HTTP path, including actual region embedding persistence,
 SAM mask retrieval, exact identical-region search and ephemeral camera snapshot,
 passed all three real inference tests (102.89 s together during concurrent
-validation). The final non-inference suite passed 88 tests with one optional skip, including
+validation). The final non-inference suite passed 89 tests with one optional skip, including
 real native FAISS isolation, UI contracts and official evaluator adapter tests. See the
 [official dataset report](OFFICIAL_BENCHMARKS.md) for frozen COCO results.
 

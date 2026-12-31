@@ -8,6 +8,7 @@ from PIL import Image
 from visual_web.visualization import (
     evidence_label,
     mask_on_preview,
+    strong_model_only,
     supported_or_legacy,
     valid_normalized_box,
 )
@@ -111,3 +112,17 @@ object_intelligence(API(), "photo", preview, key="test", first_timestamp=None, s
     assert any("Highlighted matching object region" in x.value for x in at.markdown)
     at.checkbox[0].check().run()
     assert len(at.selectbox[0].options) == 2
+
+
+def test_strong_primary_is_separate_from_independent_evidence():
+    row = {
+        "box": [0, 0, 1, 1],
+        "score": 0.9,
+        "score_type": "detector_score",
+        "evidence_level": "candidate",
+    }
+    assert strong_model_only(row) and not supported_or_legacy(row)
+    assert "not independently corroborated" in evidence_label(row)
+    assert not strong_model_only(dict(row, evidence_level="contradicted"))
+    assert not strong_model_only(dict(row, score_type="open_vocabulary_raw_score"))
+    assert not strong_model_only(dict(row, competing_labels=[{"category": "object.animal.cat"}]))

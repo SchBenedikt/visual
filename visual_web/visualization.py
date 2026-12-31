@@ -75,6 +75,20 @@ def supported_or_legacy(p):
     return p.get("evidence_level") in (None, "cross_detector", "crop_supported")
 
 
+def strong_model_only(p):
+    """Existing primary-detector high raw-score convention, not calibrated evidence."""
+    score = p.get("score")
+    return (
+        p.get("evidence_level") in ("candidate", "not_assessed")
+        and p.get("score_type") == "detector_score"
+        and isinstance(score, (int, float))
+        and math.isfinite(score)
+        and score >= 0.75
+        and not p.get("competing_labels")
+        and not p.get("edge_truncated")
+    )
+
+
 def provisional_box(p):
     return not supported_or_legacy(p) or p.get("uncertain") or p.get("competing_labels")
 
@@ -102,6 +116,8 @@ def evidence_label(p):
         }.get(level, "Unknown evidence state")
     else:
         support = "Legacy evidence (not newly assessed); " + support
+    if strong_model_only(p):
+        support = "Strong primary-model score only; not independently corroborated"
     crop = p.get("crop_evidence")
     if isinstance(crop, dict):
         margin = crop.get("raw_similarity_margin")

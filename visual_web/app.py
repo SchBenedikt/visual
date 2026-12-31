@@ -24,6 +24,7 @@ from visual_web.visualization import (
     inline_image,
     inline_json,
     raw_score_label,
+    strong_model_only,
     supported_or_legacy,
 )
 
@@ -309,13 +310,15 @@ def details(api, id, key="detail", selected_category=None):
     ]
     raw_candidates = [p for p in rows if not supported_or_legacy(p)]
     supported = [p for p in rows if supported_or_legacy(p)]
+    strong = [p for p in raw_candidates if strong_model_only(p)]
+    low_evidence = [p for p in raw_candidates if not strong_model_only(p)]
     if not show_candidates:
         rows = supported
     st.caption(
         f"{len(supported)} supported or legacy localized results · "
-        f"{len(raw_candidates)} provisional, contradicted or not-assessed candidates "
-        f"{'visible' if show_candidates else 'hidden from the overlay'}. "
-        "Supported evidence is not proof; older records retain their original presentation."
+        f"{len(strong)} strong primary-model-only results · {len(low_evidence)} other provisional/contradicted/unassessed candidates. "
+        f"Raw candidates are {'visible' if show_candidates else 'not in the supported overlay'}. "
+        "A supported-only overlay can omit real objects. All localized detections remain indexed and searchable."
     )
     frame_rows = [p for p in rows if p.get("timestamp") == first]
     detail = (media.get("analysis") or {}).get("frames", [])
@@ -413,10 +416,18 @@ def details(api, id, key="detail", selected_category=None):
 
     st.subheader("Supported and legacy localized objects")
     st.dataframe(display_rows(supported), hide_index=True)
-    if show_candidates:
-        st.subheader("Raw provisional, contradicted and not-assessed candidates")
-        st.caption("These candidates are retained for review; they are not established objects.")
-        st.dataframe(display_rows(raw_candidates), hide_index=True)
+    if strong:
+        st.subheader("Strong primary-model results (not independently corroborated)")
+        st.caption(
+            "High raw RT-DETR scores are evidence from the primary model, not verified or calibrated. These may be real objects even when the automatic support check abstains."
+        )
+        st.dataframe(display_rows(strong), hide_index=True)
+    if low_evidence:
+        with st.expander(f"Other raw hypotheses ({len(low_evidence)})", expanded=show_candidates):
+            st.caption(
+                "All raw detections are retained. Contradicted, unassessed and ambiguous candidates are not established objects."
+            )
+            st.dataframe(display_rows(low_evidence), hide_index=True)
     st.subheader("Scene, material and semantic hypotheses")
     st.caption(
         "Image-level candidates are not localized objects or verified material identifications."
@@ -1072,8 +1083,9 @@ def live_camera(api):
         localized = [p for p in result["predictions"] if p.get("box")]
         show_all = st.checkbox("Show all candidates", False, key="live_all_candidates")
         rows = [p for p in localized if show_all or supported_or_legacy(p)]
+        model_only = [p for p in localized if strong_model_only(p)]
         st.caption(
-            f"{len(localized) - len(rows)} provisional or contradicted candidates hidden from overlay."
+            f"{len(localized) - len(rows)} raw candidates hidden from overlay, including {len(model_only)} strong primary-model-only results. A supported-only overlay may omit real objects."
         )
         cols = st.columns(2)
         cols[0].metric("Frame analysis", f"{result['elapsed_seconds']:.2f} s")
@@ -1091,7 +1103,7 @@ def live_camera(api):
                     "Evidence": evidence_label(p),
                 }
                 for p in result["predictions"]
-                if not p.get("box") or show_all or supported_or_legacy(p)
+                if not p.get("box") or show_all or supported_or_legacy(p) or strong_model_only(p)
             ],
             hide_index=True,
         )
