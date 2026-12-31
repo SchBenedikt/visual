@@ -118,6 +118,89 @@ validation, official segmentation AP, and occlusion-specific accuracy are not
 measured; COCO bbox labels do not provide an explicit occlusion-severity field.
 
 
+### New automatic engine: frozen paired comparison
+
+The same eight original bytes, ground truth, exact class mapping, and evaluation
+thresholds were reused. The revised engine SHA-256 was
+`a91237f80ccef39ddc7776fda4b37bff40115496a01ae87f07c9c821e8b8c968`
+and its original raw result SHA-256 was
+`851af3270dbef985bf4924b7026f0a3fe5b05ffbea26bb427deac294d73b101c`.
+The new run used the same machine and 2 CPU threads, with pinned native
+Florence-2-base (`00921df66db728a9ceb750f5eca43e5c203a2051`) and crop-level
+SigLIP2 evidence enabled. SAM2 was installed but not invoked by this bbox
+benchmark. The engine/mapping/thresholds were fixed before this run, with no
+parameter fitting on the eight outcomes. The supported-only result is a subset
+of exactly these new raw records, not another inference pass.
+
+| Metric | Baseline raw | New raw | New supported-only |
+| --- | ---: | ---: | ---: |
+| AP (IoU .50–.95) | 0.54973 | 0.54973 | 0.42744 |
+| AP50 | 0.65893 | 0.65893 | 0.50000 |
+| AP75 | 0.61589 | 0.61589 | 0.46455 |
+| AP small | 0.66749 | 0.66749 | 0.48333 |
+| AP medium | 0.23795 | 0.23795 | 0.12617 |
+| AP large | 0.69792 | 0.69792 | 0.56478 |
+| AR100 | 0.55459 | 0.55459 | 0.42827 |
+| Precision (score .50, IoU .50) | 0.85000 | 0.85000 | 0.87500 |
+| Recall (score .50, IoU .50) | 0.73913 | 0.73913 | 0.30435 |
+| TP (fixed threshold) | 34 | 34 | 14 |
+| FP (fixed threshold) | 6 | 6 | 2 |
+| FN (fixed threshold) | 12 | 12 | 32 |
+| Mapped localized candidates | 47 | 47 | 19 |
+| Additional non-COCO localized candidates, unscored | 100 | 103 | 11 |
+
+**Raw COCO recognition did not improve on this tiny subset:** all measured
+raw AP/AR and thresholded precision/recall values were unchanged. The new
+cross-model/crop evidence gives users another inspection tool, not a
+calibrated probability. Selecting only supported candidates removed four of
+six official false positives but also removed twenty of the 34 matched
+objects at the fixed threshold. Precision rose from 85.0% to 87.5%, whereas
+recall fell from 73.9% to 30.4%. This is a material trade-off; retaining access
+to the full raw candidate set is essential. Neither the support flag nor the
+raw score alone is a reliable guarantee of object correctness.
+
+Per-size supported fixed TP/FP/FN are small 3/0/6, medium 6/0/15 and large
+5/2/11. Among all 150 localized candidates in the new run, 21 have
+cross-detector evidence, 9 crop support, 77 candidate status, 17 contradicted
+status, and 26 were not assessed by the bounded crop pass. These counts
+include concepts outside the COCO ontology and are not correctness counts.
+
+Official unmatched predictions at the fixed threshold include two person
+boxes (IDs 231580 and 6471), two banana boxes (ID 459887), a potted plant
+(ID 509258), and a dining table (ID 231580). The supported-only view still
+retains both unmatched banana boxes (raw scores 0.5883 and 0.5315). Ground
+truth misses include benches, skis, clocks and bowls; support-only also
+excludes many person annotations. These are **official class/IoU unmatched
+detections**, not visually verified claims that the objects are absent from
+the source photographs. Out-of-taxonomy detections cannot be assessed for
+precision from COCO annotations. The frozen replay reproduces all raw and
+supported metrics exactly and reports bounded official unmatched box examples.
+
+Actual full detection/semantic inference wall times, identical input IDs:
+
+| COCO ID | Baseline (s) | New (s) |
+| ---: | ---: | ---: |
+| 6471 | 25.93 | 31.62 |
+| 109827 | 14.01 | 21.65 |
+| 218362 | 15.57 | 27.56 |
+| 231580 | 16.29 | 36.72 |
+| 243148 | 17.11 | 36.02 |
+| 335450 | 19.49 | 23.32 |
+| 459887 | 15.73 | 21.25 |
+| 509258 | 17.30 | 22.74 |
+| Cold first image | 25.93 | 31.62 |
+| Warm median | 16.29 | 23.32 |
+| Total inference time | 141.44 | 220.88 |
+
+The new full process peak resident memory was 4.248 GB (4,248,469,504
+bytes, macOS `ru_maxrss`); the earlier baseline did not record peak RSS in this
+run. CPU timings include model load on the first input and may include other
+local benchmark activity; they are not isolated throughput estimates. The
+observed warm latency increase is real in these runs; this path is not a
+real-time camera detector. A larger purpose-built evaluation remains necessary
+for stable AP, actual open-vocabulary gains, and a well-defined occlusion test.
+
+
 ## LVIS: federated open-vocabulary evaluation
 
 Use [LVIS v1.0 validation](https://www.lvisdataset.org/dataset) and a locally

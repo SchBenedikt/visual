@@ -81,6 +81,22 @@ def mapped_detections(records, image_map, mapping):
     return result, dict(sorted(unmapped.items()))
 
 
+def evidence_records(records):
+    if not any("evidence_level" in x for record in records for x in record["predictions"]):
+        raise ValueError("No evidence assessment exists in these frozen records")
+    return [
+        dict(
+            record,
+            predictions=[
+                x
+                for x in record["predictions"]
+                if x.get("evidence_level") in {"crop_supported", "cross_detector"}
+            ],
+        )
+        for record in records
+    ]
+
+
 def fixed_score_metrics(evaluator, score=0.5):
     """Micro P/R at IoU=.50, score threshold, using official crowd ignore/matches."""
     import numpy as np
@@ -367,12 +383,8 @@ def main():
                 p.error("Frozen records have a different annotation SHA-256")
             if sorted(x["image_id"] for x in records) != ids:
                 p.error("Frozen records do not match selected image IDs")
-        else:
-            if not (args.images and args.models):
-                p.error("Inference requires images and verified local models")
-            records = infer(
-                args.images, image_map, ids, args.models, args.threads, args.detector_only
-            )
+        elif not (args.images and args.models):
+            p.error("Inference requires images and verified local models")
         mapping = (
             mapping
             if mapping is not None
@@ -386,6 +398,16 @@ def main():
             p.error(
                 "LVIS requires an explicit one-to-one mapping to official category IDs; invalid mapping"
             )
+        if not args.predictions:
+            before = runtime_provenance(args.models, args.threads)
+            records = infer(
+                args.images, image_map, ids, args.models, args.threads, args.detector_only
+            )
+            after = runtime_provenance(args.models, args.threads)
+            if any(before[key] != after[key] for key in ("engine_sha256", "model_manifests")):
+                raise RuntimeError(
+                    "Engine or model manifests changed during inference; discard run"
+                )
         detections, unmapped = mapped_detections(records, image_map, mapping)
         metrics = (
             coco_eval(args.annotations, detections, ids, args.score_threshold)
@@ -414,19 +436,7 @@ def main():
     if args.compare_evidence:
         if args.dataset != "coco":
             p.error("Evidence comparison currently uses official COCO evaluation")
-        supported = [
-            dict(
-                record,
-                predictions=[
-                    x
-                    for x in record["predictions"]
-                    if x.get("evidence_level") in {"crop_supported", "cross_detector"}
-                ],
-            )
-            for record in records
-        ]
-        if not any("evidence_level" in x for record in records for x in record["predictions"]):
-            p.error("No evidence assessment exists in these frozen records")
+        supported = evidence_records(records)
         selected, excluded = mapped_detections(supported, image_map, mapping)
         result["supported_only"] = {
             "evidence_levels": ["crop_supported", "cross_detector"],

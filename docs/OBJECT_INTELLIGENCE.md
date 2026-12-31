@@ -13,7 +13,7 @@ execution. It is not a full scene narrative or unrestricted semantic understandi
 
 The automatic supported evidence view shows same-category localization agreement
 by distinct models (IoU >= 0.35 for Florence corroboration, >= 0.5 for detector
-fusion) or independent SigLIP crop contrast. The latter compares normalized
+fusion, also retaining bounded crop-edge containment evidence) or independent SigLIP crop contrast. The latter compares normalized
 cosine similarities against a broad candidate bank including alternative object
 and background labels. An absolute margin >= 0.015 over the nearest different
 literal concept supports the candidate; <= -0.08 is a strong contrary signal.
@@ -91,11 +91,74 @@ this is not isolated camera latency.
 The green pixels are the actual model mask, not a drawn outline or a measured
 segmentation ground truth. The synthetic photo is unchanged outside the overlay.
 
-Final production-path evidence and held-out
-COCO results are reported with the completed benchmark below.
+The final production HTTP path, including actual region embedding persistence,
+SAM mask retrieval, exact identical-region search and ephemeral camera snapshot,
+passed all three real inference tests (102.89 s together during concurrent
+validation). The final non-inference suite passed 88 tests with one optional skip, including
+real native FAISS isolation, UI contracts and official evaluator adapter tests. See the
+[official dataset report](OFFICIAL_BENCHMARKS.md) for frozen COCO results.
 
 Continuous live camera remains an explicit snapshot workflow with one admitted
 frame at a time; it does not persist live frames or regions and does not use a
 lower-quality model. No real-time frame-rate or latency improvement is claimed.
 The extra independent evidence stages add CPU cost. macOS FAISS/PyTorch runtime
 coexistence is handled by process isolation; see [ANN_RUNTIME.md](ANN_RUNTIME.md).
+
+
+### Fixed prior real-event development check
+
+Two already-reviewed, real licensed photographs were rerun with the unchanged
+final evidence policy. This is a development check, **not an independent
+holdout or exhaustive annotation set**. The previously frozen selected boxes
+and seven individually observed false boxes were reused exactly. The new
+predictions and model-specific evidence are in
+[precision-event-results.json](benchmarks/precision-event-results.json), with
+source attribution, license and hash; original images are not redistributed.
+
+| Real photo | Prior localized / selected | New raw localized / selected | Automatically supported localized / selected | Prior false boxes still supported |
+|---|---:|---:|---:|---:|
+| Market | 43 / 5 of 6 | 43 / 5 of 6 | 11 / 4 of 6 | 1 of 4 |
+| DJ performance | 30 / 3 of 3 | 30 / 3 of 3 | 4 / 3 of 3 | 0 of 3 |
+
+The supported view retained all selected sunglasses, headphones and wristwatch
+locations in the DJ photograph. The earlier misleading car, bed and waterfall
+boxes are still available as provisional evidence but are not promoted. At the
+market, tractor, audio mixer and basketball-hoop alternatives were not promoted;
+standing fan, motorbike, chair and bowl remain. A wrong boat label **still**
+received positive crop evidence (margin +0.034, next alternative scooter) and
+remains visible, so corroboration is not proof. Blue canopy remained in raw
+results but lost supported presentation; green canopy still missed. Six of seven
+previously observed false boxes are no longer in the automatic supported view,
+while seven of nine fixed selected targets remain supported (eight in raw output).
+These fractions are not general precision or recall: the target set was selected,
+known, and non-exhaustive. No thresholds were fitted on the new outcomes.
+
+Actual CPU wall times were 61.93 s (market, cold) and 33.30 s (DJ, warm) during
+concurrent test/benchmark execution with two inference threads. Do not compare
+these directly to isolated earlier four-thread timings. Reproduce with
+`python -m scripts.evaluate_precision_events --images LOCAL_PUBLIC_INPUTS --models models --output result.json`.
+
+
+### Independent frozen COCO validation subset
+
+The eight seed-20270101 COCO val2017 image IDs were selected independently
+before inference using original official annotations and an unchanged exact
+class mapping. This is a tiny sample, not the full COCO benchmark. Official
+COCOeval raw bounding-box AP (IoU .50:.95) remained **0.54973** before/after,
+AP50 0.65893, AP75 0.61589, AP-small 0.66749, AR100 0.55459. At fixed score .50
+and IoU .50, raw precision and recall were unchanged at 85.0% and 73.91%
+(34 true positives, 6 false positives, 12 false negatives). Additional
+out-of-COCO predictions are not judged false by COCO.
+
+The independently supported-only subset yielded AP 0.42744, AP50 0.50,
+AR100 0.42827. At the same fixed threshold, precision was 87.5% and recall
+30.43% (14 TP, 2 FP, 32 FN). The 2.5-percentage-point increase in observed
+precision came with substantial abstention and loss of true detections, so
+this does **not** establish overall accuracy improvement or calibration. Raw
+results remain available. Compared with prior pipeline: cold 31.62 s vs 25.93 s,
+new warm median 23.32 s with concurrent validation and process peak RSS
+4.248 GB. These timings do not establish isolated realtime performance.
+The [baseline numerical record](benchmarks/official-coco-baseline.json) and
+[final numerical record](benchmarks/official-coco-object-evidence.json) contain
+exact same-image results and hashes. LVIS full validation AP, Open Images AP,
+occlusion-stratified metrics, and independent segmentation AP were not measured.

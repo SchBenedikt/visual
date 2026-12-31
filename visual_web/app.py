@@ -954,7 +954,7 @@ def management(api):
     with a:
         st.subheader("Retained previews")
         st.caption(
-            "Removes existing preview JPEGs; predictions and corrections remain. New jobs may create new previews."
+            "Removes existing preview JPEGs and their pixel masks; predictions, region embeddings and corrections remain. New jobs may create new previews."
         )
         confirm = st.checkbox("Confirm clearing all retained previews")
         if st.button("Clear previews", disabled=not confirm):
@@ -974,7 +974,7 @@ def management(api):
     st.divider()
     st.subheader("Danger zone: reset your tenant index")
     st.warning(
-        "Reset permanently removes indexed metadata, predictions, embeddings, previews, corrections and correction history, and cancels all tenant jobs. You must re-upload originals to build a new index. Other tenants, models, and external original files are unaffected. This is not a secure erase of backups or stale snapshot files."
+        "Reset permanently removes indexed metadata, predictions, image and object embeddings, previews, pixel masks, corrections and correction history, and cancels all tenant jobs. You must re-upload originals to build a new index. Other tenants, models, and external original files are unaffected. This is not a secure erase of backups or stale snapshot files."
     )
     if st.button("Prepare reset / show affected counts"):
         st.session_state["reset_plan"] = api.get("management/reset-plan")

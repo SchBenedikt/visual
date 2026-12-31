@@ -1,0 +1,3738 @@
+{
+  "dataset": "coco",
+  "annotation_sha256": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+  "subset": true,
+  "sample": 8,
+  "seed": 20270101,
+  "image_ids": [
+    6471,
+    109827,
+    218362,
+    231580,
+    243148,
+    335450,
+    459887,
+    509258
+  ],
+  "mode": "automatic",
+  "mapping": {
+    "object.other.person": 1,
+    "object.vehicle.bicycle": 2,
+    "object.vehicle.car": 3,
+    "object.vehicle.motorcycle": 4,
+    "object.vehicle.airplane": 5,
+    "object.vehicle.bus": 6,
+    "object.vehicle.train": 7,
+    "object.vehicle.truck": 8,
+    "object.vehicle.boat": 9,
+    "object.other.traffic_light": 10,
+    "object.other.fire_hydrant": 11,
+    "object.other.stop_sign": 13,
+    "object.other.parking_meter": 14,
+    "object.other.bench": 15,
+    "object.animal.bird": 16,
+    "object.animal.cat": 17,
+    "object.animal.dog": 18,
+    "object.animal.horse": 19,
+    "object.animal.sheep": 20,
+    "object.animal.cow": 21,
+    "object.animal.elephant": 22,
+    "object.animal.bear": 23,
+    "object.animal.zebra": 24,
+    "object.animal.giraffe": 25,
+    "object.accessory.backpack": 27,
+    "object.accessory.umbrella": 28,
+    "object.accessory.handbag": 31,
+    "object.accessory.tie": 32,
+    "object.accessory.suitcase": 33,
+    "object.sports.frisbee": 34,
+    "object.sports.skis": 35,
+    "object.sports.snowboard": 36,
+    "object.sports.sports_ball": 37,
+    "object.sports.kite": 38,
+    "object.sports.baseball_bat": 39,
+    "object.sports.baseball_glove": 40,
+    "object.sports.skateboard": 41,
+    "object.sports.surfboard": 42,
+    "object.sports.tennis_racket": 43,
+    "object.household.bottle": 44,
+    "object.household.wine_glass": 46,
+    "object.household.cup": 47,
+    "object.household.fork": 48,
+    "object.household.knife": 49,
+    "object.household.spoon": 50,
+    "object.household.bowl": 51,
+    "object.food.banana": 52,
+    "object.food.apple": 53,
+    "object.food.sandwich": 54,
+    "object.food.orange": 55,
+    "object.food.broccoli": 56,
+    "object.food.carrot": 57,
+    "object.food.hot_dog": 58,
+    "object.food.pizza": 59,
+    "object.food.donut": 60,
+    "object.food.cake": 61,
+    "object.furniture.chair": 62,
+    "object.furniture.couch": 63,
+    "object.furniture.potted_plant": 64,
+    "object.furniture.bed": 65,
+    "object.furniture.dining_table": 67,
+    "object.furniture.toilet": 70,
+    "object.electronics.tv": 72,
+    "object.electronics.laptop": 73,
+    "object.electronics.mouse": 74,
+    "object.electronics.remote": 75,
+    "object.electronics.keyboard": 76,
+    "object.electronics.cell_phone": 77,
+    "object.household.microwave": 78,
+    "object.household.oven": 79,
+    "object.household.toaster": 80,
+    "object.household.sink": 81,
+    "object.household.refrigerator": 82,
+    "object.other.book": 84,
+    "object.household.clock": 85,
+    "object.household.vase": 86,
+    "object.household.scissors": 87,
+    "object.household.teddy_bear": 88,
+    "object.household.hair_drier": 89,
+    "object.household.toothbrush": 90
+  },
+  "unmapped_prediction_counts": {
+    "object.accessory.badge": 1,
+    "object.accessory.eyeglasses": 1,
+    "object.accessory.hat": 5,
+    "object.accessory.helmet": 3,
+    "object.accessory.shoes": 1,
+    "object.art.canvas": 4,
+    "object.art.statue": 1,
+    "object.clothing.glove": 3,
+    "object.clothing.trousers": 2,
+    "object.clothing.zipper": 1,
+    "object.electronics.audio_mixer": 1,
+    "object.electronics.cable": 4,
+    "object.electronics.headphones": 1,
+    "object.electronics.monitor": 1,
+    "object.electronics.speaker": 2,
+    "object.extra.network_switch": 1,
+    "object.extra.server_rack": 3,
+    "object.household.can": 1,
+    "object.household.mirror": 4,
+    "object.household.picture_frame": 2,
+    "object.household.plate": 1,
+    "object.household.standing_fan": 4,
+    "object.nature.fern": 1,
+    "object.nature.grass": 4,
+    "object.nature.insect": 3,
+    "object.nature.rock": 1,
+    "object.nature.sand": 1,
+    "object.nature.tree": 6,
+    "object.nature.tree_trunk": 1,
+    "object.nature.twig": 1,
+    "object.nature.waterfall": 1,
+    "object.sports.basketball_hoop": 2,
+    "object.sports.goal_net": 1,
+    "object.structure.barrier": 1,
+    "object.structure.bollard": 2,
+    "object.structure.brick_wall": 1,
+    "object.structure.bridge": 1,
+    "object.structure.building": 1,
+    "object.structure.canopy": 1,
+    "object.structure.column": 1,
+    "object.structure.door": 4,
+    "object.structure.fence": 3,
+    "object.structure.lighthouse": 1,
+    "object.structure.market_stall": 6,
+    "object.structure.road_sign": 2,
+    "object.structure.scaffolding": 1,
+    "object.structure.stage": 1,
+    "object.structure.street_lamp": 2,
+    "object.structure.window": 2,
+    "object.tool.saw": 1
+  },
+  "mapped_detection_count": 47,
+  "records": [
+    {
+      "image_id": 6471,
+      "image_sha256": "67fe4f0a7b71ecee846273d654bb8387c180229dc6c4a3060152aed0a776762f",
+      "seconds": 25.93265633378178,
+      "predictions": [
+        {
+          "kind": "object",
+          "category": "object.other.person",
+          "score": 0.9514836072921753,
+          "box": [
+            0.033946746826171874,
+            0.4236544589022616,
+            0.2539905242919922,
+            0.9723872737483578
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.other.person",
+          "score": 0.947603166103363,
+          "box": [
+            0.5184848709106445,
+            0.2215744797531907,
+            0.7057101135253906,
+            0.89822497668567
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.444,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "tile",
+            "global"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.other.person",
+          "score": 0.9408703446388245,
+          "box": [
+            0.17307916259765624,
+            0.5632032331403669,
+            0.480146728515625,
+            0.9759143909534534
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.sports.baseball_bat",
+          "score": 0.9105774164199829,
+          "box": [
+            0.6027971038818359,
+            0.08070873569797825,
+            0.728947998046875,
+            0.2912834786080025
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.444,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "tile",
+            "global"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.sports.baseball_glove",
+          "score": 0.8967345356941223,
+          "box": [
+            0.4295067443847656,
+            0.6961033909886449,
+            0.48457952880859373,
+            0.7903376398859797
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.other.person",
+          "score": 0.8615162372589111,
+          "box": [
+            0.18107859802246093,
+            0.2166430957324512,
+            0.3037858581542969,
+            0.4217469269806916
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.other.person",
+          "score": 0.8235750794410706,
+          "box": [
+            0.42599172973632815,
+            0.21692421486427835,
+            0.5304556274414063,
+            0.3921950973189987
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.other.person",
+          "score": 0.8128728270530701,
+          "box": [
+            0.33665960693359376,
+            0.2219450208875868,
+            0.44174932861328126,
+            0.4002421611064189
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.other.person",
+          "score": 0.7911069989204407,
+          "box": [
+            0.05389921569824219,
+            0.2956204113659558,
+            0.13812519836425782,
+            0.43996688338729356
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.helmet",
+          "label": "helmet",
+          "box": [
+            0.3090662841796875,
+            0.5646019096489068,
+            0.38889581298828124,
+            0.6960469380513326
+          ],
+          "score": 0.6938610672950745,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "everyday",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.household.bottle",
+          "score": 0.6528704166412354,
+          "box": [
+            0.2928116760253906,
+            0.3092253172361815,
+            0.3041607971191406,
+            0.3578430954758469
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.0,
+            0.0,
+            0.556,
+            1.0
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "tile",
+            "global"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.helmet",
+          "label": "helmet",
+          "box": [
+            0.60231494140625,
+            0.21710266938080658,
+            0.6776329345703125,
+            0.2933556725670983
+          ],
+          "score": 0.6479721069335938,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "everyday",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.helmet",
+          "label": "helmet",
+          "box": [
+            0.17276979064941406,
+            0.4235811433992586,
+            0.25264224243164063,
+            0.5591299154378988
+          ],
+          "score": 0.638633668422699,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "everyday",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.other.person",
+          "score": 0.6086826324462891,
+          "box": [
+            0.7840931091308594,
+            0.17657317198790587,
+            0.9031490783691406,
+            0.34075577194626266
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.444,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "tile",
+            "global"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.hat",
+          "label": "hat",
+          "box": [
+            0.08506420135498047,
+            0.292949115191852,
+            0.11507406616210937,
+            0.3262430139490076
+          ],
+          "score": 0.6014843583106995,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "wearables_audio",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.household.bottle",
+          "score": 0.5571956038475037,
+          "box": [
+            0.17229925537109375,
+            0.3237474458711641,
+            0.18266163635253907,
+            0.373235937353369
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.hat",
+          "label": "hat",
+          "box": [
+            0.8438860473632812,
+            0.17740224431584906,
+            0.8708232421875,
+            0.20542339519695477
+          ],
+          "score": 0.5402950048446655,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "wearables_audio",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.other.person",
+          "score": 0.527910590171814,
+          "box": [
+            0.0,
+            0.26991244479342624,
+            0.04153586578369141,
+            0.44894216726492114
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.hat",
+          "label": "hat",
+          "box": [
+            0.5618841552734375,
+            0.23240102590383352,
+            0.5900403442382812,
+            0.26086554083380253
+          ],
+          "score": 0.5240352153778076,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "wearables_audio",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.nature.grass",
+          "label": "grass",
+          "box": [
+            0.0015530884265899658,
+            0.38636637736369184,
+            0.9986401977539062,
+            0.8252093340899493
+          ],
+          "score": 0.4961346983909607,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "nature",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.structure.market_stall",
+          "label": "market stall",
+          "box": [
+            0.004857897758483887,
+            0.009234368980109871,
+            0.99388671875,
+            0.9874905423001126
+          ],
+          "score": 0.4494471848011017,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "public_space_infrastructure",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.nature.sand",
+          "label": "sand",
+          "box": [
+            0.0015005171298980713,
+            0.7492715188332865,
+            0.998866455078125,
+            0.998255640894801
+          ],
+          "score": 0.37601667642593384,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "image_conditioned",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.hat",
+          "label": "hat",
+          "box": [
+            0.10108293914794922,
+            0.2462651478993642,
+            0.13259536743164063,
+            0.27683141210057716
+          ],
+          "score": 0.3392331004142761,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "wearables_audio",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.structure.brick_wall",
+          "label": "brick wall",
+          "box": [
+            0.6805479125976562,
+            0.2881953150660426,
+            0.8385999755859375,
+            0.359508984081738
+          ],
+          "score": 0.3204115331172943,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "architecture_art",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "material",
+          "category": "material.surface.brick",
+          "box": null,
+          "score": 0.3204115331172943,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "grounded_material_hypothesis",
+          "evidence_category": "object.structure.brick_wall",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71"
+        },
+        {
+          "kind": "scene",
+          "category": "scene.urban.stadium",
+          "score": 0.9325124621391296,
+          "raw_score": 0.00046774031943641603,
+          "rank": 1,
+          "score_type": "relative_taxonomy_softmax",
+          "margin": 4.224634170532227,
+          "box": null,
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "uncertain": false
+        }
+      ]
+    },
+    {
+      "image_id": 109827,
+      "image_sha256": "ffe1099692faa79018ca34fc32ab344d4117f3609692d8758a2feeb7c5543c2e",
+      "seconds": 14.008529416751117,
+      "predictions": [
+        {
+          "kind": "object",
+          "category": "object.household.teddy_bear",
+          "score": 0.9576835632324219,
+          "box": [
+            0.23537614345550537,
+            0.31719193368587856,
+            0.6383907318115234,
+            0.9371775501179245
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.art.statue",
+          "label": "statue",
+          "box": [
+            0.22427244186401368,
+            0.3132324938504201,
+            0.6417131423950195,
+            0.8654001343925044
+          ],
+          "score": 0.736839234828949,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "image_conditioned",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.structure.bollard",
+          "label": "bollard",
+          "box": [
+            0.23050568103790284,
+            0.3160167190263856,
+            0.6418001651763916,
+            0.863059493730653
+          ],
+          "score": 0.7305094599723816,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "public_space_infrastructure",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.nature.tree",
+          "label": "tree",
+          "box": [
+            0.10948753356933594,
+            0.0019317865371704102,
+            0.28036510944366455,
+            0.7655048010484228
+          ],
+          "score": 0.6826725602149963,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "nature",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.nature.tree_trunk",
+          "label": "tree trunk",
+          "box": [
+            0.11164171695709228,
+            0.0032827556133270264,
+            0.28075742721557617,
+            0.766514760143352
+          ],
+          "score": 0.5819690227508545,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "image_conditioned",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.structure.market_stall",
+          "label": "market stall",
+          "box": [
+            0.007448166608810425,
+            0.0073472559452056885,
+            0.9900575637817383,
+            0.9892468722361438
+          ],
+          "score": 0.5015715956687927,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "public_space_infrastructure",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.structure.stage",
+          "label": "stage",
+          "box": [
+            0.5281519889831543,
+            0.004598110914230347,
+            0.996868896484375,
+            0.993581088084095
+          ],
+          "score": 0.3549669086933136,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "public_space_infrastructure",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.nature.rock",
+          "label": "rock",
+          "box": [
+            0.0014799833297729492,
+            0.6799612944980837,
+            0.48349509239196775,
+            0.9249868572882887
+          ],
+          "score": 0.3418520390987396,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "nature",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.structure.barrier",
+          "label": "crowd barrier",
+          "box": [
+            0.4918799877166748,
+            0.06763121317017753,
+            0.5787415027618408,
+            0.7104989537652934
+          ],
+          "score": 0.3280770182609558,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "public_space_infrastructure",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.nature.twig",
+          "label": "twig",
+          "box": [
+            0.11118857860565186,
+            0.10532921665119675,
+            0.1461762309074402,
+            0.15327149517131303
+          ],
+          "score": 0.3238508403301239,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "image_conditioned",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.nature.fern",
+          "label": "fern",
+          "box": [
+            0.5787137031555176,
+            0.9310779211656103,
+            0.6595819473266602,
+            0.9978457037008034
+          ],
+          "score": 0.3202747106552124,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "image_conditioned",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.structure.door",
+          "label": "door",
+          "box": [
+            0.26671037673950193,
+            0.0030521005392074585,
+            0.39778480529785154,
+            0.4114090181746573
+          ],
+          "score": 0.31973740458488464,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "architecture_art",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.nature.insect",
+          "label": "insect",
+          "box": [
+            0.5403625965118408,
+            0.2224150963549344,
+            0.5776762962341309,
+            0.2600929152290776
+          ],
+          "score": 0.30189189314842224,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "nature",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "scene",
+          "category": "scene.urban.street",
+          "score": 0.9691383838653564,
+          "raw_score": 0.004155638162046671,
+          "rank": 1,
+          "score_type": "relative_taxonomy_softmax",
+          "margin": 4.341156959533691,
+          "box": null,
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "uncertain": false
+        },
+        {
+          "kind": "material",
+          "category": "material.surface.asphalt",
+          "score": 8.990427886601537e-05,
+          "box": null,
+          "rank": 1,
+          "uncertain": true,
+          "source": "image_material_retrieval",
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "score_type": "raw_sigmoid"
+        },
+        {
+          "kind": "material",
+          "category": "material.surface.concrete",
+          "score": 3.947762161260471e-05,
+          "box": null,
+          "rank": 2,
+          "uncertain": true,
+          "source": "image_material_retrieval",
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "score_type": "raw_sigmoid"
+        }
+      ]
+    },
+    {
+      "image_id": 218362,
+      "image_sha256": "61049627b034266483211b8563cdf6b0330644935e52b9bd314b560bd679f412",
+      "seconds": 15.569986832793802,
+      "predictions": [
+        {
+          "kind": "object",
+          "category": "object.household.clock",
+          "score": 0.9263912439346313,
+          "box": [
+            0.8765910625457763,
+            0.24347228287531178,
+            0.9995925903320313,
+            0.5080323196912595
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.44375,
+            0.0,
+            1.0,
+            0.5563380281690141
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "tile",
+            "global"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.household.clock",
+          "score": 0.9203739166259766,
+          "box": [
+            0.435337495803833,
+            0.002544835139887993,
+            0.6027225971221923,
+            0.2730569794704097
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.household.clock",
+          "score": 0.9123635292053223,
+          "box": [
+            0.7772798061370849,
+            0.1958366358224215,
+            0.8610191822052002,
+            0.3923790443671141
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.44375,
+            0.0,
+            1.0,
+            0.5563380281690141
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "tile",
+            "global"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.household.clock",
+          "score": 0.9058549404144287,
+          "box": [
+            0.6508042573928833,
+            0.12435726828418427,
+            0.7636073350906372,
+            0.3463151600439224
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.44375,
+            0.0,
+            1.0,
+            0.5563380281690141
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "tile",
+            "global"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.household.clock",
+          "score": 0.8023450970649719,
+          "box": [
+            0.1487916111946106,
+            0.0007208511583122289,
+            0.3918333053588867,
+            0.1627188310936583
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.household.clock",
+          "score": 0.6872431039810181,
+          "box": [
+            0.7575943470001221,
+            0.7030186899391139,
+            0.8782811164855957,
+            0.9555608901619351
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.monitor",
+          "label": "computer monitor",
+          "box": [
+            0.7551720619201661,
+            0.6980036346005721,
+            0.8735085487365722,
+            0.9164708813591183
+          ],
+          "score": 0.6107048988342285,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "work_technology",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.structure.market_stall",
+          "label": "market stall",
+          "box": [
+            0.005264312028884888,
+            0.00815129280090332,
+            0.9919452667236328,
+            0.990794580307365
+          ],
+          "score": 0.5260649919509888,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "public_space_infrastructure",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.household.clock",
+          "score": 0.48584750294685364,
+          "box": [
+            0.2667383670806885,
+            0.6319288513470144,
+            0.5536110877990723,
+            0.9960574297837808
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.structure.door",
+          "label": "door",
+          "box": [
+            0.27163496017456057,
+            0.6305602167693662,
+            0.557616138458252,
+            0.9962571551542327
+          ],
+          "score": 0.4799248278141022,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "architecture_art",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.speaker",
+          "label": "speaker",
+          "box": [
+            0.7567057609558105,
+            0.7023922915749706,
+            0.8715364456176757,
+            0.9150766721913512
+          ],
+          "score": 0.4726451337337494,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "everyday",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.household.clock",
+          "score": 0.46512070298194885,
+          "box": [
+            0.3376239538192749,
+            0.3040110628369828,
+            0.694366455078125,
+            0.6165095942680825
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.household.clock",
+          "score": 0.4546138644218445,
+          "box": [
+            0.0007687807083129883,
+            0.08546167472158799,
+            0.27767481803894045,
+            0.9970417291345731
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.structure.window",
+          "label": "window",
+          "box": [
+            0.3754098892211914,
+            0.3182011277462955,
+            0.692404317855835,
+            0.5996599868989326
+          ],
+          "score": 0.44751206040382385,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "architecture_art",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.household.mirror",
+          "label": "mirror",
+          "box": [
+            0.000650256872177124,
+            0.287953193198907,
+            0.11915723085403443,
+            0.9978907768715155
+          ],
+          "score": 0.4224841594696045,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "image_conditioned",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.household.picture_frame",
+          "label": "picture frame",
+          "box": [
+            0.000347677618265152,
+            0.28249824774657056,
+            0.12038912773132324,
+            0.9994840666721684
+          ],
+          "score": 0.40165892243385315,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "everyday",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.sports.basketball_hoop",
+          "label": "basketball hoop",
+          "box": [
+            0.43378076553344724,
+            0.0026617497905319287,
+            0.6044604778289795,
+            0.27559011754855306
+          ],
+          "score": 0.39897075295448303,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "outdoors_travel",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.household.mirror",
+          "label": "mirror",
+          "box": [
+            0.8752547264099121,
+            0.242619599534872,
+            0.9984077453613281,
+            0.5094058614381602
+          ],
+          "score": 0.39649587869644165,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "image_conditioned",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.household.standing_fan",
+          "label": "standing fan",
+          "box": [
+            0.6476006984710694,
+            0.11871097904975425,
+            0.7664239883422852,
+            0.3508823018678477
+          ],
+          "score": 0.3853892683982849,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "public_space_infrastructure",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "competing_labels": [
+            {
+              "category": "object.sports.basketball_hoop",
+              "raw_score": 0.3110852837562561,
+              "score_type": "open_vocabulary_raw_score",
+              "overlap_iou": 0.9655202731370158
+            }
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.household.picture_frame",
+          "label": "picture frame",
+          "box": [
+            0.0006623268127441406,
+            0.0874904131105808,
+            0.2731919765472412,
+            0.9993120650170555
+          ],
+          "score": 0.37904444336891174,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "everyday",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.headphones",
+          "label": "headphones",
+          "box": [
+            0.00038287416100502014,
+            0.7753113222793794,
+            0.04783599376678467,
+            0.8619608991022961
+          ],
+          "score": 0.36944878101348877,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "wearables_focus",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.structure.canopy",
+          "label": "event canopy",
+          "box": [
+            0.3224295377731323,
+            0.2934470557271035,
+            0.7014713287353516,
+            0.6217807536953491
+          ],
+          "score": 0.367114394903183,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "public_space_infrastructure",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.art.canvas",
+          "label": "canvas",
+          "box": [
+            0.7565582275390625,
+            0.7012279671682439,
+            0.8717633247375488,
+            0.9151677234631749
+          ],
+          "score": 0.36010971665382385,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "image_conditioned",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.art.canvas",
+          "label": "canvas",
+          "box": [
+            0.3252372741699219,
+            0.29700321322875406,
+            0.6991324424743652,
+            0.6139150270273988
+          ],
+          "score": 0.352256715297699,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "image_conditioned",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.household.cup",
+          "label": "mug",
+          "box": [
+            0.8638152122497559,
+            0.9473132639423782,
+            0.9240726470947266,
+            0.9988596025207233
+          ],
+          "score": 0.3457464873790741,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "everyday",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.household.mirror",
+          "label": "mirror",
+          "box": [
+            0.776432466506958,
+            0.19300711546705362,
+            0.8617414474487305,
+            0.3940823693790346
+          ],
+          "score": 0.33983752131462097,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "image_conditioned",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.household.standing_fan",
+          "label": "standing fan",
+          "box": [
+            0.8736227989196778,
+            0.24025715572733275,
+            0.9972655296325683,
+            0.510182841842723
+          ],
+          "score": 0.3312811553478241,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "public_space_infrastructure",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.cable",
+          "label": "cable",
+          "box": [
+            0.6171542167663574,
+            0.047206820456634664,
+            0.7747769355773926,
+            0.846181591911495
+          ],
+          "score": 0.326700359582901,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "work_technology",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.household.mirror",
+          "label": "mirror",
+          "box": [
+            0.6505449295043946,
+            0.1216051522554926,
+            0.7646169185638427,
+            0.3477567932415456
+          ],
+          "score": 0.3235001862049103,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "image_conditioned",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.art.canvas",
+          "label": "canvas",
+          "box": [
+            0.8379124641418457,
+            0.48638170985548707,
+            0.9988840103149415,
+            0.9962227691507115
+          ],
+          "score": 0.31607022881507874,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "image_conditioned",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.sports.basketball_hoop",
+          "label": "basketball hoop",
+          "box": [
+            0.6491028785705566,
+            0.1202939620040392,
+            0.7654090404510498,
+            0.34931154206325193
+          ],
+          "score": 0.3110852837562561,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "outdoors_travel",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "competing_labels": [
+            {
+              "category": "object.household.standing_fan",
+              "raw_score": 0.3853892683982849,
+              "score_type": "open_vocabulary_raw_score",
+              "overlap_iou": 0.9655202731370158
+            }
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.extra.network_switch",
+          "label": "network switch",
+          "box": [
+            0.3195796489715576,
+            0.25997468115578237,
+            0.38917202949523927,
+            0.3155274726975132
+          ],
+          "score": 0.3101390302181244,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "work_technology",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.nature.waterfall",
+          "label": "waterfall",
+          "box": [
+            0.374727725982666,
+            0.3156432747281213,
+            0.6931599617004395,
+            0.6025743797911165
+          ],
+          "score": 0.3099862039089203,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "outdoors_travel",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.structure.bollard",
+          "label": "bollard",
+          "box": [
+            0.0028363466262817383,
+            0.08784002205575576,
+            0.2756918668746948,
+            0.9951332343016432
+          ],
+          "score": 0.30843016505241394,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "public_space_infrastructure",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.structure.street_lamp",
+          "label": "street lamp",
+          "box": [
+            0.0012509152293205261,
+            0.6967933189141359,
+            0.06740849018096924,
+            0.9945669398061546
+          ],
+          "score": 0.3050520420074463,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "public_space_infrastructure",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.eyeglasses",
+          "label": "eyeglasses",
+          "box": [
+            0.0004027709364891052,
+            0.7661571950419968,
+            0.06466656923294067,
+            0.8705754526344264
+          ],
+          "score": 0.30383455753326416,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "wearables_focus",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.structure.road_sign",
+          "label": "road sign",
+          "box": [
+            0.7559289932250977,
+            0.6996497212441315,
+            0.873969554901123,
+            0.9149405609274135
+          ],
+          "score": 0.301187664270401,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "outdoors_travel",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.speaker",
+          "label": "speaker",
+          "box": [
+            0.8382308959960938,
+            0.48615809337633875,
+            0.9995256423950195,
+            0.9982601398593384
+          ],
+          "score": 0.30064284801483154,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "everyday",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "scene",
+          "category": "scene.indoor.office",
+          "score": 0.2857697308063507,
+          "raw_score": 0.0003703467082232237,
+          "rank": 1,
+          "score_type": "relative_taxonomy_softmax",
+          "margin": 0.16387271881103516,
+          "box": null,
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "category": "scene.indoor.museum",
+          "score": 0.24257564544677734,
+          "raw_score": 0.0003143864159937948,
+          "rank": 2,
+          "score_type": "relative_taxonomy_softmax",
+          "margin": null,
+          "box": null,
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "category": "scene.indoor.living_room",
+          "score": 0.1619747132062912,
+          "raw_score": 0.00020994673832319677,
+          "rank": 3,
+          "score_type": "relative_taxonomy_softmax",
+          "margin": null,
+          "box": null,
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "uncertain": true
+        },
+        {
+          "kind": "material",
+          "category": "material.surface.glass",
+          "score": 4.88156802020967e-05,
+          "box": null,
+          "rank": 1,
+          "uncertain": true,
+          "source": "image_material_retrieval",
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "score_type": "raw_sigmoid"
+        },
+        {
+          "kind": "material",
+          "category": "material.surface.wood",
+          "score": 1.806258296710439e-05,
+          "box": null,
+          "rank": 2,
+          "uncertain": true,
+          "source": "image_material_retrieval",
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "score_type": "raw_sigmoid"
+        }
+      ]
+    },
+    {
+      "image_id": 231580,
+      "image_sha256": "f4c3efedc90249f7671736c8a1eb3446ff13446a7160ab8e3965ff16c760dd7c",
+      "seconds": 16.29371733404696,
+      "predictions": [
+        {
+          "kind": "object",
+          "category": "object.other.person",
+          "score": 0.949080765247345,
+          "box": [
+            0.22191779613494872,
+            0.06169876257578532,
+            0.49138593673706055,
+            0.8079917271931966
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.other.person",
+          "score": 0.936891496181488,
+          "box": [
+            0.022620785236358642,
+            0.22797330220540366,
+            0.11277257204055786,
+            0.553050422668457
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.other.person",
+          "score": 0.9139700531959534,
+          "box": [
+            0.0013487190008163452,
+            0.6566685994466146,
+            0.305425763130188,
+            0.996293576558431
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.other.person",
+          "score": 0.8946253061294556,
+          "box": [
+            0.8869336128234864,
+            0.6743158976236979,
+            0.9997995376586915,
+            0.9981295267740885
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.other.person",
+          "score": 0.8606871962547302,
+          "box": [
+            0.4763442039489746,
+            0.580133565266927,
+            0.6953078269958496,
+            0.9294381459554036
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.other.person",
+          "score": 0.8552401661872864,
+          "box": [
+            0.0001239236444234848,
+            0.2562366803487142,
+            0.04539434611797333,
+            0.5806083043416341
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.other.person",
+          "score": 0.8085201382637024,
+          "box": [
+            0.21722512245178222,
+            0.7624410629272461,
+            0.5929708003997802,
+            0.9969039916992187
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.animal.cow",
+          "score": 0.7889150381088257,
+          "box": [
+            0.45064349174499513,
+            0.23360300064086914,
+            0.7538772583007812,
+            0.5535736719767252
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.other.person",
+          "score": 0.648564338684082,
+          "box": [
+            0.4850429058074951,
+            0.815645980834961,
+            0.7083920955657959,
+            0.998394775390625
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.furniture.dining_table",
+          "score": 0.5122382640838623,
+          "box": [
+            0.14832093715667724,
+            0.43415679931640627,
+            0.3118570804595947,
+            0.6576327006022136
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.furniture.dining_table",
+          "score": 0.4841950833797455,
+          "box": [
+            0.42682580947875975,
+            0.4458926518758138,
+            0.6152250289916992,
+            0.6437983194986979
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.furniture.dining_table",
+          "score": 0.47812938690185547,
+          "box": [
+            0.14932178258895873,
+            0.42893333435058595,
+            0.6154463291168213,
+            0.6565797805786133
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.other.person",
+          "score": 0.45355305075645447,
+          "box": [
+            0.7450402975082397,
+            0.672503916422526,
+            1.0,
+            1.0
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.44375,
+            0.44375,
+            1.0,
+            1.0
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "tile"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.structure.fence",
+          "label": "fence",
+          "box": [
+            0.2749279499053955,
+            0.20541157722473144,
+            0.8808194160461426,
+            0.6287906010945638
+          ],
+          "score": 0.42933157086372375,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "architecture_art",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.nature.tree",
+          "label": "tree",
+          "box": [
+            0.07395079135894775,
+            0.007405534386634827,
+            0.234902286529541,
+            0.39183568954467773
+          ],
+          "score": 0.41708388924598694,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "nature",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.extra.server_rack",
+          "label": "server rack",
+          "box": [
+            0.2755553722381592,
+            0.20589895248413087,
+            0.8800371170043946,
+            0.6288293202718099
+          ],
+          "score": 0.38524484634399414,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "work_technology",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.household.can",
+          "label": "can",
+          "box": [
+            0.2586867570877075,
+            0.4032613754272461,
+            0.27509853839874265,
+            0.44456475575764975
+          ],
+          "score": 0.37279990315437317,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "image_conditioned",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.cable",
+          "label": "cable",
+          "box": [
+            0.7468381881713867,
+            0.29235315322875977,
+            0.780277156829834,
+            0.5711958567301433
+          ],
+          "score": 0.36759066581726074,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "work_technology",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.structure.street_lamp",
+          "label": "street lamp",
+          "box": [
+            0.2944849729537964,
+            0.750460433959961,
+            0.41890931129455566,
+            0.9964838663736979
+          ],
+          "score": 0.348876416683197,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "public_space_infrastructure",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.household.standing_fan",
+          "label": "standing fan",
+          "box": [
+            0.22366585731506347,
+            0.060058653354644775,
+            0.4953785419464111,
+            0.8119358062744141
+          ],
+          "score": 0.3192720115184784,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "public_space_infrastructure",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.structure.door",
+          "label": "door",
+          "box": [
+            0.2767366409301758,
+            0.2093438148498535,
+            0.33371117115020754,
+            0.43958972295125326
+          ],
+          "score": 0.31907975673675537,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "architecture_art",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.nature.grass",
+          "label": "grass",
+          "box": [
+            0.0022550225257873535,
+            0.40208517710367836,
+            0.9971229553222656,
+            0.9962533950805664
+          ],
+          "score": 0.313467800617218,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "nature",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "scene",
+          "category": "scene.indoor.school",
+          "score": 0.38148948550224304,
+          "raw_score": 0.00010966324043693021,
+          "rank": 1,
+          "score_type": "relative_taxonomy_softmax",
+          "margin": 0.9949560165405273,
+          "box": null,
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "category": "scene.indoor.library",
+          "score": 0.14105181396007538,
+          "raw_score": 4.0549657569499686e-05,
+          "rank": 2,
+          "score_type": "relative_taxonomy_softmax",
+          "margin": null,
+          "box": null,
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "category": "scene.indoor.classroom",
+          "score": 0.11143695563077927,
+          "raw_score": 3.203623782610521e-05,
+          "rank": 3,
+          "score_type": "relative_taxonomy_softmax",
+          "margin": null,
+          "box": null,
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "uncertain": true
+        },
+        {
+          "kind": "material",
+          "category": "material.surface.stone",
+          "score": 1.0241808467981173e-06,
+          "box": null,
+          "rank": 1,
+          "uncertain": true,
+          "source": "image_material_retrieval",
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "score_type": "raw_sigmoid"
+        }
+      ]
+    },
+    {
+      "image_id": 243148,
+      "image_sha256": "ed67c563c6203932c7d9c024b950b1347f79700324a2a187452f5cad62cff7e0",
+      "seconds": 17.114234457723796,
+      "predictions": [
+        {
+          "kind": "object",
+          "category": "object.other.person",
+          "score": 0.9647354483604431,
+          "box": [
+            0.19666061401367188,
+            0.2055477566189236,
+            0.7506209373474121,
+            0.9993211534288194
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.other.person",
+          "score": 0.9633768796920776,
+          "box": [
+            0.3839907169342041,
+            0.0,
+            1.0,
+            0.9993399726019965
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.clothing.glove",
+          "label": "glove",
+          "box": [
+            0.4881704330444336,
+            0.7031239403618706,
+            0.5461321353912354,
+            0.8866759406195747
+          ],
+          "score": 0.7458304166793823,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "image_conditioned",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.clothing.glove",
+          "label": "glove",
+          "box": [
+            0.2259350061416626,
+            0.81419431898329,
+            0.3216600179672241,
+            0.9606055365668402
+          ],
+          "score": 0.7441704273223877,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "image_conditioned",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.clothing.glove",
+          "label": "glove",
+          "box": [
+            0.7471518516540527,
+            0.4674239264594184,
+            0.8322087287902832,
+            0.6904961903889973
+          ],
+          "score": 0.7169093489646912,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "image_conditioned",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.clothing.trousers",
+          "label": "trousers",
+          "box": [
+            0.29090108871459963,
+            0.7063339233398438,
+            0.6359572410583496,
+            0.9980989244249132
+          ],
+          "score": 0.5172939300537109,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "image_conditioned",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.badge",
+          "label": "badge",
+          "box": [
+            0.30265307426452637,
+            0.4562939961751302,
+            0.34515972137451173,
+            0.5328477223714193
+          ],
+          "score": 0.4709905982017517,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "image_conditioned",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.structure.market_stall",
+          "label": "market stall",
+          "box": [
+            0.010863929986953735,
+            0.00793805718421936,
+            0.9897357940673828,
+            0.989338853624132
+          ],
+          "score": 0.4521656930446625,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "public_space_infrastructure",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.hat",
+          "label": "hat",
+          "box": [
+            0.4247086524963379,
+            0.0006560757756233215,
+            0.5784557342529297,
+            0.15433612399631078
+          ],
+          "score": 0.3713618814945221,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "wearables_audio",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.tool.saw",
+          "label": "saw",
+          "box": [
+            0.1893686294555664,
+            0.5118076748318142,
+            0.884254264831543,
+            0.82445314195421
+          ],
+          "score": 0.35596758127212524,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "image_conditioned",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.clothing.trousers",
+          "label": "trousers",
+          "box": [
+            0.8297224998474121,
+            0.04584592713250054,
+            0.9989772796630859,
+            0.9970445421006945
+          ],
+          "score": 0.34800583124160767,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "image_conditioned",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.household.standing_fan",
+          "label": "standing fan",
+          "box": [
+            0.19343030452728271,
+            0.20526608361138238,
+            0.7588752746582031,
+            0.9933098687065972
+          ],
+          "score": 0.3168830871582031,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "public_space_infrastructure",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.clothing.zipper",
+          "label": "zipper",
+          "box": [
+            0.43034772872924804,
+            0.7529607137044271,
+            0.45430669784545896,
+            0.8445272657606336
+          ],
+          "score": 0.3153517246246338,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "image_conditioned",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.shoes",
+          "label": "shoes",
+          "box": [
+            0.6237928390502929,
+            0.7441591050889756,
+            0.7552189350128173,
+            0.9971245659722222
+          ],
+          "score": 0.3007470369338989,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "wearables_audio",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "scene",
+          "category": "scene.nature.ski_resort",
+          "score": 0.9783276915550232,
+          "raw_score": 0.003805481130257249,
+          "rank": 1,
+          "score_type": "relative_taxonomy_softmax",
+          "margin": 4.822087287902832,
+          "box": null,
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "uncertain": false
+        },
+        {
+          "kind": "material",
+          "category": "material.surface.fabric",
+          "score": 5.109069206810091e-06,
+          "box": null,
+          "rank": 1,
+          "uncertain": true,
+          "source": "image_material_retrieval",
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "score_type": "raw_sigmoid"
+        }
+      ]
+    },
+    {
+      "image_id": 335450,
+      "image_sha256": "c7a2792dca793ceaf05f97171d0f1c70800d6295099aebaff6dd0930382866bb",
+      "seconds": 19.494086666963995,
+      "predictions": [
+        {
+          "kind": "object",
+          "category": "object.animal.horse",
+          "score": 0.9519805312156677,
+          "box": [
+            0.48078069686889646,
+            0.05665865568357093,
+            0.946500301361084,
+            0.989946454484886
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.animal.horse",
+          "score": 0.8847341537475586,
+          "box": [
+            0.2605657815933228,
+            0.4043174458441333,
+            0.284838604927063,
+            0.42793156276239414
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.0,
+            0.0,
+            0.55625,
+            0.5560747663551402
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "tile",
+            "global"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.animal.horse",
+          "score": 0.8150627613067627,
+          "box": [
+            0.39492499828338623,
+            0.40708620303145077,
+            0.6117710113525391,
+            0.9647191127884054
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.structure.fence",
+          "label": "fence",
+          "box": [
+            0.00378456711769104,
+            0.40435709017459476,
+            0.9969747543334961,
+            0.9925197708272488
+          ],
+          "score": 0.5731054544448853,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "architecture_art",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.nature.grass",
+          "label": "grass",
+          "box": [
+            0.0024187862873077393,
+            0.3741195536105432,
+            0.9976893424987793,
+            0.9968148347373321
+          ],
+          "score": 0.5483132600784302,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "nature",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.structure.market_stall",
+          "label": "market stall",
+          "box": [
+            0.0077492594718933105,
+            0.039361864606910775,
+            0.991514778137207,
+            0.9880977880174868
+          ],
+          "score": 0.501693844795227,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "public_space_infrastructure",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.nature.insect",
+          "label": "insect",
+          "box": [
+            0.48055295944213866,
+            0.05640691685899396,
+            0.9507701873779297,
+            0.9954376933730651
+          ],
+          "score": 0.480874627828598,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "nature",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.sports.goal_net",
+          "label": "goal net",
+          "box": [
+            0.005300641059875488,
+            0.43094934481326663,
+            0.996711254119873,
+            0.9910065838109667
+          ],
+          "score": 0.4476006031036377,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "image_conditioned",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.structure.column",
+          "label": "column",
+          "box": [
+            0.20693535804748536,
+            0.4140899159083857,
+            0.2333655834197998,
+            0.7702742959851416
+          ],
+          "score": 0.37031400203704834,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "image_conditioned",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.audio_mixer",
+          "label": "audio mixer",
+          "box": [
+            0.4802842140197754,
+            0.056130739015953564,
+            0.9496283531188965,
+            0.995903157742224
+          ],
+          "score": 0.36604052782058716,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "everyday",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.art.canvas",
+          "label": "canvas",
+          "box": [
+            0.0023849904537200928,
+            0.0025791375436515452,
+            0.9979695320129395,
+            0.42004437312901577
+          ],
+          "score": 0.3649270236492157,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "image_conditioned",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.nature.insect",
+          "label": "insect",
+          "box": [
+            0.2594329833984375,
+            0.4015817374826592,
+            0.2860130786895752,
+            0.4282129590756425
+          ],
+          "score": 0.3349372446537018,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "nature",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.cable",
+          "label": "cable",
+          "box": [
+            0.003302276134490967,
+            0.4101004199446919,
+            0.9981475830078125,
+            0.9930265907929322
+          ],
+          "score": 0.31452879309654236,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "work_technology",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "scene",
+          "category": "scene.nature.countryside",
+          "score": 0.9307608604431152,
+          "raw_score": 0.0026518888771533966,
+          "rank": 1,
+          "score_type": "relative_taxonomy_softmax",
+          "margin": 3.704977035522461,
+          "box": null,
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "uncertain": false
+        },
+        {
+          "kind": "material",
+          "category": "material.surface.glass",
+          "score": 3.826706688414561e-06,
+          "box": null,
+          "rank": 1,
+          "uncertain": true,
+          "source": "image_material_retrieval",
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "score_type": "raw_sigmoid"
+        },
+        {
+          "kind": "material",
+          "category": "material.surface.fabric",
+          "score": 2.02444630303944e-06,
+          "box": null,
+          "rank": 2,
+          "uncertain": true,
+          "source": "image_material_retrieval",
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "score_type": "raw_sigmoid"
+        }
+      ]
+    },
+    {
+      "image_id": 459887,
+      "image_sha256": "91d4f983a969c27401423dcf207ce6982ddee5dd93a11a81f15b535c6508914f",
+      "seconds": 15.731216750107706,
+      "predictions": [
+        {
+          "kind": "object",
+          "category": "object.food.banana",
+          "score": 0.9665810465812683,
+          "box": [
+            0.0,
+            0.03776994347572327,
+            0.9996738433837891,
+            0.9949584007263184
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.food.banana",
+          "score": 0.5883080363273621,
+          "box": [
+            0.5536745707194011,
+            0.025428241491317748,
+            0.9825462341308594,
+            0.20045363903045654
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.structure.market_stall",
+          "label": "market stall",
+          "box": [
+            0.006105154752731323,
+            0.010751664638519287,
+            0.9934756596883138,
+            0.9939722061157227
+          ],
+          "score": 0.557851254940033,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "public_space_infrastructure",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.food.banana",
+          "score": 0.5314821004867554,
+          "box": [
+            0.0,
+            0.07889354228973389,
+            0.6326302210489909,
+            0.6901762962341309
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.extra.server_rack",
+          "label": "server rack",
+          "box": [
+            0.002758324146270752,
+            0.0790901780128479,
+            0.9968403498331706,
+            0.9976681709289551
+          ],
+          "score": 0.49578461050987244,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "work_technology",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.household.plate",
+          "label": "plate",
+          "box": [
+            0.0017482340335845947,
+            0.07220485806465149,
+            0.9980188369750976,
+            0.9988163948059082
+          ],
+          "score": 0.3837546110153198,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "everyday",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "scene",
+          "category": "scene.nature.garden",
+          "score": 0.20577293634414673,
+          "raw_score": 9.014589522848837e-06,
+          "rank": 1,
+          "score_type": "relative_taxonomy_softmax",
+          "margin": 0.07212352752685547,
+          "box": null,
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "category": "scene.nature.desert",
+          "score": 0.1914544254541397,
+          "raw_score": 8.387322850467172e-06,
+          "rank": 2,
+          "score_type": "relative_taxonomy_softmax",
+          "margin": null,
+          "box": null,
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "category": "scene.indoor.kitchen",
+          "score": 0.1803816258907318,
+          "raw_score": 7.90224385127658e-06,
+          "rank": 3,
+          "score_type": "relative_taxonomy_softmax",
+          "margin": null,
+          "box": null,
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "uncertain": true
+        },
+        {
+          "kind": "material",
+          "category": "material.surface.metal",
+          "score": 1.13005062303273e-05,
+          "box": null,
+          "rank": 1,
+          "uncertain": true,
+          "source": "image_material_retrieval",
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "score_type": "raw_sigmoid"
+        },
+        {
+          "kind": "material",
+          "category": "material.surface.fabric",
+          "score": 6.574156032002065e-06,
+          "box": null,
+          "rank": 2,
+          "uncertain": true,
+          "source": "image_material_retrieval",
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "score_type": "raw_sigmoid"
+        }
+      ]
+    },
+    {
+      "image_id": 509258,
+      "image_sha256": "8ac0bda54a9d944586da32615c5de67d8dfeb629e83d27a6a07a718aabe8fd45",
+      "seconds": 17.296062165871263,
+      "predictions": [
+        {
+          "kind": "object",
+          "category": "object.other.bench",
+          "score": 0.898043692111969,
+          "box": [
+            0.17446117401123046,
+            0.7849368514301621,
+            0.22495803833007813,
+            0.8493145381178812
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.furniture.potted_plant",
+          "score": 0.5551761388778687,
+          "box": [
+            0.001193665899336338,
+            0.154930596039674,
+            0.2680969715118408,
+            0.5560747663551402
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.0,
+            0.0,
+            0.55625,
+            0.5560747663551402
+          ],
+          "edge_truncated": true,
+          "sources": [
+            "tile"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.nature.tree",
+          "label": "tree",
+          "box": [
+            0.023055128753185272,
+            0.16021254352320022,
+            0.26901540756225584,
+            0.8330621451975029
+          ],
+          "score": 0.4824163019657135,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "nature",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.structure.road_sign",
+          "label": "road sign",
+          "box": [
+            0.42600255012512206,
+            0.4081673310181805,
+            0.6109586238861084,
+            0.5896485587146795
+          ],
+          "score": 0.48137807846069336,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "outdoors_travel",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.structure.bridge",
+          "label": "bridge",
+          "box": [
+            0.33280694484710693,
+            0.35830075272889894,
+            0.45949769020080566,
+            0.4250819126022196
+          ],
+          "score": 0.4409618675708771,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "outdoors_travel",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.cable",
+          "label": "cable",
+          "box": [
+            0.0018021762371063232,
+            0.09432142917240892,
+            0.998594856262207,
+            0.28568635031441664
+          ],
+          "score": 0.4402226507663727,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "work_technology",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.structure.building",
+          "label": "building",
+          "box": [
+            0.01312217116355896,
+            0.00458681583404541,
+            0.9966594696044921,
+            0.8396387545861931
+          ],
+          "score": 0.43742379546165466,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "architecture_art",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "competing_labels": [
+            {
+              "category": "object.structure.lighthouse",
+              "raw_score": 0.30977901816368103,
+              "score_type": "open_vocabulary_raw_score",
+              "overlap_iou": 0.9796248554352022
+            }
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.extra.server_rack",
+          "label": "server rack",
+          "box": [
+            0.33299574851989744,
+            0.35695648193359375,
+            0.4593822479248047,
+            0.42454300639785336
+          ],
+          "score": 0.4219476580619812,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "work_technology",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.structure.fence",
+          "label": "fence",
+          "box": [
+            0.33358092308044435,
+            0.3562368945540669,
+            0.46104860305786133,
+            0.4240636023405556
+          ],
+          "score": 0.4093349575996399,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "architecture_art",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.nature.tree",
+          "label": "tree",
+          "box": [
+            0.7192330360412598,
+            0.39209615404360765,
+            0.8654309272766113,
+            0.8301776636426694
+          ],
+          "score": 0.39353716373443604,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "nature",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.structure.scaffolding",
+          "label": "scaffolding",
+          "box": [
+            0.3285998821258545,
+            0.3535560536607404,
+            0.46009535789489747,
+            0.42773298459632375
+          ],
+          "score": 0.37654662132263184,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "public_space_infrastructure",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.nature.tree",
+          "label": "tree",
+          "box": [
+            0.8621261596679688,
+            0.41110161754572505,
+            0.9979482650756836,
+            0.8276745092088931
+          ],
+          "score": 0.3717624247074127,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "nature",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.nature.tree",
+          "label": "tree",
+          "box": [
+            0.0009341686964035034,
+            0.16304051764657565,
+            0.09608371257781982,
+            0.833890897091304
+          ],
+          "score": 0.35814782977104187,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "nature",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.structure.window",
+          "label": "window",
+          "box": [
+            0.36774754524230957,
+            0.15079435901107074,
+            0.4382355213165283,
+            0.4131403771516319
+          ],
+          "score": 0.3446385860443115,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "architecture_art",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.nature.grass",
+          "label": "grass",
+          "box": [
+            0.38202855587005613,
+            0.8593260863116968,
+            0.6617465019226074,
+            0.9063707155602001
+          ],
+          "score": 0.325965940952301,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "nature",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.structure.door",
+          "label": "door",
+          "box": [
+            0.06776590347290039,
+            0.6330932189370985,
+            0.10059266090393067,
+            0.8116010148948598
+          ],
+          "score": 0.30987605452537537,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "architecture_art",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.structure.lighthouse",
+          "label": "lighthouse",
+          "box": [
+            0.0119132399559021,
+            0.003168731927871704,
+            0.9972512245178222,
+            0.8540310725987514
+          ],
+          "score": 0.30977901816368103,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "outdoors_travel",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "competing_labels": [
+            {
+              "category": "object.structure.building",
+              "raw_score": 0.43742379546165466,
+              "score_type": "open_vocabulary_raw_score",
+              "overlap_iou": 0.9796248554352022
+            }
+          ]
+        },
+        {
+          "kind": "scene",
+          "category": "scene.urban.street",
+          "score": 0.7536582350730896,
+          "raw_score": 0.017741674557328224,
+          "rank": 1,
+          "score_type": "relative_taxonomy_softmax",
+          "margin": 2.4282732009887695,
+          "box": null,
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "uncertain": false
+        },
+        {
+          "kind": "material",
+          "category": "material.surface.brick",
+          "score": 0.0001187761954497546,
+          "box": null,
+          "rank": 1,
+          "uncertain": true,
+          "source": "image_material_retrieval",
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "score_type": "raw_sigmoid"
+        },
+        {
+          "kind": "material",
+          "category": "material.surface.asphalt",
+          "score": 7.883893704274669e-05,
+          "box": null,
+          "rank": 2,
+          "uncertain": true,
+          "source": "image_material_retrieval",
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "score_type": "raw_sigmoid"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "AP": 0.5497294780498457,
+    "AP50": 0.6589266069464089,
+    "AP75": 0.6158946251768034,
+    "AP_small": 0.6674917491749175,
+    "AP_medium": 0.23794706001212365,
+    "AP_large": 0.6979172560113154,
+    "AR1": 0.39401629072681704,
+    "AR10": 0.5545895989974937,
+    "AR100": 0.5545895989974937,
+    "AR_small": 0.675,
+    "AR_medium": 0.23888888888888887,
+    "AR_large": 0.6982142857142857
+  },
+  "fixed_score": {
+    "iou": 0.5,
+    "score_threshold": 0.5,
+    "max_detections": 100,
+    "by_area": {
+      "all": {
+        "tp": 34,
+        "fp": 6,
+        "fn": 12,
+        "gt": 46,
+        "ignored_detections": 0,
+        "precision": 0.85,
+        "recall": 0.7391304347826086
+      },
+      "small": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 3,
+        "gt": 9,
+        "ignored_detections": 34,
+        "precision": 1.0,
+        "recall": 0.6666666666666666
+      },
+      "medium": {
+        "tp": 15,
+        "fp": 1,
+        "fn": 6,
+        "gt": 21,
+        "ignored_detections": 24,
+        "precision": 0.9375,
+        "recall": 0.7142857142857143
+      },
+      "large": {
+        "tp": 13,
+        "fp": 5,
+        "fn": 3,
+        "gt": 16,
+        "ignored_detections": 22,
+        "precision": 0.7222222222222222,
+        "recall": 0.8125
+      }
+    }
+  },
+  "occlusion": "Not measured: COCO instance labels do not encode occlusion severity."
+}

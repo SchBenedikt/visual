@@ -21,7 +21,7 @@ def valid_box(box):
     return (
         isinstance(box, (list, tuple))
         and len(box) == 4
-        and all(isinstance(v, (int, float)) and math.isfinite(v) and 0 <= v <= 1 for v in box)
+        and all(type(v) in (int, float) and math.isfinite(v) and 0 <= v <= 1 for v in box)
         and box[0] < box[2]
         and box[1] < box[3]
     )

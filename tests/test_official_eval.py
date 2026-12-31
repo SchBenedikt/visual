@@ -175,3 +175,25 @@ def test_lvis_official_federation_ignores_unknown_class(tmp_path):
     annotation.write_text(json.dumps(data))
     negative = lvis_eval(annotation, [dict(p) for p in detection], [1, 2])
     assert negative["metrics"]["AP"] == pytest.approx(0.5)
+
+
+def test_supported_only_preserves_raw_records_and_scores():
+    from scripts.evaluate_official import evidence_records
+
+    records = [
+        {
+            "image_id": 1,
+            "predictions": [
+                {"evidence_level": "crop_supported", "score": 0.41},
+                {"evidence_level": "cross_detector", "score": 0.33},
+                {"evidence_level": "candidate", "score": 0.99},
+                {"evidence_level": "contradicted", "score": 0.98},
+                {"evidence_level": "not_assessed", "score": 0.90},
+            ],
+        }
+    ]
+    selected = evidence_records(records)
+    assert [row["score"] for row in selected[0]["predictions"]] == [0.41, 0.33]
+    assert len(records[0]["predictions"]) == 5
+    with pytest.raises(ValueError):
+        evidence_records([{"image_id": 1, "predictions": [{"score": 0.99}]}])
