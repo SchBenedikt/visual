@@ -1,0 +1,116 @@
+{
+  "protocol": "Fresh selected readable English printed-word targets frozen before OCR. Exact case/punctuation/diacritic-insensitive token at region center. Entire annotated subsets are selected/non-exhaustive. No thresholds changed after holdout.",
+  "engine_sha256": "29c81b2dd34a9bcf53205d5312742de874b9b5395aa51145c2735af7973c6d62",
+  "images": [
+    {
+      "file": "portobello.jpg",
+      "sha256": "de4e05afe171d70ac05d19fbeec7926c32504e71148c323dd76d9ac2499546f6",
+      "source": "https://commons.wikimedia.org/wiki/File:Twinning_Antiques_Shop,_The_Red_Teapot_Arcade,_Portobello_Road,_London_2022-08-18.jpg",
+      "author": "David (Brokentaco)",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "targets": [
+        {
+          "text": "ANTIQUE",
+          "region": [
+            0.49444444444444446,
+            0.3675,
+            0.6422222222222222,
+            0.4225
+          ]
+        },
+        {
+          "text": "101",
+          "region": [
+            0.5111111111111111,
+            0.4083333333333333,
+            0.5805555555555556,
+            0.4675
+          ]
+        },
+        {
+          "text": "ARCADE",
+          "region": [
+            0.48,
+            0.45,
+            0.6361111111111111,
+            0.5516666666666666
+          ]
+        }
+      ]
+    },
+    {
+      "file": "joes.jpg",
+      "sha256": "a81c94452c726fbd843d85ac1df180f2aacc2fcbd6ff8115c167f15116a9ccc2",
+      "source": "https://commons.wikimedia.org/wiki/File:Joe%27s_Shanghai_-_Flickr_-_Marcela_McGreal.jpg",
+      "author": "Marcela McGreal",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "targets": [
+        {
+          "text": "Joe's",
+          "region": [
+            0.18888888888888888,
+            0.21666666666666667,
+            0.3277777777777778,
+            0.31666666666666665
+          ]
+        },
+        {
+          "text": "Shanghai",
+          "region": [
+            0.3322222222222222,
+            0.25,
+            0.4777777777777778,
+            0.31833333333333336
+          ]
+        },
+        {
+          "text": "FOR",
+          "region": [
+            0.1288888888888889,
+            0.3958333333333333,
+            0.15888888888888889,
+            0.4225
+          ]
+        },
+        {
+          "text": "Bethel",
+          "region": [
+            0.13055555555555556,
+            0.37083333333333335,
+            0.15444444444444444,
+            0.38666666666666666
+          ]
+        },
+        {
+          "text": "ZAGAT",
+          "region": [
+            0.4722222222222222,
+            0.5525,
+            0.49444444444444446,
+            0.5633333333333334
+          ]
+        },
+        {
+          "text": "RATED",
+          "region": [
+            0.47333333333333333,
+            0.5616666666666666,
+            0.495,
+            0.5716666666666667
+          ]
+        },
+        {
+          "text": "VOICE",
+          "region": [
+            0.6527777777777778,
+            0.5783333333333334,
+            0.6877777777777778,
+            0.5991666666666666
+          ]
+        }
+      ]
+    }
+  ]
+}
