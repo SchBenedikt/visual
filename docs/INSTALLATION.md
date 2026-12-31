@@ -77,3 +77,21 @@ CPU dependencies; macOS uses native wheels. Full default weights occupy about
 2.2 GiB plus tokenizer/config files, not counting the virtual environment or
 model runtime memory. For remote deployment use a restricted TLS reverse proxy,
 not direct unprotected ports. No model payload ships in Git or Docker layers.
+
+### Reindex and tenant maintenance
+
+For a previously indexed, explicitly authorized local directory, reuse the
+same source directory and stable media IDs. Normal indexing is idempotent;
+force reindex bypasses cache reuse and requires the same original bytes:
+
+```bash
+visual index /path/to/authorized/photos --force-reindex
+```
+
+The service never scans a filesystem on its own or downloads arbitrary
+external sources. Originals are not kept after analysis, so bulk reindex
+requires a client resubmission. Use the web Index management panel for
+tenant-scoped preview cleanup, finished-job cleanup and typed-confirmation
+reset. Keep independent backup copies before schema-5 migration or reset.
+Existing stale ANN files and backups have separate administrator-managed
+retention; logical deletion cannot guarantee physical erasure.

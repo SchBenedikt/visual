@@ -38,6 +38,8 @@ PAGES = [
     "Settings",
     "System health",
     "API & integration",
+    "Index management",
+    "Live camera recognition",
 ]
 
 
@@ -268,10 +270,72 @@ def library(api):
     else:
         st.dataframe(rows, hide_index=True)
     if rows:
+        with st.expander("Delete or clear selected media"):
+            selected = st.multiselect(
+                "Select media on this page", [r["id"] for r in rows], key="batch_" + state
+            )
+            st.caption(
+                "Deletes only Visual metadata, predictions, corrections/history and retained previews. Original files are not accessible to Visual."
+            )
+            confirm = st.text_input("Type DELETE SELECTED to confirm", key="batch_confirm_" + state)
+            if st.button(
+                "Delete selected from index", disabled=not selected or confirm != "DELETE SELECTED"
+            ):
+                result = api.post(
+                    "management/delete-selected", json={"ids": selected, "confirmation": confirm}
+                )
+                st.session_state["management_notice"] = (
+                    f"Deleted {result['deleted']} records from your index."
+                )
+                st.rerun()
+            clear = st.checkbox(
+                "Confirm clearing selected retained previews", key="clear_selected_" + state
+            )
+            if st.button("Clear selected previews", disabled=not selected or not clear):
+                result = api.post(
+                    "management/clear-previews",
+                    json={"ids": selected, "confirmation": "CLEAR PREVIEWS"},
+                )
+                st.session_state["management_notice"] = f"Cleared {result['cleared']} previews."
+                st.rerun()
         id = st.selectbox("Inspect media", [r["id"] for r in rows], key="inspect_media")
         details(api, id, "lib_" + id)
+        with st.expander("Reindex this media"):
+            st.info(
+                "Visual does not keep full originals. Re-upload the exact original file to force a fresh analysis under the same media ID. Existing corrections are retained; previous predictions will be replaced. A preview is not an original."
+            )
+            original = st.file_uploader("Original file", key="reindex_file_" + id)
+            current = api.media(id)
+            matches = bool(
+                original and hashlib.sha256(original.getbuffer()).hexdigest() == current["hash"]
+            )
+            if original and not matches:
+                st.warning("The uploaded bytes do not match this record's original hash.")
+            if st.button("Force reindex", key="reindex_" + id, disabled=not matches):
+                original.seek(0)
+                job = api.post(
+                    "analyze",
+                    files={
+                        "file": (
+                            original.name,
+                            original,
+                            original.type or "application/octet-stream",
+                        )
+                    },
+                    data={
+                        "media_id": id,
+                        "force_reindex": "true",
+                        "configuration": json.dumps(
+                            {"retain_preview": True, "detect_people": False}
+                        ),
+                    },
+                )
+                st.session_state["reindex_submitted"] = job
+                st.rerun()
+        if st.session_state.get("reindex_submitted", {}).get("media_id") == id:
+            show_submission(api, st.session_state["reindex_submitted"], "reindex")
         confirm = st.checkbox(
-            "Confirm metadata and preview deletion",
+            "Confirm metadata, correction history and preview deletion",
             key="delete_" + id,
         )
         if st.button("Delete from index", disabled=not confirm, key="perform_delete"):
@@ -381,6 +445,82 @@ def configuration(api, key):
     }
 
 
+ACTIVE_STATES = {"queued", "running"}
+
+
+def job_status(api, job, key):
+    progress = job.get("progress") or {}
+    stage = progress.get("stage", job["state"]).replace("_", " ").title()
+    columns = st.columns(3)
+    columns[0].metric("State", job["state"].title())
+    columns[1].metric("Current stage", stage)
+    elapsed = progress.get("elapsed_seconds")
+    columns[2].metric("Elapsed", f"{elapsed:.1f} s" if elapsed is not None else "Not started")
+    completed = progress.get("frames_completed")
+    planned = progress.get("frames_planned")
+    if planned is not None and completed is not None:
+        st.caption(
+            f"Completed sampled frames: {completed} / {planned} planned sample slots. Duplicate or undecodable video frames may be skipped."
+        )
+        st.progress(
+            min(1.0, completed / planned) if planned else 0.0, text="Completed sample slots"
+        )
+    elif completed is not None:
+        st.caption(f"Completed sampled frames: {completed}. Total not yet known.")
+    if (
+        progress.get("detector_passes_completed") is not None
+        and progress.get("stage") == "detection"
+    ):
+        st.caption(
+            f"Completed detector passes in this frame: {progress['detector_passes_completed']}. The adaptive total is not known in advance."
+        )
+    st.caption(
+        f"Attempt {job.get('attempts', 0)}. Stage and elapsed time are reported by the backend, not estimated percentages."
+    )
+    if job.get("error"):
+        st.warning("Job error: " + job["error"])
+    if job["state"] in ACTIVE_STATES and st.button("Cancel processing", key=key + "cancel"):
+        api.post("jobs/" + quote(job["id"], safe="") + "/cancel")
+        st.rerun()
+
+
+@st.fragment(run_every=2)
+def poll_active_job(api, job_id, key):
+    try:
+        job = api.get("jobs/" + quote(job_id, safe=""))
+    except APIError as exc:
+        if exc.status == 404:
+            st.rerun()
+        raise
+    if job["state"] not in ACTIVE_STATES:
+        st.rerun()
+    job_status(api, job, key)
+
+
+def show_submission(api, submission, key):
+    job_id = submission.get("job_id")
+    if job_id:
+        try:
+            job = api.get("jobs/" + quote(job_id, safe=""))
+        except APIError as exc:
+            if exc.status == 404:
+                st.info("Job was removed from the index or its history was cleared.")
+                return
+            raise
+        if job["state"] in ACTIVE_STATES:
+            st.caption("Live status refreshes every two seconds while processing.")
+            poll_active_job(api, job_id, key + job_id)
+            return
+        job_status(api, job, key + job_id)
+    try:
+        details(api, submission["media_id"], key + submission["media_id"])
+    except APIError as exc:
+        if exc.status == 404:
+            st.info("This record is no longer in the index.")
+            return
+        raise
+
+
 def analysis(api, video=False):
     heading(
         "Video analysis" if video else "Image analysis",
@@ -424,12 +564,8 @@ def analysis(api, video=False):
     rows = st.session_state.get(key + "submitted", [])
     if rows:
         st.button("Refresh processing", key=key + "refresh")
-        if len(rows) > 1:
-            for col, r in zip(st.columns(len(rows)), rows):
-                with col:
-                    details(api, r["media_id"], key + r["media_id"])
-        else:
-            details(api, rows[0]["media_id"], key + rows[0]["media_id"])
+        for submission in rows:
+            show_submission(api, submission, key)
 
 
 def search(api, mode="semantic"):
@@ -545,17 +681,194 @@ def review(api):
 def queue(api):
     heading(
         "Processing queue",
-        "Durable jobs remain after frontend restart.",
+        "Durable jobs remain after frontend restart. Live counts are actual tenant-specific data.",
     )
-    st.button("Refresh")
-    rows = paged(api, "jobs", key="jobs")
-    st.dataframe(rows, hide_index=True)
-    cancel = [r["id"] for r in rows if r["state"] in ("queued", "running")]
-    if cancel:
-        id = st.selectbox("Active job", cancel)
-        if st.button("Cancel job", type="secondary"):
-            api.post("jobs/" + quote(id, safe="") + "/cancel")
+    live = st.checkbox("Live status (refresh every 3 seconds)", True, key="queue_live")
+    state = st.selectbox("Job state", ["all", "queued", "running", "done", "failed", "cancelled"])
+
+    @st.fragment(run_every=3 if live else None)
+    def queue_status():
+        stats = api.get("stats")["jobs"]
+        cols = st.columns(5)
+        for col, name in zip(cols, ("queued", "running", "done", "failed", "cancelled")):
+            col.metric(name.title(), stats.get(name, 0))
+        st.button("Refresh queue")
+        rows = paged(api, "jobs", None if state == "all" else {"state": state}, key="jobs_" + state)
+        table = []
+        for r in rows:
+            p = r.get("progress", {})
+            table.append(
+                {
+                    "Media": r["media_id"],
+                    "State": r["state"],
+                    "Stage": p.get("stage"),
+                    "Frames": p.get("frames_completed"),
+                    "Planned slots": p.get("frames_planned"),
+                    "Detector passes": p.get("detector_passes_completed"),
+                    "Elapsed seconds": p.get("elapsed_seconds"),
+                    "Attempts": r["attempts"],
+                    "Error": r.get("error"),
+                }
+            )
+        st.dataframe(table, hide_index=True)
+        cancel = [r["id"] for r in rows if r["state"] in ACTIVE_STATES]
+        if cancel:
+            id = st.selectbox("Active job", cancel)
+            job_status(api, api.get("jobs/" + quote(id, safe="")), "queue_" + id)
+
+    queue_status()
+
+
+def management(api):
+    heading(
+        "Index management",
+        "Operations are restricted to the authenticated tenant. Originals, other tenants and model files are never deleted.",
+    )
+    notice = st.session_state.pop("management_notice", None)
+    if notice:
+        st.success(notice)
+    st.subheader("Reindex")
+    st.info(
+        "Reindex an individual original from Media library, or resubmit original files using their existing media IDs and force_reindex=true. Visual does not keep full originals; reset does not automatically re-ingest them. Failed and cancelled jobs can be resubmitted from the original source."
+    )
+    a, b = st.columns(2)
+    with a:
+        st.subheader("Retained previews")
+        st.caption(
+            "Removes existing preview JPEGs; predictions and corrections remain. New jobs may create new previews."
+        )
+        confirm = st.checkbox("Confirm clearing all retained previews")
+        if st.button("Clear previews", disabled=not confirm):
+            result = api.post("management/clear-previews", json={"confirmation": "CLEAR PREVIEWS"})
+            st.success(f"Cleared {result['cleared']} previews.")
+    with b:
+        st.subheader("Finished job history")
+        st.caption(
+            "Clears terminal jobs whose staging files are gone. Running/queued jobs and media results remain."
+        )
+        confirm = st.checkbox("Confirm clearing finished job history")
+        if st.button("Clear finished jobs", disabled=not confirm):
+            result = api.post(
+                "management/clear-finished-jobs", json={"confirmation": "CLEAR FINISHED JOBS"}
+            )
+            st.success(f"Cleared {result['cleared']} jobs.")
+    st.divider()
+    st.subheader("Danger zone: reset your tenant index")
+    st.warning(
+        "Reset permanently removes indexed metadata, predictions, embeddings, previews, corrections and correction history, and cancels all tenant jobs. You must re-upload originals to build a new index. Other tenants, models, and external original files are unaffected. This is not a secure erase of backups or stale snapshot files."
+    )
+    if st.button("Prepare reset / show affected counts"):
+        st.session_state["reset_plan"] = api.get("management/reset-plan")
+    plan = st.session_state.get("reset_plan")
+    if plan:
+        st.dataframe(
+            [
+                {"Scope": k.replace("_", " ").title(), "Affected": v}
+                for k, v in plan.items()
+                if k not in ("revision", "plan_token")
+            ],
+            hide_index=True,
+        )
+        exclusions = st.checkbox("Also clear this tenant's exclusions", False)
+        typed = st.text_input("Type RESET INDEX to confirm")
+        if st.button("Reset tenant index", disabled=typed != "RESET INDEX", type="primary"):
+            try:
+                result = api.post(
+                    "management/reset",
+                    json={
+                        "confirmation": typed,
+                        "revision": plan["revision"],
+                        "plan_token": plan["plan_token"],
+                        "clear_exclusions": exclusions,
+                    },
+                )
+            except APIError as exc:
+                if exc.status == 409:
+                    st.session_state.pop("reset_plan", None)
+                    st.warning(
+                        "The index changed since you prepared the reset. Review a new plan before retrying."
+                    )
+                    return
+                raise
+            st.session_state.pop("reset_plan", None)
+            for key in ("image_submitted", "video_submitted", "reindex_submitted"):
+                st.session_state.pop(key, None)
+            st.session_state["management_notice"] = (
+                f"Reset completed: {result['media']} indexed media records removed. Resubmit original files when ready."
+            )
             st.rerun()
+
+
+def stop_camera():
+    for key in (
+        "live_camera_active",
+        "live_camera_snapshot",
+        "live_camera_result",
+        "live_camera_preview",
+    ):
+        st.session_state.pop(key, None)
+
+
+def live_camera(api):
+    heading(
+        "Live camera recognition",
+        "Opt-in camera snapshots with the same automatic accuracy-first models. Camera preview is live; AI recognition is one captured frame at a time, not continuous realtime detection.",
+    )
+    st.caption(
+        "No external camera service or face identity recognition. Your browser controls permission; HTTPS or localhost is required. Captured frames and recognition results are not indexed or retained by the backend."
+    )
+    if not st.session_state.get("live_camera_active"):
+        if st.button("Start camera", type="primary"):
+            st.session_state["live_camera_active"] = True
+            st.rerun()
+        return
+    if st.button("Stop camera"):
+        stop_camera()
+        st.rerun()
+    frame = st.camera_input("Capture a frame", key="live_camera_snapshot")
+    if frame is not None and st.button("Recognize captured frame", type="primary"):
+        limit = api.get("capabilities")["live_recognition"]["max_bytes"]
+        if frame.size > limit:
+            st.error("Camera frame exceeds the configured byte limit.")
+        else:
+            frame.seek(0)
+            try:
+                with st.spinner("Recognizing this frame locally…"):
+                    result = api.post(
+                        "live/recognize",
+                        files={"file": ("camera.jpg", frame, frame.type or "image/jpeg")},
+                    )
+                st.session_state["live_camera_result"] = result
+                st.session_state["live_camera_preview"] = frame.getvalue()
+            except APIError as exc:
+                if exc.status == 429:
+                    st.warning(
+                        "Recognition is busy with indexed jobs or another frame. Capture again when ready."
+                    )
+                else:
+                    raise
+    result = st.session_state.get("live_camera_result")
+    data = st.session_state.get("live_camera_preview")
+    if result and data:
+        rows = [p for p in result["predictions"] if p.get("box")]
+        cols = st.columns(2)
+        cols[0].metric("Frame analysis", f"{result['elapsed_seconds']:.2f} s")
+        cols[1].metric("Localized detections", len(rows))
+        show(boxes_on_preview(data, rows), "Annotated camera snapshot")
+        for warning in (
+            result.get("analysis", {}).get("extended_vocabulary", {}).get("warnings", [])
+        ):
+            st.warning(warning)
+        st.dataframe(
+            [
+                {k: p.get(k) for k in ("category", "kind", "score", "uncertain")}
+                for p in result["predictions"]
+            ],
+            hide_index=True,
+        )
+        st.caption(
+            "This result is ephemeral. Stop removes the camera widget and the displayed result. Scores remain uncalibrated."
+        )
 
 
 def reports(performance=False):
@@ -615,6 +928,10 @@ def run():
         if st.button("Sign out"):
             st.session_state.clear()
             st.rerun()
+    if PAGES[page] != "Live camera recognition" and st.session_state.get("live_camera_active"):
+        stop_camera()
+    if PAGES[page] != "Index management" and st.session_state.get("management_notice"):
+        st.success(st.session_state.pop("management_notice"))
     try:
         if page == 0:
             overview(api)
@@ -667,6 +984,10 @@ def run():
             except APIError:
                 st.warning("Backend not ready.")
             st.json(api.get("info"))
+        elif page == 16:
+            management(api)
+        elif page == 17:
+            live_camera(api)
         else:
             heading(
                 "API & integration",

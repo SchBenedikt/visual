@@ -230,13 +230,16 @@ class Engine:
             )
         return rows
 
-    def detect_multiscale(self, image, options, dynamic=None):
+    def detect_multiscale(self, image, options, dynamic=None, report_pass=None):
         """Global pass and affordable full-coverage overlapping crops."""
         profile = QUALITY
         threshold = (
             profile["object"] if options.object_threshold is None else options.object_threshold
         )
         rows = [dict(r, source="global") for r in self._detect(image, threshold, options.detector)]
+        completed_passes = 1
+        if report_pass:
+            report_pass(completed_passes)
         # Generic person rectangles can guide accessory crops without producing
         # person output or performing any face detection/identification.
         people_regions = [r["box"] for r in rows if r["category"] == "object.other.person"]
@@ -263,14 +266,25 @@ class Engine:
                     for row in self._detect(crop, threshold, options.detector)
                     if options.detect_people or row["category"] != "object.other.person"
                 )
+            completed_passes += 1
+            if report_pass:
+                report_pass(completed_passes)
         custom = (
             self.detect_custom(image, options.custom_labels, threshold)
             if options.custom_labels
             else []
         )
+        if options.custom_labels:
+            completed_passes += 1
+            if report_pass:
+                report_pass(completed_passes)
         merged = fuse(rows) if tiles else rows
         extended, extended_metadata = self.detect_extended(
-            image, options, dynamic=dynamic, people_regions=people_regions
+            image,
+            options,
+            dynamic=dynamic,
+            people_regions=people_regions,
+            report_pass=(lambda n: report_pass(completed_passes + n)) if report_pass else None,
         )
         # Curated synonyms have a shared stable category ID. Never merge
         # different classes (e.g. tree and foliage, mural and brick wall).
@@ -325,7 +339,7 @@ class Engine:
             if np.isfinite(score)
         ]
 
-    def detect_extended(self, image, options, dynamic=None, people_regions=()):
+    def detect_extended(self, image, options, dynamic=None, people_regions=(), report_pass=None):
         budget = options.extended_budget or DEFAULT_PASSES
         meta = {
             "mode": options.extended_vocabulary,
@@ -379,6 +393,8 @@ class Engine:
                     row = remap(row, tile, *image.size)
                     row["source"] = "open_vocabulary_tile"
                 rows.append(row)
+            if report_pass:
+                report_pass(meta["passes"])
 
         # Always test the concrete foundational groups within the budget.
         # Reserve a pass for image-conditioned proposals and a focused
@@ -485,10 +501,12 @@ class Engine:
         with self.lock:
             return self._analyze_image(image, options)[:3]
 
-    def _analyze_image(self, image, options):
+    def _analyze_image(self, image, options, report_stage=None):
         profile = QUALITY
         import time
 
+        if report_stage:
+            report_stage("discovery")
         started = time.perf_counter()
         z = None
         dynamic = []
@@ -500,9 +518,18 @@ class Engine:
             z = self._image(image)
             dynamic = self.discover_concepts(z)
         discovery_seconds = time.perf_counter() - started
+        if report_stage:
+            report_stage("detection", 0)
         started = time.perf_counter()
         rows, detail = (
-            self.detect_multiscale(image, options, dynamic=dynamic) if options.objects else ([], {})
+            self.detect_multiscale(
+                image,
+                options,
+                dynamic=dynamic,
+                report_pass=(lambda n: report_stage("detection", n)) if report_stage else None,
+            )
+            if options.objects
+            else ([], {})
         )
         detail["discovery_seconds"] = discovery_seconds
         detail["detector_seconds"] = time.perf_counter() - started
@@ -528,6 +555,8 @@ class Engine:
                         "revision": evidence["revision"],
                     }
                 )
+        if report_stage:
+            report_stage("semantics")
         started = time.perf_counter()
         kinds = []
         if options.scenes:
@@ -644,22 +673,44 @@ class Engine:
                             }
                         )
         detail["semantic_seconds"] = time.perf_counter() - started
+        if report_stage and options.ocr:
+            report_stage("ocr")
         started = time.perf_counter()
         text = ocr(image.copy(), self.settings.ocr_languages) if options.ocr else None
         detail["ocr_seconds"] = time.perf_counter() - started
         detail["size"] = list(image.size)
         return rows, vector, text, detail
 
-    def analyze(self, path, suffix, options):
+    def analyze_live(self, image, options):
+        with self.lock:
+            rows, _, text, detail = self._analyze_image(image, options)
+        return {"predictions": rows, "ocr": text, "analysis": detail}
+
+    def analyze_with_progress(self, path, suffix, options, progress):
+        return self.analyze(path, suffix, options, progress=progress)
+
+    def analyze(self, path, suffix, options, progress=None):
         rows = []
         vectors = []
         texts = []
         timestamps = []
         details = []
         preview = None
-        for t, img in frames(path, suffix, self.settings, QUALITY["frames"]):
+        planned = None
+
+        def stage(name, passes=None):
+            if progress:
+                progress(name, len(timestamps), planned, passes)
+
+        def plan(count):
+            nonlocal planned
+            planned = count
+            stage("decoding")
+
+        stage("decoding")
+        for t, img in frames(path, suffix, self.settings, QUALITY["frames"], on_plan=plan):
             with self.lock:
-                predictions, v, text, detail = self._analyze_image(img, options)
+                predictions, v, text, detail = self._analyze_image(img, options, report_stage=stage)
             details.append(dict(detail, timestamp=t))
             if options.retain_preview and preview is None:
                 from .media import thumbnail_jpeg
@@ -671,6 +722,8 @@ class Engine:
             if text is not None:
                 texts.append(dict(text, timestamp=t))
             timestamps.append(t)
+            stage("decoding")
+        stage("finalizing")
         return {
             "predictions": rows,
             "ocr": texts,

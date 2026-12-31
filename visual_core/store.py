@@ -1,5 +1,6 @@
 """SQLite is authoritative. Foreign keys, tenant-prefixed indexes and fenced job commits."""
 
+import hashlib
 import heapq
 import json
 import re
@@ -87,6 +88,20 @@ CREATE TABLE IF NOT EXISTS correction_history(
  FOREIGN KEY(tenant,media_id) REFERENCES media(tenant,id) ON DELETE CASCADE
 );
 CREATE INDEX IF NOT EXISTS correction_history_lookup ON correction_history(tenant,media_id,seq);
+CREATE TABLE IF NOT EXISTS job_progress(
+ job_id TEXT PRIMARY KEY, stage TEXT NOT NULL, frames_completed INTEGER NOT NULL DEFAULT 0,
+ frames_planned INTEGER, detector_passes_completed INTEGER NOT NULL DEFAULT 0,
+ started REAL NOT NULL, updated REAL NOT NULL,
+ FOREIGN KEY(job_id) REFERENCES jobs(id) ON DELETE CASCADE
+) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS tenant_reset_epoch(
+ tenant TEXT PRIMARY KEY, epoch INTEGER NOT NULL
+) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS retired_spool(
+ id TEXT PRIMARY KEY, path TEXT NOT NULL
+) WITHOUT ROWID;
+CREATE INDEX IF NOT EXISTS tenant_changes_media ON tenant_changes(tenant,media_id,seq DESC);
+
 
 """
 
@@ -128,9 +143,15 @@ class Store:
         with self.connect() as c:
             c.execute("PRAGMA journal_mode=WAL")
             version = c.execute("PRAGMA user_version").fetchone()[0]
-            if version not in (0, 1, 2, 3, 4):
+            if version not in (0, 1, 2, 3, 4, 5):
                 raise RuntimeError("Unsupported database schema")
             c.executescript(SCHEMA)
+            if "detector_passes_completed" not in {
+                r[1] for r in c.execute("PRAGMA table_info(job_progress)")
+            }:
+                c.execute(
+                    "ALTER TABLE job_progress ADD COLUMN detector_passes_completed INTEGER NOT NULL DEFAULT 0"
+                )
             if version == 1:
                 c.execute("BEGIN IMMEDIATE")
                 c.execute("""INSERT OR IGNORE INTO category_members
@@ -150,8 +171,8 @@ class Store:
                    ON CONFLICT(tenant) DO UPDATE SET seq=max(tenant_change_seq.seq,excluded.seq)""")
                 c.execute("PRAGMA user_version=3")
                 c.commit()
-            if version < 4:
-                c.execute("PRAGMA user_version=4")
+            if version < 5:
+                c.execute("PRAGMA user_version=5")
 
     @contextmanager
     def connect(self, write=False):
@@ -188,6 +209,34 @@ class Store:
             (key, n),
         )
 
+    def _upload_fence(self, c, tenant, id):
+        epoch = c.execute(
+            "SELECT epoch FROM tenant_reset_epoch WHERE tenant=?", (tenant,)
+        ).fetchone()
+        deleted = c.execute(
+            """SELECT seq FROM tenant_changes WHERE tenant=? AND media_id=?
+                              AND action='delete' ORDER BY seq DESC LIMIT 1""",
+            (tenant, id),
+        ).fetchone()
+        return (epoch[0] if epoch else 0, deleted[0] if deleted else 0)
+
+    def admission_fence(self, tenant):
+        """Snapshot at HTTP request admission, before consuming multipart bytes."""
+        with self.connect() as c:
+            c.execute("BEGIN")
+            row = c.execute(
+                "SELECT epoch FROM tenant_reset_epoch WHERE tenant=?", (tenant,)
+            ).fetchone()
+            seq = c.execute(
+                "SELECT seq FROM tenant_change_seq WHERE tenant=?", (tenant,)
+            ).fetchone()
+            return (row[0] if row else 0, seq[0] if seq else 0)
+
+    def upload_fence(self, tenant, id):
+        with self.connect() as c:
+            c.execute("BEGIN")
+            return self._upload_fence(c, tenant, id)
+
     def submit(
         self,
         tenant,
@@ -201,12 +250,16 @@ class Store:
         priority=0,
         captured=None,
         display_name="",
+        force_reindex=False,
+        fence=None,
     ):
         valid_id(id)
         now = time.time()
         job = uuid.uuid4().hex
         generation = uuid.uuid4().hex
         with self.connect(write=True) as c:
+            if fence is not None and fence != self._upload_fence(c, tenant, id):
+                raise Conflict("index_changed_during_upload")
             if c.execute(
                 "SELECT 1 FROM exclusions WHERE tenant=? AND id=?", (tenant, id)
             ).fetchone():
@@ -221,7 +274,14 @@ class Store:
                 "SELECT state,hash,pipeline,captured FROM media WHERE tenant=? AND id=?",
                 (tenant, id),
             ).fetchone()
-            if existing and existing["hash"] == hash and existing["pipeline"] == pipeline:
+            if force_reindex and existing and existing["hash"] != hash:
+                raise ValueError("Reindex requires the same original bytes")
+            if (
+                not force_reindex
+                and existing
+                and existing["hash"] == hash
+                and existing["pipeline"] == pipeline
+            ):
                 if existing["state"] in ("done", "pending", "running"):
                     if captured is not None and captured != existing["captured"]:
                         c.execute(
@@ -269,11 +329,15 @@ class Store:
                 analysis=NULL,preview=NULL,duration=NULL""",
                 (tenant, id, display_name, suffix, options.get("profile")),
             )
-            cached = c.execute(
-                """SELECT id,frames,ocr,embedding_version,embedding FROM media
+            cached = (
+                None
+                if force_reindex
+                else c.execute(
+                    """SELECT id,frames,ocr,embedding_version,embedding FROM media
                WHERE tenant=? AND hash=? AND pipeline=? AND state='done' AND id!=? LIMIT 1""",
-                (tenant, hash, pipeline, id),
-            ).fetchone()
+                    (tenant, hash, pipeline, id),
+                ).fetchone()
+            )
             if cached:
                 c.execute(
                     """UPDATE media SET state='done',frames=?,ocr=?,embedding_version=?,embedding=?
@@ -340,6 +404,11 @@ class Store:
                 "UPDATE jobs SET state='queued',updated=? WHERE state='running'", (time.time(),)
             )
             c.execute("UPDATE media SET state='pending' WHERE state='running'")
+            c.execute(
+                """UPDATE job_progress SET stage='retry_wait',updated=? WHERE job_id IN
+                         (SELECT id FROM jobs WHERE state='queued')""",
+                (time.time(),),
+            )
             # Work that was superseded stays cancelled; callers never reanimate it.
 
     def claim(self):
@@ -360,7 +429,45 @@ class Store:
                 "UPDATE media SET state='running',updated=? WHERE tenant=? AND id=? AND generation=?",
                 (now, row["tenant"], row["media_id"], row["generation"]),
             )
+            c.execute(
+                """INSERT INTO job_progress(job_id,stage,frames_completed,frames_planned,started,updated)
+                         VALUES(?,'decoding',0,NULL,?,?) ON CONFLICT(job_id) DO UPDATE SET
+                         stage='decoding',frames_completed=0,frames_planned=NULL,detector_passes_completed=0,started=excluded.started,
+                         updated=excluded.updated""",
+                (row["id"], now, now),
+            )
             return dict(row, attempts=row["attempts"] + 1, state="running")
+
+    def progress(self, job, stage, completed=0, planned=None, passes=None):
+        """Only the currently running generation can update durable progress."""
+        if stage not in {
+            "decoding",
+            "discovery",
+            "detection",
+            "semantics",
+            "ocr",
+            "finalizing",
+            "analysis",
+        }:
+            raise ValueError("Invalid progress stage")
+        if not isinstance(completed, int) or completed < 0 or completed > 64:
+            raise ValueError("Invalid progress count")
+        if planned is not None and (not isinstance(planned, int) or not completed <= planned <= 64):
+            raise ValueError("Invalid progress plan")
+        if passes is not None and (not isinstance(passes, int) or not 0 <= passes <= 32):
+            raise ValueError("Invalid detector pass count")
+        if stage == "discovery":
+            passes = 0
+        with self.connect(write=True) as c:
+            if not self._current(c, job):
+                return False
+            c.execute(
+                """UPDATE job_progress SET stage=?,frames_completed=?,frames_planned=?,
+                         detector_passes_completed=coalesce(?,detector_passes_completed),updated=?
+                         WHERE job_id=?""",
+                (stage, completed, planned, passes, time.time(), job["id"]),
+            )
+            return True
 
     def complete(self, job, result, elapsed):
         now = time.time()
@@ -409,6 +516,10 @@ class Store:
             c.execute(
                 "UPDATE jobs SET state='done',path=NULL,updated=? WHERE id=?", (now, job["id"])
             )
+            c.execute(
+                "UPDATE job_progress SET stage='done',frames_completed=?,updated=? WHERE job_id=?",
+                (len(result["frames"]), now, job["id"]),
+            )
             self.change(c, t, id, "upsert")
             self.metric(c, "completed")
             self.metric(c, "inference_seconds", elapsed)
@@ -449,6 +560,10 @@ class Store:
                     job["generation"],
                 ),
             )
+            c.execute(
+                "UPDATE job_progress SET stage=?,updated=? WHERE job_id=?",
+                ("retry_wait" if retry else "failed", now, job["id"]),
+            )
             self.change(c, job["tenant"], job["media_id"], "upsert")
             if not retry:
                 self.metric(c, "failed")
@@ -459,13 +574,14 @@ class Store:
             return [
                 (r["id"], r["path"])
                 for r in c.execute(
-                    "SELECT id,path FROM jobs WHERE state='cancelled' AND path IS NOT NULL LIMIT 128"
+                    "SELECT id,path FROM retired_spool UNION ALL SELECT id,path FROM jobs WHERE state='cancelled' AND path IS NOT NULL LIMIT 128"
                 )
             ]
 
     def clear_path(self, id):
         with self.connect(write=True) as c:
             c.execute("UPDATE jobs SET path=NULL WHERE id=? AND state='cancelled'", (id,))
+            c.execute("DELETE FROM retired_spool WHERE id=?", (id,))
 
     def cancel(self, tenant, job_id):
         with self.connect(write=True) as c:
@@ -479,25 +595,178 @@ class Store:
                     "UPDATE media SET state='cancelled',updated=? WHERE tenant=? AND id=? AND generation=?",
                     (now, tenant, r["media_id"], r["generation"]),
                 )
+                c.execute(
+                    "UPDATE job_progress SET stage='cancelled',updated=? WHERE job_id=?",
+                    (now, job_id),
+                )
                 self.change(c, tenant, r["media_id"], "upsert")
                 return "cancelled"
             return r["state"]
 
+    def _delete_media(self, c, tenant, id):
+        if not c.execute("DELETE FROM media WHERE tenant=? AND id=?", (tenant, id)).rowcount:
+            raise Missing()
+        c.execute("DELETE FROM exclusions WHERE tenant=? AND id=?", (tenant, id))
+        # Never delete a path which may be in use. The single worker drains the
+        # retirement queue after its current inference finishes.
+        c.execute(
+            """INSERT OR IGNORE INTO retired_spool SELECT id,path FROM jobs
+                     WHERE tenant=? AND media_id=? AND path IS NOT NULL""",
+            (tenant, id),
+        )
+        c.execute("DELETE FROM jobs WHERE tenant=? AND media_id=?", (tenant, id))
+        self._clear_keywords(c, tenant, id)
+        self.change(c, tenant, id, "delete")
+
     def delete(self, tenant, id):
+        valid_id(id)
         with self.connect(write=True) as c:
-            if not c.execute("DELETE FROM media WHERE tenant=? AND id=?", (tenant, id)).rowcount:
-                raise Missing()
-            c.execute("DELETE FROM exclusions WHERE tenant=? AND id=?", (tenant, id))
+            self._delete_media(c, tenant, id)
+
+    def delete_batch(self, tenant, ids):
+        if not 1 <= len(ids) <= 100 or len(set(ids)) != len(ids):
+            raise ValueError("Select 1–100 unique media identifiers")
+        for id in ids:
+            valid_id(id)
+        with self.connect(write=True) as c:
+            for id in ids:
+                self._delete_media(c, tenant, id)
+            return len(ids)
+
+    def clear_previews(self, tenant, ids=None):
+        if ids is not None:
+            if not 1 <= len(ids) <= 100 or len(set(ids)) != len(ids):
+                raise ValueError("Select 1–100 unique media identifiers")
+            for id in ids:
+                valid_id(id)
+        with self.connect(write=True) as c:
+            where = "tenant=? AND preview IS NOT NULL"
+            args = [tenant]
+            if ids is not None:
+                marks = ",".join("?" for _ in ids)
+                if c.execute(
+                    f"SELECT count(*) FROM media WHERE tenant=? AND id IN ({marks})", (tenant, *ids)
+                ).fetchone()[0] != len(ids):
+                    raise Missing()
+                where += f" AND media_id IN ({marks})"
+                args.extend(ids)
+            count = c.execute("SELECT count(*) FROM media_details WHERE " + where, args).fetchone()[
+                0
+            ]
+            if not count:
+                return 0
+            cursor = c.execute(
+                "SELECT seq FROM tenant_change_seq WHERE tenant=?", (tenant,)
+            ).fetchone()
+            rev = cursor[0] if cursor else 0
             c.execute(
-                "DELETE FROM jobs WHERE tenant=? AND media_id=? AND state IN ('done','failed')",
-                (tenant, id),
+                """INSERT INTO tenant_changes(tenant,seq,media_id,action,updated)
+                         SELECT tenant,?+row_number() OVER(ORDER BY media_id),media_id,'upsert',?
+                         FROM media_details WHERE """
+                + where,
+                (rev, time.time(), *args),
             )
-            self._clear_keywords(c, tenant, id)
             c.execute(
-                "UPDATE jobs SET state='cancelled',updated=? WHERE tenant=? AND media_id=? AND state IN ('queued','running')",
-                (time.time(), tenant, id),
+                """INSERT INTO tenant_change_seq VALUES(?,?) ON CONFLICT(tenant)
+                         DO UPDATE SET seq=excluded.seq""",
+                (tenant, rev + count),
             )
-            self.change(c, tenant, id, "delete")
+            return c.execute("UPDATE media_details SET preview=NULL WHERE " + where, args).rowcount
+
+    def clear_finished_jobs(self, tenant):
+        with self.connect(write=True) as c:
+            # Cancelled jobs with staged data remain until the worker has
+            # safely removed their source. Never erase active jobs.
+            return c.execute(
+                """DELETE FROM jobs WHERE tenant=? AND state IN ('done','failed','cancelled')
+                               AND path IS NULL""",
+                (tenant,),
+            ).rowcount
+
+    def _reset_plan(self, c, tenant):
+        cursor = c.execute("SELECT seq FROM tenant_change_seq WHERE tenant=?", (tenant,)).fetchone()
+        plan = {
+            "revision": cursor[0] if cursor else 0,
+            "media": c.execute("SELECT count(*) FROM media WHERE tenant=?", (tenant,)).fetchone()[
+                0
+            ],
+            "previews": c.execute(
+                "SELECT count(*) FROM media_details WHERE tenant=? AND preview IS NOT NULL",
+                (tenant,),
+            ).fetchone()[0],
+            "corrections": c.execute(
+                "SELECT count(*) FROM corrections WHERE tenant=?", (tenant,)
+            ).fetchone()[0],
+            "correction_history": c.execute(
+                "SELECT count(*) FROM correction_history WHERE tenant=?", (tenant,)
+            ).fetchone()[0],
+            "exclusions": c.execute(
+                "SELECT count(*) FROM exclusions WHERE tenant=?", (tenant,)
+            ).fetchone()[0],
+            "jobs": c.execute("SELECT count(*) FROM jobs WHERE tenant=?", (tenant,)).fetchone()[0],
+            "active_jobs": c.execute(
+                "SELECT count(*) FROM jobs WHERE tenant=? AND state IN ('queued','running')",
+                (tenant,),
+            ).fetchone()[0],
+        }
+        epoch = c.execute(
+            "SELECT epoch FROM tenant_reset_epoch WHERE tenant=?", (tenant,)
+        ).fetchone()
+        plan["plan_token"] = hashlib.sha256(
+            dumps([tenant, epoch[0] if epoch else 0, plan]).encode()
+        ).hexdigest()
+        return plan
+
+    def reset_plan(self, tenant):
+        with self.connect() as c:
+            c.execute("BEGIN")
+            return self._reset_plan(c, tenant)
+
+    def reset(self, tenant, revision, plan_token, confirmation, clear_exclusions=False):
+        if confirmation != "RESET INDEX":
+            raise ValueError("Typed reset confirmation required")
+        with self.connect(write=True) as c:
+            plan = self._reset_plan(c, tenant)
+            if revision != plan["revision"] or plan_token != plan["plan_token"]:
+                raise Conflict("index_changed")
+            now = time.time()
+            # Preserve a tenant-local contiguous change feed. No Python list
+            # of the tenant's media IDs; use one set-based insertion.
+            c.execute(
+                """INSERT INTO tenant_changes(tenant,seq,media_id,action,updated)
+                         SELECT tenant,?+row_number() OVER(ORDER BY id),id,'delete',?
+                         FROM media WHERE tenant=?""",
+                (revision, now, tenant),
+            )
+            c.execute(
+                """INSERT INTO tenant_change_seq(tenant,seq) VALUES(?,?)
+                         ON CONFLICT(tenant) DO UPDATE SET seq=excluded.seq""",
+                (tenant, revision + plan["media"]),
+            )
+            c.execute(
+                """INSERT INTO tenant_reset_epoch VALUES(?,1)
+                         ON CONFLICT(tenant) DO UPDATE SET epoch=epoch+1""",
+                (tenant,),
+            )
+            c.execute(
+                """INSERT OR IGNORE INTO retired_spool SELECT id,path FROM jobs
+                         WHERE tenant=? AND path IS NOT NULL""",
+                (tenant,),
+            )
+            c.execute("DELETE FROM jobs WHERE tenant=?", (tenant,))
+            c.execute(
+                "DELETE FROM keyword WHERE rowid IN (SELECT docid FROM keyword_doc WHERE tenant=?)",
+                (tenant,),
+            )
+            c.execute("DELETE FROM keyword_doc WHERE tenant=?", (tenant,))
+            c.execute("DELETE FROM media WHERE tenant=?", (tenant,))
+            if clear_exclusions:
+                c.execute("DELETE FROM exclusions WHERE tenant=?", (tenant,))
+            return {
+                **plan,
+                "revision": revision + plan["media"],
+                "exclusions_cleared": plan["exclusions"] if clear_exclusions else 0,
+            }
 
     def exclude(self, tenant, id, excluded):
         valid_id(id)
@@ -816,26 +1085,60 @@ class Store:
                 )
             ]
 
-    def jobs(self, tenant, after="", limit=50):
+    def _job_summary(self, row):
+        out = dict(row)
+        stage = out.pop("stage")
+        started = out.pop("started")
+        progress_updated = out.pop("progress_updated")
+        completed = out.pop("frames_completed")
+        planned = out.pop("frames_planned")
+        detector_passes = out.pop("detector_passes_completed")
+        state = out["state"]
+        if state in ("done", "failed", "cancelled"):
+            stage = state
+        elif state == "queued":
+            stage = "retry_wait" if out["attempts"] else "queued"
+        elif not stage:
+            stage = "analysis"
+        out["progress"] = {
+            "stage": stage,
+            "frames_completed": completed,
+            "frames_planned": planned,
+            "detector_passes_completed": detector_passes,
+            "started": started,
+            "updated": progress_updated,
+            "elapsed_seconds": max(
+                0, (time.time() if state == "running" else out["updated"]) - started
+            )
+            if started is not None
+            else None,
+        }
+        return out
+
+    def jobs(self, tenant, after="", limit=50, state=None):
+        sql = """SELECT j.id,j.media_id,j.state,j.attempts,j.error,j.created,j.updated,
+                      p.stage,p.frames_completed,p.frames_planned,p.detector_passes_completed,p.started,p.updated AS progress_updated
+               FROM jobs j LEFT JOIN job_progress p ON p.job_id=j.id WHERE j.tenant=? AND j.id>?"""
+        args = [tenant, after]
+        if state:
+            sql += " AND j.state=?"
+            args.append(state)
+        sql += " ORDER BY j.id LIMIT ?"
         with self.connect() as c:
-            return [
-                dict(r)
-                for r in c.execute(
-                    """SELECT id,media_id,state,attempts,error,created,updated
-              FROM jobs WHERE tenant=? AND id>? ORDER BY id LIMIT ?""",
-                    (tenant, after, limit),
-                )
-            ]
+            return [self._job_summary(r) for r in c.execute(sql, (*args, limit))]
 
     def job(self, tenant, id):
         with self.connect() as c:
             r = c.execute(
-                "SELECT id,media_id,state,attempts,error,created,updated FROM jobs WHERE tenant=? AND id=?",
+                """SELECT j.id,j.media_id,j.state,j.attempts,j.error,j.created,j.updated,
+                            p.stage,p.frames_completed,p.frames_planned,p.detector_passes_completed,p.started,p.updated AS progress_updated
+                            FROM jobs j LEFT JOIN job_progress p ON p.job_id=j.id
+                            WHERE j.tenant=? AND j.id=?""",
                 (tenant, id),
             ).fetchone()
             if not r:
                 raise Missing()
-            return dict(r)
+            return self._job_summary(r)
 
     def changes(self, tenant, after, limit):
         with self.connect() as c:

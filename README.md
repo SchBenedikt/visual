@@ -186,3 +186,18 @@ CLI / integration  ────────────────────�
 Software: MIT. Model weights and evaluation datasets retain separate licenses;
 weights and datasets are not included. The project demo photograph is
 AI-generated, with a non-exhaustive selected-target annotation for diagnostics.
+
+## Index management and live camera
+
+The English web app includes an **Index management** workspace with explicit
+deletion, preview/job cleanup, original-only reindex and a tenant reset plan
+with affected counts and typed confirmation. Job stages, actual detector
+passes and elapsed time update live; analyzed results appear automatically
+on the same page. **Live camera recognition** is opt-in manual snapshot
+analysis using the same automatic models. Camera frames do not enter the
+media index and no realtime frame-rate claim is made.
+
+![Real synthetic camera recognition in Visual](docs/assets/screenshots/camera-recognition.jpg)
+
+See [Index management verification](docs/MANAGEMENT_REPORT.md) for measured
+100,000-record reset, actual browser/fake-camera validation and limitations.

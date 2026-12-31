@@ -46,6 +46,11 @@ def main():
         if name == "index":
             cmd.add_argument("path", type=Path)
             cmd.add_argument(
+                "--force-reindex",
+                action="store_true",
+                help="Re-upload identical originals and bypass cached results.",
+            )
+            cmd.add_argument(
                 "--profile",
                 choices=["automatic", "fast", "balanced", "accurate", "maximum"],
                 default="automatic",
@@ -111,7 +116,7 @@ def main():
 
         with open_client(args.url) as client:
             if args.command == "index":
-                index(client, args.path, args.profile)
+                index(client, args.path, args.profile, force_reindex=args.force_reindex)
             else:
                 from visual_core.store import valid_id
 

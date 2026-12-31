@@ -83,3 +83,54 @@ python -m scripts.capture_web_screenshots --chromium /usr/bin/chromium
 The demo input (docs/assets/demo/park.jpg) is an AI-generated synthetic photograph
 created for this project. The tool submits it to the real backend and captures
 rendered output. It is not benchmark ground truth.
+
+## Index management and live processing
+
+On **Image analysis** or **Video analysis**, submitting a file starts a
+durable job. The same page automatically refreshes every two seconds until
+a terminal state, then displays the result without a tab switch or manual
+refresh. Status cards report actual stage, frame counts when known, completed
+detector passes and elapsed time. The **Processing queue** optionally refreshes
+tenant counts and the selected job page every three seconds. Navigation
+unmounts the polling fragment; completed analysis stops the automatic poll.
+Cancel requests are cooperative between model passes.
+
+The **Media library** has selected-item deletion and preview cleanup (bounded
+to a page, API supports up to 100), individual metadata deletion and
+force-reindex with exact original re-upload. **Index management** allows
+clearing retained previews and terminal job history, and a separate danger
+zone for tenant reset. Prepare a plan to view affected counts and type
+`RESET INDEX` exactly. If anything changes, prepare a new plan. Corrections
+and history are deleted by reset, but retained when reindexing an original.
+Original photos, other tenants and shared models are never touched.
+
+**Live camera recognition** is opt-in. Click Start camera, permit the browser
+camera, take a photo and explicitly recognize the captured frame. Stop camera
+removes the widget and displayed result; navigating away also clears them.
+The backend handles one frame at a time and prioritizes indexed jobs. It uses
+the same automatic accuracy-first models, no face identity analysis, and
+does not store a live frame in the index or staging spool. Neither continuous
+AI tracking nor realtime frame rates are claimed. A frame already processing
+will finish; no subsequent samples are scheduled. Camera access requires
+localhost or HTTPS. The browser permission is not delegated to an external
+camera service, and fake-camera validation uses a synthetic Y4M file only.
+
+![Actual backend progress](assets/screenshots/processing-live.jpg)
+![Actual synthetic camera snapshot result](assets/screenshots/camera-recognition.jpg)
+![Actual reset plan and typed confirmation](assets/screenshots/index-management.jpg)
+
+For reproducibility, run the synthetic-only browser diagnostic with a local
+fake-camera stream created from the public demo image (do not use a physical
+camera or personal photos):
+
+```bash
+ffmpeg -loop 1 -i docs/assets/demo/park.jpg -t 2 -r 5 \
+  -vf scale=960:640 -pix_fmt yuv420p -f yuv4mpegpipe /tmp/visual-fake-camera.y4m
+python -m scripts.capture_management_screenshots \
+  --chromium /usr/bin/chromium --fake-camera /tmp/visual-fake-camera.y4m \
+  --output /tmp/visual-management-screens
+```
+
+Set `VISUAL_SCREENSHOT_TOKEN` to a new isolated demo tenant's token and run
+the local backend/frontend first. Tests capture actual automatic analysis,
+camera result, stop behavior and the reset confirmation screen.
