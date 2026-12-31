@@ -1,0 +1,21 @@
+FROM python:3.12-slim AS build
+WORKDIR /build
+RUN python -m venv /opt/venv
+ENV PATH="/opt/venv/bin:$PATH"
+COPY pyproject.toml README.md ./
+COPY visual_core visual_core
+COPY visual_service visual_service
+COPY visual_web visual_web
+RUN pip install --no-cache-dir --upgrade "pip>=25,<27" "setuptools>=84.1" \
+ && pip install --no-cache-dir '.[web]'
+FROM python:3.12-slim
+RUN groupadd --gid 10001 visual && useradd --uid 10001 --gid 10001 --no-create-home visual
+COPY --from=build /opt/venv /opt/venv
+COPY visual_web /app/visual_web
+ENV PATH="/opt/venv/bin:$PATH" HOME=/tmp PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 \
+    STREAMLIT_BROWSER_GATHER_USAGE_STATS=false VISUAL_WEB_API_URL=http://visual:8080
+USER visual
+WORKDIR /app
+EXPOSE 8501
+HEALTHCHECK --interval=30s --timeout=5s --start-period=30s CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health',timeout=3)"
+ENTRYPOINT ["streamlit","run","/app/visual_web/app.py","--server.address=0.0.0.0","--server.port=8501","--server.maxUploadSize=64","--server.headless=true","--server.enableCORS=true","--server.enableXsrfProtection=true","--browser.gatherUsageStats=false"]
