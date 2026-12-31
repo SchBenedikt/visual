@@ -3,10 +3,14 @@
 **Private visual intelligence · local object detection · semantic media search**
 
 Visual turns photographs and sampled videos into searchable visual metadata.
-It is the independent sister project to [Face](https://github.com/SchBenedikt/face):
-Face indexes people; Visual indexes objects, scenes, visual attributes and text.
-Combine both using your application’s stable media IDs. Neither Nextcloud nor
-Face is required to deploy Visual.
+
+## Companion project: Face
+
+[**Face Search**](https://github.com/SchBenedikt/face) is the independent,
+local-first face search project for finding people in your own photo collection.
+Use Visual for objects, scenes, materials, attributes, and text, and Face for
+face search. Both projects run on their own; applications using both can
+associate results through stable media IDs. Neither requires Nextcloud.
 
 Visual is a self-hosted development release, not a production certification.
 Accuracy and throughput are presented as measured, not guaranteed.
