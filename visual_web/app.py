@@ -8,6 +8,7 @@ from urllib.parse import quote
 import streamlit as st
 
 from visual_web.client import APIError, Client
+from visual_web.object_ui import object_intelligence
 from visual_web.settings_ui import (
     health_page,
     integration_page,
@@ -23,6 +24,7 @@ from visual_web.visualization import (
     inline_image,
     inline_json,
     raw_score_label,
+    supported_or_legacy,
 )
 
 st.set_page_config(page_title="Visual | Local intelligence", page_icon="◉", layout="wide")
@@ -157,6 +159,11 @@ def gallery_cards(api, rows, key, category=None, columns=3, show_names=False, se
                         st.caption(
                             f"{boxes} matching detection{'s' if boxes != 1 else ''} on preview"
                         )
+                        provisional = sum(not supported_or_legacy(p) for p in r.get("boxes", []))
+                        if provisional:
+                            st.caption(
+                                f"{provisional} unconfirmed candidates shown with dashed boxes"
+                            )
                         if r.get("preview_boxes_truncated"):
                             st.caption(
                                 "First 128 valid boxes shown. Inspect media for all predictions."
@@ -281,7 +288,12 @@ def details(api, id, key="detail", selected_category=None):
     controls = st.columns(4)
     boxes = controls[0].checkbox("Boxes", True, key=key + "boxes")
     labels = controls[1].checkbox("Labels", True, key=key + "labels")
-    uncertain = controls[2].checkbox("Uncertain", True, key=key + "uncertain")
+    show_candidates = controls[2].checkbox(
+        "Show all candidates",
+        False,
+        key=key + "all_candidates",
+        help="Include provisional, contradicted and not-assessed raw detections. By default only supported and legacy results are overlaid.",
+    )
     people = controls[3].checkbox(
         "Show people", selected_category == "object.other.person", key=key + "people"
     )
@@ -293,13 +305,26 @@ def details(api, id, key="detail", selected_category=None):
             if selected
             else selected_category is None or p["category"] == selected_category
         )
-        and (uncertain or not (p.get("uncertain") or p.get("competing_labels")))
         and (people or p["category"] != "object.other.person")
     ]
+    raw_candidates = [p for p in rows if not supported_or_legacy(p)]
+    supported = [p for p in rows if supported_or_legacy(p)]
+    if not show_candidates:
+        rows = supported
+    st.caption(
+        f"{len(supported)} supported or legacy localized results · "
+        f"{len(raw_candidates)} provisional, contradicted or not-assessed candidates "
+        f"{'visible' if show_candidates else 'hidden from the overlay'}. "
+        "Supported evidence is not proof; older records retain their original presentation."
+    )
     frame_rows = [p for p in rows if p.get("timestamp") == first]
     detail = (media.get("analysis") or {}).get("frames", [])
     tiles = detail[0].get("tiles", []) if detail else []
     if detail:
+        if detail[0].get("generative_status") == "missing_model":
+            st.warning(
+                "Florence-2 concept discovery unavailable. Install the pinned model in Model management and reanalyze."
+            )
         extension = detail[0].get("extended_vocabulary")
         if extension:
             for warning in extension.get("warnings", []):
@@ -382,8 +407,16 @@ def details(api, id, key="detail", selected_category=None):
             for p in predictions
         ]
 
-    st.subheader("Localized objects")
-    st.dataframe(display_rows(rows), hide_index=True)
+    object_intelligence(
+        api, id, data, key=key, first_timestamp=first, show_candidates=show_candidates
+    )
+
+    st.subheader("Supported and legacy localized objects")
+    st.dataframe(display_rows(supported), hide_index=True)
+    if show_candidates:
+        st.subheader("Raw provisional, contradicted and not-assessed candidates")
+        st.caption("These candidates are retained for review; they are not established objects.")
+        st.dataframe(display_rows(raw_candidates), hide_index=True)
     st.subheader("Scene, material and semantic hypotheses")
     st.caption(
         "Image-level candidates are not localized objects or verified material identifications."
@@ -1036,7 +1069,12 @@ def live_camera(api):
     result = st.session_state.get("live_camera_result")
     data = st.session_state.get("live_camera_preview")
     if result and data:
-        rows = [p for p in result["predictions"] if p.get("box")]
+        localized = [p for p in result["predictions"] if p.get("box")]
+        show_all = st.checkbox("Show all candidates", False, key="live_all_candidates")
+        rows = [p for p in localized if show_all or supported_or_legacy(p)]
+        st.caption(
+            f"{len(localized) - len(rows)} provisional or contradicted candidates hidden from overlay."
+        )
         cols = st.columns(2)
         cols[0].metric("Frame analysis", f"{result['elapsed_seconds']:.2f} s")
         cols[1].metric("Localized detections", len(rows))
@@ -1053,6 +1091,7 @@ def live_camera(api):
                     "Evidence": evidence_label(p),
                 }
                 for p in result["predictions"]
+                if not p.get("box") or show_all or supported_or_legacy(p)
             ],
             hide_index=True,
         )

@@ -15,7 +15,7 @@ dependencies = [
   "huggingface-hub>=2.4,<3", "pydantic>=2.10,<3"
 ]
 [project.optional-dependencies]
-inference = ["torch>=2.16,<3", "transformers==5.27.1", "sentencepiece>=0.2,<1", "pillow-heif>=1,<2"]
+inference = ["torch>=2.16,<3", "torchvision>=0.29,<1", "transformers==5.27.1", "sentencepiece>=0.2,<1", "pillow-heif>=1,<2"]
 ann = ["faiss-cpu>=1.12,<2"]
 web = ["streamlit>=1.54,<2"]
 dev = ["pytest>=9.0.3,<10", "httpx>=0.28,<1", "ruff>=0.14,<1", "pip-audit>=2.9,<3"]

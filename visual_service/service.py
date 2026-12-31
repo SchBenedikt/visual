@@ -48,6 +48,7 @@ class VisualService:
         self.lockfile = None
         self.upload_slots = threading.BoundedSemaphore(settings.max_batch)
         self.live_slot = threading.BoundedSemaphore(1)
+        self.segment_slot = threading.BoundedSemaphore(1)
         self.model_admin_lock = threading.Lock()
         self.model_admin_state = {"state": "idle"}
 
@@ -132,6 +133,12 @@ class VisualService:
                     + str(self.settings.max_frames)
                     + "|"
                     + self.settings.ocr_languages
+                    + "|generative-installed:"
+                    + str(
+                        (
+                            self.settings.models / "Florence-2-base" / "visual-manifest.json"
+                        ).is_file()
+                    )
                     + "|extended-installed:"
                     + str(
                         (
@@ -272,6 +279,26 @@ class VisualService:
             }
         finally:
             self.live_slot.release()
+
+    def segment_object(self, tenant, id, seq, generation):
+        if not self.segment_slot.acquire(blocking=False):
+            raise LiveBusy()
+        try:
+            preview, box, mask = self.store.segment_input(tenant, id, seq, generation)
+            if mask is None:
+                if not self.engine.model_present("segmentation"):
+                    raise ValueError("Segmentation model unavailable")
+                from visual_core.media import image_rgb
+
+                image = image_rgb(preview, 1024 * 1024)
+                try:
+                    mask = self.engine.segment(image, box)
+                finally:
+                    image.close()
+                self.store.save_segment(tenant, id, seq, generation, preview, mask)
+            return {"mask": mask}
+        finally:
+            self.segment_slot.release()
 
     def model_operation_status(self):
         with self.model_admin_lock:

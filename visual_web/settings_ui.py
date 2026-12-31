@@ -5,6 +5,14 @@ import streamlit as st
 from .client import APIError
 
 MODEL_TITLES = {
+    "segmentation": (
+        "SAM 2 object segmentation",
+        "Pixel masks for selected localized regions on retained previews.",
+    ),
+    "generative": (
+        "Local generative visual analysis",
+        "Native Florence-2 concept proposals; grounding is required for new boxes.",
+    ),
     "detector": (
         "Primary object detector",
         "Global and adaptive image tiles; conventional object categories.",

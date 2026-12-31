@@ -28,7 +28,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install torch==2.16.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cpu
       - run: pip install -c constraints-linux-cpu.txt '.[inference,ann,dev]'
       - run: pip-audit --skip-editable --ignore-vuln CVE-2026-137940
       - run: |

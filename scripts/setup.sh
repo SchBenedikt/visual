@@ -7,7 +7,7 @@ PYTHON="${VISUAL_PYTHON:-python3}"
 "$PYTHON" -m venv .venv
 .venv/bin/python -m pip install --upgrade 'setuptools>=84.1' pip
 if [ "$(uname -s)" = Linux ]; then
-  .venv/bin/python -m pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
+  .venv/bin/python -m pip install torch==2.16.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cpu
   .venv/bin/python -m pip install -c constraints-linux-cpu.txt -e '.[inference,ann,web,dev]'
 else
   .venv/bin/python -m pip install -e '.[inference,ann,web,dev]'

@@ -9,6 +9,14 @@ import numpy as np
 
 from .media import frames, ocr
 from .model_registry import DETECTORS, MODELS, verify
+from .object_intelligence import (
+    SEMANTIC_MARGIN,
+    concept_labels,
+    crop_indices,
+    encode_mask,
+    pixel_box,
+    valid_box,
+)
 from .taxonomy import CATEGORIES, VERSION, object_id, prompt
 from .tiling import Tile, area, flag_competing_labels, fuse, remap, suppress_conflicts, tile_grid
 from .vocabulary import (
@@ -48,6 +56,8 @@ class Options:
     extended_budget: int | None = None
     extended_threshold: float | None = None
     detect_people: bool = True
+    region_embeddings: bool = True
+    generative: bool = True
 
     def __post_init__(self):
         if self.profile not in LEGACY_PROFILES:
@@ -92,7 +102,7 @@ class Options:
             raise ValueError("At least one capability required")
 
     def pipeline(self):
-        value = {"options": asdict(self), "taxonomy": VERSION, "models": MODELS, "pipeline": 6}
+        value = {"options": asdict(self), "taxonomy": VERSION, "models": MODELS, "pipeline": 7}
         return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
 
 
@@ -159,6 +169,18 @@ class Engine:
                     else AutoModelForObjectDetection
                 )
                 model = cls.from_pretrained(path, use_safetensors=True, **common)
+            elif key == "segmentation":
+                from transformers import Sam2Model, Sam2Processor
+
+                proc = Sam2Processor.from_pretrained(path, **common)
+                model = Sam2Model.from_pretrained(path, use_safetensors=True, **common)
+            elif key == "generative":
+                from transformers import Florence2ForConditionalGeneration
+
+                proc = AutoProcessor.from_pretrained(path, **common)
+                model = Florence2ForConditionalGeneration.from_pretrained(
+                    path, use_safetensors=True, **common
+                )
             elif key == "open_vocabulary":
                 proc = AutoProcessor.from_pretrained(path, **common)
                 model = AutoModelForZeroShotObjectDetection.from_pretrained(
@@ -190,14 +212,225 @@ class Engine:
             return unit(self._text_features([normalized])[0].cpu().numpy())
 
     def _image(self, image):
+        return self._images([image])
+
+    def _images(self, images):
         torch = self._runtime()
         model, proc = self._model("semantic")
-        inputs = proc(images=[image], return_tensors="pt")
+        inputs = proc(images=images, return_tensors="pt")
         with torch.inference_mode():
             z = model.get_image_features(**{k: v.to(self.device) for k, v in inputs.items()})
             if hasattr(z, "pooler_output"):
                 z = z.pooler_output
         return torch.nn.functional.normalize(z, dim=-1)
+
+    def model_present(self, key):
+        return (
+            self.settings.models / MODELS[key][0].split("/")[-1] / "visual-manifest.json"
+        ).is_file()
+
+    def generate_proposals(self, image):
+        """Native Florence OD concepts; boxes are hypotheses pending independent grounding."""
+        torch = self._runtime()
+        model, proc = self._model("generative")
+        task = "<OD>"
+        inputs = proc(images=image, text=task, return_tensors="pt")
+        with torch.inference_mode():
+            tokens = model.generate(
+                **{k: v.to(self.device) for k, v in inputs.items()},
+                max_new_tokens=192,
+                num_beams=1,
+                do_sample=False,
+            )
+        raw = proc.batch_decode(tokens, skip_special_tokens=False)[0]
+        result = proc.post_process_generation(raw, task=task, image_size=image.size).get(task, {})
+        labels = result.get("labels", [])
+        allowed = concept_labels(labels)
+        proposals = []
+        for label, box in zip(labels[:32], result.get("bboxes", [])[:32]):
+            selected = concept_labels([label])
+            if not selected:
+                continue
+            category, name = next(iter(selected.items()))
+            coords = np.clip(
+                np.asarray(box) / [image.width, image.height, image.width, image.height], 0, 1
+            ).tolist()
+            if category in allowed and valid_box(coords):
+                proposals.append({"category": category, "label": name, "box": coords})
+        return {
+            "text": ", ".join(allowed.values()),
+            "proposals": proposals,
+            "model": MODELS["generative"][0],
+            "revision": MODELS["generative"][1],
+        }
+
+    def corroborate_generated(self, image, rows, generated, options):
+        from .tiling import overlap
+
+        def agrees(row, proposal):
+            if row["category"] != proposal["category"]:
+                return False
+            a, b = row["box"], proposal["box"]
+            common = overlap(a, b)
+            return common / max(area(a) + area(b) - common, 1e-12) >= 0.35
+
+        # RT-DETR or a prior DINO box is already independent grounding. Do not
+        # require a third detector to repeat an existing valid match.
+        rows = [dict(row) for row in rows]
+        for row in rows:
+            if row.get("box") and any(agrees(row, p) for p in generated["proposals"]):
+                row["supporting_models"] = list(
+                    dict.fromkeys(
+                        [*row.get("supporting_models", [row["model"]]), MODELS["generative"][0]]
+                    )
+                )
+        group = {
+            p["category"]: (p["label"],)
+            for p in generated["proposals"]
+            if not any(r.get("box") and agrees(r, p) for r in rows)
+        }
+        if not group or not self.extended_model_present() or options.extended_vocabulary == "off":
+            return rows, 0
+        grounded = self.detect_custom(
+            image, prompts(group), max(0.35, options.extended_threshold or 0.30)
+        )
+        accepted = []
+        for row in grounded:
+            cat = canonical_label(row["label"], group)
+            if cat is None:
+                continue
+            a = row["box"]
+            for proposal in generated["proposals"]:
+                if proposal["category"] != cat:
+                    continue
+                b = proposal["box"]
+                common = overlap(a, b)
+                if common / max(area(a) + area(b) - common, 1e-12) >= 0.35:
+                    accepted.append(
+                        dict(
+                            row,
+                            category=cat,
+                            source="florence_grounded",
+                            supporting_models=[row["model"], MODELS["generative"][0]],
+                        )
+                    )
+                    break
+        return flag_competing_labels(fuse(rows + accepted)), 1
+
+    def assess_crops(self, image, rows):
+        """Independent SigLIP crop contrast; no score inflation or automatic deletion."""
+        torch = self._runtime()
+        indexes = crop_indices(rows)
+        for row in rows:
+            if row.get("box"):
+                models = set(row.get("supporting_models", [row.get("model")])) - {None}
+                row["evidence_level"] = "cross_detector" if len(models) >= 2 else "not_assessed"
+        if not indexes:
+            return []
+        # Known candidate labels plus broad contrast alternatives and explicit background distractors.
+        labels = {
+            key: item["en"]
+            for key, item in CATEGORIES.items()
+            if key.startswith("object.") and not key.startswith("object.custom.")
+        }
+        for i in indexes:
+            cat = rows[i]["category"]
+            labels.setdefault(cat, rows[i].get("label", cat.rsplit(".", 1)[-1].replace("_", " ")))
+        labels.update(
+            {
+                "background.texture": "background texture",
+                "background.pattern": "abstract pattern",
+                "background.blank": "blank background",
+            }
+        )
+        keys = tuple(labels)
+        cachekey = ("crop_contrast", *[(k, labels[k]) for k in keys])
+        if cachekey in self.category_bank:
+            bank = self.category_bank[cachekey]
+        else:
+            bank = torch.cat(
+                [
+                    self._text_features(
+                        ["a close-up photo of " + labels[k] + "." for k in keys[i : i + 32]]
+                    )
+                    for i in range(0, len(keys), 32)
+                ]
+            )
+            # Bound dynamic vocabulary cache growth.
+            if (
+                not any(k.startswith("object.custom.") for k in keys)
+                and len(self.category_bank) < 12
+            ):
+                self.category_bank[cachekey] = bank
+        vectors = []
+        for start in range(0, len(indexes), 8):
+            batch = indexes[start : start + 8]
+            crops = [image.crop(pixel_box(rows[i]["box"], *image.size)) for i in batch]
+            try:
+                z = self._images(crops)
+                scores = (z @ bank.T).cpu().numpy()
+                for n, i in enumerate(batch):
+                    row = rows[i]
+                    pos = keys.index(row["category"])
+                    sim = float(scores[n, pos])
+                    # Equivalent literal names are not contradictory alternatives.
+                    other = max(
+                        (j for j, k in enumerate(keys) if labels[k] != labels[row["category"]]),
+                        key=lambda j: scores[n, j],
+                    )
+                    margin = sim - float(scores[n, other])
+                    alternative = keys[other]
+                    row["crop_evidence"] = {
+                        "model": MODELS["semantic"][0],
+                        "revision": MODELS["semantic"][1],
+                        "similarity": sim,
+                        "raw_similarity_margin": margin,
+                        "top_alternative": alternative,
+                    }
+                    if row["evidence_level"] == "cross_detector" and margin <= -0.08:
+                        # Independent evidence disagrees strongly; retain raw box
+                        # but do not promote it in the default supported view.
+                        row["evidence_level"] = "candidate"
+                    elif row["evidence_level"] != "cross_detector":
+                        row["evidence_level"] = (
+                            "crop_supported"
+                            if margin >= SEMANTIC_MARGIN
+                            else "contradicted"
+                            if margin <= -0.08
+                            else "candidate"
+                        )
+                    vectors.append((i, unit(z[n].cpu().numpy())))
+            finally:
+                for crop in crops:
+                    crop.close()
+        return vectors
+
+    def segment(self, image, box):
+        """SAM 2.1 mask prompted by actual selected box; input is bounded preview."""
+        with self.lock:
+            torch = self._runtime()
+            model, proc = self._model("segmentation")
+            if image.width * image.height > 1024 * 1024:
+                raise ValueError("Segmentation input exceeds pixel limit")
+            inp = proc(
+                images=image, input_boxes=[[list(pixel_box(box, *image.size))]], return_tensors="pt"
+            )
+            with torch.inference_mode():
+                output = model(**{k: v.to(self.device) for k, v in inp.items()})
+            masks = proc.post_process_masks(output.pred_masks.cpu(), inp["original_sizes"])[0]
+            scores = output.iou_scores.cpu()[0, 0]
+            index = int(scores.argmax())
+            mask = masks[0, index].numpy() > 0
+            # No invented outline and no semantic confirmation from mask quality.
+            if not mask.any():
+                raise ValueError("Model returned an empty mask")
+            return {
+                **encode_mask(mask),
+                "source": "retained_preview",
+                "model": MODELS["segmentation"][0],
+                "revision": MODELS["segmentation"][1],
+                "quality": float(scores[index]),
+            }
 
     def _detect(self, image, threshold, detector="detector"):
         torch = self._runtime()
@@ -502,7 +735,7 @@ class Engine:
         with self.lock:
             return self._analyze_image(image, options)[:3]
 
-    def _analyze_image(self, image, options, report_stage=None):
+    def _analyze_image(self, image, options, report_stage=None, region_sink=None):
         profile = QUALITY
         import time
 
@@ -534,6 +767,26 @@ class Engine:
         )
         detail["discovery_seconds"] = discovery_seconds
         detail["detector_seconds"] = time.perf_counter() - started
+        started = time.perf_counter()
+        if options.objects and options.generative and self.model_present("generative"):
+            if report_stage:
+                report_stage("generative", detail.get("detector_passes", 0))
+            generated = self.generate_proposals(image)
+            rows, passes = self.corroborate_generated(image, rows, generated, options)
+            detail["generative"] = generated
+            detail["detector_passes"] += passes
+        else:
+            detail["generative_status"] = "disabled" if not options.generative else "missing_model"
+        detail["generative_seconds"] = time.perf_counter() - started
+        if options.objects:
+            if report_stage:
+                report_stage("object_evidence", detail.get("detector_passes", 0))
+            started = time.perf_counter()
+            vectors = self.assess_crops(image, rows)
+            if region_sink is not None and options.region_embeddings and options.embeddings:
+                region_sink.extend(vectors)
+            detail["region_assessment_seconds"] = time.perf_counter() - started
+            detail["region_assessed"] = len(vectors)
         if options.attributes:
             brick = [
                 r
@@ -697,6 +950,7 @@ class Engine:
         timestamps = []
         details = []
         preview = None
+        regions = []
         planned = None
 
         def stage(name, passes=None):
@@ -711,7 +965,11 @@ class Engine:
         stage("decoding")
         for t, img in frames(path, suffix, self.settings, QUALITY["frames"], on_plan=plan):
             with self.lock:
-                predictions, v, text, detail = self._analyze_image(img, options, report_stage=stage)
+                frame_regions = []
+                predictions, v, text, detail = self._analyze_image(
+                    img, options, report_stage=stage, region_sink=frame_regions
+                )
+                regions.extend((len(rows) + i, v) for i, v in frame_regions)
             details.append(dict(detail, timestamp=t))
             if options.retain_preview and preview is None:
                 from .media import thumbnail_jpeg
@@ -733,11 +991,17 @@ class Engine:
             "embedding_version": EMBEDDING_VERSION if vectors else None,
             "analysis": {"profile": options.profile, "frames": details},
             "preview": preview,
+            "regions": regions,
         }
 
     def status(self):
         return {
             "device": self.device or "not_loaded",
+            "object_intelligence": {
+                "generative_available": self.model_present("generative"),
+                "segmentation_available": self.model_present("segmentation"),
+                "crop_evidence": True,
+            },
             "loaded": list(self.models),
             "extended_vocabulary": {
                 "available": self.extended_model_present(),

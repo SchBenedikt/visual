@@ -25,6 +25,8 @@ def test_local_real_inference():
     expected = {"detector", "semantic"}
     if engine.extended_model_present():
         expected.add("open_vocabulary")
+    if engine.model_present("generative"):
+        expected.add("generative")
     assert set(engine.models) == expected
     assert all(0 <= p["score"] <= 1 for p in r)
 
@@ -54,7 +56,7 @@ def test_actual_api_inference_and_search(tmp_path):
                 "/api/v1/analyze",
                 headers=headers,
                 files={"file": ("test.jpg", f, "image/jpeg")},
-                data={"media_id": "sample"},
+                data={"media_id": "sample", "configuration": '{"retain_preview":true}'},
             )
         assert response.status_code == 202, response.text
         id = response.json()["job_id"]
@@ -67,6 +69,39 @@ def test_actual_api_inference_and_search(tmp_path):
         assert job["state"] == "done", job
         media = c.get("/api/v1/media/sample", headers=headers).json()
         assert media["embedding_version"] and media["predictions"]
+        intelligence = c.get("/api/v1/media/sample/object-intelligence", headers=headers).json()
+        assert intelligence["objects"] and intelligence["relations"]
+        selected = next(o for o in intelligence["objects"] if o["has_embedding"])
+        if (Path(model_dir) / "sam2.1-hiera-tiny" / "visual-manifest.json").is_file():
+            from visual_core.object_intelligence import decode_mask
+
+            seg = c.post(
+                f"/api/v1/media/sample/segments/{selected['seq']}",
+                headers=headers,
+                json={"generation": intelligence["generation"]},
+            )
+            assert seg.status_code == 200, seg.text
+            assert decode_mask(seg.json()["mask"]).any()
+        with open(photo, "rb") as f:
+            copy = c.post(
+                "/api/v1/analyze",
+                headers=headers,
+                files={"file": ("test.jpg", f, "image/jpeg")},
+                data={"media_id": "duplicate", "configuration": '{"retain_preview":true}'},
+            )
+        assert copy.json()["reused"]
+        similar = c.post(
+            "/api/v1/search/objects",
+            headers=headers,
+            json={
+                "media_id": "sample",
+                "seq": selected["seq"],
+                "generation": intelligence["generation"],
+                "category_only": True,
+            },
+        )
+        assert similar.status_code == 200 and similar.json()["results"][0]["id"] == "duplicate"
+        assert similar.json()["results"][0]["score"] > 0.999
         assert job["progress"]["stage"] == "done"
         assert job["progress"]["frames_completed"] == 1
         assert (
@@ -76,12 +111,9 @@ def test_actual_api_inference_and_search(tmp_path):
         assert any(
             p["kind"] == "object" and p["model"].startswith("PekingU") for p in media["predictions"]
         )
-        assert (
-            c.post("/api/v1/search", headers=headers, json={"text": "photo"}).json()["results"][0][
-                "id"
-            ]
-            == "sample"
-        )
+        assert c.post("/api/v1/search", headers=headers, json={"text": "photo"}).json()["results"][
+            0
+        ]["id"] in {"sample", "duplicate"}
         assert (
             c.post(
                 "/api/v1/search",

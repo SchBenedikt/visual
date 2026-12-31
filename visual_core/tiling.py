@@ -119,8 +119,19 @@ def fuse(rows, iou_threshold=0.5):
                 candidate = kept
                 break
         if candidate is None:
-            out.append(dict(row, sources=list(row.get("sources", [row.get("source", "global")]))))
+            out.append(
+                dict(
+                    row,
+                    sources=list(row.get("sources", [row.get("source", "global")])),
+                    supporting_models=list(
+                        row.get("supporting_models", [row["model"]] if row.get("model") else [])
+                    ),
+                )
+            )
         else:
+            for model in row.get("supporting_models", [row["model"]] if row.get("model") else []):
+                if model not in candidate["supporting_models"]:
+                    candidate["supporting_models"].append(model)
             for source in row.get("sources", [row.get("source", "global")]):
                 if source not in candidate["sources"]:
                     candidate["sources"].append(source)

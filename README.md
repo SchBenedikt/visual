@@ -54,23 +54,30 @@ SigLIP 2 image-conditioned concept retrieval and Grounding DINO localization.
 The default vocabulary extends beyond COCO into architecture, art, foliage,
 wearables, tools and ordinary objects. The image-conditioned pass ranks a
 larger local concept bank and grounds the leading phrases; its ranking scores
-are proposals only, not detected objects. It is not unrestricted open-world
-caption generation. Literal synonyms share stable categories, cross-model
-duplicates are suppressed without combining unrelated overlaps, and materials
-are distinct image-level hypotheses.
+are proposals only, not detected objects. The pinned native Florence-2 model
+also proposes additional concepts and approximate locations. A new Florence
+concept becomes an object only when independently localized by RT-DETR or
+Grounding DINO. Existing real detector boxes can be corroborated by matching
+Florence proposals. Actual crop-level SigLIP 2 contrast against alternative
+concepts adds independent semantic evidence. Raw detector scores are unchanged;
+strongly disagreeing or unassessed candidates stay inspectable without being
+promoted to the normal supported-object overlay. Materials remain distinct,
+unlocalized image-level hypotheses.
 
 No speed/quality profiles are selectable. Legacy API profile values are
 accepted but map to the same automatic pipeline. Bounds remain explicit:
 up to nine regular adaptive tiles by default, twelve additional grounding
-passes per frame (hard limit twelve), and sampled video. Extra localized
-objects, crop-edge fragments and raw scores remain uncertain; keep all
-model provenance and review questionable results. The web app suppresses
+passes per frame (hard limit twelve), up to one additional Florence-proposal
+grounding pass, and sampled video. At most 32 non-person object regions per
+frame receive batched crop evidence and embeddings. Supported-only presentation
+is automatic, not a required human verification workflow. Users can inspect
+all provisional raw candidates or supply optional category corrections. The web app suppresses
 person boxes by default; generic person rectangles may guide accessory crops
 without identifying people. Use [Face](https://github.com/SchBenedikt/face)
 separately for face and identity analysis. No private media leave the backend.
 
-Missing Grounding DINO weights are clearly reported; `visual ensure-models`
-installs missing pinned models safely. Existing corrupted weights fail
+Missing Grounding DINO and Florence weights are reported; `visual ensure-models`
+installs the default five pinned checkpoints safely, including SAM 2.1. Existing corrupted weights fail
 verification rather than being silently reused. Use `extended_vocabulary=required`
 when a degraded base-only result is unacceptable.
 
@@ -212,9 +219,11 @@ fabricated boxes. Original filenames are optional details, not navigation.
 
 Raw scores are explicitly model-specific values, not probabilities.
 Dashed boxes and competing-label notes identify review candidates; observed
-support from distinct model families or passes is distinguished from single
-sources, not promoted to fabricated certainty. Confirmation/rejection remains
-a separate human correction.
+support from distinct model families is distinguished from correlated passes.
+The default detail and camera overlays show independently supported candidates,
+with all raw candidates accessible explicitly. Category browsing still includes
+all indexed matches and visibly distinguishes provisional evidence. Optional
+confirmation/rejection remains a separate human correction.
 
 The model workspace provides installed/loaded status cards and administrator-
 only pinned verification/install-missing controls, while Settings provides
@@ -238,3 +247,30 @@ reproducible commands.
 ![Actual model status cards](docs/assets/screenshots/model-cards.jpg)
 
 The gallery screenshot uses duplicate synthetic demo records intentionally to test pagination; all highlighted boxes are actual model results. Real-event diagnostic originals are linked, not redistributed.
+
+
+## Object intelligence
+
+- Select a localized region to compute a genuine SAM 2.1 pixel mask on the
+  retained first-frame preview (up to 960 pixels on its longest side). Masks
+  use compact bounded run-length encoding, not box-shaped approximations. The
+  raw predicted mask quality is not semantic correctness. Original-resolution
+  masks are not yet supported because the original is not retained.
+- Visual stores up to 32 actual SigLIP 2 non-person crop embeddings per sampled
+  frame. Compare individual object regions, rather than entire photos; search
+  returns at most 12 tenant-scoped matches and their actual matching boxes.
+  This is visual similarity, not identity or a probability.
+- Geometric scene graphs report image-plane containment, overlap, left-of and
+  above relations only. They do not infer physical interaction, intent or
+  identity. Florence concept proposals are separately labeled as hypotheses.
+- Schema 6 adds generation-scoped region artifacts, cascades with prediction
+  replacement/delete/reset, and copies compatible region vectors only within
+  the same tenant. Clearing previews also clears their masks. Existing media
+  remain readable, but new region embeddings require original reindexing.
+- macOS ANN now isolates native FAISS in a bounded subprocess; failed/stale
+  snapshots fall back to exact tenant-scoped retrieval. See [runtime report](docs/ANN_RUNTIME.md).
+
+See [object intelligence and precision report](docs/OBJECT_INTELLIGENCE.md)
+and [official dataset evaluation](docs/OFFICIAL_BENCHMARKS.md) for measured
+results, model provenance and limitations. No general accuracy guarantee or
+realtime camera claim is made.
