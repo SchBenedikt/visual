@@ -21,6 +21,24 @@ jobs:
       # ImageMath arithmetic is not called by Visual; the unfixed advisory remains
       # documented in SECURITY.md. New advisories still fail this check.
       - run: pip-audit --ignore-vuln CVE-2026-137940
+  official-evaluation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --upgrade "setuptools>=84.1" wheel
+      - run: pip install -e '.[dev]' pycocotools==2.0.11
+      # Legacy PyPI LVIS 0.5.3 uses the removed np.float alias.
+      # Pinned official upstream revision is compatible with NumPy 2.
+      - run: pip install --no-build-isolation 'lvis @ git+https://github.com/lvis-dataset/lvis-api.git@7d7f07def11da91f8b2710ce352c62a78fd5a7ad'
+      - run: pytest -q tests/test_official_eval.py tests/test_quality_archive.py tests/test_quality_evaluation.py
+      - run: |
+          python -m scripts.replay_quality_archive \
+            --coco-annotations docs/benchmarks/source-specialization-independent-coco-annotations.json \
+            --output /tmp/quality-archive-summary.json
+          diff -u docs/benchmarks/quality-archive-summary.json /tmp/quality-archive-summary.json
   inference-audit:
     runs-on: ubuntu-latest
     steps:
