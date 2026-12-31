@@ -7,7 +7,7 @@ import secrets
 from pathlib import Path
 
 from visual_core.config import Settings
-from visual_core.model_registry import MODELS, download, verify
+from visual_core.model_registry import MODELS, REQUIRED_MODELS, download, verify
 
 
 def main():
@@ -50,7 +50,7 @@ def main():
         return
     if args.command in ("download-models", "verify-models"):
         func = download if args.command == "download-models" else verify
-        for key in [args.model] if args.model else MODELS:
+        for key in [args.model] if args.model else REQUIRED_MODELS:
             print(key, func(args.dir, key))
         return
     if args.command == "doctor":

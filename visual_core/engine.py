@@ -8,8 +8,9 @@ from dataclasses import asdict, dataclass
 import numpy as np
 
 from .media import frames, ocr
-from .model_registry import MODELS, verify
+from .model_registry import DETECTORS, MODELS, verify
 from .taxonomy import CATEGORIES, VERSION, object_id, prompt
+from .tiling import fuse, remap, tile_grid
 
 PROFILES = {
     "fast": {"object": 0.75, "semantic": 0.65, "frames": 3, "context": False, "verify": False},
@@ -30,10 +31,37 @@ class Options:
     activities: bool = True
     events: bool = False
     ocr: bool = False
+    tiling: str = "auto"
+    tile_size: int | None = None
+    tile_overlap: float = 0.2
+    tile_budget: int | None = None
+    object_threshold: float | None = None
+    retain_preview: bool = False
+    detector: str = "detector"
+    custom_labels: tuple[str, ...] = ()
 
     def __post_init__(self):
         if self.profile not in PROFILES:
             raise ValueError("Unknown profile")
+        if self.detector not in DETECTORS:
+            raise ValueError("Unknown detector")
+        if len(self.custom_labels) > 16 or any(
+            not isinstance(label, str) or not 1 <= len(label.strip()) <= 80
+            for label in self.custom_labels
+        ):
+            raise ValueError("Custom label limit exceeded")
+        if self.custom_labels and not self.objects:
+            raise ValueError("Custom labels require object detection")
+        if self.tiling not in {"auto", "off", "on"}:
+            raise ValueError("Unknown tiling mode")
+        if self.tile_size is not None and not 128 <= self.tile_size <= 2048:
+            raise ValueError("Tile size outside safety bounds")
+        if self.tile_budget is not None and not 1 <= self.tile_budget <= 16:
+            raise ValueError("Tile budget outside safety bounds")
+        if not 0 <= self.tile_overlap <= 0.5 or (
+            self.object_threshold is not None and not 0.05 <= self.object_threshold <= 0.99
+        ):
+            raise ValueError("Threshold outside safety bounds")
         if not any(
             (
                 self.objects,
@@ -48,7 +76,7 @@ class Options:
             raise ValueError("At least one capability required")
 
     def pipeline(self):
-        value = {"options": asdict(self), "taxonomy": VERSION, "models": MODELS, "pipeline": 3}
+        value = {"options": asdict(self), "taxonomy": VERSION, "models": MODELS, "pipeline": 4}
         return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
 
 
@@ -96,15 +124,24 @@ class Engine:
             from transformers import (
                 AutoImageProcessor,
                 AutoModel,
+                AutoModelForObjectDetection,
+                AutoModelForZeroShotObjectDetection,
                 AutoProcessor,
                 RTDetrForObjectDetection,
             )
 
             path = verify(self.settings.models, key)
             common = {"local_files_only": True, "trust_remote_code": False}
-            if key == "detector":
+            if key in DETECTORS:
+                for old in DETECTORS:
+                    if old != key:
+                        self.models.pop(old, None)
                 proc = AutoImageProcessor.from_pretrained(path, use_fast=False, **common)
-                model = RTDetrForObjectDetection.from_pretrained(
+                cls = RTDetrForObjectDetection if key != "detector_v2" else AutoModelForObjectDetection
+                model = cls.from_pretrained(path, use_safetensors=True, **common)
+            elif key == "open_vocabulary":
+                proc = AutoProcessor.from_pretrained(path, **common)
+                model = AutoModelForZeroShotObjectDetection.from_pretrained(
                     path, use_safetensors=True, **common
                 )
             else:
@@ -142,9 +179,9 @@ class Engine:
                 z = z.pooler_output
         return torch.nn.functional.normalize(z, dim=-1)
 
-    def _detect(self, image, threshold):
+    def _detect(self, image, threshold, detector="detector"):
         torch = self._runtime()
-        model, proc = self._model("detector")
+        model, proc = self._model(detector)
         inputs = proc(images=image, return_tensors="pt")
         with torch.inference_mode():
             out = model(**{k: v.to(self.device) for k, v in inputs.items()})
@@ -165,21 +202,88 @@ class Engine:
                     "category": category,
                     "score": float(score),
                     "box": coords,
-                    "model": MODELS["detector"][0],
-                    "revision": MODELS["detector"][1],
+                    "model": MODELS[detector][0],
+                    "revision": MODELS[detector][1],
                     "uncertain": float(score) < 0.75,
                     "score_type": "detector_score",
                 }
             )
         return rows
 
+    def detect_multiscale(self, image, options):
+        """Global pass and affordable full-coverage overlapping crops."""
+        profile = PROFILES[options.profile]
+        threshold = profile["object"] if options.object_threshold is None else options.object_threshold
+        rows = [dict(r, source="global") for r in self._detect(image, threshold, options.detector)]
+        global_count = len(rows)
+        long_side = max(image.size)
+        small_or_uncertain = not rows or any(
+            r["uncertain"] or (r["box"][2]-r["box"][0]) * (r["box"][3]-r["box"][1]) < 0.01
+            for r in rows
+        )
+        auto = (
+            options.profile == "balanced" and long_side >= 1200 and small_or_uncertain
+            or options.profile == "accurate" and long_side >= 480
+            or options.profile == "maximum" and long_side >= 320
+        )
+        tiles = []
+        if options.tiling == "on" or (options.tiling == "auto" and auto):
+            size = options.tile_size or {"fast": 640, "balanced": 768, "accurate": 384, "maximum": 256}[options.profile]
+            budget = options.tile_budget or {"fast": 2, "balanced": 4, "accurate": 9, "maximum": 16}[options.profile]
+            tiles = tile_grid(*image.size, size, options.tile_overlap, budget)
+        for tile in tiles:
+            with image.crop(tile.bounds()) as crop:
+                rows.extend(remap(row, tile, *image.size) for row in self._detect(crop, threshold, options.detector))
+        custom = self.detect_custom(image, options.custom_labels, threshold) if options.custom_labels else []
+        merged = fuse(rows) if tiles else rows
+        merged += custom
+        return merged, {
+            "global_detections": global_count, "pre_merge": len(rows),
+            "post_merge": len(merged), "tiles": [t.normalized(*image.size) for t in tiles],
+            "detector_passes": 1 + len(tiles) + bool(custom or options.custom_labels),
+            "custom_detections": len(custom),
+        }
+
+    def detect_custom(self, image, labels, threshold):
+        """Optional pinned open-vocabulary detector. All predictions uncertain."""
+        import re
+
+        torch = self._runtime()
+        model, proc = self._model("open_vocabulary")
+        text = ". ".join(label.strip().rstrip(".").lower() for label in labels) + "."
+        inputs = proc(images=image, text=text, return_tensors="pt")
+        with torch.inference_mode():
+            outputs = model(**{k: v.to(self.device) for k, v in inputs.items()})
+        result = proc.post_process_grounded_object_detection(
+            outputs, inputs["input_ids"], threshold=threshold, text_threshold=0.25,
+            target_sizes=[(image.height, image.width)],
+        )[0]
+        rows = []
+        for score, label, box in zip(result["scores"], result["text_labels"], result["boxes"]):
+            normalized = re.sub(r"[^a-z0-9]+", "_", label.lower()).strip("_")[:48]
+            if not normalized:
+                normalized = hashlib.sha256(label.encode()).hexdigest()[:12]
+            coords = np.clip(box.cpu().numpy() / [image.width,image.height,image.width,image.height],0,1).tolist()
+            if coords[2] <= coords[0] or coords[3] <= coords[1]:
+                continue
+            rows.append({"kind":"object","category":"object.custom."+normalized,
+                         "label":label,"box":coords,"score":float(score),
+                         "uncertain":True,"score_type":"open_vocabulary_raw_score","source":"open_vocabulary",
+                         "model":MODELS["open_vocabulary"][0],"revision":MODELS["open_vocabulary"][1]})
+        return rows
+
     def analyze_image(self, image, options):
         with self.lock:
-            return self._analyze_image(image, options)
+            return self._analyze_image(image, options)[:3]
 
     def _analyze_image(self, image, options):
         profile = PROFILES[options.profile]
-        rows = self._detect(image, profile["object"]) if options.objects else []
+        import time
+
+        started = time.perf_counter()
+        rows, detail = self.detect_multiscale(image, options) if options.objects else ([], {})
+        detail["detector_seconds"] = time.perf_counter() - started
+        started = time.perf_counter()
         kinds = []
         if options.scenes:
             kinds.append("scene")
@@ -267,16 +371,28 @@ class Engine:
                                 "score_type": "raw_sigmoid",
                             }
                         )
+        detail["semantic_seconds"] = time.perf_counter() - started
+        started = time.perf_counter()
         text = ocr(image.copy(), self.settings.ocr_languages) if options.ocr else None
-        return rows, vector, text
+        detail["ocr_seconds"] = time.perf_counter() - started
+        detail["size"] = list(image.size)
+        return rows, vector, text, detail
 
     def analyze(self, path, suffix, options):
         rows = []
         vectors = []
         texts = []
         timestamps = []
+        details = []
+        preview = None
         for t, img in frames(path, suffix, self.settings, PROFILES[options.profile]["frames"]):
-            predictions, v, text = self.analyze_image(img, options)
+            with self.lock:
+                predictions, v, text, detail = self._analyze_image(img, options)
+            details.append(dict(detail, timestamp=t))
+            if options.retain_preview and preview is None:
+                from .media import thumbnail_jpeg
+
+                preview = thumbnail_jpeg(img)
             rows.extend(dict(r, timestamp=t) for r in predictions)
             if v is not None:
                 vectors.append(v)
@@ -289,11 +405,17 @@ class Engine:
             "frames": timestamps,
             "embedding": unit(np.mean(vectors, axis=0)) if vectors else None,
             "embedding_version": EMBEDDING_VERSION if vectors else None,
+            "analysis": {"profile": options.profile, "frames": details},
+            "preview": preview,
         }
 
     def status(self):
         return {
             "device": self.device or "not_loaded",
             "loaded": list(self.models),
-            "models": {k: {"id": v[0], "revision": v[1]} for k, v in MODELS.items()},
+            "models": {
+                k: {"id": v[0], "revision": v[1],
+                    "manifest_present": (self.settings.models / v[0].split("/")[-1] / "visual-manifest.json").is_file()}
+                for k, v in MODELS.items()
+            },
         }

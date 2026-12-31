@@ -32,6 +32,14 @@ class AnalyzeOptions(BaseModel):
     events: bool = False
     embeddings: bool = True
     ocr: bool = False
+    tiling: Literal["auto", "off", "on"] = "auto"
+    tile_size: int | None = Field(default=None, ge=128, le=2048)
+    tile_budget: int | None = Field(default=None, ge=1, le=16)
+    tile_overlap: float = Field(default=0.2, ge=0, le=0.5)
+    object_threshold: float | None = Field(default=None, ge=0.05, le=0.99)
+    retain_preview: bool = False
+    detector: Literal["detector", "detector_fast", "detector_v2"] = "detector"
+    custom_labels: list[Annotated[str, Field(min_length=1,max_length=80)]] = Field(default_factory=list,max_length=16)
 
 
 class BatchIds(BaseModel):
@@ -191,11 +199,11 @@ def create_app(settings=None, service=None):
 
     @app.get("/ready")
     def ready():
-        from visual_core.model_registry import MODELS
+        from visual_core.model_registry import MODELS, REQUIRED_MODELS
 
         available = all(
             (settings.models / repo.split("/")[-1] / "visual-manifest.json").is_file()
-            for repo, _ in MODELS.values()
+            for repo, _ in [MODELS[key] for key in REQUIRED_MODELS]
         )
         worker = svc.worker is not None and svc.worker.is_alive()
         return JSONResponse(
@@ -357,7 +365,7 @@ def create_app(settings=None, service=None):
         except Exception as e:
             raise HTTPException(503, "semantic_model_unavailable") from e
         if body.approximate and not any(
-            (body.offset, body.category, body.keyword, body.after, body.before)
+            (body.offset, body.category, body.keyword, body.after, body.before, body.min_confidence)
         ):
             hits = svc.ann.search(tenant(request), EMBEDDING_VERSION, vector, body.limit)
             if hits is not None:
