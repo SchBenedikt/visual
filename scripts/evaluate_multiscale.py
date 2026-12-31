@@ -120,6 +120,7 @@ def main():
                 tile_budget=a.tiles,
                 object_threshold=0.05,
                 detector=detector,
+                extended_vocabulary="off",
             )
             for mode in ("global", "tiled")
         }

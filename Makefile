@@ -8,3 +8,13 @@ lint:
 check: lint test
 benchmark:
 	PYTHONPATH=. python scripts/benchmark_storage.py --scales 10000 50000 100000 200000 500000 1000000 --output docs/storage-benchmark.json
+
+.PHONY: setup start web doctor
+setup:
+	./scripts/setup.sh
+start:
+	./scripts/start.sh service
+web:
+	./scripts/start.sh web
+doctor:
+	./scripts/start.sh doctor

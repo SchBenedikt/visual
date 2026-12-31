@@ -1,8 +1,24 @@
 services:
+  model-setup:
+    build: .
+    image: visual:local
+    command: ["ensure-models"]
+    volumes:
+      - visual-models:/models
+    init: true
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m,mode=1777
+    restart: "no"
   visual:
     build: .
     image: visual:local
     env_file: .env
+    depends_on:
+      model-setup:
+        condition: service_completed_successfully
     ports:
       - "127.0.0.1:8080:8080"
     volumes:

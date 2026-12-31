@@ -10,20 +10,25 @@ import numpy as np
 from .media import frames, ocr
 from .model_registry import DETECTORS, MODELS, verify
 from .taxonomy import CATEGORIES, VERSION, object_id, prompt
-from .tiling import fuse, remap, tile_grid
+from .tiling import Tile, area, fuse, remap, suppress_conflicts, tile_grid
+from .vocabulary import (
+    DEFAULT_PASSES,
+    DISCOVERY,
+    DISCOVERY_LIMIT,
+    GROUPS,
+    MAX_PASSES,
+    canonical_label,
+    prompts,
+)
 
-PROFILES = {
-    "fast": {"object": 0.75, "semantic": 0.65, "frames": 3, "context": False, "verify": False},
-    "balanced": {"object": 0.55, "semantic": 0.55, "frames": 6, "context": True, "verify": False},
-    "accurate": {"object": 0.45, "semantic": 0.50, "frames": 10, "context": True, "verify": True},
-    "maximum": {"object": 0.35, "semantic": 0.45, "frames": 16, "context": True, "verify": True},
-}
+QUALITY = {"object": 0.45, "semantic": 0.50, "frames": 12, "context": True, "verify": True}
+LEGACY_PROFILES = {"fast", "balanced", "accurate", "maximum", "automatic"}
 EMBEDDING_VERSION = "siglip2:" + MODELS["semantic"][1]
 
 
 @dataclass(frozen=True)
 class Options:
-    profile: str = "balanced"
+    profile: str = "automatic"
     objects: bool = True
     scenes: bool = True
     embeddings: bool = True
@@ -39,10 +44,15 @@ class Options:
     retain_preview: bool = False
     detector: str = "detector"
     custom_labels: tuple[str, ...] = ()
+    extended_vocabulary: str = "auto"  # auto | off | required
+    extended_budget: int | None = None
+    extended_threshold: float | None = None
+    detect_people: bool = True
 
     def __post_init__(self):
-        if self.profile not in PROFILES:
+        if self.profile not in LEGACY_PROFILES:
             raise ValueError("Unknown profile")
+        object.__setattr__(self, "profile", "automatic")
         if self.detector not in DETECTORS:
             raise ValueError("Unknown detector")
         if len(self.custom_labels) > 16 or any(
@@ -50,6 +60,12 @@ class Options:
             for label in self.custom_labels
         ):
             raise ValueError("Custom label limit exceeded")
+        if self.extended_vocabulary not in {"auto", "off", "required"}:
+            raise ValueError("Unknown extended vocabulary mode")
+        if self.extended_budget is not None and not 1 <= self.extended_budget <= MAX_PASSES:
+            raise ValueError("Extended vocabulary pass budget outside safety bounds")
+        if self.extended_threshold is not None and not 0.1 <= self.extended_threshold <= 0.95:
+            raise ValueError("Extended vocabulary threshold outside safety bounds")
         if self.custom_labels and not self.objects:
             raise ValueError("Custom labels require object detection")
         if self.tiling not in {"auto", "off", "on"}:
@@ -76,7 +92,7 @@ class Options:
             raise ValueError("At least one capability required")
 
     def pipeline(self):
-        value = {"options": asdict(self), "taxonomy": VERSION, "models": MODELS, "pipeline": 4}
+        value = {"options": asdict(self), "taxonomy": VERSION, "models": MODELS, "pipeline": 5}
         return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
 
 
@@ -214,44 +230,38 @@ class Engine:
             )
         return rows
 
-    def detect_multiscale(self, image, options):
+    def detect_multiscale(self, image, options, dynamic=None):
         """Global pass and affordable full-coverage overlapping crops."""
-        profile = PROFILES[options.profile]
+        profile = QUALITY
         threshold = (
             profile["object"] if options.object_threshold is None else options.object_threshold
         )
         rows = [dict(r, source="global") for r in self._detect(image, threshold, options.detector)]
+        # Generic person rectangles can guide accessory crops without producing
+        # person output or performing any face detection/identification.
+        people_regions = [r["box"] for r in rows if r["category"] == "object.other.person"]
+        if not options.detect_people:
+            rows = [r for r in rows if r["category"] != "object.other.person"]
         global_count = len(rows)
         long_side = max(image.size)
         small_or_uncertain = not rows or any(
             r["uncertain"] or (r["box"][2] - r["box"][0]) * (r["box"][3] - r["box"][1]) < 0.01
             for r in rows
         )
-        auto = (
-            options.profile == "balanced"
-            and long_side >= 1200
-            and small_or_uncertain
-            or options.profile == "accurate"
-            and long_side >= 480
-            or options.profile == "maximum"
-            and long_side >= 320
-        )
+        # Always inspect high-resolution detail; additionally escalate medium
+        # images when boxes are small/uncertain or no primary objects were found.
+        auto = long_side >= 900 or (long_side >= 480 and small_or_uncertain)
         tiles = []
         if options.tiling == "on" or (options.tiling == "auto" and auto):
-            size = (
-                options.tile_size
-                or {"fast": 640, "balanced": 768, "accurate": 384, "maximum": 256}[options.profile]
-            )
-            budget = (
-                options.tile_budget
-                or {"fast": 2, "balanced": 4, "accurate": 9, "maximum": 16}[options.profile]
-            )
+            size = options.tile_size or 384
+            budget = options.tile_budget or (9 if small_or_uncertain else 4)
             tiles = tile_grid(*image.size, size, options.tile_overlap, budget)
         for tile in tiles:
             with image.crop(tile.bounds()) as crop:
                 rows.extend(
                     remap(row, tile, *image.size)
                     for row in self._detect(crop, threshold, options.detector)
+                    if options.detect_people or row["category"] != "object.other.person"
                 )
         custom = (
             self.detect_custom(image, options.custom_labels, threshold)
@@ -259,15 +269,174 @@ class Engine:
             else []
         )
         merged = fuse(rows) if tiles else rows
+        extended, extended_metadata = self.detect_extended(
+            image, options, dynamic=dynamic, people_regions=people_regions
+        )
+        # Curated synonyms have a shared stable category ID. Never merge
+        # different classes (e.g. tree and foliage, mural and brick wall).
+        merged += extended
+        if extended:
+            merged = fuse(merged)
+        merged, suppressed = suppress_conflicts(merged)
         merged += custom
         return merged, {
             "global_detections": global_count,
             "pre_merge": len(rows),
             "post_merge": len(merged),
             "tiles": [t.normalized(*image.size) for t in tiles],
-            "detector_passes": 1 + len(tiles) + bool(custom or options.custom_labels),
+            "detector_passes": 1
+            + len(tiles)
+            + bool(options.custom_labels)
+            + extended_metadata["passes"],
             "custom_detections": len(custom),
+            "suppressed_conflicts": suppressed,
+            "extended_vocabulary": extended_metadata,
         }
+
+    def extended_model_present(self):
+        path = self.settings.models / MODELS["open_vocabulary"][0].split("/")[-1]
+        return (path / "visual-manifest.json").is_file()
+
+    def discover_concepts(self, image_features):
+        """Rank a broad local concept bank; only grounding can add object boxes."""
+        torch = self._runtime()
+        model, _ = self._model("semantic")
+        keys = tuple(DISCOVERY)
+        if keys not in self.category_bank:
+            self.category_bank[keys] = torch.cat(
+                [
+                    self._text_features([prompt(k) for k in keys[i : i + 32]])
+                    for i in range(0, len(keys), 32)
+                ],
+                dim=0,
+            )
+        with torch.inference_mode():
+            scores = torch.sigmoid(
+                image_features @ self.category_bank[keys].T * model.logit_scale.exp()
+                + model.logit_bias
+            )[0]
+        ranked = sorted(zip(keys, scores.cpu().tolist()), key=lambda pair: pair[1], reverse=True)
+        # SigLIP sigmoid values can be extremely small even for clearly visible
+        # content; ranking is used solely to propose concepts, never to assert
+        # their presence. The independent localization pass must still fire.
+        return [
+            {"category": key, "raw_score": score}
+            for key, score in ranked[:DISCOVERY_LIMIT]
+            if np.isfinite(score)
+        ]
+
+    def detect_extended(self, image, options, dynamic=None, people_regions=()):
+        budget = options.extended_budget or DEFAULT_PASSES
+        meta = {
+            "mode": options.extended_vocabulary,
+            "budget": budget,
+            "passes": 0,
+            "groups": [],
+            "status": "disabled",
+            "warnings": [],
+        }
+        if options.extended_vocabulary == "off" or not budget:
+            return [], meta
+        if not self.extended_model_present():
+            if options.extended_vocabulary == "required":
+                raise RuntimeError(
+                    "Extended vocabulary model missing; run visual download-models --model open_vocabulary"
+                )
+            meta["status"] = "missing_model"
+            meta["warnings"].append(
+                "Extended vocabulary unavailable. Install with visual download-models --model open_vocabulary and resubmit."
+            )
+            return [], meta
+        # Invalid or incompatible installed weights are not silently ignored.
+        threshold = options.extended_threshold if options.extended_threshold is not None else 0.30
+        meta["status"] = "applied"
+        meta["threshold"] = threshold
+        meta["discovery_candidates"] = dynamic or []
+        meta["discovery_method"] = "SigLIP concept retrieval; grounding required"
+        rows = []
+
+        def run(img, name, group, tile=None, minimum=None):
+            meta["passes"] += 1
+            if name not in meta["groups"]:
+                meta["groups"].append(name)
+            for row in self.detect_custom(
+                img, prompts(group), threshold if minimum is None else max(threshold, minimum)
+            ):
+                category = canonical_label(row["label"], group)
+                if category is None:
+                    continue
+                # A nearly whole-frame generic "painting" is a frequent
+                # ambiguous candidate; keep only more localized painting boxes.
+                # Whole-image art remains eligible for semantic retrieval.
+                box = row["box"]
+                if (
+                    category == "object.art.painting"
+                    and (box[2] - box[0]) * (box[3] - box[1]) > 0.9
+                ):
+                    continue
+                row = dict(row, category=category, vocabulary_group=name)
+                if tile is not None:
+                    row = remap(row, tile, *image.size)
+                    row["source"] = "open_vocabulary_tile"
+                rows.append(row)
+
+        # Always test the concrete foundational groups within the budget.
+        # Reserve a pass for image-conditioned proposals and a focused
+        # accessory pass: long mixed prompts can miss small sunglasses.
+        focused = {
+            k: v
+            for k, v in GROUPS[1][1].items()
+            if k.endswith((".headphones", ".sunglasses", ".eyeglasses"))
+        }
+        for name, group in GROUPS[: min(budget, len(GROUPS))]:
+            run(image, name, group)
+        if dynamic and meta["passes"] < budget:
+            group = {
+                r["category"]: DISCOVERY[r["category"]]
+                for r in dynamic
+                if r["category"] in DISCOVERY
+            }
+            if group:
+                run(image, "image_conditioned", group)
+        if meta["passes"] < budget:
+            run(image, "wearables_focus", focused)
+        remaining = budget - meta["passes"]
+        if remaining > 0 and people_regions and options.tiling != "off":
+            # Focus on the upper part of the largest ordinary person box to
+            # detect wearables. No face detector, landmarks or identity model.
+            # Reserve budget for full-coverage tiles where possible.
+            box = max(people_regions, key=area)
+            if area(box) >= 0.02:
+                x1, y1, x2, y2 = box
+                width, height = image.size
+                pad_x = max(0.035, (x2 - x1) * 0.15)
+                pad_y = max(0.035, (y2 - y1) * 0.12)
+                tile = Tile(
+                    max(0, int((x1 - pad_x) * width)),
+                    max(0, int((y1 - pad_y) * height)),
+                    min(width, int((x2 + pad_x) * width)),
+                    min(height, int((y1 + (y2 - y1) * 0.52 + pad_y) * height)),
+                )
+                if tile.right - tile.left >= 128 and tile.bottom - tile.top >= 128:
+                    with image.crop(tile.bounds()) as crop:
+                        # Mixed near-synonym prompts sometimes produce ambiguous
+                        # "eyeglasses sunglasses" labels or misclassify eyewear
+                        # as a headset. A single specific query avoids that
+                        # observed failure. Higher local floor limits weak hits.
+                        run(
+                            crop,
+                            "eyewear_region",
+                            {"object.accessory.sunglasses": focused["object.accessory.sunglasses"]},
+                            tile,
+                            minimum=0.40,
+                        )
+        remaining = budget - meta["passes"]
+        if remaining > 1 and max(image.size) >= 800 and options.tiling != "off":
+            for tile in tile_grid(*image.size, 512, options.tile_overlap, min(remaining, 6)):
+                with image.crop(tile.bounds()) as crop:
+                    run(crop, "wearables_focus", focused, tile)
+        meta["detections"] = len(rows)
+        return rows, meta
 
     def detect_custom(self, image, labels, threshold):
         """Optional pinned open-vocabulary detector. All predictions uncertain."""
@@ -317,18 +486,54 @@ class Engine:
             return self._analyze_image(image, options)[:3]
 
     def _analyze_image(self, image, options):
-        profile = PROFILES[options.profile]
+        profile = QUALITY
         import time
 
         started = time.perf_counter()
-        rows, detail = self.detect_multiscale(image, options) if options.objects else ([], {})
+        z = None
+        dynamic = []
+        if (
+            options.objects
+            and options.extended_vocabulary != "off"
+            and self.extended_model_present()
+        ):
+            z = self._image(image)
+            dynamic = self.discover_concepts(z)
+        discovery_seconds = time.perf_counter() - started
+        started = time.perf_counter()
+        rows, detail = (
+            self.detect_multiscale(image, options, dynamic=dynamic) if options.objects else ([], {})
+        )
+        detail["discovery_seconds"] = discovery_seconds
         detail["detector_seconds"] = time.perf_counter() - started
+        if options.attributes:
+            brick = [
+                r
+                for r in rows
+                if r["category"] in {"object.structure.brick_wall", "object.structure.brick"}
+            ]
+            if brick:
+                evidence = max(brick, key=lambda r: r["score"])
+                rows.append(
+                    {
+                        "kind": "material",
+                        "category": "material.surface.brick",
+                        "box": None,
+                        "score": evidence["score"],
+                        "uncertain": True,
+                        "score_type": evidence["score_type"],
+                        "source": "grounded_material_hypothesis",
+                        "evidence_category": evidence["category"],
+                        "model": evidence["model"],
+                        "revision": evidence["revision"],
+                    }
+                )
         started = time.perf_counter()
         kinds = []
         if options.scenes:
             kinds.append("scene")
         if options.attributes:
-            kinds.append("attribute")
+            kinds.extend(("attribute", "material"))
         if options.activities and profile["context"]:
             kinds.append("activity")
         if options.events and profile["context"]:
@@ -340,7 +545,8 @@ class Engine:
         if options.embeddings or keys:
             torch = self._runtime()
             model, _ = self._model("semantic")
-            z = self._image(image)
+            if z is None:
+                z = self._image(image)
             vector = unit(z[0].cpu().numpy()) if options.embeddings else None
             if keys:
                 if keys not in self.category_bank:
@@ -393,8 +599,34 @@ class Engine:
                                 "uncertain": bool(rank != 0 or margin < 1.5 or scene_raw[i] < 1e-5),
                             }
                         )
+                # Material retrieval ranks alternatives even when uncalibrated
+                # absolute scores are low. Keep them separately as hypotheses,
+                # and never override evidence from a grounded candidate.
+                if options.attributes:
+                    material_idx = sorted(
+                        (i for i, k in enumerate(keys) if k.startswith("material.")),
+                        key=lambda i: raw[i],
+                        reverse=True,
+                    )[:2]
+                    material_existing = {r["category"] for r in rows if r["kind"] == "material"}
+                    for rank, i in enumerate(material_idx, 1):
+                        if keys[i] not in material_existing and raw[i] >= 1e-6:
+                            rows.append(
+                                {
+                                    "kind": "material",
+                                    "category": keys[i],
+                                    "score": float(raw[i]),
+                                    "box": None,
+                                    "rank": rank,
+                                    "uncertain": True,
+                                    "source": "image_material_retrieval",
+                                    "model": MODELS["semantic"][0],
+                                    "revision": MODELS["semantic"][1],
+                                    "score_type": "raw_sigmoid",
+                                }
+                            )
                 for k, s in zip(keys, raw.tolist()):
-                    if not k.startswith("scene.") and s >= profile["semantic"]:
+                    if not k.startswith(("scene.", "material.")) and s >= profile["semantic"]:
                         kind = k.split(".")[0]
                         # Open-vocabulary image labels do not imply localization.
                         if kind == "object":
@@ -407,7 +639,7 @@ class Engine:
                                 "box": None,
                                 "model": MODELS["semantic"][0],
                                 "revision": MODELS["semantic"][1],
-                                "uncertain": s < 0.85 or kind in {"event", "activity"},
+                                "uncertain": s < 0.85 or kind in {"event", "activity", "material"},
                                 "score_type": "raw_sigmoid",
                             }
                         )
@@ -425,7 +657,7 @@ class Engine:
         timestamps = []
         details = []
         preview = None
-        for t, img in frames(path, suffix, self.settings, PROFILES[options.profile]["frames"]):
+        for t, img in frames(path, suffix, self.settings, QUALITY["frames"]):
             with self.lock:
                 predictions, v, text, detail = self._analyze_image(img, options)
             details.append(dict(detail, timestamp=t))
@@ -453,6 +685,13 @@ class Engine:
         return {
             "device": self.device or "not_loaded",
             "loaded": list(self.models),
+            "extended_vocabulary": {
+                "available": self.extended_model_present(),
+                "default_pass_budget": DEFAULT_PASSES,
+                "max_passes_per_frame": MAX_PASSES,
+                "model": MODELS["open_vocabulary"][0],
+                "face_identity": False,
+            },
             "models": {
                 k: {
                     "id": v[0],

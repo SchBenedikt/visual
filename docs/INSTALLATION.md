@@ -26,8 +26,9 @@ Run one worker process per data directory. On TrueNAS SCALE deploy the CPU
 Compose equivalent/custom app with protected persistent volumes, user 10001
 write access and an internal network. Do not mount the Nextcloud files directory.
 No direct access to other tenants; configure HTTPS via existing reverse proxy
-and request limits. Run `visual download-models` explicitly before service
-start, then `visual verify-models`. Offline use after installation works;
+and request limits. Run `visual ensure-models` before native service start, then
+`visual verify-models`. Compose runs a one-shot setup automatically; invalid
+existing manifests fail setup and require explicit administrator repair. Offline use after installation works;
 do not allow unnecessary egress in production.
 
 For approximate search install the `ann` extra and run
@@ -52,7 +53,7 @@ Bulk index an explicitly selected local directory with bounded multipart
 requests; use the same path for stable idempotent IDs:
 ```bash
 export VISUAL_CLIENT_TOKEN="$TOKEN"
-visual index /path/to/authorized/photos --profile fast
+visual index /path/to/authorized/photos
 visual stats
 visual job JOB_ID
 visual cancel JOB_ID
@@ -66,3 +67,13 @@ see `constraints-linux-cpu.txt` (includes development tools). Install the CPU
 PyTorch wheel first, then use `pip install -c constraints-linux-cpu.txt -e
 '.[inference,ann,dev]'`. Other architectures and CUDA require their own
 validated constraints; do not install the Linux CPU-specific build on macOS.
+
+## Face-aligned native layout
+
+`scripts/setup.sh` (optionally `--base-only` for explicitly limited diagnostics),
+`scripts/start.sh service`, `scripts/start.sh web`, `scripts/start.sh doctor`,
+`make check` mirror the sister project's local workflow. Linux uses constrained
+CPU dependencies; macOS uses native wheels. Full default weights occupy about
+2.2 GiB plus tokenizer/config files, not counting the virtual environment or
+model runtime memory. For remote deployment use a restricted TLS reverse proxy,
+not direct unprotected ports. No model payload ships in Git or Docker layers.

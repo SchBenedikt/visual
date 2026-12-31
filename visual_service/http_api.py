@@ -25,7 +25,7 @@ from .service import VisualService
 
 
 class AnalyzeOptions(BaseModel):
-    profile: Literal["fast", "balanced", "accurate", "maximum"] = "balanced"
+    profile: Literal["automatic", "fast", "balanced", "accurate", "maximum"] = "automatic"
     objects: bool = True
     scenes: bool = True
     attributes: bool = True
@@ -43,6 +43,10 @@ class AnalyzeOptions(BaseModel):
     custom_labels: list[Annotated[str, Field(min_length=1, max_length=80)]] = Field(
         default_factory=list, max_length=16
     )
+    extended_vocabulary: Literal["auto", "off", "required"] = "auto"
+    extended_budget: int | None = Field(default=None, ge=1, le=12)
+    extended_threshold: float | None = Field(default=None, ge=0.1, le=0.95)
+    detect_people: bool = True
 
 
 class BatchIds(BaseModel):
@@ -210,7 +214,16 @@ def create_app(settings=None, service=None):
         )
         worker = svc.worker is not None and svc.worker.is_alive()
         return JSONResponse(
-            {"ready": available and worker, "worker": worker, "model_files_present": available},
+            {
+                "ready": available and worker,
+                "worker": worker,
+                "model_files_present": available,
+                "extended_model_files_present": (
+                    settings.models
+                    / MODELS["open_vocabulary"][0].split("/")[-1]
+                    / "visual-manifest.json"
+                ).is_file(),
+            },
             200 if available and worker else 503,
         )
 
@@ -235,6 +248,9 @@ def create_app(settings=None, service=None):
             "semantic_search": True,
             "video": "sampled",
             "captioning": False,
+            "extended_vocabulary": svc.engine.status().get("extended_vocabulary", {}),
+            "materials": "unlocalized hypotheses, raw sigmoid scores",
+            "face_identity": False,
             "tiling": {"max_budget": 16, "box_format": "normalized_xyxy", "scores": "uncalibrated"},
             "previews": "opt-in JPEG; full originals are not retained",
             "max_batch": settings.max_batch,
@@ -333,14 +349,16 @@ def create_app(settings=None, service=None):
     def details(
         request: Request,
         id: str,
-        kind: Literal["objects", "scenes", "attributes", "activities", "events", "ocr", "caption"],
+        kind: Literal[
+            "objects", "scenes", "attributes", "activities", "events", "materials", "ocr", "caption"
+        ],
     ):
         data = svc.store.get(tenant(request), id)
         if kind == "ocr":
             return {"ocr": data["ocr"]}
         if kind == "caption":
             raise HTTPException(501, "captioning_not_implemented")
-        k = kind[:-1]
+        k = "activity" if kind == "activities" else kind[:-1]
         rows = [p for p in data["predictions"] if p["kind"] == k]
         return {
             "results": rows,
@@ -459,6 +477,12 @@ def create_app(settings=None, service=None):
     def scenes(request: Request, after: str = "", limit: Annotated[int, Query(ge=1, le=100)] = 50):
         return categories(request, "scene.", after, limit)
 
+    @app.get("/api/v1/materials")
+    def materials(
+        request: Request, after: str = "", limit: Annotated[int, Query(ge=1, le=100)] = 50
+    ):
+        return categories(request, "material.", after, limit)
+
     @app.get("/api/v1/tags")
     def tags(request: Request, after: str = "", limit: Annotated[int, Query(ge=1, le=100)] = 50):
         return categories(request, "", after, limit)
@@ -502,7 +526,7 @@ def create_app(settings=None, service=None):
 
     @app.get("/api/v1/settings")
     def settings_info(request: Request):
-        from visual_core.engine import PROFILES
+        from visual_core.engine import QUALITY
 
         return {
             "device": settings.device,
@@ -511,7 +535,8 @@ def create_app(settings=None, service=None):
             "max_frames": settings.max_frames,
             "max_pixels": settings.max_pixels,
             "ocr_languages": settings.ocr_languages,
-            "profiles": PROFILES,
+            "quality_mode": "automatic",
+            "automatic_limits": QUALITY,
             "backend": "pytorch",
         }
 

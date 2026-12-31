@@ -32,15 +32,13 @@ than publishing private photographs to static media URLs.
 Copy .env.example to .env and create a distinct strong token. Then:
 
 ```bash
-docker compose -f docker-compose.web.yml build
-docker compose -f docker-compose.web.yml run --rm visual download-models
-docker compose -f docker-compose.web.yml up -d
+docker compose -f docker-compose.web.yml up --build -d
 ```
 
 The backend port is not published by this Compose file; web binds loopback.
-Optional models are explicitly downloaded by an administrator using
-`visual download-models --model detector_fast`, `detector_v2` or
-`open_vocabulary`. Recognition continues offline after validated weights are present.
+The one-shot model setup verifies or downloads all three default checkpoints.
+Optional diagnostic detectors R18/R50v2 may still be explicitly downloaded.
+Recognition continues offline after validated weights are present.
 The backend-only Compose remains supported. TrueNAS SCALE: use the same
 two-service Compose specification with host-persistent data/model volumes,
 user 10001 permissions and a restricted reverse proxy. No Docker socket mount.
@@ -52,7 +50,7 @@ user 10001 permissions and a restricted reverse proxy. No Docker socket mount.
   and sampled; the frontend does not stream arbitrary-size source videos.
 
 - Dashboard from tenant data, keyset-paginated media and categories, grid/list,
-  image and sampled video submission, comparison, zoomable browser preview
+  automatic image and sampled video submission, zoomable browser preview
   and crop inspection, tile-boundary toggles, raw model provenance and scores.
 - Authenticated text/image/similar-media semantic search and keyword/OCR search,
   category-level confirmation/rejection and audit history, deletion confirmation,
@@ -66,8 +64,9 @@ user 10001 permissions and a restricted reverse proxy. No Docker socket mount.
   pixel-level annotation/editor, OCR editing, administrative writes to runtime
   settings, full-resolution upload retention, or background frontend model jobs.
   The explicit admin CLI remains the correct place to manage model files.
-- Session language is English/German (main labels; model taxonomy and diagnostics
-  may remain English), appearance uses Streamlit theme. Millions-file browser
+- The UI is English only, with one automatic quality mode. Person boxes can
+  be hidden and are not requested by default. Localized objects and unlocalized
+  material/scene hypotheses are displayed separately. Appearance uses Streamlit theme. Millions-file browser
   loading is bounded to 12 items per page; frontend latency at one million real
   files is not measured. Server-side pagination avoids transferring all records.
 

@@ -62,7 +62,7 @@ def media_paths(root):
                 yield path, str(path.relative_to(root))
 
 
-def index(client, root, profile="balanced", batch_size=16):
+def index(client, root, profile="automatic", batch_size=16):
     capabilities = client.get("/api/v1/capabilities")
     capabilities.raise_for_status()
     batch_size = min(batch_size, capabilities.json()["max_batch"])

@@ -97,7 +97,13 @@ def fuse(rows, iou_threshold=0.5):
     """
     out = []
     for row in sorted(
-        rows, key=lambda x: (not x.get("edge_truncated", False), x["score"]), reverse=True
+        rows,
+        key=lambda x: (
+            not x.get("edge_truncated", False),
+            x.get("score_type") == "detector_score",
+            x["score"],
+        ),
+        reverse=True,
     ):
         candidate = None
         a = row["box"]
@@ -113,9 +119,49 @@ def fuse(rows, iou_threshold=0.5):
                 candidate = kept
                 break
         if candidate is None:
-            out.append(dict(row, sources=[row.get("source", "global")]))
+            out.append(dict(row, sources=list(row.get("sources", [row.get("source", "global")]))))
         else:
-            source = row.get("source", "global")
-            if source not in candidate["sources"]:
-                candidate["sources"].append(source)
+            for source in row.get("sources", [row.get("source", "global")]):
+                if source not in candidate["sources"]:
+                    candidate["sources"].append(source)
     return sorted(out, key=lambda x: x["score"], reverse=True)
+
+
+# Narrow contradictory whole-object labels observed on the diagnostic image.
+# Do not generalize this to arbitrary overlapping classes or part-whole pairs.
+CONFLICTS = {
+    ("object.animal.bird", "object.nature.insect"),
+    ("object.vehicle.bicycle", "object.vehicle.tractor"),
+}
+
+
+def suppress_conflicts(rows):
+    primary = [
+        r
+        for r in rows
+        if r.get("score_type") == "detector_score"
+        and r["score"] >= 0.85
+        and not r.get("edge_truncated")
+    ]
+    output, rejected = [], []
+    for row in rows:
+        contradiction = False
+        if row.get("score_type") == "open_vocabulary_raw_score":
+            for known in primary:
+                if (known["category"], row["category"]) not in CONFLICTS:
+                    continue
+                intersection = overlap(known["box"], row["box"])
+                union = area(known["box"]) + area(row["box"]) - intersection
+                if union and intersection / union >= 0.65:
+                    rejected.append(
+                        {
+                            "category": row["category"],
+                            "conflicts_with": known["category"],
+                            "raw_score": row["score"],
+                        }
+                    )
+                    contradiction = True
+                    break
+        if not contradiction:
+            output.append(row)
+    return output, rejected

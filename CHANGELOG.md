@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — automatic visual understanding
+
+- English-only UI and a single automatic quality mode; legacy profile inputs normalize to identical options.
+- Default pinned Grounding DINO, broader hierarchical objects, local SigLIP concept proposals, focused eyewear and bounded adaptive detail analysis.
+- Separate material hypotheses, optional person boxes, tighter duplicate and conflicting-label suppression.
+- Verified one-shot model setup, Face-aligned native commands, current actual UI captures and selected-target diagnostics.
+
 ## Unreleased — initial development implementation
 
 - Local RT-DETR and SigLIP 2 model registry, object boxes, scene candidates,

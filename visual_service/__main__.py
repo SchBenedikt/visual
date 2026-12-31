@@ -7,7 +7,14 @@ import secrets
 from pathlib import Path
 
 from visual_core.config import Settings
-from visual_core.model_registry import MODELS, REQUIRED_MODELS, download, verify
+from visual_core.model_registry import (
+    DEFAULT_MODELS,
+    MODELS,
+    REQUIRED_MODELS,
+    download,
+    ensure,
+    verify,
+)
 
 
 def main():
@@ -20,7 +27,14 @@ def main():
     fetch.add_argument("--model", choices=MODELS)
     check = commands.add_parser("verify-models")
     check.add_argument("--model", choices=MODELS)
-    for p in (fetch, check):
+    ensure_parser = commands.add_parser(
+        "ensure-models", help="Download missing pinned models; verify installed models."
+    )
+    ensure_parser.add_argument("--model", choices=MODELS)
+    for p in (fetch, check, ensure_parser):
+        p.add_argument(
+            "--base-only", action="store_true", help="Only the core detector and semantic model."
+        )
         p.add_argument(
             "--dir", type=Path, default=Path(os.environ.get("VISUAL_MODEL_DIR", "models"))
         )
@@ -32,7 +46,10 @@ def main():
         if name == "index":
             cmd.add_argument("path", type=Path)
             cmd.add_argument(
-                "--profile", choices=["fast", "balanced", "accurate", "maximum"], default="balanced"
+                "--profile",
+                choices=["automatic", "fast", "balanced", "accurate", "maximum"],
+                default="automatic",
+                help=argparse.SUPPRESS,
             )
         elif name in ("job", "cancel"):
             cmd.add_argument("id")
@@ -48,9 +65,13 @@ def main():
     if args.command == "token":
         print(secrets.token_urlsafe(48))
         return
-    if args.command in ("download-models", "verify-models"):
-        func = download if args.command == "download-models" else verify
-        for key in [args.model] if args.model else REQUIRED_MODELS:
+    if args.command in ("download-models", "verify-models", "ensure-models"):
+        func = {"download-models": download, "verify-models": verify, "ensure-models": ensure}[
+            args.command
+        ]
+        for key in (
+            [args.model] if args.model else REQUIRED_MODELS if args.base_only else DEFAULT_MODELS
+        ):
             print(key, func(args.dir, key))
         return
     if args.command == "doctor":
@@ -62,6 +83,7 @@ def main():
             "cpu": os.cpu_count(),
             "ffmpeg": bool(shutil.which("ffmpeg")),
             "ocr": bool(shutil.which("tesseract")),
+            "models": {},
         }
         try:
             import torch
@@ -73,6 +95,15 @@ def main():
             )
         except ImportError:
             report["torch"] = "not installed"
+        root = Path(os.environ.get("VISUAL_MODEL_DIR", "models"))
+        for key in DEFAULT_MODELS:
+            try:
+                verify(root, key)
+                report["models"][key] = "verified"
+            except (OSError, RuntimeError, ValueError, KeyError):
+                report["models"][key] = (
+                    "missing or invalid; run visual download-models --model " + key
+                )
         print(json.dumps(report, indent=2))
         return
     if args.command in ("index", "job", "cancel", "stats"):

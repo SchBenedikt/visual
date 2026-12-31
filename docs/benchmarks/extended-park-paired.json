@@ -1,0 +1,1482 @@
+{
+  "annotation": {
+    "image": "park.jpg",
+    "provenance": "AI-generated illustration; manually selected visible targets, not exhaustive ground truth or independent holdout. Selected after exploratory inference.",
+    "width": 1536,
+    "height": 1024,
+    "box_format": "pixel_xyxy",
+    "targets": [
+      {
+        "category": "object.animal.dog",
+        "box": [
+          439,
+          631,
+          754,
+          742
+        ],
+        "note": "visible upper body; lower body occluded by table"
+      },
+      {
+        "category": "object.vehicle.bicycle",
+        "box": [
+          865,
+          568,
+          1271,
+          1024
+        ]
+      },
+      {
+        "category": "object.household.cup",
+        "box": [
+          475,
+          719,
+          543,
+          764
+        ]
+      },
+      {
+        "category": "object.vehicle.car",
+        "box": [
+          1273,
+          485,
+          1374,
+          552
+        ],
+        "note": "blue car only"
+      },
+      {
+        "category": "object.other.person",
+        "box": [
+          1406,
+          481,
+          1444,
+          568
+        ]
+      },
+      {
+        "category": "object.other.book",
+        "box": [
+          312,
+          747,
+          459,
+          800
+        ]
+      },
+      {
+        "category": "object.animal.bird",
+        "box": [
+          494,
+          95,
+          568,
+          144
+        ]
+      },
+      {
+        "category": "object.nature.tree_trunk",
+        "box": [
+          0,
+          0,
+          338,
+          773
+        ]
+      },
+      {
+        "category": "object.nature.branch",
+        "box": [
+          325,
+          0,
+          887,
+          220
+        ],
+        "note": "prominent main branch"
+      },
+      {
+        "category": "object.household.plate",
+        "box": [
+          458,
+          745,
+          551,
+          774
+        ],
+        "note": "visible saucer, treated as plate"
+      }
+    ]
+  },
+  "current": {
+    "seconds": 19.085330167319626,
+    "detail": {
+      "global_detections": 8,
+      "pre_merge": 24,
+      "post_merge": 31,
+      "tiles": [
+        [
+          0.0,
+          0.0,
+          0.2942708333333333,
+          0.5556640625
+        ],
+        [
+          0.23502604166666666,
+          0.0,
+          0.529296875,
+          0.5556640625
+        ],
+        [
+          0.470703125,
+          0.0,
+          0.7649739583333334,
+          0.5556640625
+        ],
+        [
+          0.7057291666666666,
+          0.0,
+          1.0,
+          0.5556640625
+        ],
+        [
+          0.0,
+          0.4443359375,
+          0.2942708333333333,
+          1.0
+        ],
+        [
+          0.23502604166666666,
+          0.4443359375,
+          0.529296875,
+          1.0
+        ],
+        [
+          0.470703125,
+          0.4443359375,
+          0.7649739583333334,
+          1.0
+        ],
+        [
+          0.7057291666666666,
+          0.4443359375,
+          1.0,
+          1.0
+        ]
+      ],
+      "detector_passes": 19,
+      "custom_detections": 0,
+      "suppressed_conflicts": [
+        {
+          "category": "object.nature.insect",
+          "conflicts_with": "object.animal.bird",
+          "raw_score": 0.35629746317863464
+        },
+        {
+          "category": "object.vehicle.tractor",
+          "conflicts_with": "object.vehicle.bicycle",
+          "raw_score": 0.34399843215942383
+        }
+      ],
+      "extended_vocabulary": {
+        "mode": "required",
+        "budget": 11,
+        "passes": 10,
+        "groups": [
+          "architecture_art",
+          "wearables_audio",
+          "nature",
+          "everyday",
+          "work_technology",
+          "outdoors_travel",
+          "image_conditioned",
+          "wearables_focus"
+        ],
+        "status": "applied",
+        "warnings": [],
+        "threshold": 0.3,
+        "discovery_candidates": [
+          {
+            "category": "object.household.desk",
+            "raw_score": 0.0006377404788509011
+          },
+          {
+            "category": "object.food.coffee",
+            "raw_score": 0.0005015061469748616
+          },
+          {
+            "category": "object.nature.tree_trunk",
+            "raw_score": 0.00018233235459774733
+          },
+          {
+            "category": "object.tool.saw",
+            "raw_score": 0.00017099616525229067
+          },
+          {
+            "category": "object.nature.branch",
+            "raw_score": 0.00014884473057463765
+          },
+          {
+            "category": "object.household.tablecloth",
+            "raw_score": 0.00014025819837115705
+          },
+          {
+            "category": "object.vehicle.bicycle_chain",
+            "raw_score": 0.0001309381186729297
+          },
+          {
+            "category": "object.nature.twig",
+            "raw_score": 8.863793482305482e-05
+          }
+        ],
+        "discovery_method": "SigLIP concept retrieval; grounding required",
+        "detections": 26
+      },
+      "discovery_seconds": 4.184879334177822,
+      "detector_seconds": 14.184842125046998,
+      "semantic_seconds": 0.715573166962713,
+      "ocr_seconds": 2.086162567138672e-07,
+      "size": [
+        1536,
+        1024
+      ]
+    },
+    "predictions": [
+      {
+        "kind": "object",
+        "category": "object.animal.dog",
+        "score": 0.9556187987327576,
+        "box": [
+          0.2871226022640864,
+          0.6179598718881607,
+          0.4897182583808899,
+          0.7179617881774902
+        ],
+        "model": "PekingU/rtdetr_r50vd",
+        "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+        "uncertain": false,
+        "score_type": "detector_score",
+        "source": "tile",
+        "tile": [
+          0.23502604166666666,
+          0.4443359375,
+          0.529296875,
+          1.0
+        ],
+        "edge_truncated": false,
+        "sources": [
+          "tile",
+          "global"
+        ]
+      },
+      {
+        "kind": "object",
+        "category": "object.household.cup",
+        "score": 0.9495514631271362,
+        "box": [
+          0.3100137809912364,
+          0.6998032629489899,
+          0.35292832056681317,
+          0.7434985339641571
+        ],
+        "model": "PekingU/rtdetr_r50vd",
+        "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+        "uncertain": false,
+        "score_type": "detector_score",
+        "source": "tile",
+        "tile": [
+          0.23502604166666666,
+          0.4443359375,
+          0.529296875,
+          1.0
+        ],
+        "edge_truncated": false,
+        "sources": [
+          "tile",
+          "global",
+          "open_vocabulary"
+        ]
+      },
+      {
+        "kind": "object",
+        "category": "object.vehicle.bicycle",
+        "score": 0.9392245411872864,
+        "box": [
+          0.5662522315979004,
+          0.5543866157531738,
+          0.8262308438618978,
+          0.995337963104248
+        ],
+        "model": "PekingU/rtdetr_r50vd",
+        "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+        "uncertain": false,
+        "score_type": "detector_score",
+        "source": "global",
+        "sources": [
+          "global",
+          "tile"
+        ]
+      },
+      {
+        "kind": "object",
+        "category": "object.other.bench",
+        "score": 0.9353421926498413,
+        "box": [
+          0.0,
+          0.7169399559497833,
+          0.29415299495061237,
+          0.9993994832038879
+        ],
+        "model": "PekingU/rtdetr_r50vd",
+        "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+        "uncertain": true,
+        "score_type": "detector_score",
+        "source": "tile",
+        "tile": [
+          0.0,
+          0.4443359375,
+          0.2942708333333333,
+          1.0
+        ],
+        "edge_truncated": true,
+        "sources": [
+          "tile"
+        ]
+      },
+      {
+        "kind": "object",
+        "category": "object.vehicle.car",
+        "score": 0.9349576234817505,
+        "box": [
+          0.8285406033198038,
+          0.476661741733551,
+          0.8939976493517557,
+          0.5377507209777832
+        ],
+        "model": "PekingU/rtdetr_r50vd",
+        "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+        "uncertain": false,
+        "score_type": "detector_score",
+        "source": "tile",
+        "tile": [
+          0.7057291666666666,
+          0.0,
+          1.0,
+          0.5556640625
+        ],
+        "edge_truncated": false,
+        "sources": [
+          "tile",
+          "global"
+        ]
+      },
+      {
+        "kind": "object",
+        "category": "object.other.person",
+        "score": 0.9312896132469177,
+        "box": [
+          0.9148218035697937,
+          0.4718644991517067,
+          0.9383134245872498,
+          0.5538496673107147
+        ],
+        "model": "PekingU/rtdetr_r50vd",
+        "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+        "uncertain": false,
+        "score_type": "detector_score",
+        "source": "tile",
+        "tile": [
+          0.7057291666666666,
+          0.4443359375,
+          1.0,
+          1.0
+        ],
+        "edge_truncated": false,
+        "sources": [
+          "tile",
+          "global"
+        ]
+      },
+      {
+        "kind": "object",
+        "category": "object.other.bench",
+        "score": 0.920110821723938,
+        "box": [
+          0.23512378280671933,
+          0.6925617605447769,
+          0.5290750662485758,
+          0.9517927169799805
+        ],
+        "model": "PekingU/rtdetr_r50vd",
+        "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+        "uncertain": true,
+        "score_type": "detector_score",
+        "source": "tile",
+        "tile": [
+          0.23502604166666666,
+          0.4443359375,
+          0.529296875,
+          1.0
+        ],
+        "edge_truncated": true,
+        "sources": [
+          "tile"
+        ]
+      },
+      {
+        "kind": "object",
+        "category": "object.animal.bird",
+        "score": 0.9050635695457458,
+        "box": [
+          0.31976211071014404,
+          0.09492408484220505,
+          0.36748404304186505,
+          0.13999128341674805
+        ],
+        "model": "PekingU/rtdetr_r50vd",
+        "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+        "uncertain": false,
+        "score_type": "detector_score",
+        "source": "tile",
+        "tile": [
+          0.23502604166666666,
+          0.0,
+          0.529296875,
+          0.5556640625
+        ],
+        "edge_truncated": false,
+        "sources": [
+          "tile"
+        ]
+      },
+      {
+        "kind": "object",
+        "category": "object.household.plate",
+        "label": "plate",
+        "box": [
+          0.29884131749471027,
+          0.7295882701873779,
+          0.3576875527699788,
+          0.7526503801345825
+        ],
+        "score": 0.745820164680481,
+        "uncertain": true,
+        "score_type": "open_vocabulary_raw_score",
+        "source": "open_vocabulary",
+        "model": "IDEA-Research/grounding-dino-tiny",
+        "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+        "vocabulary_group": "everyday",
+        "sources": [
+          "open_vocabulary"
+        ]
+      },
+      {
+        "kind": "object",
+        "category": "object.furniture.dining_table",
+        "score": 0.6798393130302429,
+        "box": [
+          0.0,
+          0.6935110688209534,
+          0.6583343346913656,
+          0.9522550702095032
+        ],
+        "model": "PekingU/rtdetr_r50vd",
+        "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+        "uncertain": true,
+        "score_type": "detector_score",
+        "source": "global",
+        "sources": [
+          "global"
+        ]
+      },
+      {
+        "kind": "object",
+        "category": "object.other.bench",
+        "score": 0.568901777267456,
+        "box": [
+          0.24506298700968424,
+          0.889162540435791,
+          0.7643655141194662,
+          0.9984434843063354
+        ],
+        "model": "PekingU/rtdetr_r50vd",
+        "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+        "uncertain": true,
+        "score_type": "detector_score",
+        "source": "global",
+        "sources": [
+          "global",
+          "tile"
+        ]
+      },
+      {
+        "kind": "object",
+        "category": "object.other.book",
+        "score": 0.5436356663703918,
+        "box": [
+          0.20434321959813437,
+          0.7296446561813354,
+          0.30083727836608887,
+          0.7784161567687988
+        ],
+        "model": "PekingU/rtdetr_r50vd",
+        "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+        "uncertain": true,
+        "score_type": "detector_score",
+        "source": "global",
+        "sources": [
+          "global",
+          "tile"
+        ]
+      },
+      {
+        "kind": "object",
+        "category": "object.nature.tree_trunk",
+        "label": "tree trunk",
+        "box": [
+          0.0014903098344802856,
+          0.005050063133239746,
+          0.2119200030962626,
+          0.7500457167625427
+        ],
+        "score": 0.5332109928131104,
+        "uncertain": true,
+        "score_type": "open_vocabulary_raw_score",
+        "source": "open_vocabulary",
+        "model": "IDEA-Research/grounding-dino-tiny",
+        "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+        "vocabulary_group": "image_conditioned",
+        "sources": [
+          "open_vocabulary"
+        ]
+      },
+      {
+        "kind": "object",
+        "category": "object.food.coffee",
+        "label": "coffee",
+        "box": [
+          0.3073050379753113,
+          0.696671187877655,
+          0.3544768492380778,
+          0.7449337840080261
+        ],
+        "score": 0.4448961615562439,
+        "uncertain": true,
+        "score_type": "open_vocabulary_raw_score",
+        "source": "open_vocabulary",
+        "model": "IDEA-Research/grounding-dino-tiny",
+        "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+        "vocabulary_group": "image_conditioned",
+        "sources": [
+          "open_vocabulary"
+        ]
+      },
+      {
+        "kind": "object",
+        "category": "object.nature.tree",
+        "label": "tree",
+        "box": [
+          0.002366781234741211,
+          0.0007364749908447266,
+          0.9979292551676432,
+          0.7506300806999207
+        ],
+        "score": 0.40850239992141724,
+        "uncertain": true,
+        "score_type": "open_vocabulary_raw_score",
+        "source": "open_vocabulary",
+        "model": "IDEA-Research/grounding-dino-tiny",
+        "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+        "vocabulary_group": "nature",
+        "sources": [
+          "open_vocabulary"
+        ]
+      },
+      {
+        "kind": "object",
+        "category": "object.structure.brick_wall",
+        "label": "brick wall",
+        "box": [
+          0.7017700672149658,
+          0.5457437038421631,
+          0.998017152150472,
+          0.6756205558776855
+        ],
+        "score": 0.4060397744178772,
+        "uncertain": true,
+        "score_type": "open_vocabulary_raw_score",
+        "source": "open_vocabulary",
+        "model": "IDEA-Research/grounding-dino-tiny",
+        "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+        "vocabulary_group": "architecture_art",
+        "sources": [
+          "open_vocabulary"
+        ]
+      },
+      {
+        "kind": "object",
+        "category": "object.household.desk",
+        "label": "desk",
+        "box": [
+          0.0009729862213134766,
+          0.6902804970741272,
+          0.6633141835530599,
+          0.9940997958183289
+        ],
+        "score": 0.39799943566322327,
+        "uncertain": true,
+        "score_type": "open_vocabulary_raw_score",
+        "source": "open_vocabulary",
+        "model": "IDEA-Research/grounding-dino-tiny",
+        "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+        "vocabulary_group": "image_conditioned",
+        "sources": [
+          "open_vocabulary"
+        ]
+      },
+      {
+        "kind": "object",
+        "category": "object.structure.building",
+        "label": "building",
+        "box": [
+          0.8987927436828613,
+          0.1573461890220642,
+          0.9987389246622721,
+          0.5446485280990601
+        ],
+        "score": 0.3718284070491791,
+        "uncertain": true,
+        "score_type": "open_vocabulary_raw_score",
+        "source": "open_vocabulary",
+        "model": "IDEA-Research/grounding-dino-tiny",
+        "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+        "vocabulary_group": "architecture_art",
+        "sources": [
+          "open_vocabulary"
+        ]
+      },
+      {
+        "kind": "object",
+        "category": "object.nature.grass",
+        "label": "grass",
+        "box": [
+          0.19151216745376587,
+          0.5570591688156128,
+          0.998169740041097,
+          0.9970530271530151
+        ],
+        "score": 0.36732444167137146,
+        "uncertain": true,
+        "score_type": "open_vocabulary_raw_score",
+        "source": "open_vocabulary",
+        "model": "IDEA-Research/grounding-dino-tiny",
+        "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+        "vocabulary_group": "nature",
+        "sources": [
+          "open_vocabulary"
+        ]
+      },
+      {
+        "kind": "object",
+        "category": "object.extra.flower",
+        "label": "flower",
+        "box": [
+          0.43812863032023114,
+          0.4173058867454529,
+          0.6483140786488851,
+          0.5665472149848938
+        ],
+        "score": 0.3471356928348541,
+        "uncertain": true,
+        "score_type": "open_vocabulary_raw_score",
+        "source": "open_vocabulary",
+        "model": "IDEA-Research/grounding-dino-tiny",
+        "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+        "vocabulary_group": "nature",
+        "sources": [
+          "open_vocabulary"
+        ]
+      },
+      {
+        "kind": "object",
+        "category": "object.household.tablecloth",
+        "label": "tablecloth",
+        "box": [
+          0.001592487096786499,
+          0.6895341277122498,
+          0.6614619493484497,
+          0.8618914484977722
+        ],
+        "score": 0.34459203481674194,
+        "uncertain": true,
+        "score_type": "open_vocabulary_raw_score",
+        "source": "open_vocabulary",
+        "model": "IDEA-Research/grounding-dino-tiny",
+        "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+        "vocabulary_group": "image_conditioned",
+        "sources": [
+          "open_vocabulary"
+        ]
+      },
+      {
+        "kind": "object",
+        "category": "object.structure.road_sign",
+        "label": "road sign",
+        "box": [
+          0.736223300298055,
+          0.3870389759540558,
+          0.751078208287557,
+          0.5414088368415833
+        ],
+        "score": 0.34023481607437134,
+        "uncertain": true,
+        "score_type": "open_vocabulary_raw_score",
+        "source": "open_vocabulary",
+        "model": "IDEA-Research/grounding-dino-tiny",
+        "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+        "vocabulary_group": "outdoors_travel",
+        "sources": [
+          "open_vocabulary"
+        ]
+      },
+      {
+        "kind": "object",
+        "category": "object.vehicle.bicycle_chain",
+        "label": "bicycle chain",
+        "box": [
+          0.70554518699646,
+          0.7702834606170654,
+          0.808110237121582,
+          0.9966586828231812
+        ],
+        "score": 0.33918944001197815,
+        "uncertain": true,
+        "score_type": "open_vocabulary_raw_score",
+        "source": "open_vocabulary",
+        "model": "IDEA-Research/grounding-dino-tiny",
+        "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+        "vocabulary_group": "image_conditioned",
+        "sources": [
+          "open_vocabulary"
+        ]
+      },
+      {
+        "kind": "object",
+        "category": "object.structure.window",
+        "label": "window",
+        "box": [
+          0.9209307034810384,
+          0.30646875500679016,
+          0.9454301993052164,
+          0.39690861105918884
+        ],
+        "score": 0.33895593881607056,
+        "uncertain": true,
+        "score_type": "open_vocabulary_raw_score",
+        "source": "open_vocabulary",
+        "model": "IDEA-Research/grounding-dino-tiny",
+        "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+        "vocabulary_group": "architecture_art",
+        "sources": [
+          "open_vocabulary"
+        ]
+      },
+      {
+        "kind": "object",
+        "category": "object.vehicle.bicycle_chain",
+        "label": "bicycle chain",
+        "box": [
+          0.5674324830373129,
+          0.5519838929176331,
+          0.8287679354349772,
+          0.9969658255577087
+        ],
+        "score": 0.33633795380592346,
+        "uncertain": true,
+        "score_type": "open_vocabulary_raw_score",
+        "source": "open_vocabulary",
+        "model": "IDEA-Research/grounding-dino-tiny",
+        "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+        "vocabulary_group": "image_conditioned",
+        "sources": [
+          "open_vocabulary"
+        ]
+      },
+      {
+        "kind": "object",
+        "category": "object.structure.building",
+        "label": "building",
+        "box": [
+          0.6556389331817627,
+          0.24727441370487213,
+          0.9063552220662435,
+          0.5188460946083069
+        ],
+        "score": 0.3346031606197357,
+        "uncertain": true,
+        "score_type": "open_vocabulary_raw_score",
+        "source": "open_vocabulary",
+        "model": "IDEA-Research/grounding-dino-tiny",
+        "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+        "vocabulary_group": "architecture_art",
+        "sources": [
+          "open_vocabulary"
+        ]
+      },
+      {
+        "kind": "object",
+        "category": "object.nature.branch",
+        "label": "branch",
+        "box": [
+          0.2076593041419983,
+          0.004220694303512573,
+          0.5690432786941528,
+          0.2211267203092575
+        ],
+        "score": 0.33244702219963074,
+        "uncertain": true,
+        "score_type": "open_vocabulary_raw_score",
+        "source": "open_vocabulary",
+        "model": "IDEA-Research/grounding-dino-tiny",
+        "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+        "vocabulary_group": "image_conditioned",
+        "sources": [
+          "open_vocabulary"
+        ]
+      },
+      {
+        "kind": "object",
+        "category": "object.nature.bush",
+        "label": "bush",
+        "box": [
+          0.6292295455932617,
+          0.47012990713119507,
+          0.7096015612284342,
+          0.5677396655082703
+        ],
+        "score": 0.3273487091064453,
+        "uncertain": true,
+        "score_type": "open_vocabulary_raw_score",
+        "source": "open_vocabulary",
+        "model": "IDEA-Research/grounding-dino-tiny",
+        "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+        "vocabulary_group": "nature",
+        "sources": [
+          "open_vocabulary"
+        ]
+      },
+      {
+        "kind": "object",
+        "category": "object.food.coffee",
+        "label": "coffee",
+        "box": [
+          0.29405049482981366,
+          0.6851872801780701,
+          0.36410526434580487,
+          0.7634660601615906
+        ],
+        "score": 0.3206031024456024,
+        "uncertain": true,
+        "score_type": "open_vocabulary_raw_score",
+        "source": "open_vocabulary",
+        "model": "IDEA-Research/grounding-dino-tiny",
+        "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+        "vocabulary_group": "image_conditioned",
+        "sources": [
+          "open_vocabulary"
+        ]
+      },
+      {
+        "kind": "object",
+        "category": "object.structure.door",
+        "label": "door",
+        "box": [
+          0.9705909093221029,
+          0.4130648374557495,
+          0.9855801264444987,
+          0.5081446170806885
+        ],
+        "score": 0.3022046983242035,
+        "uncertain": true,
+        "score_type": "open_vocabulary_raw_score",
+        "source": "open_vocabulary",
+        "model": "IDEA-Research/grounding-dino-tiny",
+        "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+        "vocabulary_group": "architecture_art",
+        "sources": [
+          "open_vocabulary"
+        ]
+      },
+      {
+        "kind": "object",
+        "category": "object.extra.server_rack",
+        "label": "server rack",
+        "box": [
+          0.7048594156901041,
+          0.7690662741661072,
+          0.8145346641540527,
+          0.9976363778114319
+        ],
+        "score": 0.30070456862449646,
+        "uncertain": true,
+        "score_type": "open_vocabulary_raw_score",
+        "source": "open_vocabulary",
+        "model": "IDEA-Research/grounding-dino-tiny",
+        "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+        "vocabulary_group": "work_technology",
+        "sources": [
+          "open_vocabulary"
+        ]
+      },
+      {
+        "kind": "material",
+        "category": "material.surface.brick",
+        "box": null,
+        "score": 0.4060397744178772,
+        "uncertain": true,
+        "score_type": "open_vocabulary_raw_score",
+        "source": "grounded_material_hypothesis",
+        "evidence_category": "object.structure.brick_wall",
+        "model": "IDEA-Research/grounding-dino-tiny",
+        "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71"
+      },
+      {
+        "kind": "scene",
+        "category": "scene.indoor.university",
+        "score": 0.3178088665008545,
+        "raw_score": 0.0019880542531609535,
+        "rank": 1,
+        "score_type": "relative_taxonomy_softmax",
+        "margin": 0.2185802459716797,
+        "box": null,
+        "model": "google/siglip2-base-patch16-224",
+        "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+        "uncertain": true
+      },
+      {
+        "kind": "scene",
+        "category": "scene.urban.village",
+        "score": 0.25540992617607117,
+        "raw_score": 0.0015983415069058537,
+        "rank": 2,
+        "score_type": "relative_taxonomy_softmax",
+        "margin": null,
+        "box": null,
+        "model": "google/siglip2-base-patch16-224",
+        "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+        "uncertain": true
+      },
+      {
+        "kind": "scene",
+        "category": "scene.urban.street",
+        "score": 0.18585562705993652,
+        "raw_score": 0.001163580920547247,
+        "rank": 3,
+        "score_type": "relative_taxonomy_softmax",
+        "margin": null,
+        "box": null,
+        "model": "google/siglip2-base-patch16-224",
+        "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+        "uncertain": true
+      },
+      {
+        "kind": "material",
+        "category": "material.surface.wood",
+        "score": 6.199478229973465e-05,
+        "box": null,
+        "rank": 1,
+        "uncertain": true,
+        "source": "image_material_retrieval",
+        "model": "google/siglip2-base-patch16-224",
+        "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+        "score_type": "raw_sigmoid"
+      },
+      {
+        "kind": "material",
+        "category": "material.surface.asphalt",
+        "score": 2.0000168660772033e-05,
+        "box": null,
+        "rank": 2,
+        "uncertain": true,
+        "source": "image_material_retrieval",
+        "model": "google/siglip2-base-patch16-224",
+        "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+        "score_type": "raw_sigmoid"
+      }
+    ],
+    "embedding_shape": [
+      768
+    ],
+    "hardware": {
+      "platform": "macOS-27.0-arm64-arm-64bit",
+      "machine": "arm64",
+      "threads": 4,
+      "device": "cpu",
+      "peak_rss_bytes": 3692937216
+    },
+    "selected_coverage": {
+      "selected_targets": 10,
+      "matched": 10,
+      "targets": [
+        {
+          "category": "object.animal.dog",
+          "best_iou": 0.9113728597803448,
+          "matched": true,
+          "raw_score": 0.9556187987327576
+        },
+        {
+          "category": "object.vehicle.bicycle",
+          "best_iou": 0.9726209662963748,
+          "matched": true,
+          "raw_score": 0.9392245411872864
+        },
+        {
+          "category": "object.household.cup",
+          "best_iou": 0.8672536352238333,
+          "matched": true,
+          "raw_score": 0.9495514631271362
+        },
+        {
+          "category": "object.vehicle.car",
+          "best_iou": 0.9229962644223848,
+          "matched": true,
+          "raw_score": 0.9349576234817505
+        },
+        {
+          "category": "object.other.person",
+          "best_iou": 0.8765683419489396,
+          "matched": true,
+          "raw_score": 0.9312896132469177
+        },
+        {
+          "category": "object.other.book",
+          "best_iou": 0.9122608581114462,
+          "matched": true,
+          "raw_score": 0.5436356663703918
+        },
+        {
+          "category": "object.animal.bird",
+          "best_iou": 0.8653626188105434,
+          "matched": true,
+          "raw_score": 0.9050635695457458
+        },
+        {
+          "category": "object.nature.tree_trunk",
+          "best_iou": 0.9437473372841227,
+          "matched": true,
+          "raw_score": 0.5332109928131104
+        },
+        {
+          "category": "object.nature.branch",
+          "best_iou": 0.9214487127188622,
+          "matched": true,
+          "raw_score": 0.33244702219963074
+        },
+        {
+          "category": "object.household.plate",
+          "best_iou": 0.7914581361316866,
+          "matched": true,
+          "raw_score": 0.745820164680481
+        }
+      ],
+      "metric": "selected visible targets at same-class one-to-one IoU>=0.5; not exhaustive precision, dataset recall or mAP"
+    }
+  },
+  "baseline": {
+    "seconds": 8.42527004191652,
+    "detail": {
+      "global_detections": 7,
+      "pre_merge": 19,
+      "post_merge": 10,
+      "tiles": [
+        [
+          0.0,
+          0.0,
+          0.5559895833333334,
+          0.5556640625
+        ],
+        [
+          0.4440104166666667,
+          0.0,
+          1.0,
+          0.5556640625
+        ],
+        [
+          0.0,
+          0.4443359375,
+          0.5559895833333334,
+          1.0
+        ],
+        [
+          0.4440104166666667,
+          0.4443359375,
+          1.0,
+          1.0
+        ]
+      ],
+      "detector_passes": 5,
+      "custom_detections": 0,
+      "detector_seconds": 5.885199582669884,
+      "semantic_seconds": 2.540033457800746,
+      "ocr_seconds": 6.253831088542938e-07,
+      "size": [
+        1536,
+        1024
+      ]
+    },
+    "predictions": [
+      {
+        "kind": "object",
+        "category": "object.animal.dog",
+        "score": 0.9581419229507446,
+        "box": [
+          0.2869067390759786,
+          0.6179805397987366,
+          0.4897562662760417,
+          0.7177865207195282
+        ],
+        "model": "PekingU/rtdetr_r50vd",
+        "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+        "uncertain": false,
+        "score_type": "detector_score",
+        "source": "tile",
+        "tile": [
+          0.0,
+          0.4443359375,
+          0.5559895833333334,
+          1.0
+        ],
+        "edge_truncated": false,
+        "sources": [
+          "tile",
+          "global"
+        ]
+      },
+      {
+        "kind": "object",
+        "category": "object.vehicle.bicycle",
+        "score": 0.9576303362846375,
+        "box": [
+          0.5677517652511597,
+          0.5570835024118423,
+          0.8242074648539225,
+          0.9958170652389526
+        ],
+        "model": "PekingU/rtdetr_r50vd",
+        "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+        "uncertain": false,
+        "score_type": "detector_score",
+        "source": "tile",
+        "tile": [
+          0.4440104166666667,
+          0.4443359375,
+          1.0,
+          1.0
+        ],
+        "edge_truncated": false,
+        "sources": [
+          "tile",
+          "global"
+        ]
+      },
+      {
+        "kind": "object",
+        "category": "object.household.cup",
+        "score": 0.9445271492004395,
+        "box": [
+          0.3098223606745402,
+          0.6998594999313354,
+          0.35338687896728516,
+          0.743592381477356
+        ],
+        "model": "PekingU/rtdetr_r50vd",
+        "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+        "uncertain": false,
+        "score_type": "detector_score",
+        "source": "tile",
+        "tile": [
+          0.0,
+          0.4443359375,
+          0.5559895833333334,
+          1.0
+        ],
+        "edge_truncated": false,
+        "sources": [
+          "tile",
+          "global"
+        ]
+      },
+      {
+        "kind": "object",
+        "category": "object.vehicle.car",
+        "score": 0.9319449663162231,
+        "box": [
+          0.8287230730056763,
+          0.4763709716498852,
+          0.8939163684844971,
+          0.5379183366894722
+        ],
+        "model": "PekingU/rtdetr_r50vd",
+        "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+        "uncertain": false,
+        "score_type": "detector_score",
+        "source": "tile",
+        "tile": [
+          0.4440104166666667,
+          0.4443359375,
+          1.0,
+          1.0
+        ],
+        "edge_truncated": false,
+        "sources": [
+          "tile",
+          "global"
+        ]
+      },
+      {
+        "kind": "object",
+        "category": "object.other.person",
+        "score": 0.9245398640632629,
+        "box": [
+          0.9151054620742798,
+          0.4716249071061611,
+          0.9386533498764038,
+          0.5540460348129272
+        ],
+        "model": "PekingU/rtdetr_r50vd",
+        "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+        "uncertain": false,
+        "score_type": "detector_score",
+        "source": "tile",
+        "tile": [
+          0.4440104166666667,
+          0.4443359375,
+          1.0,
+          1.0
+        ],
+        "edge_truncated": false,
+        "sources": [
+          "tile",
+          "global"
+        ]
+      },
+      {
+        "kind": "object",
+        "category": "object.other.book",
+        "score": 0.9117875695228577,
+        "box": [
+          0.2045152187347412,
+          0.7305218279361725,
+          0.301141619682312,
+          0.7783176004886627
+        ],
+        "model": "PekingU/rtdetr_r50vd",
+        "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+        "uncertain": false,
+        "score_type": "detector_score",
+        "source": "tile",
+        "tile": [
+          0.0,
+          0.4443359375,
+          0.5559895833333334,
+          1.0
+        ],
+        "edge_truncated": false,
+        "sources": [
+          "tile"
+        ]
+      },
+      {
+        "kind": "object",
+        "category": "object.animal.bird",
+        "score": 0.9070572853088379,
+        "box": [
+          0.3204546570777893,
+          0.09481316059827805,
+          0.3674203157424927,
+          0.139576256275177
+        ],
+        "model": "PekingU/rtdetr_r50vd",
+        "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+        "uncertain": false,
+        "score_type": "detector_score",
+        "source": "tile",
+        "tile": [
+          0.0,
+          0.0,
+          0.5559895833333334,
+          0.5556640625
+        ],
+        "edge_truncated": false,
+        "sources": [
+          "tile"
+        ]
+      },
+      {
+        "kind": "object",
+        "category": "object.other.bench",
+        "score": 0.7956340909004211,
+        "box": [
+          0.0006915895113100609,
+          0.6925362199544907,
+          0.555379311243693,
+          0.9844056963920593
+        ],
+        "model": "PekingU/rtdetr_r50vd",
+        "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+        "uncertain": true,
+        "score_type": "detector_score",
+        "source": "tile",
+        "tile": [
+          0.0,
+          0.4443359375,
+          0.5559895833333334,
+          1.0
+        ],
+        "edge_truncated": true,
+        "sources": [
+          "tile"
+        ]
+      },
+      {
+        "kind": "object",
+        "category": "object.furniture.dining_table",
+        "score": 0.6798393130302429,
+        "box": [
+          0.0,
+          0.6935110688209534,
+          0.6583343346913656,
+          0.9522550702095032
+        ],
+        "model": "PekingU/rtdetr_r50vd",
+        "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+        "uncertain": true,
+        "score_type": "detector_score",
+        "source": "global",
+        "sources": [
+          "global",
+          "tile"
+        ]
+      },
+      {
+        "kind": "object",
+        "category": "object.other.bench",
+        "score": 0.568901777267456,
+        "box": [
+          0.24506298700968424,
+          0.889162540435791,
+          0.7643655141194662,
+          0.9984434843063354
+        ],
+        "model": "PekingU/rtdetr_r50vd",
+        "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+        "uncertain": true,
+        "score_type": "detector_score",
+        "source": "global",
+        "sources": [
+          "global"
+        ]
+      },
+      {
+        "kind": "scene",
+        "category": "scene.indoor.university",
+        "score": 0.3178088665008545,
+        "raw_score": 0.0019880542531609535,
+        "rank": 1,
+        "score_type": "relative_taxonomy_softmax",
+        "margin": 0.2185802459716797,
+        "box": null,
+        "model": "google/siglip2-base-patch16-224",
+        "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+        "uncertain": true
+      },
+      {
+        "kind": "scene",
+        "category": "scene.urban.village",
+        "score": 0.25540992617607117,
+        "raw_score": 0.0015983415069058537,
+        "rank": 2,
+        "score_type": "relative_taxonomy_softmax",
+        "margin": null,
+        "box": null,
+        "model": "google/siglip2-base-patch16-224",
+        "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+        "uncertain": true
+      },
+      {
+        "kind": "scene",
+        "category": "scene.urban.street",
+        "score": 0.18585562705993652,
+        "raw_score": 0.001163580920547247,
+        "rank": 3,
+        "score_type": "relative_taxonomy_softmax",
+        "margin": null,
+        "box": null,
+        "model": "google/siglip2-base-patch16-224",
+        "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+        "uncertain": true
+      }
+    ],
+    "selected_coverage": {
+      "selected_targets": 10,
+      "matched": 7,
+      "targets": [
+        {
+          "category": "object.animal.dog",
+          "best_iou": 0.910726989053369,
+          "matched": true,
+          "raw_score": 0.9581419229507446
+        },
+        {
+          "category": "object.vehicle.bicycle",
+          "best_iou": 0.9559023086634891,
+          "matched": true,
+          "raw_score": 0.9576303362846375
+        },
+        {
+          "category": "object.household.cup",
+          "best_iou": 0.8827864277402986,
+          "matched": true,
+          "raw_score": 0.9445271492004395
+        },
+        {
+          "category": "object.vehicle.car",
+          "best_iou": 0.9311624054535815,
+          "matched": true,
+          "raw_score": 0.9319449663162231
+        },
+        {
+          "category": "object.other.person",
+          "best_iou": 0.9040299759396235,
+          "matched": true,
+          "raw_score": 0.9245398640632629
+        },
+        {
+          "category": "object.other.book",
+          "best_iou": 0.8901647159097239,
+          "matched": true,
+          "raw_score": 0.9117875695228577
+        },
+        {
+          "category": "object.animal.bird",
+          "best_iou": 0.8698222337197119,
+          "matched": true,
+          "raw_score": 0.9070572853088379
+        },
+        {
+          "category": "object.nature.tree_trunk",
+          "best_iou": 0.0,
+          "matched": false,
+          "raw_score": null
+        },
+        {
+          "category": "object.nature.branch",
+          "best_iou": 0.0,
+          "matched": false,
+          "raw_score": null
+        },
+        {
+          "category": "object.household.plate",
+          "best_iou": 0.0,
+          "matched": false,
+          "raw_score": null
+        }
+      ],
+      "metric": "selected visible targets at same-class one-to-one IoU>=0.5; not exhaustive precision, dataset recall or mAP"
+    }
+  }
+}

@@ -22,27 +22,23 @@ h1 {letter-spacing:-.045em} h2 {letter-spacing:-.025em}
 )
 
 PAGES = [
-    ("Overview", "Übersicht"),
-    ("Media library", "Mediathek"),
-    ("Image analysis", "Bildanalyse"),
-    ("Video analysis", "Videoanalyse"),
-    ("Semantic search", "Semantische Suche"),
-    ("Objects & categories", "Objekte & Kategorien"),
-    ("Scenes & activities", "Szenen & Aktivitäten"),
-    ("OCR & text", "OCR & Text"),
-    ("Recognition review", "Erkennungsprüfung"),
-    ("Model management", "Modellverwaltung"),
-    ("Accuracy evaluation", "Genauigkeit"),
-    ("Performance", "Leistung"),
-    ("Processing queue", "Warteschlange"),
-    ("Settings", "Einstellungen"),
-    ("System health", "Systemzustand"),
-    ("API & integration", "API & Integration"),
+    "Overview",
+    "Media library",
+    "Image analysis",
+    "Video analysis",
+    "Semantic search",
+    "Objects & categories",
+    "Scenes & activities",
+    "OCR & text",
+    "Recognition review",
+    "Model management",
+    "Accuracy evaluation",
+    "Performance",
+    "Processing queue",
+    "Settings",
+    "System health",
+    "API & integration",
 ]
-
-
-def tr(en, de):
-    return de if st.session_state.get("language") == "Deutsch" else en
 
 
 def show(data, alt="Preview"):
@@ -51,24 +47,18 @@ def show(data, alt="Preview"):
 
 def login():
     st.title("Visual")
-    st.subheader(tr("Private visual intelligence.", "Private visuelle Intelligenz."))
-    st.write(
-        tr(
-            "Connect with a tenant API token. All recognition stays on your backend.",
-            "Melde dich mit einem Mandanten-API-Schlüssel an. Die Erkennung bleibt auf deinem Backend.",
-        )
-    )
-    st.selectbox("Language / Sprache", ["English", "Deutsch"], key="language")
+    st.subheader("Private visual intelligence.")
+    st.write("Connect with a tenant API token. All recognition stays on your backend.")
     with st.form("login"):
-        token = st.text_input(tr("API token", "API-Schlüssel"), type="password")
-        submit = st.form_submit_button(tr("Connect", "Verbinden"), type="primary")
+        token = st.text_input("API token", type="password")
+        submit = st.form_submit_button("Connect", type="primary")
     if submit:
         try:
             Client(token).get("info")
             st.session_state["token"] = token
             st.rerun()
         except (APIError, ValueError):
-            st.error(tr("Connection or token rejected.", "Verbindung oder Schlüssel abgelehnt."))
+            st.error("Connection or token rejected.")
 
 
 def heading(title, description):
@@ -78,7 +68,7 @@ def heading(title, description):
 
 def gallery(api, rows, columns=3):
     if not rows:
-        st.caption(tr("No matching media.", "Keine passenden Medien."))
+        st.caption("No matching media.")
         return
     cols = st.columns(columns)
     for i, r in enumerate(rows):
@@ -88,7 +78,7 @@ def gallery(api, rows, columns=3):
             except APIError as e:
                 if e.status != 404:
                     raise
-                st.caption(tr("No retained preview", "Keine gespeicherte Vorschau"))
+                st.caption("No retained preview")
             st.text(r.get("display_name") or r["id"])
             if "score" in r:
                 st.caption(f"Score {r['score']:.3f}")
@@ -96,11 +86,8 @@ def gallery(api, rows, columns=3):
 
 def overview(api):
     heading(
-        tr("Overview", "Übersicht"),
-        tr(
-            "Your private visual index at a glance.",
-            "Dein privater visueller Index auf einen Blick.",
-        ),
+        "Overview",
+        "Your private visual index at a glance.",
     )
     data = api.get("overview")
     media = data["media"]
@@ -108,36 +95,27 @@ def overview(api):
     for col, name, count in zip(
         st.columns(4),
         [
-            tr("Indexed media", "Indexierte Medien"),
-            tr("Embeddings", "Vektoren"),
-            tr("Queued", "Wartend"),
-            tr("Completed jobs", "Fertige Jobs"),
+            "Indexed media",
+            "Embeddings",
+            "Queued",
+            "Completed jobs",
         ],
         [media.get("done", 0), data["embedding_count"], jobs.get("queued", 0), jobs.get("done", 0)],
     ):
         col.metric(name, f"{count:,}")
     if not sum(media.values()):
-        st.info(
-            tr(
-                "No indexed media yet. Start with Image analysis.",
-                "Noch keine indexierten Medien; beginne mit Bildanalyse.",
-            )
-        )
+        st.info("No indexed media yet. Start with Image analysis.")
     left, right = st.columns([2, 1])
     with left:
-        st.subheader(tr("Top categories", "Häufigste Kategorien"))
+        st.subheader("Top categories")
         if data["categories"]:
             st.bar_chart(data["categories"], x="category", y="count", horizontal=True)
     with right:
-        st.subheader(tr("Queue state", "Warteschlangenstatus"))
+        st.subheader("Queue state")
         st.dataframe([{"State": k, "Jobs": v} for k, v in jobs.items()], hide_index=True)
         if data["mean_seconds"]:
-            st.metric(
-                tr("Mean processing", "Mittlere Verarbeitungszeit"), f"{data['mean_seconds']:.2f} s"
-            )
-            st.caption(
-                tr("Bounded sample: ", "Begrenzte Stichprobe: ") + str(data["duration_sample"])
-            )
+            st.metric("Mean processing", f"{data['mean_seconds']:.2f} s")
+            st.caption("Bounded sample: " + str(data["duration_sample"]))
     st.divider()
     gallery(api, api.get("media", params={"limit": 6, "state": "done"})["results"])
 
@@ -146,17 +124,17 @@ def paged(api, endpoint, params=None, key="list"):
     cursor = st.session_state.get(key + "_cursor", "")
     result = api.get(endpoint, params=dict(params or {}, limit=12, after=cursor))
     a, b, c = st.columns(3)
-    if a.button(tr("Previous", "Zurück"), key=key + "_prev", disabled=not cursor):
+    if a.button("Previous", key=key + "_prev", disabled=not cursor):
         history = st.session_state.get(key + "_history", [])
         st.session_state[key + "_cursor"] = history.pop() if history else ""
         st.rerun()
-    if b.button(tr("Next", "Weiter"), key=key + "_next", disabled=not result.get("next_cursor")):
+    if b.button("Next", key=key + "_next", disabled=not result.get("next_cursor")):
         history = st.session_state.setdefault(key + "_history", [])
         history.append(cursor)
         del history[:-50]
         st.session_state[key + "_cursor"] = result["next_cursor"]
         st.rerun()
-    if c.button(tr("First page", "Erste Seite"), key=key + "_first"):
+    if c.button("First page", key=key + "_first"):
         st.session_state[key + "_cursor"] = ""
         st.session_state[key + "_history"] = []
         st.rerun()
@@ -166,33 +144,48 @@ def paged(api, endpoint, params=None, key="list"):
 def details(api, id, key="detail"):
     media = api.media(id)
     st.subheader(media.get("display_name") or id)
-    st.caption(f"{media['state']} · {media.get('profile') or 'profile unavailable'}")
+    st.caption(f"{media['state']} · Automatic recognition")
     if media["state"] != "done":
-        st.info(
-            tr(
-                "Processing is asynchronous. Refresh when complete.",
-                "Verarbeitung läuft asynchron. Nach Abschluss aktualisieren.",
-            )
-        )
+        st.info("Processing is asynchronous. Refresh when complete.")
         return
     rows = [r for r in media["predictions"] if r.get("box")]
     timestamps = media.get("frames", [])
     first = timestamps[0] if timestamps else None
     options = sorted({r["category"] for r in rows})
     selected = st.multiselect(
-        tr("Categories", "Kategorien"), options, default=options, key=key + "cats"
+        "Filter categories (empty = all)",
+        options,
+        default=[],
+        format_func=lambda value: value.rsplit(".", 1)[-1].replace("_", " "),
+        key=key + "cats",
     )
-    controls = st.columns(3)
-    boxes = controls[0].checkbox(tr("Boxes", "Rahmen"), True, key=key + "boxes")
-    labels = controls[1].checkbox(tr("Labels", "Beschriftung"), True, key=key + "labels")
-    uncertain = controls[2].checkbox(tr("Uncertain", "Unsichere"), True, key=key + "uncertain")
-    rows = [p for p in rows if p["category"] in selected and (uncertain or not p.get("uncertain"))]
+    controls = st.columns(4)
+    boxes = controls[0].checkbox("Boxes", True, key=key + "boxes")
+    labels = controls[1].checkbox("Labels", True, key=key + "labels")
+    uncertain = controls[2].checkbox("Uncertain", True, key=key + "uncertain")
+    people = controls[3].checkbox("Show people", False, key=key + "people")
+    rows = [
+        p
+        for p in rows
+        if (not selected or p["category"] in selected)
+        and (uncertain or not p.get("uncertain"))
+        and (people or p["category"] != "object.other.person")
+    ]
     frame_rows = [p for p in rows if p.get("timestamp") == first]
     detail = (media.get("analysis") or {}).get("frames", [])
     tiles = detail[0].get("tiles", []) if detail else []
-    show_tiles = st.checkbox(
-        tr("Display tile boundaries", "Kachelgrenzen"), False, key=key + "tiles"
-    )
+    if detail:
+        extension = detail[0].get("extended_vocabulary")
+        if extension:
+            for warning in extension.get("warnings", []):
+                st.warning(warning)
+            st.caption(
+                f"Extended vocabulary: {extension['status']} · {extension['passes']} passes"
+                f" · {', '.join(extension.get('groups', []))}"
+            )
+        else:
+            st.caption("Older analysis: resubmit to use the extended vocabulary.")
+    show_tiles = st.checkbox("Display tile boundaries", False, key=key + "tiles")
     left, right = st.columns([1.7, 1])
     with left:
         try:
@@ -215,28 +208,23 @@ def details(api, id, key="detail"):
             if first is not None:
                 st.caption(f"Preview frame: {first:.3f} s")
         else:
-            st.caption(
-                tr(
-                    "Preview not retained; use metadata below.",
-                    "Vorschau nicht gespeichert; Metadaten unten.",
-                )
-            )
+            st.caption("Preview not retained; use metadata below.")
     with right:
-        st.metric(tr("Localized detections", "Lokalisierte Erkennungen"), len(rows))
+        st.metric("Localized detections", len(rows))
         tiny = [
             r
             for r in frame_rows
             if (r["box"][2] - r["box"][0]) * (r["box"][3] - r["box"][1]) < 0.01
         ]
-        st.metric(tr("Small (<1% area) in preview", "Klein (<1% Fläche) in Vorschau"), len(tiny))
+        st.metric("Small (<1% area) in preview", len(tiny))
         if detail:
             st.metric(
-                tr("Detector passes (first frame)", "Detektorlauf (erstes Frame)"),
+                "Detector passes (first frame)",
                 detail[0].get("detector_passes", 0),
             )
         if data and frame_rows:
             index = st.selectbox(
-                tr("Inspect object crop", "Objektausschnitt prüfen"),
+                "Inspect object crop",
                 range(len(frame_rows)),
                 format_func=lambda i: (
                     f"{frame_rows[i]['category'].split('.')[-1]} · {frame_rows[i]['score']:.2f} · {frame_rows[i].get('source', 'global')}"
@@ -245,29 +233,23 @@ def details(api, id, key="detail"):
             )
             pred = frame_rows[index]
             show(crop_preview(data, pred["box"]), "Object crop from preview")
-            st.caption(
-                tr(
-                    "Crop uses retained preview, not original resolution.",
-                    "Ausschnitt aus Vorschau, nicht Originalauflösung.",
-                )
-            )
+            st.caption("Crop uses retained preview, not original resolution.")
             st.json(
                 {k: v for k, v in pred.items() if k not in ("revision", "model")}, expanded=False
             )
+    st.caption("Scores are uncalibrated model scores, not probabilities. '?' marks uncertainty.")
+    cols = ("category", "kind", "score", "score_type", "source", "uncertain", "timestamp")
+    st.subheader("Localized objects")
+    st.dataframe([{k: p.get(k) for k in cols} for p in rows], hide_index=True)
+    st.subheader("Scene, material and semantic hypotheses")
     st.caption(
-        tr(
-            "Scores are uncalibrated model scores, not probabilities. '?' marks uncertainty.",
-            "Werte sind unkalibrierte Modellwerte, keine Wahrscheinlichkeiten. '?' markiert Unsicherheit.",
-        )
+        "Image-level candidates are not localized objects or verified material identifications."
     )
     st.dataframe(
-        [
-            {k: p.get(k) for k in ("category", "kind", "score", "source", "uncertain", "timestamp")}
-            for p in media["predictions"]
-        ],
+        [{k: p.get(k) for k in cols} for p in media["predictions"] if not p.get("box")],
         hide_index=True,
     )
-    with st.expander(tr("Analysis metadata", "Analyse-Metadaten")):
+    with st.expander("Analysis metadata"):
         st.json(media.get("analysis", {}))
         st.json(media.get("ocr", []))
         st.markdown(inline_json(media), unsafe_allow_html=True)
@@ -275,46 +257,34 @@ def details(api, id, key="detail"):
 
 def library(api):
     heading(
-        tr("Media library", "Mediathek"),
-        tr(
-            "Server-side pages; no full-library loading.",
-            "Serverseitige Seiten statt vollständiger Bibliothek.",
-        ),
+        "Media library",
+        "Server-side pages; no full-library loading.",
     )
-    state = st.selectbox(
-        tr("Status", "Status"), ["done", "pending", "running", "failed", "cancelled"]
-    )
-    layout = st.radio(tr("Layout", "Darstellung"), ["Grid", "List"], horizontal=True)
+    state = st.selectbox("Status", ["done", "pending", "running", "failed", "cancelled"])
+    layout = st.radio("Layout", ["Grid", "List"], horizontal=True)
     rows = paged(api, "media", {"state": state}, key="lib_" + state)
     if layout == "Grid":
         gallery(api, rows)
     else:
         st.dataframe(rows, hide_index=True)
     if rows:
-        id = st.selectbox(
-            tr("Inspect media", "Medium prüfen"), [r["id"] for r in rows], key="inspect_media"
-        )
+        id = st.selectbox("Inspect media", [r["id"] for r in rows], key="inspect_media")
         details(api, id, "lib_" + id)
         confirm = st.checkbox(
-            tr(
-                "Confirm metadata and preview deletion",
-                "Löschen von Metadaten und Vorschau bestätigen",
-            ),
+            "Confirm metadata and preview deletion",
             key="delete_" + id,
         )
-        if st.button(
-            tr("Delete from index", "Aus Index löschen"), disabled=not confirm, key="perform_delete"
-        ):
+        if st.button("Delete from index", disabled=not confirm, key="perform_delete"):
             api.request("DELETE", "/api/v1/media/" + quote(id, safe=""))
             st.rerun()
 
 
 def configuration(api, key):
-    profile = st.selectbox(
-        tr("Recognition profile", "Erkennungsprofil"),
-        ["fast", "balanced", "accurate", "maximum"],
-        index=1,
-        key=key + "profile",
+    # One accuracy-first normal workflow. Legacy profiles remain an API/CLI
+    # diagnostic facility; the frontend does not ask users to trade recall for speed.
+    profile = "automatic"
+    st.caption(
+        "Accuracy-first recognition combines whole-image, bounded crop and extended-vocabulary passes."
     )
     model_data = api.get("models").get("models", {})
     detectors = [
@@ -322,47 +292,76 @@ def configuration(api, key):
         for k in ("detector", "detector_fast", "detector_v2")
         if k == "detector" or model_data.get(k, {}).get("manifest_present")
     ]
-    detector = st.selectbox(tr("Detector", "Detektor"), detectors, key=key + "detector")
+    detector = "detector"
+    extended = st.selectbox(
+        "Extended vocabulary",
+        ["auto", "required", "off"],
+        key=key + "extended",
+        help="Auto uses pinned Grounding DINO when installed. Required rejects jobs without the model.",
+    )
+    available = model_data.get("open_vocabulary", {}).get("manifest_present")
+    if extended != "off" and not available:
+        st.warning(
+            "Extended vocabulary model not installed. Run visual download-models --model open_vocabulary on the backend, then resubmit."
+        )
+    detect_people = st.checkbox(
+        "Detect person boxes",
+        False,
+        key=key + "detectpeople",
+        help="Ordinary non-biometric person boxes only. Face handles identity recognition separately.",
+    )
     keep = st.checkbox(
-        tr("Retain bounded private JPEG preview", "Begrenzte private JPEG-Vorschau speichern"),
+        "Retain bounded private JPEG preview",
         True,
         key=key + "keep",
     )
     ocr = st.checkbox("OCR", False, key=key + "ocr")
-    force = st.selectbox(
-        tr("Tiling mode", "Kachelmodus"), ["auto", "off", "on"], key=key + "tilemode"
-    )
+    force = st.selectbox("Tiling mode", ["auto", "off", "on"], key=key + "tilemode")
     custom = ""
-    size = budget = threshold = None
-    with st.expander(tr("Advanced detection options", "Erweiterte Erkennungsoptionen")):
+    size = budget = threshold = extended_budget = extended_threshold = None
+    with st.expander("Advanced detection options"):
+        detector = st.selectbox("Detector override (diagnostics)", detectors, key=key + "detector")
         if force == "on":
             size = st.number_input(
-                tr("Tile size (pixels)", "Kachelgröße (Pixel)"),
+                "Tile size (pixels)",
                 128,
                 2048,
                 384,
                 64,
                 key=key + "size",
             )
-            budget = st.slider(tr("Tile pass budget", "Kachelbudget"), 2, 16, 4, key=key + "budget")
+            budget = st.slider("Tile pass budget", 2, 16, 4, key=key + "budget")
         if st.checkbox(
-            tr("Override profile threshold", "Profil-Schwellenwert überschreiben"),
+            "Override detector score threshold",
             key=key + "override",
         ):
             threshold = st.slider(
-                tr("Object score threshold", "Objekt-Schwellenwert"),
+                "Object score threshold",
                 0.05,
                 0.99,
                 0.55,
                 0.05,
                 key=key + "threshold",
             )
-        if model_data.get("open_vocabulary", {}).get("manifest_present"):
+        if extended != "off":
+            if st.checkbox("Override extended vocabulary budget", key=key + "extendbudgetoverride"):
+                extended_budget = st.slider(
+                    "Extended passes per frame", 1, 12, 6, key=key + "extendbudget"
+                )
+            if st.checkbox(
+                "Override extended score threshold", key=key + "extendthresholdoverride"
+            ):
+                extended_threshold = st.slider(
+                    "Extended raw score threshold",
+                    0.1,
+                    0.95,
+                    0.35,
+                    0.05,
+                    key=key + "extendthreshold",
+                )
+        if available:
             custom = st.text_input(
-                tr(
-                    "Custom English labels (comma-separated)",
-                    "Eigene englische Kategorien (Komma-getrennt)",
-                ),
+                "Custom English labels (comma-separated)",
                 key=key + "custom",
             )
     return {
@@ -375,66 +374,56 @@ def configuration(api, key):
         "retain_preview": keep,
         "ocr": ocr,
         "custom_labels": [x.strip() for x in custom.split(",") if x.strip()][:16],
+        "extended_vocabulary": extended,
+        "extended_budget": extended_budget,
+        "extended_threshold": extended_threshold,
+        "detect_people": detect_people,
     }
 
 
 def analysis(api, video=False):
     heading(
-        tr("Video analysis", "Videoanalyse") if video else tr("Image analysis", "Bildanalyse"),
-        tr(
-            "Submit media to the durable queue. No models are loaded in this frontend.",
-            "Medien an die dauerhafte Warteschlange senden. Keine Modelle im Frontend.",
-        ),
+        "Video analysis" if video else "Image analysis",
+        "Submit media to the durable queue. No models are loaded in this frontend.",
     )
     key = "video_" if video else "image_"
     file = st.file_uploader(
-        tr("Select local media", "Lokale Medien auswählen"),
+        "Select local media",
         type=["mp4", "mov", "mkv", "webm", "avi"]
         if video
         else ["jpg", "jpeg", "png", "webp", "heic", "heif", "tif", "tiff", "bmp"],
         key=key + "upload",
     )
     config = configuration(api, key)
-    compare = not video and st.checkbox(
-        tr("Compare Fast and Maximum", "Fast und Maximum vergleichen"), key=key + "compare"
-    )
     if video:
         st.caption(
-            tr(
-                "Sampled frames, not continuous tracking; preview represents the first sampled frame.",
-                "Stichproben einzelner Frames, kein kontinuierliches Tracking. Vorschau des ersten Frames.",
-            )
+            "Sampled frames, not continuous tracking; preview represents the first sampled frame."
         )
-    if st.button(
-        tr("Analyze", "Analysieren"), type="primary", disabled=file is None, key=key + "start"
-    ):
+    if st.button("Analyze", type="primary", disabled=file is None, key=key + "start"):
         if file.size > api.get("capabilities")["max_upload_bytes"]:
-            st.error(tr("Upload too large.", "Datei zu groß."))
+            st.error("Upload too large.")
         else:
             digest = hashlib.sha256(file.getbuffer()).hexdigest()[:32]
             rows = []
-            for profile in ["fast", "maximum"] if compare else [config["profile"]]:
-                cfg = dict(config, profile=profile)
-                if compare:
-                    cfg.update(tiling="auto", tile_size=None, tile_budget=None)
-                id = (
-                    "web-"
-                    + digest
-                    + "-"
-                    + hashlib.sha256(json.dumps(cfg, sort_keys=True).encode()).hexdigest()[:12]
+            cfg = config
+            id = (
+                "web-"
+                + digest
+                + "-"
+                + hashlib.sha256(json.dumps(cfg, sort_keys=True).encode()).hexdigest()[:12]
+            )
+            file.seek(0)
+            rows.append(
+                api.post(
+                    "analyze",
+                    files={"file": (file.name, file, file.type or "application/octet-stream")},
+                    data={"media_id": id, "configuration": json.dumps(cfg)},
                 )
-                file.seek(0)
-                rows.append(
-                    api.post(
-                        "analyze",
-                        files={"file": (file.name, file, file.type or "application/octet-stream")},
-                        data={"media_id": id, "configuration": json.dumps(cfg)},
-                    )
-                )
+            )
             st.session_state[key + "submitted"] = rows
     rows = st.session_state.get(key + "submitted", [])
     if rows:
-        st.button(tr("Refresh processing", "Verarbeitung aktualisieren"), key=key + "refresh")
+        st.button("Refresh processing", key=key + "refresh")
         if len(rows) > 1:
             for col, r in zip(st.columns(len(rows)), rows):
                 with col:
@@ -445,16 +434,11 @@ def analysis(api, video=False):
 
 def search(api, mode="semantic"):
     heading(
-        tr("Semantic search", "Semantische Suche")
-        if mode == "semantic"
-        else tr("OCR & text", "OCR & Text"),
-        tr(
-            "Local retrieval; similarity is not a probability.",
-            "Lokale Suche; Ähnlichkeit ist keine Wahrscheinlichkeit.",
-        ),
+        "Semantic search" if mode == "semantic" else "OCR & text",
+        "Local retrieval; similarity is not a probability.",
     )
     method = (
-        st.radio(tr("Query", "Anfrage"), ["Text", "Image", "Similar media"], horizontal=True)
+        st.radio("Query", ["Text", "Image", "Similar media"], horizontal=True)
         if mode == "semantic"
         else "Keyword"
     )
@@ -462,28 +446,23 @@ def search(api, mode="semantic"):
     file = None
     if method == "Image":
         file = st.file_uploader(
-            tr("Query image", "Suchbild"), type=["jpg", "jpeg", "png", "webp"], key="search_image"
+            "Query image", type=["jpg", "jpeg", "png", "webp"], key="search_image"
         )
     else:
         text = st.text_input(
-            tr(
-                "Media ID" if method == "Similar media" else "Search phrase",
-                "Medien-ID" if method == "Similar media" else "Suchbegriff",
-            ),
+            "Media ID" if method == "Similar media" else "Search phrase",
             key="search_" + mode,
         )
-    limit = st.slider(tr("Results", "Ergebnisse"), 1, 24, 12, key="search_limit_" + mode)
+    limit = st.slider("Results", 1, 24, 12, key="search_limit_" + mode)
     approximate = (
         st.checkbox(
-            tr("Approximate ANN (explicit opt-in)", "Approximative ANN-Suche (optional)"),
+            "Approximate ANN (explicit opt-in)",
             key="ann_opt",
         )
         if method == "Text"
         else False
     )
-    if st.button(
-        tr("Search", "Suchen"), key=mode + "go", type="primary", disabled=not (text or file)
-    ):
+    if st.button("Search", key=mode + "go", type="primary", disabled=not (text or file)):
         if method == "Keyword":
             result = api.get("search/keyword", params={"text": text, "limit": limit})
         elif method == "Image":
@@ -506,7 +485,7 @@ def search(api, mode="semantic"):
         gallery(api, result["results"])
         if result["results"]:
             id = st.selectbox(
-                tr("Inspect result", "Ergebnis prüfen"),
+                "Inspect result",
                 [r["id"] for r in result["results"]],
                 key=mode + "res",
             )
@@ -515,53 +494,49 @@ def search(api, mode="semantic"):
 
 def categories(api, kind):
     heading(
-        tr("Objects & categories", "Objekte & Kategorien")
-        if kind == "objects"
-        else tr("Scenes & activities", "Szenen & Aktivitäten"),
-        tr(
-            "Browse model categories and inspect matching indexed media.",
-            "Modellkategorien und passende Medien prüfen.",
-        ),
+        "Objects & categories" if kind == "objects" else "Scenes & activities",
+        "Browse model categories and inspect matching indexed media.",
     )
     endpoint = (
-        kind if kind == "objects" else st.radio("Taxonomy", ["scenes", "tags"], horizontal=True)
+        kind
+        if kind == "objects"
+        else st.radio("Taxonomy", ["scenes", "materials", "tags"], horizontal=True)
     )
     rows = paged(api, endpoint, key=endpoint)
     if kind != "objects" and endpoint == "tags":
         rows = [
             r
             for r in rows
-            if r["category"].startswith(("scene.", "activity.", "event.", "attribute."))
+            if r["category"].startswith(
+                ("scene.", "activity.", "event.", "attribute.", "material.")
+            )
         ]
-    st.dataframe(rows, hide_index=True)
+    st.dataframe([{k: v for k, v in row.items() if k != "de"} for row in rows], hide_index=True)
     if rows:
-        category = st.selectbox(tr("Category", "Kategorie"), [r["category"] for r in rows])
+        category = st.selectbox("Category", [r["category"] for r in rows])
         gallery(api, paged(api, "media", {"category": category}, key="cat" + category))
 
 
 def review(api):
     heading(
-        tr("Recognition review", "Erkennungsprüfung"),
-        tr(
-            "Human category-level decisions are stored separately and survive reindexing.",
-            "Menschliche Kategorieentscheidungen bleiben beim Neuindexieren erhalten.",
-        ),
+        "Recognition review",
+        "Human category-level decisions are stored separately and survive reindexing.",
     )
     rows = paged(api, "media", {"state": "done"}, key="review")
     if not rows:
         return
-    id = st.selectbox(tr("Media", "Medium"), [r["id"] for r in rows])
+    id = st.selectbox("Media", [r["id"] for r in rows])
     details(api, id, "review_" + id)
     with st.form("correction"):
-        category = st.text_input(tr("Category ID", "Kategorie-ID"), placeholder="object.animal.dog")
-        action = st.radio(tr("Decision", "Entscheidung"), ["confirm", "reject"], horizontal=True)
-        if st.form_submit_button(tr("Save correction", "Korrektur speichern"), type="primary"):
+        category = st.text_input("Category ID", placeholder="object.animal.dog")
+        action = st.radio("Decision", ["confirm", "reject"], horizontal=True)
+        if st.form_submit_button("Save correction", type="primary"):
             api.post(
                 "media/" + quote(id, safe="") + "/corrections",
                 json={"category": category, "action": action},
             )
             st.rerun()
-    st.write(tr("Correction history", "Korrekturverlauf"))
+    st.write("Correction history")
     st.dataframe(
         api.get("media/" + quote(id, safe="") + "/correction-history")["results"], hide_index=True
     )
@@ -569,30 +544,24 @@ def review(api):
 
 def queue(api):
     heading(
-        tr("Processing queue", "Warteschlange"),
-        tr(
-            "Durable jobs remain after frontend restart.",
-            "Jobs bleiben nach Frontend-Neustart erhalten.",
-        ),
+        "Processing queue",
+        "Durable jobs remain after frontend restart.",
     )
-    st.button(tr("Refresh", "Aktualisieren"))
+    st.button("Refresh")
     rows = paged(api, "jobs", key="jobs")
     st.dataframe(rows, hide_index=True)
     cancel = [r["id"] for r in rows if r["state"] in ("queued", "running")]
     if cancel:
-        id = st.selectbox(tr("Active job", "Aktiver Job"), cancel)
-        if st.button(tr("Cancel job", "Job abbrechen"), type="secondary"):
+        id = st.selectbox("Active job", cancel)
+        if st.button("Cancel job", type="secondary"):
             api.post("jobs/" + quote(id, safe="") + "/cancel")
             st.rerun()
 
 
 def reports(performance=False):
     heading(
-        tr("Performance", "Leistung") if performance else tr("Accuracy evaluation", "Genauigkeit"),
-        tr(
-            "Published measured diagnostics, not live or universal accuracy.",
-            "Gemessene Diagnostik, keine universelle Genauigkeit.",
-        ),
+        "Performance" if performance else "Accuracy evaluation",
+        "Published measured diagnostics, not live or universal accuracy.",
     )
     root = Path(__file__).resolve().parent / "reports"
     for filename in [
@@ -625,12 +594,7 @@ def reports(performance=False):
                     st.caption(data["protocol"])
                 else:
                     st.json(data, expanded=False)
-    st.info(
-        tr(
-            "99.9% is aspirational. No claim is made for arbitrary open-world images.",
-            "99,9 % sind ein Ziel. Keine Aussage über beliebige reale Bilder.",
-        )
-    )
+    st.info("99.9% is aspirational. No claim is made for arbitrary open-world images.")
 
 
 def run():
@@ -640,16 +604,15 @@ def run():
     api = Client(st.session_state["token"])
     with st.sidebar:
         st.title("◉ Visual")
-        st.caption(tr("LOCAL RECOGNITION", "LOKALE ERKENNUNG"))
-        st.selectbox("Language / Sprache", ["English", "Deutsch"], key="language")
+        st.caption("LOCAL RECOGNITION")
         page = st.radio(
-            tr("Workspace", "Arbeitsbereich"),
+            "Workspace",
             list(range(len(PAGES))),
-            format_func=lambda i: tr(*PAGES[i]),
+            format_func=lambda i: PAGES[i],
             label_visibility="collapsed",
         )
         st.divider()
-        if st.button(tr("Sign out", "Abmelden")):
+        if st.button("Sign out"):
             st.session_state.clear()
             st.rerun()
     try:
@@ -673,14 +636,11 @@ def run():
             review(api)
         elif page == 9:
             heading(
-                tr("Model management", "Modellverwaltung"),
-                tr(
-                    "Pinned local revisions; downloads are explicit administrator CLI operations.",
-                    "Gepinnte lokale Revisionen; Downloads über Administrator-CLI.",
-                ),
+                "Model management",
+                "Pinned local revisions; downloads are explicit administrator CLI operations.",
             )
             st.json(api.get("models"), expanded=True)
-            st.code("visual download-models --model detector_fast\nvisual verify-models")
+            st.code("visual download-models\nvisual verify-models\nvisual doctor")
         elif page == 10:
             reports()
         elif page == 11:
@@ -689,40 +649,28 @@ def run():
             queue(api)
         elif page == 13:
             heading(
-                tr("Settings", "Einstellungen"),
-                tr(
-                    "Server resource limits are administered via deployment configuration.",
-                    "Serverlimits werden über Deployment-Konfiguration verwaltet.",
-                ),
+                "Settings",
+                "Server resource limits are administered via deployment configuration.",
             )
             st.json(api.get("settings"))
             st.write(
-                tr(
-                    "Theme: use Streamlit's appearance menu. Per-job settings are on the analysis page.",
-                    "Darstellung: Streamlit-Menü. Job-Einstellungen auf der Analyseseite.",
-                )
+                "Theme: use Streamlit's appearance menu. Per-job settings are on the analysis page."
             )
         elif page == 14:
             heading(
-                tr("System health", "Systemzustand"),
-                tr(
-                    "Live API status without exposing secrets or paths.",
-                    "Aktueller API-Status ohne Geheimnisse und Pfade.",
-                ),
+                "System health",
+                "Live API status without exposing secrets or paths.",
             )
             st.json(api.request("GET", "/health"))
             try:
                 st.json(api.request("GET", "/ready"))
             except APIError:
-                st.warning(tr("Backend not ready.", "Backend nicht bereit."))
+                st.warning("Backend not ready.")
             st.json(api.get("info"))
         else:
             heading(
-                tr("API & integration", "API & Integration"),
-                tr(
-                    "Authenticated REST API for your own tools.",
-                    "Authentifizierte REST-API für eigene Werkzeuge.",
-                ),
+                "API & integration",
+                "Authenticated REST API for your own tools.",
             )
             st.json(api.get("capabilities"))
             st.code(
@@ -733,7 +681,7 @@ def run():
         if e.status == 401:
             st.session_state.clear()
             st.rerun()
-        st.error(tr("Backend request failed: ", "Backend-Anfrage fehlgeschlagen: ") + str(e.status))
+        st.error("Backend request failed: " + str(e.status))
 
 
 run()

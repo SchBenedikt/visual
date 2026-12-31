@@ -27,12 +27,12 @@ could improve CPU performance, and native Core ML/MLX could help M-series Macs;
 not implemented or claimed. A uniform benchmark across tasks, hardware and
 licenses is future work.
 
-The four profiles change detection and label candidate thresholds and video
-sample budgets; accurate/maximum compare a second transformed image for
-uncertain semantic scores. This is a conservative consistency check, **not**
-a calibrated model ensemble. Higher-cost profiles do not establish greater
-accuracy without evaluation. Maximum profile is experimental. No fine-grained
-species/landmarks identification or caption generation is promised.
+The automatic pipeline uses RT-DETR global/overlapping tiles, SigLIP concept
+retrieval followed by Grounding DINO, and a focused small-accessory search.
+The semantic mirror consistency check is not independent calibration.
+There are no selectable quality profiles. Scores are raw model values,
+localized boxes are distinct from image-level material/scene hypotheses, and
+the system cannot recover wholly invisible objects.
 
 Scene candidates use a relative softmax over the declared scene taxonomy,
 with raw sigmoid scores and top-1 margin also supplied. A high relative score
@@ -41,13 +41,11 @@ was rejected on diagnostic evidence; ambiguous alternatives are flagged.
 Known exact English/German taxonomy aliases normalize to the English query,
 otherwise free text is processed unchanged; no general translation is claimed.
 
-## Optional detector registry (revision 2)
+## Extended vocabulary and diagnostic detector registry
 
 The following checkpoints were pinned from the official Hugging Face model
-repository metadata (all report Apache-2.0 licenses). Optional downloads use
-the same safetensors manifest verification and are excluded from default
-download/readiness. Explicit selectors: `detector_fast`, `detector_v2` and
-`open_vocabulary`. R18 and R50 paired results are in [REVISION_REPORT.md](REVISION_REPORT.md).
+repository metadata (all report Apache-2.0 licenses). Default setup includes Grounding DINO Tiny; R18/R50v2 remain optional
+diagnostic selectors. All downloads use the same pinned manifest verification. R18 and R50 paired results are in [REVISION_REPORT.md](REVISION_REPORT.md).
 
 | Selector | Model | Revision |
 |---|---|---|
@@ -55,5 +53,31 @@ download/readiness. Explicit selectors: `detector_fast`, `detector_v2` and
 | detector_v2 | PekingU/rtdetr_v2_r50vd | 282494075698cab9faa1096ae26856890030c817 |
 | open_vocabulary | IDEA-Research/grounding-dino-tiny | a2bb814dd30d776dcf7e30523b00659f4f141c71 |
 
-Open-vocabulary masks/categories are not ground-truth labels; this option emits
-raw detector boxes for supplied English phrases and marks all results uncertain.
+Grounding DINO emits localized boxes for supplied phrases; no masks are
+implemented. The automatically selected concept bank and curated phrases
+are bounded, with raw scores and uncertainty. A generic person rectangle may
+guide accessory crops, without face identification.
+
+### Candidate architecture research
+
+- [Grounding DINO Tiny](https://huggingface.co/IDEA-Research/grounding-dino-tiny)
+  (Apache-2.0): prompt-conditioned detection, compatible with the existing
+  pinned Transformers/safetensors loader and measured locally.
+- [SigLIP 2](https://huggingface.co/google/siglip2-base-patch16-224) (Apache-2.0):
+  existing image-text retrieval model reused for candidate retrieval, avoiding
+  another large model. This is a fixed catalog, not unconstrained generation.
+- [Florence-2 Large](https://huggingface.co/microsoft/Florence-2-large)
+  (MIT model card/license): caption, phrase grounding and region tasks are
+  promising for unconstrained discovery. Not integrated or benchmarked here;
+  pin a compatible safetensors revision, verify native model support (no remote
+  Python code), evaluate against the same held-out annotations before adoption.
+- [RAM++](https://github.com/xinyu1205/recognize-anything) (Apache-2.0 software):
+  wider automatic tagging is promising, but upstream examples use PTH weights;
+  confirm weight terms and safe native loading before enabling. Not measured.
+- [SAM 3](https://github.com/facebookresearch/sam3/blob/main/README.md):
+  text-conditioned segmentation is promising but has a [separate SAM license](https://github.com/facebookresearch/sam3/blob/main/LICENSE).
+  We have not integrated pixel masks or benchmarked segmentation or licensing
+  for redistributed weights.
+
+The current model combination was selected for integration and actual measured
+behavior, not a head-to-head claim of superiority over these alternatives.

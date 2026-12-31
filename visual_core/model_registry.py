@@ -18,6 +18,7 @@ MODELS = {
     ),
 }
 REQUIRED_MODELS = ("detector", "semantic")
+DEFAULT_MODELS = (*REQUIRED_MODELS, "open_vocabulary")
 DETECTORS = ("detector", "detector_fast", "detector_v2")
 
 
@@ -40,7 +41,9 @@ def download(root, key):
     for entry in metadata["siblings"]:
         name = entry["rfilename"]
         if "/" in name or not (
-            name.endswith(".json") or name.endswith(".safetensors") or name == "tokenizer.model"
+            name.endswith(".json")
+            or name.endswith(".safetensors")
+            or name in {"tokenizer.model", "vocab.txt"}
         ):
             continue
         target = dest / name
@@ -89,3 +92,12 @@ def verify(root, key):
         if file.stat().st_size != info["size"] or checksum(file) != info["sha256"]:
             raise RuntimeError("Invalid model checksum")
     return dest
+
+
+def ensure(root, key):
+    """Fetch missing pinned weights, but fail closed on invalid installed data."""
+    repo, _ = MODELS[key]
+    manifest = Path(root) / repo.split("/")[-1] / "visual-manifest.json"
+    if not manifest.exists():
+        return download(root, key)
+    return verify(root, key)

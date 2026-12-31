@@ -13,3 +13,6 @@ __pycache__/
 .local/
 
 build/
+
+.uv-cache/
+.visual-*.log

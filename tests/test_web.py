@@ -45,3 +45,5 @@ def test_streamlit_login_gate():
     assert not at.exception
     assert any(x.value == "Visual" for x in at.title)
     assert any(x.label == "API token" for x in at.text_input)
+
+    assert not any("Language" in x.label for x in at.selectbox)
