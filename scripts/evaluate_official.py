@@ -17,9 +17,7 @@ import time
 from collections import Counter
 from pathlib import Path
 
-COCO_NAMES = "person|bicycle|car|motorcycle|airplane|bus|train|truck|boat|traffic light|fire hydrant|stop sign|parking meter|bench|bird|cat|dog|horse|sheep|cow|elephant|bear|zebra|giraffe|backpack|umbrella|handbag|tie|suitcase|frisbee|skis|snowboard|sports ball|kite|baseball bat|baseball glove|skateboard|surfboard|tennis racket|bottle|wine glass|cup|fork|knife|spoon|bowl|banana|apple|sandwich|orange|broccoli|carrot|hot dog|pizza|donut|cake|chair|couch|potted plant|bed|dining table|toilet|tv|laptop|mouse|remote|keyboard|cell phone|microwave|oven|toaster|sink|refrigerator|book|clock|vase|scissors|teddy bear|hair drier|toothbrush".split(
-    "|"
-)
+from visual_core.source_specialization import COCO_NAMES
 
 
 def sha256(path):
@@ -273,7 +271,7 @@ def open_images_export(records, mapping, output):
     }
 
 
-def infer(images, image_map, ids, models, threads, detector_only=False):
+def infer(images, image_map, ids, models, threads, detector_only=False, source_policy="auto"):
     from PIL import Image
 
     from visual_core.config import Settings
@@ -298,7 +296,14 @@ def infer(images, image_map, ids, models, threads, detector_only=False):
         if detector_only:
             predictions = engine._detect(image, 0.05)
         else:
-            predictions, _, _ = engine.analyze_image(image, Options())
+            predictions, _, _ = engine.analyze_image(
+                image,
+                Options(
+                    source_specialization=None
+                    if source_policy == "auto"
+                    else source_policy == "specialized"
+                ),
+            )
         elapsed = time.perf_counter() - begin
         results.append(
             {
@@ -347,6 +352,12 @@ def main():
     p.add_argument("--seed", type=int, default=20270101)
     p.add_argument("--threads", type=int, default=4)
     p.add_argument("--score-threshold", type=float, default=0.5)
+    p.add_argument(
+        "--source-policy",
+        choices=("auto", "baseline", "specialized"),
+        default="auto",
+        help="Research-only paired source policy, not an end-user quality mode.",
+    )
     p.add_argument(
         "--detector-only",
         action="store_true",
@@ -401,7 +412,13 @@ def main():
         if not args.predictions:
             before = runtime_provenance(args.models, args.threads)
             records = infer(
-                args.images, image_map, ids, args.models, args.threads, args.detector_only
+                args.images,
+                image_map,
+                ids,
+                args.models,
+                args.threads,
+                args.detector_only,
+                args.source_policy,
             )
             after = runtime_provenance(args.models, args.threads)
             if any(before[key] != after[key] for key in ("engine_sha256", "model_manifests")):
@@ -425,6 +442,9 @@ def main():
             if args.predictions
             else ("detector_only" if args.detector_only else "automatic"),
             "mapping": mapping,
+            "source_policy": frozen.get("source_policy", "historical")
+            if args.predictions
+            else args.source_policy,
             "unmapped_prediction_counts": unmapped,
             "mapped_detection_count": len(detections),
             "records": records,

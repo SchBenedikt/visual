@@ -83,6 +83,7 @@ class ModelOperation(BaseModel):
         "detector_fast",
         "detector_v2",
         "open_vocabulary",
+        "open_vocabulary_owl",
         "generative",
         "segmentation",
     ]
@@ -321,6 +322,7 @@ def create_app(settings=None, service=None):
             "video": "sampled",
             "captioning": "unverified Florence object proposals when model installed",
             "object_intelligence": svc.engine.status().get("object_intelligence", {}),
+            "source_specialization": svc.engine.status().get("source_specialization", {}),
             "extended_vocabulary": svc.engine.status().get("extended_vocabulary", {}),
             "materials": "unlocalized hypotheses, raw sigmoid scores",
             "face_identity": False,

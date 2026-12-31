@@ -27,6 +27,8 @@ def test_local_real_inference():
         expected.add("open_vocabulary")
     if engine.model_present("generative"):
         expected.add("generative")
+    if engine.extended_model_present() and engine.model_present("open_vocabulary_owl"):
+        expected.add("open_vocabulary_owl")
     assert set(engine.models) == expected
     assert all(0 <= p["score"] <= 1 for p in r)
 
@@ -69,6 +71,14 @@ def test_actual_api_inference_and_search(tmp_path):
         assert job["state"] == "done", job
         media = c.get("/api/v1/media/sample", headers=headers).json()
         assert media["embedding_version"] and media["predictions"]
+        if (
+            Path(model_dir) / "owlv2-base-patch16-ensemble" / "visual-manifest.json"
+        ).is_file() and (
+            Path(model_dir) / "grounding-dino-tiny" / "visual-manifest.json"
+        ).is_file():
+            specialized = media["analysis"]["frames"][0]["source_specialization"]
+            assert specialized["status"] == "applied" and not specialized["novel_closed_enabled"]
+            assert specialized["closed_baseline_count"] > 0
         intelligence = c.get("/api/v1/media/sample/object-intelligence", headers=headers).json()
         assert intelligence["objects"] and intelligence["relations"]
         selected = next(o for o in intelligence["objects"] if o["has_embedding"])

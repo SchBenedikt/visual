@@ -5,6 +5,10 @@ import streamlit as st
 from .client import APIError
 
 MODEL_TITLES = {
+    "open_vocabulary_owl": (
+        "OWLv2 alternate broad-object source",
+        "Pinned broad-vocabulary localization; automatic source policy preserves the baseline closed-object source.",
+    ),
     "segmentation": (
         "SAM 2 object segmentation",
         "Pixel masks for selected localized regions on retained previews.",
@@ -74,6 +78,22 @@ def poll_model_admin(api, credential):
     show_model_operation(status)
 
 
+def source_policy(policy):
+    if not isinstance(policy, dict) or "available" not in policy:
+        return
+    st.caption(
+        f"Automatic source specialization: {'available' if policy['available'] else 'unavailable; baseline fallback'}"
+    )
+    st.caption(f"Closed-object source: {policy.get('closed_source', 'Baseline')}")
+    if policy.get("broad_source"):
+        st.caption(f"Broad-object alternate source: {policy['broad_source']}")
+    if policy.get("novel_closed_enabled") is False:
+        st.caption("New closed-object proposals from the alternate source are not emitted.")
+    st.caption(
+        "Model availability is not a guarantee of correct detections; no quality-mode switch is required."
+    )
+
+
 def model_management(api):
     heading(
         "Model management",
@@ -81,6 +101,7 @@ def model_management(api):
     )
     data = api.get("models")
     models = data.get("models", {})
+    source_policy(data.get("source_specialization"))
     st.caption(
         "Manifest present indicates local files are registered, not a fresh checksum verification. Loaded indicates that the current backend has initialized the model."
     )
@@ -182,6 +203,7 @@ def settings_page(api):
     st.caption("The automatic recognition algorithm and default adaptive quality are unchanged.")
     data = api.get("settings")
     caps = api.get("capabilities")
+    source_policy(caps.get("source_specialization"))
     st.subheader("Deployment limits")
     st.caption(
         "Read-only here: these settings protect all tenants and require deployment administration."

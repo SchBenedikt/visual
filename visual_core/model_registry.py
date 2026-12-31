@@ -8,8 +8,15 @@ from pathlib import Path
 from urllib.request import urlopen
 
 MODELS = {
+    "open_vocabulary_owl": (
+        "google/owlv2-base-patch16-ensemble",
+        "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+    ),
     "segmentation": ("facebook/sam2.1-hiera-tiny", "de431c4043854a71d8101e17995dfe596bf101a5"),
-    "generative": ("florence-community/Florence-2-base", "00921df66db728a9ceb750f5eca43e5c203a2051"),
+    "generative": (
+        "florence-community/Florence-2-base",
+        "00921df66db728a9ceb750f5eca43e5c203a2051",
+    ),
     "detector": ("PekingU/rtdetr_r50vd", "df939e661d8c52e80608d1ec566561aabd25a4e7"),
     "semantic": ("google/siglip2-base-patch16-224", "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2"),
     "detector_fast": ("PekingU/rtdetr_r18vd", "ac77a11ff0170a41b771c03264987f8ce2b0d753"),
@@ -20,7 +27,13 @@ MODELS = {
     ),
 }
 REQUIRED_MODELS = ("detector", "semantic")
-DEFAULT_MODELS = (*REQUIRED_MODELS, "open_vocabulary", "generative", "segmentation")
+DEFAULT_MODELS = (
+    *REQUIRED_MODELS,
+    "open_vocabulary",
+    "open_vocabulary_owl",
+    "generative",
+    "segmentation",
+)
 DETECTORS = ("detector", "detector_fast", "detector_v2")
 
 

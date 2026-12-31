@@ -1,0 +1,137 @@
+{
+  "protocol": "Actual integrated DEV paired, closed rows exact canonical category score geometry model revision multiset; same original bytes and frozen mapping.",
+  "closed_invariant": [
+    {
+      "image_id": 68286,
+      "rows": 3,
+      "exact": true,
+      "sha_equal": true
+    },
+    {
+      "image_id": 70048,
+      "rows": 9,
+      "exact": true,
+      "sha_equal": true
+    },
+    {
+      "image_id": 90155,
+      "rows": 4,
+      "exact": true,
+      "sha_equal": true
+    },
+    {
+      "image_id": 131273,
+      "rows": 1,
+      "exact": true,
+      "sha_equal": true
+    },
+    {
+      "image_id": 191761,
+      "rows": 6,
+      "exact": true,
+      "sha_equal": true
+    },
+    {
+      "image_id": 341828,
+      "rows": 2,
+      "exact": true,
+      "sha_equal": true
+    },
+    {
+      "image_id": 371749,
+      "rows": 8,
+      "exact": true,
+      "sha_equal": true
+    },
+    {
+      "image_id": 388846,
+      "rows": 37,
+      "exact": true,
+      "sha_equal": true
+    },
+    {
+      "image_id": 416256,
+      "rows": 4,
+      "exact": true,
+      "sha_equal": true
+    },
+    {
+      "image_id": 450439,
+      "rows": 2,
+      "exact": true,
+      "sha_equal": true
+    },
+    {
+      "image_id": 532690,
+      "rows": 7,
+      "exact": true,
+      "sha_equal": true
+    },
+    {
+      "image_id": 555412,
+      "rows": 6,
+      "exact": true,
+      "sha_equal": true
+    }
+  ],
+  "results": {
+    "baseline": {
+      "AP": 0.7270738368970334,
+      "AP50": 0.8516703711187446,
+      "AR100": 0.7431119465329991,
+      "fixed": {
+        "tp": 49,
+        "fp": 12,
+        "fn": 16,
+        "gt": 65,
+        "ignored_detections": 9,
+        "precision": 0.8032786885245902,
+        "recall": 0.7538461538461538
+      },
+      "emitted": {
+        "tp": 52,
+        "fp": 23,
+        "fn": 13,
+        "gt": 65,
+        "ignored_detections": 14,
+        "precision": 0.6933333333333334,
+        "recall": 0.8
+      },
+      "mapped": 89,
+      "unmapped": 158,
+      "warm_median": 25.436837542336434,
+      "elapsed": 324.89943075040355,
+      "rss": 4413128704
+    },
+    "specialized": {
+      "AP": 0.7270738368970334,
+      "AP50": 0.8516703711187446,
+      "AR100": 0.7431119465329991,
+      "fixed": {
+        "tp": 49,
+        "fp": 12,
+        "fn": 16,
+        "gt": 65,
+        "ignored_detections": 9,
+        "precision": 0.8032786885245902,
+        "recall": 0.7538461538461538
+      },
+      "emitted": {
+        "tp": 52,
+        "fp": 23,
+        "fn": 13,
+        "gt": 65,
+        "ignored_detections": 14,
+        "precision": 0.6933333333333334,
+        "recall": 0.8
+      },
+      "mapped": 89,
+      "unmapped": 53,
+      "warm_median": 23.766917834058404,
+      "elapsed": 304.12439000047743,
+      "rss": 4833247232
+    }
+  },
+  "engine_sha256": "2e2d892ab68277dc262938f4f998e5226906775b141b240e95fd0958c6ed751d",
+  "candidate_sha256": "6c052ba0246382109ef73346518ec3d9b6342561f3d0df8d544ed07110cc8516"
+}

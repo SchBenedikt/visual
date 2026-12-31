@@ -68,6 +68,13 @@ def main():
     parser.add_argument("--images", type=Path, required=True)
     parser.add_argument("--models", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--threads", type=int, default=4)
+    parser.add_argument(
+        "--source-policy",
+        choices=("auto", "baseline", "specialized"),
+        default="auto",
+        help="Research-only reproducible paired policy, not a user quality mode.",
+    )
     parser.add_argument(
         "--download",
         action="store_true",
@@ -92,7 +99,7 @@ def main():
             if hashlib.file_digest(f, "sha256").hexdigest() != spec["sha256"]:
                 raise RuntimeError("Original photograph changed; stop and review annotations")
     engine = Engine(
-        Settings(models=args.models, device="cpu", threads=4, tokens={"eval": "x" * 32})
+        Settings(models=args.models, device="cpu", threads=args.threads, tokens={"eval": "x" * 32})
     )
     results = {}
     for spec in annotations["images"]:
@@ -101,7 +108,14 @@ def main():
             raise RuntimeError("Original dimensions do not match frozen annotations")
         started = time.perf_counter()
         predictions, _, _, detail = engine._analyze_image(
-            img, Options(detect_people=False, extended_vocabulary="required")
+            img,
+            Options(
+                detect_people=False,
+                extended_vocabulary="required",
+                source_specialization=None
+                if args.source_policy == "auto"
+                else args.source_policy == "specialized",
+            ),
         )
         elapsed = time.perf_counter() - started
         result = {
@@ -112,6 +126,14 @@ def main():
             "detail": detail,
             "predictions": predictions,
             "selected_match": selected_match(predictions, spec),
+            "supported_selected_match": selected_match(
+                [
+                    r
+                    for r in predictions
+                    if r.get("evidence_level") in {"cross_detector", "crop_supported"}
+                ],
+                spec,
+            ),
         }
         results[spec["file"]] = result
         print(
@@ -127,7 +149,8 @@ def main():
                 {
                     "annotations": annotations,
                     "platform": platform.platform(),
-                    "threads": 4,
+                    "threads": args.threads,
+                    "source_policy": args.source_policy,
                     "device": "cpu",
                     "options": "automatic, extended required, generic person output off",
                     "timing": "first image includes model loading; subsequent images warm; RSS process cumulative peak, native units",
