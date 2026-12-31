@@ -197,3 +197,118 @@ def test_supported_only_preserves_raw_records_and_scores():
     assert len(records[0]["predictions"]) == 5
     with pytest.raises(ValueError):
         evidence_records([{"image_id": 1, "predictions": [{"score": 0.99}]}])
+
+
+def test_official_mask_evaluation_requires_actual_original_masks(tmp_path):
+    pytest.importorskip("pycocotools")
+    from scripts.evaluate_official import mapped_mask_detections
+
+    annotation = tmp_path / "coco-mask.json"
+    annotation.write_text(
+        json.dumps(
+            {
+                "info": {},
+                "images": [{"id": 1, "width": 4, "height": 4}],
+                "categories": [{"id": 1, "name": "cat"}],
+                "annotations": [
+                    {
+                        "id": 1,
+                        "image_id": 1,
+                        "category_id": 1,
+                        "bbox": [0, 0, 2, 2],
+                        "area": 4,
+                        "iscrowd": 0,
+                        "segmentation": [[0, 0, 2, 0, 2, 2, 0, 2]],
+                    }
+                ],
+            }
+        )
+    )
+    p = {
+        "kind": "object",
+        "category": "object.cat",
+        "box": [0, 0, 0.5, 0.5],
+        "score": 0.9,
+        "mask": {"source": "original_image", "width": 4, "height": 4, "counts": [0, 2, 2, 2, 10]},
+    }
+    missing = dict(p)
+    del missing["mask"]
+    records = [{"image_id": 1, "predictions": [p, missing]}]
+    rows, unmapped, missing_count = mapped_mask_detections(
+        records, {1: {"width": 4, "height": 4}}, {"object.cat": 1}
+    )
+    assert missing_count == 1 and unmapped == {}
+    assert len(rows) == 1 and "bbox" not in rows[0]
+    assert coco_eval(annotation, rows, [1], 0.5, "segm")["metrics"]["AP"] == pytest.approx(1)
+    p["mask"]["source"] = "retained_preview"
+    with pytest.raises(ValueError, match="not previews"):
+        mapped_mask_detections(records, {1: {"width": 4, "height": 4}}, {"object.cat": 1})
+    with pytest.raises(ValueError, match="not measured"):
+        mapped_mask_detections(
+            [{"image_id": 1, "predictions": [missing]}],
+            {1: {"width": 4, "height": 4}},
+            {"object.cat": 1},
+        )
+
+
+def test_official_lvis_mask_with_federated_scope(tmp_path):
+    pytest.importorskip("lvis")
+    pytest.importorskip("pycocotools")
+    from scripts.evaluate_official import lvis_eval, mapped_mask_detections
+
+    annotation = tmp_path / "lvis-mask.json"
+    annotation.write_text(
+        json.dumps(
+            {
+                "images": [
+                    {
+                        "id": 1,
+                        "width": 4,
+                        "height": 4,
+                        "neg_category_ids": [],
+                        "not_exhaustive_category_ids": [],
+                    },
+                    {
+                        "id": 2,
+                        "width": 4,
+                        "height": 4,
+                        "neg_category_ids": [],
+                        "not_exhaustive_category_ids": [],
+                    },
+                ],
+                "categories": [{"id": 1, "name": "cat", "frequency": "r"}],
+                "annotations": [
+                    {
+                        "id": 1,
+                        "image_id": 1,
+                        "category_id": 1,
+                        "bbox": [0, 0, 2, 2],
+                        "area": 4,
+                        "segmentation": [[0, 0, 2, 0, 2, 2, 0, 2]],
+                    }
+                ],
+            }
+        )
+    )
+    p = {
+        "kind": "object",
+        "category": "object.cat",
+        "box": [0, 0, 0.5, 0.5],
+        "score": 0.8,
+        "mask": {"source": "original_image", "width": 4, "height": 4, "counts": [0, 2, 2, 2, 10]},
+    }
+    rows, _, _ = mapped_mask_detections(
+        [{"image_id": 1, "predictions": [p]}, {"image_id": 2, "predictions": [dict(p, score=0.9)]}],
+        {1: {"width": 4, "height": 4}, 2: {"width": 4, "height": 4}},
+        {"object.cat": 1},
+    )
+    result = lvis_eval(annotation, rows, [1, 2], "segm")
+    assert result["metrics"]["AP"] == pytest.approx(1.0)
+    # A rectangle presented without a mask is never accepted as segmentation.
+    with pytest.raises(ValueError, match="cannot substitute"):
+        lvis_eval(
+            annotation,
+            [{"image_id": 1, "category_id": 1, "score": 0.9, "bbox": [0, 0, 2, 2]}],
+            [1, 2],
+            "segm",
+        )

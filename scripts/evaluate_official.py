@@ -79,6 +79,57 @@ def mapped_detections(records, image_map, mapping):
     return result, dict(sorted(unmapped.items()))
 
 
+def mapped_mask_detections(records, image_map, mapping):
+    """Actual original-raster masks only; never turn a detection box into a mask."""
+    import numpy as np
+    from pycocotools import mask as mask_utils
+
+    from scripts.evaluate_quality import validate_mask
+
+    result = []
+    missing = 0
+    unmapped = Counter()
+    for record in records:
+        image_id = record["image_id"]
+        im = image_map[image_id]
+        for p in record["predictions"]:
+            if p.get("kind") != "object" or p.get("box") is None:
+                continue
+            if p["category"] not in mapping:
+                unmapped[p["category"]] += 1
+                continue
+            if p.get("mask") is None:
+                missing += 1
+                continue
+            mask = p["mask"]
+            if not isinstance(mask, dict) or mask.get("source") != "original_image":
+                raise ValueError(
+                    "Official mask evaluation requires original-image masks, not previews"
+                )
+            validate_mask(mask, [im["width"], im["height"]])
+            # Visual masks use row-major RLE; COCO compressed RLE uses column-major.
+            pixels = (
+                np.repeat(np.arange(len(mask["counts"])) % 2, mask["counts"])
+                .reshape(im["height"], im["width"])
+                .astype(np.uint8)
+            )
+            encoded = mask_utils.encode(np.asfortranarray(pixels))
+            encoded["counts"] = encoded["counts"].decode("ascii")
+            if not math.isfinite(p["score"]) or not 0 <= p["score"] <= 1:
+                raise ValueError("Invalid mask detection score")
+            result.append(
+                {
+                    "image_id": image_id,
+                    "category_id": mapping[p["category"]],
+                    "segmentation": encoded,
+                    "score": p["score"],
+                }
+            )
+    if not result:
+        raise ValueError("Mask AP not measured: no explicit original-image masks supplied")
+    return result, dict(sorted(unmapped.items())), missing
+
+
 def evidence_records(records):
     if not any("evidence_level" in x for record in records for x in record["predictions"]):
         raise ValueError("No evidence assessment exists in these frozen records")
@@ -173,10 +224,28 @@ def coco_error_examples(evaluator, score_threshold, limit=20):
     }
 
 
-def coco_eval(annotations, detections, image_ids, score_threshold):
+def official_results(detections, iou_type):
+    """Keep actual segmentations and force area computation from masks in segm mode."""
+    if iou_type not in {"bbox", "segm"}:
+        raise ValueError("Unsupported official IoU type")
+    if iou_type == "bbox":
+        return detections
+    rows = []
+    for p in detections:
+        mask = p.get("segmentation")
+        if not isinstance(mask, dict) or not mask.get("counts") or not mask.get("size"):
+            raise ValueError("Mask evaluation cannot substitute bounding boxes for segmentation")
+        row = dict(p)
+        row.pop("bbox", None)
+        rows.append(row)
+    return rows
+
+
+def coco_eval(annotations, detections, image_ids, score_threshold, iou_type="bbox"):
     from pycocotools.coco import COCO
     from pycocotools.cocoeval import COCOeval
 
+    detections = official_results(detections, iou_type)
     gt = COCO(str(annotations))
     if detections:
         dt = gt.loadRes(detections)
@@ -188,7 +257,7 @@ def coco_eval(annotations, detections, image_ids, score_threshold):
             "annotations": [],
         }
         dt.createIndex()
-    evaluator = COCOeval(gt, dt, "bbox")
+    evaluator = COCOeval(gt, dt, iou_type)
     evaluator.params.imgIds = image_ids
     evaluator.evaluate()
     evaluator.accumulate()
@@ -215,16 +284,27 @@ def coco_eval(annotations, detections, image_ids, score_threshold):
     }
 
 
-def lvis_eval(annotations, detections, image_ids):
+def lvis_eval(annotations, detections, image_ids, iou_type="bbox"):
     """Official LVIS evaluator retains federated positive/negative class metadata."""
     from lvis import LVIS, LVISEval, LVISResults
 
+    detections = official_results(detections, iou_type)
     gt = LVIS(str(annotations))
     if not detections:
         raise ValueError("LVIS API requires at least one result; report no detections separately")
-    evaluator = LVISEval(gt, LVISResults(gt, detections, max_dets=300), "bbox")
+    evaluator = LVISEval(gt, LVISResults(gt, detections, max_dets=300), iou_type)
     evaluator.params.img_ids = image_ids
-    evaluator.run()
+    try:
+        evaluator.run()
+    except AttributeError as exc:
+        # PyPI lvis 0.5.3 predates NumPy 2 and references removed np.float.
+        # Do not monkeypatch NumPy or silently change federated evaluation semantics.
+        if "numpy" in str(exc) and "float" in str(exc):
+            raise RuntimeError(
+                "Installed LVIS evaluator is incompatible with NumPy 2. "
+                "Use the pinned upstream revision documented in docs/QUALITY_PROTOCOL.md."
+            ) from exc
+        raise
     return {
         "metrics": {
             name: float(v) if v >= 0 else None for name, v in evaluator.get_results().items()
@@ -353,6 +433,12 @@ def main():
     p.add_argument("--threads", type=int, default=4)
     p.add_argument("--score-threshold", type=float, default=0.5)
     p.add_argument(
+        "--iou-type",
+        choices=("bbox", "segm"),
+        default="bbox",
+        help="segm requires frozen predictions containing actual original-image masks",
+    )
+    p.add_argument(
         "--source-policy",
         choices=("auto", "baseline", "specialized"),
         default="auto",
@@ -373,6 +459,12 @@ def main():
     args = p.parse_args()
     if not 0 <= args.score_threshold <= 1:
         p.error("Invalid score threshold")
+    if args.iou_type == "segm" and (
+        not args.predictions or args.dataset == "open-images" or args.compare_evidence
+    ):
+        p.error(
+            "Mask evaluation requires frozen COCO/LVIS predictions; no evidence or CSV shortcut"
+        )
     mapping = json.loads(args.mapping.read_text()) if args.mapping else None
     if args.dataset == "open-images":
         if not (args.predictions and mapping and args.open_images_csv):
@@ -425,14 +517,20 @@ def main():
                 raise RuntimeError(
                     "Engine or model manifests changed during inference; discard run"
                 )
-        detections, unmapped = mapped_detections(records, image_map, mapping)
+        mask_missing = None
+        if args.iou_type == "segm":
+            detections, unmapped, mask_missing = mapped_mask_detections(records, image_map, mapping)
+        else:
+            detections, unmapped = mapped_detections(records, image_map, mapping)
         metrics = (
-            coco_eval(args.annotations, detections, ids, args.score_threshold)
+            coco_eval(args.annotations, detections, ids, args.score_threshold, args.iou_type)
             if args.dataset == "coco"
-            else lvis_eval(args.annotations, detections, ids)
+            else lvis_eval(args.annotations, detections, ids, args.iou_type)
         )
         result = {
             "dataset": args.dataset,
+            "iou_type": args.iou_type,
+            "mapped_predictions_missing_mask": mask_missing,
             "annotation_sha256": sha256(args.annotations),
             "subset": len(ids) != len(image_map),
             "sample": len(ids),

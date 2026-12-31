@@ -274,3 +274,6 @@ misclassifying detections of them. The CSV export and coordinate order are
 covered by a unit test; inference on the Open Images split, hierarchy expansion,
 challenge evaluation and occlusion-stratified metrics require further work.
 No claim is made that the exporter alone reproduces official challenge AP.
+
+For the stricter frozen-split evaluator, quality targets, original-mask adapter, and
+exact historical COCO replay, see [QUALITY_PROTOCOL.md](QUALITY_PROTOCOL.md).
