@@ -11,9 +11,20 @@ from pathlib import Path
 
 from visual_core.config import Settings
 from visual_core.engine import Engine, Options
-from visual_core.store import QueueFull, Store
+from visual_core.store import Conflict, QueueFull, Store
 
 log = logging.getLogger(__name__)
+
+LIVE_FRAME_BYTES = 4 * 1024**2
+LIVE_FRAME_PIXELS = 8_500_000
+
+
+class WorkCancelled(Exception):
+    """The job was deleted, replaced, cancelled or reset during processing."""
+
+
+class LiveBusy(Exception):
+    pass
 
 
 class VisualService:
@@ -32,6 +43,7 @@ class VisualService:
         self.worker = None
         self.lockfile = None
         self.upload_slots = threading.BoundedSemaphore(settings.max_batch)
+        self.live_slot = threading.BoundedSemaphore(1)
 
     def start(self):
         # Single owner avoids duplicate claims and concurrent crash recovery.
@@ -61,11 +73,25 @@ class VisualService:
         if self.lockfile:
             self.lockfile.close()
 
-    def submit(self, tenant, id, source, filename, options=None, priority=0, captured=None):
+    def submit(
+        self,
+        tenant,
+        id,
+        source,
+        filename,
+        options=None,
+        priority=0,
+        captured=None,
+        force_reindex=False,
+        admission=None,
+    ):
         options = options or Options()
         from visual_core.store import valid_id
 
         valid_id(id)
+        fence = self.store.upload_fence(tenant, id)
+        if admission is not None and (fence[0] != admission[0] or fence[1] > admission[1]):
+            raise Conflict("index_changed_during_upload")
         if not self.upload_slots.acquire(blocking=False):
             raise QueueFull()
         p = self.spool / (uuid.uuid4().hex + ".upload")
@@ -120,6 +146,8 @@ class VisualService:
                 priority,
                 captured,
                 display_name=Path(filename or "").name[:256],
+                force_reindex=force_reindex,
+                fence=fence,
             )
             consumed = result.pop("consumed")
             return result
@@ -164,8 +192,20 @@ class VisualService:
         start = time.perf_counter()
         retry = True  # Retain staged data until the DB confirms a terminal outcome.
         try:
-            result = self.engine.analyze(p, job["suffix"], Options(**json.loads(job["options"])))
+            opt = Options(**json.loads(job["options"]))
+
+            def report(stage, completed=0, planned=None):
+                if not self.store.progress(job, stage, completed, planned):
+                    raise WorkCancelled()
+
+            if hasattr(self.engine, "analyze_with_progress"):
+                result = self.engine.analyze_with_progress(p, job["suffix"], opt, report)
+            else:
+                report("analysis")
+                result = self.engine.analyze(p, job["suffix"], opt)
             self.store.complete(job, result, time.perf_counter() - start)
+            retry = False
+        except WorkCancelled:
             retry = False
         except Exception as e:
             # Retry transient failures only; corrupt and unsupported inputs are final.
@@ -180,3 +220,49 @@ class VisualService:
         finally:
             if not retry:
                 p.unlink(missing_ok=True)
+
+    def recognize_live(self, tenant, source):
+        """One ephemeral image at a time; no database, spool, preview or original."""
+        if not self.live_slot.acquire(blocking=False):
+            raise LiveBusy()
+        try:
+            # Give durable jobs precedence. A race with a newly submitted job
+            # can delay it by at most one frame; Engine serializes all inference.
+            with self.store.connect() as c:
+                if c.execute(
+                    "SELECT 1 FROM jobs WHERE state IN ('queued','running') LIMIT 1"
+                ).fetchone():
+                    raise LiveBusy()
+            limit = min(self.settings.max_upload, LIVE_FRAME_BYTES)
+            data = source.read(limit + 1)
+            if not data or len(data) > limit:
+                raise ValueError("Invalid live frame size")
+            from PIL import Image, UnidentifiedImageError
+
+            from visual_core.media import image_rgb
+
+            try:
+                image = image_rgb(data, min(self.settings.max_pixels, LIVE_FRAME_PIXELS))
+            except (
+                UnidentifiedImageError,
+                OSError,
+                Image.DecompressionBombError,
+                Image.DecompressionBombWarning,
+            ) as exc:
+                raise ValueError("Invalid live frame") from exc
+            opts = Options(detect_people=False, retain_preview=False, embeddings=False)
+            started = time.perf_counter()
+            if hasattr(self.engine, "analyze_live"):
+                result = self.engine.analyze_live(image, opts)
+            else:
+                rows, _, ocr = self.engine.analyze_image(image, opts)
+                result = {"predictions": rows, "ocr": ocr, "analysis": {}}
+            return {
+                **result,
+                "elapsed_seconds": time.perf_counter() - started,
+                "size": list(image.size),
+                "retained": False,
+                "quality_mode": "automatic",
+            }
+        finally:
+            self.live_slot.release()

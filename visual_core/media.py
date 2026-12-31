@@ -49,9 +49,11 @@ def image_rgb(data, max_pixels):
             return img.convert("RGB")
 
 
-def frames(path, suffix, settings, frame_count):
+def frames(path, suffix, settings, frame_count, on_plan=None):
     fmt = VIDEO_FORMATS.get(suffix)
     if not fmt:
+        if on_plan:
+            on_plan(1)
         yield None, image_rgb(path.read_bytes(), settings.max_pixels)
         return
     base = ["-protocol_whitelist", "file,pipe", "-f", fmt]
@@ -79,6 +81,8 @@ def frames(path, suffix, settings, frame_count):
     if any(s["width"] * s["height"] > settings.max_pixels for s in videos):
         raise ValueError("Video pixel limit exceeded")
     count = min(settings.max_frames, frame_count, max(1, int(duration / 3) + 1))
+    if on_plan:
+        on_plan(count)
     seen = set()
     for i in range(count):
         timestamp = (i + 0.5) * duration / count

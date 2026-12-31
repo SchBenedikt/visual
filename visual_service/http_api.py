@@ -18,10 +18,10 @@ from starlette.concurrency import run_in_threadpool
 from visual_core.config import Settings
 from visual_core.engine import EMBEDDING_VERSION, Options
 from visual_core.media import image_rgb
-from visual_core.store import Missing, QueueFull, dumps, valid_id
+from visual_core.store import Conflict, Missing, QueueFull, dumps, valid_id
 from visual_core.taxonomy import CATEGORIES, VERSION
 
-from .service import VisualService
+from .service import LIVE_FRAME_BYTES, LIVE_FRAME_PIXELS, LiveBusy, VisualService
 
 
 class AnalyzeOptions(BaseModel):
@@ -51,6 +51,27 @@ class AnalyzeOptions(BaseModel):
 
 class BatchIds(BaseModel):
     ids: list[str] = Field(min_length=1, max_length=1000)
+
+
+class SelectedMedia(BaseModel):
+    ids: list[str] = Field(min_length=1, max_length=100)
+    confirmation: Literal["DELETE SELECTED"]
+
+
+class ClearPreviews(BaseModel):
+    confirmation: Literal["CLEAR PREVIEWS"]
+    ids: list[str] | None = Field(default=None, min_length=1, max_length=100)
+
+
+class ClearJobs(BaseModel):
+    confirmation: Literal["CLEAR FINISHED JOBS"]
+
+
+class ResetIndex(BaseModel):
+    revision: int = Field(ge=0)
+    plan_token: str = Field(pattern=r"^[a-f0-9]{64}$")
+    confirmation: Literal["RESET INDEX"]
+    clear_exclusions: bool = False
 
 
 class SearchRequest(BaseModel):
@@ -94,9 +115,10 @@ def options(value):
 class Gate:
     """Authenticate before multipart parsing; bound counted request bytes and rates."""
 
-    def __init__(self, app, settings):
+    def __init__(self, app, settings, store):
         self.app = app
         self.settings = settings
+        self.store = store
         self.requests = defaultdict(deque)
         self.active_uploads = 0
 
@@ -120,9 +142,15 @@ class Gate:
             if len(history) >= 600:
                 return await JSONResponse({"error": "rate_limited"}, 429)(scope, receive, send)
             history.append(now)
+            if path.endswith(("/analyze", "/analyze/batch")):
+                scope["state"]["admission"] = await run_in_threadpool(
+                    self.store.admission_fence, key
+                )
         max_body = (
             self.settings.max_upload * self.settings.max_batch + 1024 * 1024
             if path.endswith("/analyze/batch")
+            else min(self.settings.max_upload, LIVE_FRAME_BYTES) + 1024 * 1024
+            if path.endswith("/live/recognize")
             else self.settings.max_upload + 1024 * 1024
             if path.endswith(("/analyze", "/search/image"))
             else 1024 * 1024
@@ -143,7 +171,7 @@ class Gate:
                 raise HTTPException(413, "request_too_large")
             return msg
 
-        upload = path.endswith(("/analyze", "/analyze/batch", "/search/image"))
+        upload = path.endswith(("/analyze", "/analyze/batch", "/search/image", "/live/recognize"))
         if upload:
             if self.active_uploads >= 4:
                 return await JSONResponse(
@@ -178,7 +206,7 @@ def create_app(settings=None, service=None):
             await run_in_threadpool(svc.stop)
 
     app = FastAPI(title="Visual", version="0.1.0", lifespan=lifespan)
-    app.add_middleware(Gate, settings=settings)
+    app.add_middleware(Gate, settings=settings, store=svc.store)
     app.state.service = svc
 
     def tenant(request):
@@ -191,6 +219,14 @@ def create_app(settings=None, service=None):
     @app.exception_handler(QueueFull)
     async def full(request, exc):
         return JSONResponse({"error": "queue_full"}, 429, headers={"Retry-After": "5"})
+
+    @app.exception_handler(Conflict)
+    async def conflict(request, exc):
+        return JSONResponse({"error": "index_changed"}, 409)
+
+    @app.exception_handler(LiveBusy)
+    async def live_busy(request, exc):
+        return JSONResponse({"error": "recognition_busy"}, 429, headers={"Retry-After": "5"})
 
     @app.exception_handler(ValueError)
     async def invalid(request, exc):
@@ -253,6 +289,14 @@ def create_app(settings=None, service=None):
             "face_identity": False,
             "tiling": {"max_budget": 16, "box_format": "normalized_xyxy", "scores": "uncalibrated"},
             "previews": "opt-in JPEG; full originals are not retained",
+            "live_recognition": {
+                "mode": "explicit camera snapshots",
+                "max_bytes": min(settings.max_upload, LIVE_FRAME_BYTES),
+                "max_pixels": min(settings.max_pixels, LIVE_FRAME_PIXELS),
+                "retained": False,
+                "concurrent_frames": 1,
+            },
+            "management": {"batch_delete_max": 100, "force_reindex": True, "tenant_reset": True},
             "max_batch": settings.max_batch,
             "max_upload_bytes": settings.max_upload,
         }
@@ -270,6 +314,7 @@ def create_app(settings=None, service=None):
         configuration: Annotated[str, Form()] = "{}",
         priority: Annotated[int, Form(ge=-10, le=10)] = 0,
         captured: Annotated[datetime | None, Form()] = None,
+        force_reindex: Annotated[bool, Form()] = False,
     ):
         return svc.submit(
             tenant(request),
@@ -279,6 +324,8 @@ def create_app(settings=None, service=None):
             options(configuration),
             priority,
             utc(captured),
+            force_reindex=force_reindex,
+            admission=request.state.admission,
         )
 
     @app.post("/api/v1/analyze/batch", status_code=202)
@@ -287,6 +334,7 @@ def create_app(settings=None, service=None):
         files: Annotated[list[UploadFile], File()],
         ids: Annotated[str, Form()],
         configuration: Annotated[str, Form()] = "{}",
+        force_reindex: Annotated[bool, Form()] = False,
     ):
         try:
             parsed = BatchIds.model_validate({"ids": json.loads(ids)}).ids
@@ -304,12 +352,58 @@ def create_app(settings=None, service=None):
         results = []
         for id, file in zip(parsed, files):
             try:
-                results.append(svc.submit(tenant(request), id, file.file, file.filename, opt))
+                results.append(
+                    svc.submit(
+                        tenant(request),
+                        id,
+                        file.file,
+                        file.filename,
+                        opt,
+                        force_reindex=force_reindex,
+                        admission=request.state.admission,
+                    )
+                )
+            except Conflict:
+                results.append({"media_id": id, "error": "index_changed"})
             except QueueFull:
                 results.append({"media_id": id, "error": "queue_full"})
             except ValueError:
                 results.append({"media_id": id, "error": "invalid_media"})
         return {"results": results}
+
+    @app.get("/api/v1/management/reset-plan")
+    def reset_plan(request: Request):
+        return svc.store.reset_plan(tenant(request))
+
+    @app.post("/api/v1/management/reset")
+    def reset(request: Request, body: ResetIndex):
+        return svc.store.reset(
+            tenant(request),
+            body.revision,
+            body.plan_token,
+            body.confirmation,
+            body.clear_exclusions,
+        )
+
+    @app.post("/api/v1/management/delete-selected")
+    def delete_selected(request: Request, body: SelectedMedia):
+        return {"deleted": svc.store.delete_batch(tenant(request), body.ids)}
+
+    @app.post("/api/v1/management/clear-previews")
+    def clear_previews(request: Request, body: ClearPreviews):
+        return {"cleared": svc.store.clear_previews(tenant(request), body.ids)}
+
+    @app.post("/api/v1/management/clear-finished-jobs")
+    def clear_finished(request: Request, body: ClearJobs):
+        return {"cleared": svc.store.clear_finished_jobs(tenant(request))}
+
+    @app.post("/api/v1/live/recognize")
+    def live_recognize(request: Request, file: Annotated[UploadFile, File()]):
+        try:
+            return svc.recognize_live(tenant(request), file.file)
+        finally:
+            # Multipart may have used a temporary file; close immediately.
+            file.file.close()
 
     @app.post("/api/v1/media/batch")
     def batch(request: Request, body: BatchIds):
@@ -488,8 +582,13 @@ def create_app(settings=None, service=None):
         return categories(request, "", after, limit)
 
     @app.get("/api/v1/jobs")
-    def jobs(request: Request, after: str = "", limit: Annotated[int, Query(ge=1, le=100)] = 50):
-        rows = svc.store.jobs(tenant(request), after, limit)
+    def jobs(
+        request: Request,
+        after: str = "",
+        limit: Annotated[int, Query(ge=1, le=100)] = 50,
+        state: Literal["queued", "running", "done", "failed", "cancelled"] | None = None,
+    ):
+        rows = svc.store.jobs(tenant(request), after, limit, state)
         return {"results": rows, "next_cursor": rows[-1]["id"] if len(rows) == limit else None}
 
     @app.get("/api/v1/jobs/{id}")

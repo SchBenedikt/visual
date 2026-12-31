@@ -485,10 +485,12 @@ class Engine:
         with self.lock:
             return self._analyze_image(image, options)[:3]
 
-    def _analyze_image(self, image, options):
+    def _analyze_image(self, image, options, report_stage=None):
         profile = QUALITY
         import time
 
+        if report_stage:
+            report_stage("discovery")
         started = time.perf_counter()
         z = None
         dynamic = []
@@ -500,6 +502,8 @@ class Engine:
             z = self._image(image)
             dynamic = self.discover_concepts(z)
         discovery_seconds = time.perf_counter() - started
+        if report_stage:
+            report_stage("detection")
         started = time.perf_counter()
         rows, detail = (
             self.detect_multiscale(image, options, dynamic=dynamic) if options.objects else ([], {})
@@ -528,6 +532,8 @@ class Engine:
                         "revision": evidence["revision"],
                     }
                 )
+        if report_stage:
+            report_stage("semantics")
         started = time.perf_counter()
         kinds = []
         if options.scenes:
@@ -644,22 +650,44 @@ class Engine:
                             }
                         )
         detail["semantic_seconds"] = time.perf_counter() - started
+        if report_stage and options.ocr:
+            report_stage("ocr")
         started = time.perf_counter()
         text = ocr(image.copy(), self.settings.ocr_languages) if options.ocr else None
         detail["ocr_seconds"] = time.perf_counter() - started
         detail["size"] = list(image.size)
         return rows, vector, text, detail
 
-    def analyze(self, path, suffix, options):
+    def analyze_live(self, image, options):
+        with self.lock:
+            rows, _, text, detail = self._analyze_image(image, options)
+        return {"predictions": rows, "ocr": text, "analysis": detail}
+
+    def analyze_with_progress(self, path, suffix, options, progress):
+        return self.analyze(path, suffix, options, progress=progress)
+
+    def analyze(self, path, suffix, options, progress=None):
         rows = []
         vectors = []
         texts = []
         timestamps = []
         details = []
         preview = None
-        for t, img in frames(path, suffix, self.settings, QUALITY["frames"]):
+        planned = None
+
+        def stage(name):
+            if progress:
+                progress(name, len(timestamps), planned)
+
+        def plan(count):
+            nonlocal planned
+            planned = count
+            stage("decoding")
+
+        stage("decoding")
+        for t, img in frames(path, suffix, self.settings, QUALITY["frames"], on_plan=plan):
             with self.lock:
-                predictions, v, text, detail = self._analyze_image(img, options)
+                predictions, v, text, detail = self._analyze_image(img, options, report_stage=stage)
             details.append(dict(detail, timestamp=t))
             if options.retain_preview and preview is None:
                 from .media import thumbnail_jpeg
@@ -671,6 +699,8 @@ class Engine:
             if text is not None:
                 texts.append(dict(text, timestamp=t))
             timestamps.append(t)
+            stage("decoding")
+        stage("finalizing")
         return {
             "predictions": rows,
             "ocr": texts,
