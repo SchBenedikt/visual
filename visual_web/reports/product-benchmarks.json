@@ -1,0 +1,270 @@
+{
+  "schema": "visual-product-benchmark-cards-v1",
+  "sources_sha256": {
+    "source-specialization-independent-coco-pair.json": "997114f1b428e25bc72703eab9dd6474fa7c90bc8365bab83f1f6a1b154922b9",
+    "source-specialization-independent-event-baseline.json": "02ff09ddae8653b786e24c95871ed36d515da5685d32309ddbdb784f1162380e",
+    "source-specialization-independent-event-candidate.json": "f0aee0fc09ac88ceee1aa5f622ba051b85dc3b617598cde41ca8ed50c5dadbd2",
+    "source-specialization-blinded-report.json": "eb113583407075bab5c21614953a096bfa34a876a89c60cb71337afb7464213a",
+    "dense-overlay-visibility.json": "2a2efdf83a85c1a2dcf0814d3362b7e5cf27d3f5dc1ad7a48c846989d1675eab"
+  },
+  "closed": {
+    "dataset": "COCO validation, frozen 20-image paired subset",
+    "image_count": 20,
+    "protocol": "Actual shared-stage independent paired inference. Strict closed baseline localized rows preserved exactly; no novel closed. Extra stage seconds measured inside shared pass, not isolated baseline latency.",
+    "baseline": {
+      "mapped_detection_count": 159,
+      "metrics": {
+        "AP": 0.5900786893920035,
+        "AP50": 0.6909081656235122,
+        "AP75": 0.6257413173749806,
+        "AP_small": 0.421995128084237,
+        "AP_medium": 0.5848414521337466,
+        "AP_large": 0.7546156086196855,
+        "AR1": 0.48488633782751434,
+        "AR10": 0.6387680002385885,
+        "AR100": 0.6399965014670898,
+        "AR_small": 0.4308888888888888,
+        "AR_medium": 0.6152173913043478,
+        "AR_large": 0.8368347338935574
+      },
+      "fixed_score": {
+        "iou": 0.5,
+        "score_threshold": 0.5,
+        "max_detections": 100,
+        "by_area": {
+          "all": {
+            "tp": 96,
+            "fp": 41,
+            "fn": 43,
+            "gt": 139,
+            "ignored_detections": 0,
+            "precision": 0.7007299270072993,
+            "recall": 0.6906474820143885,
+            "f1": 0.6956521739130435,
+            "false_discovery_rate": 0.29927007299270075
+          },
+          "small": {
+            "tp": 27,
+            "fp": 10,
+            "fn": 27,
+            "gt": 54,
+            "ignored_detections": 100,
+            "precision": 0.7297297297297297,
+            "recall": 0.5,
+            "f1": 0.5934065934065934,
+            "false_discovery_rate": 0.2702702702702703
+          },
+          "medium": {
+            "tp": 40,
+            "fp": 16,
+            "fn": 10,
+            "gt": 50,
+            "ignored_detections": 81,
+            "precision": 0.7142857142857143,
+            "recall": 0.8,
+            "f1": 0.7547169811320755,
+            "false_discovery_rate": 0.2857142857142857
+          },
+          "large": {
+            "tp": 30,
+            "fp": 15,
+            "fn": 5,
+            "gt": 35,
+            "ignored_detections": 92,
+            "precision": 0.6666666666666666,
+            "recall": 0.8571428571428571,
+            "f1": 0.75,
+            "false_discovery_rate": 0.3333333333333333
+          }
+        }
+      },
+      "all_emitted": {
+        "tp": 100,
+        "fp": 59,
+        "fn": 39,
+        "gt": 139,
+        "ignored_detections": 0,
+        "precision": 0.6289308176100629,
+        "recall": 0.7194244604316546,
+        "f1": 0.6711409395973155,
+        "false_discovery_rate": 0.3710691823899371
+      },
+      "occlusion": "Not measured: COCO instance labels do not encode occlusion severity."
+    },
+    "candidate": {
+      "mapped_detection_count": 159,
+      "metrics": {
+        "AP": 0.5900786893920035,
+        "AP50": 0.6909081656235122,
+        "AP75": 0.6257413173749806,
+        "AP_small": 0.421995128084237,
+        "AP_medium": 0.5848414521337466,
+        "AP_large": 0.7546156086196855,
+        "AR1": 0.48488633782751434,
+        "AR10": 0.6387680002385885,
+        "AR100": 0.6399965014670898,
+        "AR_small": 0.4308888888888888,
+        "AR_medium": 0.6152173913043478,
+        "AR_large": 0.8368347338935574
+      },
+      "fixed_score": {
+        "iou": 0.5,
+        "score_threshold": 0.5,
+        "max_detections": 100,
+        "by_area": {
+          "all": {
+            "tp": 96,
+            "fp": 41,
+            "fn": 43,
+            "gt": 139,
+            "ignored_detections": 0,
+            "precision": 0.7007299270072993,
+            "recall": 0.6906474820143885,
+            "f1": 0.6956521739130435,
+            "false_discovery_rate": 0.29927007299270075
+          },
+          "small": {
+            "tp": 27,
+            "fp": 10,
+            "fn": 27,
+            "gt": 54,
+            "ignored_detections": 100,
+            "precision": 0.7297297297297297,
+            "recall": 0.5,
+            "f1": 0.5934065934065934,
+            "false_discovery_rate": 0.2702702702702703
+          },
+          "medium": {
+            "tp": 40,
+            "fp": 16,
+            "fn": 10,
+            "gt": 50,
+            "ignored_detections": 81,
+            "precision": 0.7142857142857143,
+            "recall": 0.8,
+            "f1": 0.7547169811320755,
+            "false_discovery_rate": 0.2857142857142857
+          },
+          "large": {
+            "tp": 30,
+            "fp": 15,
+            "fn": 5,
+            "gt": 35,
+            "ignored_detections": 92,
+            "precision": 0.6666666666666666,
+            "recall": 0.8571428571428571,
+            "f1": 0.75,
+            "false_discovery_rate": 0.3333333333333333
+          }
+        }
+      },
+      "all_emitted": {
+        "tp": 100,
+        "fp": 59,
+        "fn": 39,
+        "gt": 139,
+        "ignored_detections": 0,
+        "precision": 0.6289308176100629,
+        "recall": 0.7194244604316546,
+        "f1": 0.6711409395973155,
+        "false_discovery_rate": 0.3710691823899371
+      },
+      "occlusion": "Not measured: COCO instance labels do not encode occlusion severity."
+    },
+    "median_seconds": 24.99516054149717,
+    "median_extra_stage_seconds": 2.8807918757665902,
+    "peak_rss_bytes": 5497864192,
+    "cpu_threads": 2
+  },
+  "event": {
+    "protocol": "Actual paired shared-stage localized output, fixed selected real-event target boxes, not exhaustive precision or AP.",
+    "results": [
+      {
+        "photo": "dj-crowd.jpg",
+        "targets": 7,
+        "baseline_matched": 4,
+        "candidate_matched": 4,
+        "baseline_emitted": 55,
+        "candidate_emitted": 51,
+        "candidate_seconds": 242.94025212479755
+      },
+      {
+        "photo": "street-art.jpg",
+        "targets": 5,
+        "baseline_matched": 4,
+        "candidate_matched": 5,
+        "baseline_emitted": 23,
+        "candidate_emitted": 23,
+        "candidate_seconds": 71.51929645892233
+      }
+    ],
+    "blind_protocol": "Single reviewer, two public events, random localized raw candidate samples per model/image, no overall mAP, no precision calibration. Indeterminate preserved. Rates are sample diagnostics and lower/upper ambiguity bounds, not confidence intervals. Some exact same-region candidates across models were sampled independently.",
+    "blind": {
+      "baseline": {
+        "correct": 10,
+        "incorrect": 13,
+        "indeterminate": 1,
+        "sampled": 24,
+        "conservative": 0.4166666666666667,
+        "upper": 0.4583333333333333,
+        "determinate": 0.43478260869565216
+      },
+      "candidate": {
+        "correct": 12,
+        "incorrect": 9,
+        "indeterminate": 3,
+        "sampled": 24,
+        "conservative": 0.5,
+        "upper": 0.625,
+        "determinate": 0.5714285714285714
+      }
+    }
+  },
+  "visibility": {
+    "protocol": "Display-only subset of the frozen prior independent 20-image actual predictions. Not model inference, threshold fitting, or new recognition. Fixed evidence policy before evaluation.",
+    "results": {
+      "prior_supported_only": {
+        "mapped": 63,
+        "fixed_all_emitted": {
+          "tp": 56,
+          "fp": 7,
+          "fn": 83,
+          "gt": 139,
+          "ignored_detections": 0,
+          "precision": 0.8888888888888888,
+          "recall": 0.4028776978417266,
+          "f1": 0.5544554455445545,
+          "false_discovery_rate": 0.1111111111111111
+        }
+      },
+      "new_supported_and_strong": {
+        "mapped": 100,
+        "fixed_all_emitted": {
+          "tp": 85,
+          "fp": 15,
+          "fn": 54,
+          "gt": 139,
+          "ignored_detections": 0,
+          "precision": 0.85,
+          "recall": 0.6115107913669064,
+          "f1": 0.7112970711297071,
+          "false_discovery_rate": 0.15
+        }
+      },
+      "all_raw": {
+        "mapped": 159,
+        "fixed_all_emitted": {
+          "tp": 100,
+          "fp": 59,
+          "fn": 39,
+          "gt": 139,
+          "ignored_detections": 0,
+          "precision": 0.6289308176100629,
+          "recall": 0.7194244604316546,
+          "f1": 0.6711409395973155,
+          "false_discovery_rate": 0.3710691823899371
+        }
+      }
+    }
+  }
+}

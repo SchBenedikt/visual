@@ -1,0 +1,184 @@
+"""Render historical measured evidence, never present target goals as achieved."""
+
+import html
+import json
+from pathlib import Path
+
+import streamlit as st
+
+
+def _percent(value):
+    return "Not measured" if value is None else f"{100 * value:.1f}%"
+
+
+def _table(rows, *, hide_index=True):
+    """Render small static benchmark tables without a lazy spreadsheet widget."""
+    if not rows:
+        st.caption("No measured rows.")
+        return
+
+    def cell(value):
+        if value is None:
+            return "Not measured"
+        return html.escape(str(value)).replace("|", r"\|").replace("\n", " ")
+
+    columns = list(rows[0])
+    lines = [
+        "| " + " | ".join(cell(col) for col in columns) + " |",
+        "| " + " | ".join("---" for _ in columns) + " |",
+    ]
+    lines.extend("| " + " | ".join(cell(row.get(col)) for col in columns) + " |" for row in rows)
+    st.markdown("\n".join(lines))
+
+
+def _rate_row(name, row):
+    return {
+        "Report": name,
+        "Precision": _percent(row["precision"]),
+        "Recall": _percent(row["recall"]),
+        "F1": _percent(row["f1"]),
+        "FDR": _percent(row["false_discovery_rate"]),
+        "True positives": row["tp"],
+        "False positives": row["fp"],
+        "Missed targets": row["fn"],
+    }
+
+
+def measured_benchmark_cards(path: Path, *, performance=False):
+    if not path.is_file():
+        st.caption("Paired benchmark summary is not packaged with this build.")
+        return
+    report = json.loads(path.read_text(encoding="utf-8"))
+    if report.get("schema") != "visual-product-benchmark-cards-v1":
+        st.warning("Unsupported benchmark report schema.")
+        return
+    closed = report["closed"]
+    candidate = closed["candidate"]
+    baseline = closed["baseline"]
+    fixed = candidate["fixed_score"]
+    overall = fixed["by_area"]["all"]
+    with st.container(border=True):
+        st.subheader("Independent paired COCO evaluation")
+        st.caption(
+            f"{closed['dataset']} · {overall['gt']} annotated instances · class-aware matching"
+        )
+        st.caption(closed["protocol"])
+        if performance:
+            cols = st.columns(3)
+            cols[0].metric("Median shared pass", f"{closed['median_seconds']:.2f} s")
+            cols[1].metric("Median extra stages", f"{closed['median_extra_stage_seconds']:.2f} s")
+            cols[2].metric("Peak process RSS", f"{closed['peak_rss_bytes'] / 1024**3:.2f} GiB")
+            st.caption(
+                f"Measured on {closed['cpu_threads']} CPU threads. Extra-stage time is not an isolated baseline; "
+                "GPU VRAM was not measured in this run."
+            )
+        else:
+            cols = st.columns(4)
+            cols[0].metric("Precision", _percent(overall["precision"]))
+            cols[1].metric("Recall", _percent(overall["recall"]))
+            cols[2].metric("F1", _percent(overall["f1"]))
+            cols[3].metric("mAP@50:95", _percent(candidate["metrics"]["AP"]))
+            st.caption(
+                f"Fixed raw score ≥ {fixed['score_threshold']:.2f}, box IoU ≥ {fixed['iou']:.2f}, "
+                f"at most {fixed['max_detections']} predictions per image/category under the archived evaluator."
+                " This is not a probability threshold or a universal accuracy figure."
+            )
+            _table(
+                [
+                    _rate_row("Previous detector", baseline["fixed_score"]["by_area"]["all"]),
+                    _rate_row("Source-specialized detector", overall),
+                ],
+                hide_index=True,
+            )
+            st.caption(
+                "Closed-class paired results were identical; broader concepts outside the mapping were not scored by COCO."
+            )
+            _table(
+                [
+                    {
+                        "Object size": size.title(),
+                        "Precision": _percent(row["precision"]),
+                        "Recall": _percent(row["recall"]),
+                        "AP": _percent(candidate["metrics"].get("AP_" + size)),
+                        "Targets": row["gt"],
+                    }
+                    for size, row in fixed["by_area"].items()
+                    if size != "all"
+                ],
+                hide_index=True,
+            )
+            st.caption(
+                "AP50: "
+                + _percent(candidate["metrics"]["AP50"])
+                + " · Average recall (AR100): "
+                + _percent(candidate["metrics"]["AR100"])
+                + " · "
+                + candidate["occlusion"]
+            )
+            st.info(
+                "Development goals: Precision, recall and F1 ≥ 96%; small/occluded recall ≥ 90%; "
+                "FDR ≤ 4%; duplicates ≤ 1%. These goals have not been demonstrated by this report. "
+                "Mask AP, duplicate rate and calibration error were not measured in this run."
+            )
+    event = report["event"]
+    with st.container(border=True):
+        st.subheader("Independent selected real-event objects")
+        st.caption(event["protocol"])
+        if performance:
+            _table(
+                [
+                    {"Photo": row["photo"], "Candidate seconds": round(row["candidate_seconds"], 2)}
+                    for row in event["results"]
+                ],
+                hide_index=True,
+            )
+        else:
+            targets = sum(row["targets"] for row in event["results"])
+            left, right = st.columns(2)
+            left.metric(
+                "Baseline selected matches",
+                f"{sum(row['baseline_matched'] for row in event['results'])}/{targets}",
+            )
+            right.metric(
+                "Candidate selected matches",
+                f"{sum(row['candidate_matched'] for row in event['results'])}/{targets}",
+            )
+            _table(event["results"], hide_index=True)
+            st.caption(event["blind_protocol"])
+            _table(
+                [
+                    {
+                        "Sample": key.title(),
+                        "Correct": row["correct"],
+                        "Wrong": row["incorrect"],
+                        "Indeterminate": row["indeterminate"],
+                        "Sample size": row["sampled"],
+                    }
+                    for key, row in event["blind"].items()
+                ],
+                hide_index=True,
+            )
+    if not performance:
+        with st.container(border=True):
+            st.subheader("Display-only visibility evaluation")
+            vis = report["visibility"]
+            st.caption(vis["protocol"])
+            names = {
+                "prior_supported_only": "Previous supported-only overlay",
+                "new_supported_and_strong": "Current overlay (supported + strong)",
+                "all_raw": "All emitted raw detections",
+            }
+            _table(
+                [
+                    _rate_row(names[key], row["fixed_all_emitted"])
+                    for key, row in vis["results"].items()
+                ],
+                hide_index=True,
+            )
+            st.caption(
+                "This experiment changed which existing detections are visible. It does not show new model inference."
+            )
+    with st.expander("Measured report provenance"):
+        st.text("SHA-256 of each checked-in source archive:")
+        st.json(report["sources_sha256"])
+    st.divider()

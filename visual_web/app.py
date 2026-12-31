@@ -7,6 +7,8 @@ from urllib.parse import quote
 
 import streamlit as st
 
+from visual_core.export import recognition_csv
+from visual_web.benchmark_ui import measured_benchmark_cards
 from visual_web.client import APIError, Client
 from visual_web.object_ui import object_intelligence
 from visual_web.settings_ui import (
@@ -17,17 +19,21 @@ from visual_web.settings_ui import (
     settings_page,
     source_policy,
 )
+from visual_web.upload import MAX_BATCH_BYTES, prepare_uploads, submit_uploads
 from visual_web.visualization import (
     boxes_on_preview,
     crop_preview,
     decode_preview,
     diagnostic_proposals,
     evidence_label,
+    inline_download,
     inline_image,
     inline_json,
+    inline_zoom_image,
     raw_score_label,
     strong_model_only,
     supported_or_legacy,
+    valid_normalized_box,
     visible_localized,
 )
 
@@ -356,7 +362,7 @@ def details(api, id, key="detail", selected_category=None):
     if media["state"] != "done":
         st.info("Processing is asynchronous. Refresh when complete.")
         return
-    rows = [r for r in media["predictions"] if r.get("box")]
+    rows = [r for r in media["predictions"] if valid_normalized_box(r.get("box"))]
     timestamps = media.get("frames", [])
     first = timestamps[0] if timestamps else None
     options = sorted({r["category"] for r in rows})
@@ -421,6 +427,18 @@ def details(api, id, key="detail", selected_category=None):
         else:
             st.caption("Older analysis: resubmit to use the extended vocabulary.")
     show_tiles = st.checkbox("Display tile boundaries", False, key=key + "tiles")
+    view, zoom_control = st.columns([2, 1])
+    preview_view = view.radio(
+        "Preview", ["Annotated", "Original"], horizontal=True, key=key + "_preview_view"
+    )
+    zoom = zoom_control.select_slider(
+        "Preview zoom",
+        options=[100, 150, 200, 300],
+        value=100,
+        format_func=lambda value: f"{value}%",
+        key=key + "_preview_zoom",
+    )
+    annotated = None
     left, right = st.columns([1.7, 1])
     with left:
         try:
@@ -430,25 +448,34 @@ def details(api, id, key="detail", selected_category=None):
                 raise
             data = None
         if data:
-            show(
-                boxes_on_preview(
-                    data,
-                    frame_rows,
-                    show_boxes=boxes,
-                    show_labels=labels,
-                    tiles=tiles if show_tiles else [],
-                    highlight_category=selected_category
-                    if selected == [selected_category]
-                    else None,
-                ),
-                "Actual annotated result",
+            annotated = boxes_on_preview(
+                data,
+                frame_rows,
+                show_boxes=boxes,
+                show_labels=labels,
+                tiles=tiles if show_tiles else [],
+                highlight_category=selected_category if selected == [selected_category] else None,
             )
+            st.markdown(
+                inline_zoom_image(
+                    data if preview_view == "Original" else annotated,
+                    "Retained original preview"
+                    if preview_view == "Original"
+                    else "Actual annotated result",
+                    zoom=zoom,
+                ),
+                unsafe_allow_html=True,
+            )
+            st.caption("Retained preview only; zoom does not restore original-resolution details.")
             if first is not None:
                 st.caption(f"Preview frame: {first:.3f} s")
         else:
             st.caption("Preview not retained; use metadata below.")
     with right:
         st.metric("Localized detections", len(rows))
+        st.metric("Distinct localized categories", len({p["category"] for p in rows}))
+        if isinstance(media.get("duration"), (int, float)):
+            st.metric("Recorded processing time", f"{media['duration']:.2f} s")
         tiny = [
             r
             for r in frame_rows
@@ -540,10 +567,104 @@ def details(api, id, key="detail", selected_category=None):
                 ],
                 hide_index=True,
             )
+    ocr_results(media)
     with st.expander("Analysis metadata"):
         st.json(media.get("analysis", {}))
-        st.json(media.get("ocr", []))
-        st.markdown(inline_json(media), unsafe_allow_html=True)
+    st.subheader("Export analysis")
+    st.caption(
+        "JSON includes stored recognition metadata and OCR; CSV lists predictions and OCR words. "
+        "These exports include all indexed predictions, not just the current filters. Raw scores are not probabilities."
+    )
+    actions = st.columns(3)
+
+    def download_action(column, create_link, format):
+        try:
+            column.markdown(create_link(), unsafe_allow_html=True)
+        except ValueError:
+            column.caption(
+                "Inline export exceeds 2 MiB. Use the private metadata export API instead."
+                if format != "jpeg"
+                else "The retained annotated image exceeds the inline download limit."
+            )
+
+    download_action(actions[0], lambda: inline_json(media), "json")
+    download_action(
+        actions[1],
+        lambda: inline_download(
+            recognition_csv(media), "visual-result.csv", "text/csv", "Download CSV"
+        ),
+        "csv",
+    )
+    if annotated:
+        download_action(
+            actions[2],
+            lambda: inline_download(
+                annotated,
+                "visual-annotated-preview.jpg",
+                "image/jpeg",
+                "Download annotated preview",
+            ),
+            "jpeg",
+        )
+        st.caption("The JPEG contains only the retained frame and currently selected overlays.")
+    else:
+        actions[2].caption("Annotated JPEG unavailable without a retained preview.")
+
+
+def ocr_results(media):
+    """Display actual OCR output as text, never executable markup."""
+    st.subheader("OCR & recognized text")
+    records = media.get("ocr") or []
+    if not records:
+        st.caption(
+            "No stored OCR text. OCR is optional; enable it when analyzing or reindexing media."
+        )
+        return
+    st.caption(
+        "Tesseract output is fallible. OCR confidence is a raw engine score, not a calibrated probability."
+    )
+    for i, record in enumerate(records):
+        if not isinstance(record, dict):
+            continue
+        timestamp = record.get("timestamp")
+        name = f"Sample {i + 1}" if timestamp is None else f"Frame {timestamp:.3f} s"
+        with st.expander(name, expanded=i == 0):
+            st.text(record.get("text", ""))
+            if record.get("configured_languages"):
+                st.caption("OCR languages: " + record["configured_languages"])
+            if record.get("words"):
+                st.dataframe(
+                    [
+                        {
+                            "Text": w.get("text", ""),
+                            "Raw OCR confidence": w.get("confidence"),
+                            "Evidence": w.get("evidence", "Legacy OCR; no corroboration recorded"),
+                            "Normalized box": w.get("box"),
+                        }
+                        for w in record["words"]
+                        if isinstance(w, dict)
+                    ],
+                    hide_index=True,
+                )
+            hypotheses = record.get("hypotheses")
+            if isinstance(hypotheses, list) and hypotheses:
+                st.caption("Separate, unconfirmed OCR hypotheses (not indexed text):")
+                st.dataframe(
+                    [
+                        {
+                            "Text hypothesis": h.get("text", ""),
+                            "Raw OCR confidence": h.get("confidence"),
+                            "Evidence": h.get("evidence"),
+                            "Normalized box": h.get("box"),
+                        }
+                        for h in hypotheses
+                        if isinstance(h, dict)
+                    ],
+                    hide_index=True,
+                )
+            analysis = record.get("analysis")
+            if isinstance(analysis, dict) and analysis.get("detail_complete") is False:
+                st.caption("The detailed OCR pass did not complete, so coverage is limited.")
 
 
 def library(api):
@@ -796,6 +917,9 @@ def poll_active_job(api, job_id, key):
 
 
 def show_submission(api, submission, key):
+    if submission.get("error"):
+        st.warning("Submission not accepted: " + submission["error"])
+        return
     job_id = submission.get("job_id")
     if job_id:
         try:
@@ -825,45 +949,81 @@ def analysis(api, video=False):
         "Submit media to the durable queue. No models are loaded in this frontend.",
     )
     key = "video_" if video else "image_"
-    file = st.file_uploader(
-        "Select local media",
+    capabilities = api.get("capabilities")
+    max_batch = 1 if video else capabilities["max_batch"]
+    max_bytes = capabilities["max_upload_bytes"]
+    upload = st.file_uploader(
+        "Select local media" if video else "Select one or more local images",
         type=["mp4", "mov", "mkv", "webm", "avi"]
         if video
         else ["jpg", "jpeg", "png", "webp", "heic", "heif", "tif", "tiff", "bmp"],
+        accept_multiple_files=not video,
         key=key + "upload",
+    )
+    files = ([upload] if upload else []) if video else (upload or [])
+    st.caption(
+        f"Up to {max_batch} {'file' if video else 'images'} per request; {max_bytes / 1024**2:.1f} MiB per file."
     )
     config = configuration(api, key)
     if video:
         st.caption(
             "Sampled frames, not continuous tracking; preview represents the first sampled frame."
         )
-    if st.button("Analyze", type="primary", disabled=file is None, key=key + "start"):
-        if file.size > api.get("capabilities")["max_upload_bytes"]:
-            st.error("Upload too large.")
-        else:
-            digest = hashlib.sha256(file.getbuffer()).hexdigest()[:32]
-            rows = []
-            cfg = config
-            id = (
-                "web-"
-                + digest
-                + "-"
-                + hashlib.sha256(json.dumps(cfg, sort_keys=True).encode()).hexdigest()[:12]
-            )
-            file.seek(0)
-            rows.append(
-                api.post(
-                    "analyze",
-                    files={"file": (file.name, file, file.type or "application/octet-stream")},
-                    data={"media_id": id, "configuration": json.dumps(cfg)},
-                )
-            )
-            st.session_state[key + "submitted"] = rows
+    oversized_batch = len(files) > max_batch
+    oversized_total = len(files) > 1 and sum(file.size for file in files) > MAX_BATCH_BYTES
+    if oversized_batch:
+        st.warning(f"Remove files until at most {max_batch} remain.")
+    if oversized_total:
+        st.warning("Reduce the selected images to at most 256 MiB per browser batch.")
+    if st.button(
+        "Analyze",
+        type="primary",
+        disabled=not files or oversized_batch or oversized_total,
+        key=key + "start",
+    ):
+        # An interrupted batch must not display a prior unrelated submission
+        # as if it were the current request. Stable IDs permit explicit retry.
+        st.session_state.pop(key + "submitted", None)
+        entries, omitted = prepare_uploads(
+            files,
+            config,
+            max_batch=max_batch,
+            max_upload_bytes=max_bytes,
+        )
+        rows = submit_uploads(api, entries, config)
+        st.session_state[key + "submitted"] = sorted(rows + omitted, key=lambda row: row["item"])
     rows = st.session_state.get(key + "submitted", [])
-    if rows:
-        st.button("Refresh processing", key=key + "refresh")
-        for submission in rows:
-            show_submission(api, submission, key)
+    if not rows:
+        return
+    st.button("Refresh processing", key=key + "refresh")
+    if len(rows) == 1:
+        show_submission(api, rows[0], key)
+        return
+    accepted = [row for row in rows if not row.get("error")]
+    st.caption(
+        f"{len(accepted)} of {len(rows)} selected inputs accepted. A batch is not an all-or-nothing transaction."
+    )
+    st.dataframe(
+        [
+            {
+                "Selection": row["item"],
+                "Submission": row.get("error") or row.get("state", "accepted"),
+            }
+            for row in rows
+        ],
+        hide_index=True,
+    )
+    st.caption(
+        "Choose an accepted item to see its current processing status and recognition. All jobs continue in the Processing queue."
+    )
+    if accepted:
+        selected = st.selectbox(
+            "Inspect submitted image",
+            range(len(accepted)),
+            format_func=lambda i: f"Image {accepted[i]['item']}",
+            key=key + "_selected_submission",
+        )
+        show_submission(api, accepted[selected], key)
 
 
 def search(api, mode="semantic"):
@@ -1213,6 +1373,7 @@ def reports(performance=False):
         "Published measured diagnostics, not live or universal accuracy.",
     )
     root = Path(__file__).resolve().parent / "reports"
+    measured_benchmark_cards(root / "product-benchmarks.json", performance=performance)
     current = root / "real-event-summary.json"
     if current.is_file():
         data = json.loads(current.read_text())
@@ -1311,7 +1472,9 @@ def reports(performance=False):
                     st.caption(data["protocol"])
                 else:
                     st.json(data, expanded=False)
-    st.info("99.9% is aspirational. No claim is made for arbitrary open-world images.")
+    st.info(
+        "The 96% precision, recall and F1 goals are aspirational. No claim is made for arbitrary open-world images."
+    )
 
 
 def run():

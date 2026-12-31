@@ -7,7 +7,7 @@ are appropriate; MPS is an unverified option. On ARM64 Linux wheels must match
 architecture. CUDA can use a native CUDA-compatible PyTorch wheel and
 `VISUAL_DEVICE=cuda`; CUDA, ROCm and MPS not validated here. Explicit unsupported
 accelerators fail rather than silently misreporting CPU. Auto chooses CUDA/MPS/CPU.
-Container build currently targets CPU; test ARM64 and exact CUDA image separately.
+The default Docker image targets CPU. An optional experimental CUDA image is described below; it does not change CPU builds or releases.
 
 | Environment | Meaning |
 |---|---|
@@ -67,6 +67,41 @@ see `constraints-linux-cpu.txt` (includes development tools). Install the CPU
 PyTorch wheel first, then use `pip install -c constraints-linux-cpu.txt -e
 '.[inference,ann,dev]'`. Other architectures and CUDA require their own
 validated constraints; do not install the Linux CPU-specific build on macOS.
+
+## Optional NVIDIA CUDA container (experimental)
+
+Use a Linux NVIDIA host with a driver compatible with CUDA 13.2, NVIDIA
+Container Toolkit and Docker Compose 2.30 or later. This variant uses the
+official [PyTorch CUDA 13.2 wheel index](https://download.pytorch.org/whl/cu132/)
+and explicit `torch==2.16.0+cu132` and `torchvision==0.29.1+cu132`
+pins. The official Torchvision wheel metadata declares Torch ≥ 2.14.0.
+The CPU variant retains its existing locked versions. CUDA dependency
+wheels are resolved from the official Torch metadata; this is not a
+fully independently frozen GPU transitive lock.
+
+After creating your local `.env` with strong unique tenant credentials:
+
+```bash
+docker compose -f docker-compose.web.yml -f docker-compose.cuda.yml up --build -d
+docker compose -f docker-compose.web.yml -f docker-compose.cuda.yml exec visual \
+  python -c 'import torch; print(torch.__version__, torch.version.cuda); assert torch.cuda.is_available()'
+```
+
+The same override works with backend-only `docker-compose.yml`.
+The backend service requests NVIDIA GPU access and explicitly sets
+`VISUAL_DEVICE=cuda`; model setup remains CPU-only and uses the persistent
+model cache. No new public ports, elevated capabilities, or Docker socket
+mount are added. The read-only root filesystem and nonroot application user
+are inherited from the base Compose file. Existing health checks test
+liveness, not GPU recognition quality; verify readiness and run actual
+inference tests with a representative dataset before production.
+
+The opt-in `CUDA image build (experimental)` GitHub workflow builds the
+image and checks imported wheel versions and Compose configuration. It
+does not publish an image or claim a GPU inference benchmark. The CUDA
+wheel availability and declared package dependencies were checked;
+the GPU container build and CUDA inference have **not** been run on a
+GPU-equipped host for this revision. Native MPS remains outside Docker.
 
 ## Face-aligned native layout
 

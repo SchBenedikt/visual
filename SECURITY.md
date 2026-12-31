@@ -80,3 +80,30 @@ Keep the admin token out of URLs, logs and public screenshots. Do not run
 out-of-band model maintenance concurrently; invalid installed manifests
 must be repaired offline by the administrator. Downloading can use network
 access only after explicit admin action; no photo is sent to the model host.
+
+
+### Batch web submission and portable exports
+
+The multi-image browser workflow uses the existing tenant-authenticated
+batch API, its per-file limits and admission fence. It adds stable
+content/configuration IDs, a count guard, and a 256 MiB aggregate
+submission limit; Streamlit may already have buffered selected source
+files, so these checks do not replace reverse-proxy and frontend memory
+limits. Large collections should use the bounded CLI. Accepted jobs and
+per-item errors are independent; repeating the stable IDs is the safe
+path after an interrupted request.
+
+The private result export route uses the same tenant-scoped metadata lookup
+as the existing JSON endpoint, no-store responses, fixed attachment names,
+and no original pixels. CSV textual cells are formula-escaped to reduce
+spreadsheet injection risk; nested OCR and metadata remain sensitive.
+The frontend magnifies and draws annotations from the already retained
+private JPEG, escapes markup and uses bounded inline data downloads rather
+than publishing private tenant images or exports through a public static
+media route. Never forward a tenant's recognition exports or OCR text
+without appropriate authorization. OpenAPI describes the bearer/admin
+scheme; the existing pre-body authentication gate remains authoritative.
+
+The optional CUDA container build adds no new ports or elevated root
+privileges. It is experimental and needs independent build, dependency,
+driver and recognition validation before production installation.

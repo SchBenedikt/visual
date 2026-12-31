@@ -36,7 +36,7 @@ docker compose -f docker-compose.web.yml up --build -d
 ```
 
 The backend port is not published by this Compose file; web binds loopback.
-The one-shot model setup verifies or downloads all three default checkpoints.
+The one-shot model setup verifies or downloads all six pinned default checkpoints.
 Optional diagnostic detectors R18/R50v2 may still be explicitly downloaded.
 Recognition continues offline after validated weights are present.
 The backend-only Compose remains supported. TrueNAS SCALE: use the same
@@ -50,7 +50,7 @@ user 10001 permissions and a restricted reverse proxy. No Docker socket mount.
   and sampled; the frontend does not stream arbitrary-size source videos.
 
 - Dashboard from tenant data, keyset-paginated media and categories, grid/list,
-  automatic image and sampled video submission, zoomable browser preview
+  automatic multi-image and sampled video submission, scrollable magnified browser preview
   and crop inspection, tile-boundary toggles, raw model provenance and scores.
 - Authenticated text/image/similar-media semantic search and keyword/OCR search,
   category-level confirmation/rejection and audit history, deletion confirmation,
@@ -83,6 +83,72 @@ python -m scripts.capture_web_screenshots --chromium /usr/bin/chromium
 The demo input (docs/assets/demo/park.jpg) is an AI-generated synthetic photograph
 created for this project. The tool submits it to the real backend and captures
 rendered output. It is not benchmark ground truth.
+
+## Batch image analysis, inspection and downloads
+
+Select one or more images in **Image analysis** (the backend's advertised
+batch and per-file byte limits are displayed). Browser batches are additionally
+limited to 256 MiB at submission; selected files may already be buffered by
+Streamlit, so use the bounded CLI for very large collections. Oversized and empty inputs
+are not uploaded, identical inputs with the same configuration are
+deduplicated, and the actual batch response reports accepted and rejected
+items separately. Video submission remains single-file. Inspect one
+accepted image at a time; all other accepted jobs continue independently
+in the Processing queue. The selected active job polls every two seconds.
+A submission state is not a final inference result.
+
+On completed media, use **Preview** to switch between original *retained
+preview* and actual annotations, and **Preview zoom** for scrollable
+100–300% magnification. This cannot recover details lost by retained JPEG
+downsampling. Category filters, provisional-evidence control, localized
+counts, distinct category counts, recorded processing duration, selected
+object crops, masks and geometric relations remain separate from image-level
+scene/material/caption hypotheses. Stored OCR text and word raw confidence
+are displayed separately. No calibrated probabilities are manufactured.
+
+**Export analysis** downloads private JSON and CSV for all indexed
+predictions, not only the selected category. CSV contains recognition and
+OCR word rows with normalized boxes where available (no invented boxes).
+**Download annotated preview** encodes exactly the retained frame and
+current overlay controls into JPEG. The original source file is never
+reconstructed or retained. The app uses inline data downloads to avoid
+publishing tenant media via a public static file route. Large metadata
+exports exceeding the 2 MiB inline limit remain available via the
+authenticated metadata export API.
+
+The **Accuracy evaluation** and **Performance** pages show compact cards
+generated from actual archived paired COCO, independent event and
+visibility-only evaluations. The grouped report displays measured
+precision/recall/F1/AP, object size breakdown and explicit unmeasured
+targets, resource timings and source archive SHA-256. It clearly distinguishes
+selected-target matches, sampled judgments and a display-only visibility
+change from a new detection improvement. Rebuild the packaged cards with:
+
+```bash
+python -m scripts.summarize_product_benchmarks
+```
+
+![Actual measured report dashboard](assets/screenshots/product-benchmark.jpg)
+
+The screenshot is an actual browser capture of the bundled evaluation
+archives in an isolated demo backend. It is not a new inference run.
+With a demo backend/frontend listening on loopback and Playwright installed:
+
+```bash
+export VISUAL_SCREENSHOT_TOKEN="<isolated demo tenant's token>"
+python -m scripts.capture_product_screenshot --chromium /usr/bin/chromium
+```
+
+For a separate browser-level integration smoke test, run the following
+with the project's development/web dependencies and Playwright. It
+creates a temporary local fixture service and verifies real multi-upload,
+completion, JSON/CSV/image exports, and original preview switching. The
+fixture returns deterministic synthetic detections, so this is not a
+model-quality benchmark.
+
+```bash
+python -m scripts.check_product_browser --chromium /usr/bin/chromium
+```
 
 ## Index management and live processing
 

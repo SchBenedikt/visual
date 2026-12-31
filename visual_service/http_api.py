@@ -17,6 +17,7 @@ from starlette.concurrency import run_in_threadpool
 
 from visual_core.config import Settings
 from visual_core.engine import EMBEDDING_VERSION, Options
+from visual_core.export import recognition_csv
 from visual_core.media import image_rgb
 from visual_core.store import Conflict, Missing, QueueFull, dumps, valid_id
 from visual_core.taxonomy import CATEGORIES, VERSION
@@ -242,6 +243,32 @@ def create_app(settings=None, service=None):
     app.add_middleware(Gate, settings=settings, store=svc.store)
     app.state.service = svc
 
+    # Gate performs auth before parsing; document that existing contract in
+    # OpenAPI without adding a second authentication path or parsing requests.
+    builtin_openapi = app.openapi
+
+    def secured_openapi():
+        schema = builtin_openapi()
+        schemes = schema.setdefault("components", {}).setdefault("securitySchemes", {})
+        schemes["TenantBearer"] = {"type": "http", "scheme": "bearer"}
+        schemes["ModelAdmin"] = {
+            "type": "apiKey",
+            "in": "header",
+            "name": "X-Visual-Admin-Token",
+        }
+        for path, methods in schema.get("paths", {}).items():
+            if not (path.startswith("/api/v1/") or path == "/metrics"):
+                continue
+            auth = {"TenantBearer": []}
+            if path.startswith("/api/v1/admin/"):
+                auth["ModelAdmin"] = []
+            for method, operation in methods.items():
+                if method in {"get", "post", "put", "patch", "delete", "head", "options"}:
+                    operation["security"] = [dict(auth)]
+        return schema
+
+    app.openapi = secured_openapi
+
     def tenant(request):
         return request.state.tenant
 
@@ -336,6 +363,7 @@ def create_app(settings=None, service=None):
                 "concurrent_frames": 1,
             },
             "management": {"batch_delete_max": 100, "force_reindex": True, "tenant_reset": True},
+            "exports": {"formats": ["json", "csv"], "annotated_preview": "client-rendered"},
             "max_batch": settings.max_batch,
             "max_upload_bytes": settings.max_upload,
         }
@@ -494,6 +522,24 @@ def create_app(settings=None, service=None):
             svc.store.preview(tenant(request), id),
             media_type="image/jpeg",
             headers={"Cache-Control": "private, no-store"},
+        )
+
+    @app.get(
+        "/api/v1/media/{id}/export",
+        response_class=Response,
+        responses={200: {"content": {"application/json": {}, "text/csv": {}}}},
+    )
+    def export_media(request: Request, id: str, format: Literal["json", "csv"] = "json"):
+        """Private metadata attachment; never returns original pixels."""
+        data = svc.store.get(tenant(request), valid_id(id))
+        return Response(
+            dumps(data) if format == "json" else recognition_csv(data),
+            media_type="application/json" if format == "json" else "text/csv",
+            headers={
+                "Cache-Control": "private, no-store",
+                "Content-Disposition": f'attachment; filename="visual-result.{format}"',
+                "X-Content-Type-Options": "nosniff",
+            },
         )
 
     @app.get("/api/v1/media/{id}/correction-history")
