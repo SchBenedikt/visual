@@ -10,7 +10,7 @@ from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 from typing import Annotated, Literal
 
-from fastapi import FastAPI, File, Form, HTTPException, Query, Request, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Path, Query, Request, UploadFile
 from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel, Field, ValidationError
 from starlette.concurrency import run_in_threadpool
@@ -47,6 +47,8 @@ class AnalyzeOptions(BaseModel):
     extended_budget: int | None = Field(default=None, ge=1, le=12)
     extended_threshold: float | None = Field(default=None, ge=0.1, le=0.95)
     detect_people: bool = True
+    region_embeddings: bool = True
+    generative: bool = True
 
 
 class BatchIds(BaseModel):
@@ -75,7 +77,15 @@ class ResetIndex(BaseModel):
 
 
 class ModelOperation(BaseModel):
-    model: Literal["detector", "semantic", "detector_fast", "detector_v2", "open_vocabulary"]
+    model: Literal[
+        "detector",
+        "semantic",
+        "detector_fast",
+        "detector_v2",
+        "open_vocabulary",
+        "generative",
+        "segmentation",
+    ]
     action: Literal["verify", "ensure"]
 
 
@@ -94,6 +104,17 @@ class SearchRequest(BaseModel):
 class SimilarRequest(BaseModel):
     media_id: str = Field(min_length=1, max_length=160)
     limit: int = Field(default=20, ge=1, le=100)
+
+
+class SegmentRequest(BaseModel):
+    generation: str = Field(pattern=r"^[0-9a-f]{32}$")
+
+
+class ObjectSearch(SegmentRequest):
+    media_id: str = Field(min_length=1, max_length=160)
+    seq: int = Field(ge=0, le=100000)
+    limit: int = Field(default=12, ge=1, le=12)
+    category_only: bool = False
 
 
 class Correction(BaseModel):
@@ -298,7 +319,8 @@ def create_app(settings=None, service=None):
             "ocr": "optional",
             "semantic_search": True,
             "video": "sampled",
-            "captioning": False,
+            "captioning": "unverified Florence object proposals when model installed",
+            "object_intelligence": svc.engine.status().get("object_intelligence", {}),
             "extended_vocabulary": svc.engine.status().get("extended_vocabulary", {}),
             "materials": "unlocalized hypotheses, raw sigmoid scores",
             "face_identity": False,
@@ -482,6 +504,27 @@ def create_app(settings=None, service=None):
         rows = svc.store.correction_log(tenant(request), id, after, limit)
         return {"results": rows, "next_cursor": rows[-1]["seq"] if len(rows) == limit else None}
 
+    @app.get("/api/v1/media/{id}/object-intelligence")
+    def object_intelligence(request: Request, id: str):
+        return svc.store.object_intelligence(tenant(request), valid_id(id))
+
+    @app.post("/api/v1/media/{id}/segments/{seq}")
+    def segment(
+        request: Request, id: str, seq: Annotated[int, Path(ge=0, le=100000)], body: SegmentRequest
+    ):
+        return svc.segment_object(tenant(request), valid_id(id), seq, body.generation)
+
+    @app.post("/api/v1/search/objects")
+    def similar_objects(request: Request, body: ObjectSearch):
+        return svc.store.similar_objects(
+            tenant(request),
+            valid_id(body.media_id),
+            body.seq,
+            body.generation,
+            body.limit,
+            body.category_only,
+        )
+
     @app.get("/api/v1/media/{id}/{kind}")
     def details(
         request: Request,
@@ -494,7 +537,10 @@ def create_app(settings=None, service=None):
         if kind == "ocr":
             return {"ocr": data["ocr"]}
         if kind == "caption":
-            raise HTTPException(501, "captioning_not_implemented")
+            return {
+                "captions": svc.store.object_intelligence(tenant(request), id)["captions"],
+                "status": "unverified_model_hypotheses",
+            }
         k = "activity" if kind == "activities" else kind[:-1]
         rows = [p for p in data["predictions"] if p["kind"] == k]
         return {

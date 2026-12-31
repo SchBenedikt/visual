@@ -3,7 +3,7 @@ WORKDIR /build
 RUN python -m venv /opt/venv
 ENV PATH="/opt/venv/bin:$PATH"
 RUN pip install --no-cache-dir --upgrade "pip>=25,<27" && \
-    pip install --no-cache-dir torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
+    pip install --no-cache-dir torch==2.16.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cpu
 COPY pyproject.toml README.md constraints-linux-cpu.txt ./
 COPY visual_core visual_core
 COPY visual_service visual_service

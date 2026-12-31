@@ -14,7 +14,8 @@ from pathlib import Path
 
 import numpy as np
 
-from .engine import unit
+from .engine import EMBEDDING_VERSION, unit
+from .object_intelligence import decode_mask, geometric_relations, valid_box
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS media(
@@ -32,6 +33,12 @@ CREATE TABLE IF NOT EXISTS predictions(
  FOREIGN KEY (tenant,media_id) REFERENCES media(tenant,id) ON DELETE CASCADE
 ) WITHOUT ROWID;
 CREATE INDEX IF NOT EXISTS predictions_category ON predictions(tenant,category,media_id,score);
+CREATE TABLE IF NOT EXISTS object_regions(
+ tenant TEXT NOT NULL, media_id TEXT NOT NULL, seq INTEGER NOT NULL, generation TEXT NOT NULL,
+ version TEXT, vector BLOB, mask TEXT, PRIMARY KEY(tenant,media_id,seq),
+ FOREIGN KEY(tenant,media_id,seq) REFERENCES predictions(tenant,media_id,seq) ON DELETE CASCADE
+) WITHOUT ROWID;
+CREATE INDEX IF NOT EXISTS object_regions_search ON object_regions(tenant,version,media_id,seq);
 CREATE TABLE IF NOT EXISTS corrections(
  tenant TEXT NOT NULL, media_id TEXT NOT NULL, category TEXT NOT NULL, action TEXT NOT NULL,
  payload TEXT NOT NULL, PRIMARY KEY(tenant,media_id,category),
@@ -145,7 +152,7 @@ class Store:
         with self.connect() as c:
             c.execute("PRAGMA journal_mode=WAL")
             version = c.execute("PRAGMA user_version").fetchone()[0]
-            if version not in (0, 1, 2, 3, 4, 5):
+            if version not in (0, 1, 2, 3, 4, 5, 6):
                 raise RuntimeError("Unsupported database schema")
             c.executescript(SCHEMA)
             if "detector_passes_completed" not in {
@@ -173,8 +180,8 @@ class Store:
                    ON CONFLICT(tenant) DO UPDATE SET seq=max(tenant_change_seq.seq,excluded.seq)""")
                 c.execute("PRAGMA user_version=3")
                 c.commit()
-            if version < 5:
-                c.execute("PRAGMA user_version=5")
+            if version < 6:
+                c.execute("PRAGMA user_version=6")
 
     @contextmanager
     def connect(self, write=False):
@@ -364,6 +371,12 @@ class Store:
                     WHERE tenant=? AND media_id=?""",
                     (tenant, cached["id"], tenant, id),
                 )
+                c.execute(
+                    """INSERT INTO object_regions(tenant,media_id,seq,generation,version,vector)
+                    SELECT tenant,?,seq,?,version,vector FROM object_regions
+                    WHERE tenant=? AND media_id=? AND vector IS NOT NULL""",
+                    (id, generation, tenant, cached["id"]),
+                )
                 self._refresh_keywords(c, tenant, id)
                 self.metric(c, "cache_hits")
                 self.change(c, tenant, id, "upsert")
@@ -447,6 +460,8 @@ class Store:
             "discovery",
             "detection",
             "semantics",
+            "object_evidence",
+            "generative",
             "ocr",
             "finalizing",
             "analysis",
@@ -485,6 +500,27 @@ class Store:
                     (t, id, i, r["kind"], r["category"], r["score"], dumps(r))
                     for i, r in enumerate(predictions)
                 ],
+            )
+            regions = []
+            for i, vector in result.get("regions", []):
+                if (
+                    not isinstance(i, int)
+                    or not 0 <= i < len(predictions)
+                    or not valid_box(predictions[i].get("box"))
+                    or predictions[i]["category"] == "object.other.person"
+                ):
+                    raise ValueError("Invalid object region")
+                vec = unit(vector)
+                if not 1 <= vec.size <= 4096:
+                    raise ValueError("Invalid region embedding size")
+                regions.append(
+                    (t, id, i, job["generation"], EMBEDDING_VERSION, vec.astype("<f4").tobytes())
+                )
+            if len(regions) > 2048:
+                raise ValueError("Too many object regions")
+            c.executemany(
+                "INSERT INTO object_regions(tenant,media_id,seq,generation,version,vector) VALUES(?,?,?,?,?,?)",
+                regions,
             )
             blob = (
                 unit(result["embedding"]).astype("<f4").tobytes()
@@ -673,6 +709,12 @@ class Store:
                          DO UPDATE SET seq=excluded.seq""",
                 (tenant, rev + count),
             )
+            c.execute(
+                "UPDATE object_regions SET mask=NULL WHERE tenant=? AND media_id IN (SELECT media_id FROM media_details WHERE "
+                + where
+                + ")",
+                (tenant, *args),
+            )
             return c.execute("UPDATE media_details SET preview=NULL WHERE " + where, args).rowcount
 
     def clear_finished_jobs(self, tenant):
@@ -695,6 +737,13 @@ class Store:
             "previews": c.execute(
                 "SELECT count(*) FROM media_details WHERE tenant=? AND preview IS NOT NULL",
                 (tenant,),
+            ).fetchone()[0],
+            "region_embeddings": c.execute(
+                "SELECT count(*) FROM object_regions WHERE tenant=? AND vector IS NOT NULL",
+                (tenant,),
+            ).fetchone()[0],
+            "masks": c.execute(
+                "SELECT count(*) FROM object_regions WHERE tenant=? AND mask IS NOT NULL", (tenant,)
             ).fetchone()[0],
             "corrections": c.execute(
                 "SELECT count(*) FROM corrections WHERE tenant=?", (tenant,)
@@ -916,6 +965,160 @@ class Store:
                     out[row["id"]] = dict(row)
         return [out.get(id) for id in ids]
 
+    def _object(self, c, tenant, id, seq, generation):
+        row = c.execute(
+            """SELECT m.generation,m.frames,p.payload,r.vector,r.version,r.mask,d.preview
+            FROM media m JOIN predictions p ON p.tenant=m.tenant AND p.media_id=m.id
+            JOIN media_details d ON d.tenant=m.tenant AND d.media_id=m.id
+            LEFT JOIN object_regions r ON r.tenant=p.tenant AND r.media_id=p.media_id AND r.seq=p.seq AND r.generation=m.generation
+            WHERE m.tenant=? AND m.id=? AND p.seq=? AND m.state='done'
+            AND NOT EXISTS(SELECT 1 FROM corrections f WHERE f.tenant=p.tenant AND f.media_id=p.media_id AND f.category=p.category AND f.action='reject')""",
+            (tenant, id, seq),
+        ).fetchone()
+        if not row:
+            raise Missing()
+        if row["generation"] != generation:
+            raise Conflict("index_changed")
+        pred = json.loads(row["payload"])
+        if not valid_box(pred.get("box")) or pred["kind"] != "object":
+            raise Missing()
+        return row, pred
+
+    def object_intelligence(self, tenant, id):
+        with self.connect() as c:
+            c.execute("BEGIN")
+            m = c.execute(
+                "SELECT generation,state,frames FROM media WHERE tenant=? AND id=?", (tenant, id)
+            ).fetchone()
+            if not m or m["state"] != "done":
+                raise Missing()
+            rows = []
+            for r in c.execute(
+                """SELECT p.seq,p.payload,r.vector IS NOT NULL AS has_embedding,r.mask
+                FROM predictions p LEFT JOIN object_regions r ON r.tenant=p.tenant AND r.media_id=p.media_id AND r.seq=p.seq AND r.generation=?
+                WHERE p.tenant=? AND p.media_id=? AND p.kind='object' AND NOT EXISTS(SELECT 1 FROM corrections f WHERE f.tenant=p.tenant AND f.media_id=p.media_id AND f.category=p.category AND f.action='reject') ORDER BY p.seq LIMIT 513""",
+                (m["generation"], tenant, id),
+            ):
+                pred = json.loads(r["payload"])
+                if valid_box(pred.get("box")):
+                    rows.append(
+                        dict(
+                            pred,
+                            seq=r["seq"],
+                            has_embedding=bool(r["has_embedding"]),
+                            mask=json.loads(r["mask"]) if r["mask"] else None,
+                        )
+                    )
+            detail = c.execute(
+                "SELECT analysis FROM media_details WHERE tenant=? AND media_id=?", (tenant, id)
+            ).fetchone()
+            analysis = json.loads(detail[0] or "{}") if detail else {}
+            captions = [
+                dict(f["generative"], timestamp=f.get("timestamp"))
+                for f in analysis.get("frames", [])
+                if "generative" in f
+            ]
+            return {
+                "generation": m["generation"],
+                "objects": rows[:512],
+                "truncated": len(rows) > 512,
+                "relations": geometric_relations(rows),
+                "captions": captions,
+            }
+
+    def segment_input(self, tenant, id, seq, generation):
+        with self.connect() as c:
+            row, pred = self._object(c, tenant, id, seq, generation)
+            frames = json.loads(row["frames"] or "[]")
+            if not row["preview"] or not frames or pred.get("timestamp") != frames[0]:
+                raise ValueError("Segmentation requires retained preview of selected frame")
+            return row["preview"], pred["box"], json.loads(row["mask"]) if row["mask"] else None
+
+    def save_segment(self, tenant, id, seq, generation, preview, mask):
+        decode_mask(mask)  # Validate bounded pixel encoding before storage.
+        with self.connect(write=True) as c:
+            row, _ = self._object(c, tenant, id, seq, generation)
+            if row["preview"] != preview:
+                raise Conflict("preview_changed")
+            if (
+                row["mask"] is None
+                and c.execute(
+                    "SELECT count(*) FROM object_regions WHERE tenant=? AND media_id=? AND mask IS NOT NULL",
+                    (tenant, id),
+                ).fetchone()[0]
+                >= 16
+            ):
+                raise ValueError("Per-media mask limit reached")
+            c.execute(
+                """INSERT INTO object_regions(tenant,media_id,seq,generation,mask) VALUES(?,?,?,?,?)
+              ON CONFLICT(tenant,media_id,seq) DO UPDATE SET mask=excluded.mask""",
+                (tenant, id, seq, generation, dumps(mask)),
+            )
+            self.change(c, tenant, id, "upsert")
+
+    def similar_objects(self, tenant, id, seq, generation, limit=12, category_only=False):
+        if not 1 <= limit <= 12:
+            raise ValueError("Invalid object search limit")
+        with self.connect() as c:
+            c.execute("BEGIN")
+            row, pred = self._object(c, tenant, id, seq, generation)
+            if row["vector"] is None or row["version"] != EMBEDDING_VERSION:
+                raise Missing()
+            query = unit(np.frombuffer(row["vector"], dtype="<f4"))
+            sql = """SELECT r.media_id,r.seq,r.vector FROM object_regions r JOIN predictions p
+                ON p.tenant=r.tenant AND p.media_id=r.media_id AND p.seq=r.seq
+                JOIN media m ON m.tenant=r.tenant AND m.id=r.media_id AND m.generation=r.generation
+                WHERE r.tenant=? AND r.version=? AND m.state='done' AND r.vector IS NOT NULL
+                AND NOT(r.media_id=? AND r.seq=?) AND NOT EXISTS(SELECT 1 FROM corrections f WHERE f.tenant=p.tenant AND f.media_id=p.media_id AND f.category=p.category AND f.action='reject')"""
+            args = [tenant, EMBEDDING_VERSION, id, seq]
+            if category_only:
+                sql += " AND p.category=?"
+                args.append(pred["category"])
+            heap = []
+            cursor = c.execute(sql, args)
+            while batch := cursor.fetchmany(512):
+                valid = [r for r in batch if len(r["vector"]) == query.size * 4]
+                if not valid:
+                    continue
+                score = np.stack([np.frombuffer(r["vector"], dtype="<f4") for r in valid]) @ query
+                for i in np.argsort(score)[-limit:]:
+                    value = (float(score[i]), valid[i]["media_id"], valid[i]["seq"])
+                    if len(heap) < limit:
+                        heapq.heappush(heap, value)
+                    elif value > heap[0]:
+                        heapq.heapreplace(heap, value)
+            results = []
+            for score, media_id, idx in sorted(heap, reverse=True):
+                r = c.execute(
+                    """SELECT p.payload,d.preview,m.frames FROM predictions p JOIN media_details d ON d.tenant=p.tenant AND d.media_id=p.media_id JOIN media m ON m.tenant=p.tenant AND m.id=p.media_id WHERE p.tenant=? AND p.media_id=? AND p.seq=?""",
+                    (tenant, media_id, idx),
+                ).fetchone()
+                p = json.loads(r["payload"])
+                frames = json.loads(r["frames"] or "[]")
+                first = frames[0] if frames else None
+                preview = (
+                    base64.b64encode(r["preview"]).decode()
+                    if frames and p.get("timestamp") == first and r["preview"]
+                    else None
+                )
+                results.append(
+                    {
+                        "id": media_id,
+                        "seq": idx,
+                        "category": p["category"],
+                        "box": p["box"],
+                        "timestamp": p.get("timestamp"),
+                        "score": score,
+                        "preview": preview,
+                        "preview_timestamp": first,
+                    }
+                )
+            return {
+                "results": results,
+                "score_type": "cosine_similarity",
+                "model": EMBEDDING_VERSION,
+            }
+
     def vector(self, tenant, id, version):
         with self.connect() as c:
             row = c.execute(
@@ -1099,6 +1302,8 @@ class Store:
                                 "score_type",
                                 "edge_truncated",
                                 "competing_labels",
+                                "evidence_level",
+                                "crop_evidence",
                             )
                         }
                     )

@@ -227,7 +227,7 @@ def test_schema4_migration_preserves_existing_index(svc):
     migrated = Store(svc.store.path)
     assert migrated.get("alice", "a")["state"] == "done"
     with migrated.connect() as c:
-        assert c.execute("PRAGMA user_version").fetchone()[0] == 5
+        assert c.execute("PRAGMA user_version").fetchone()[0] == 6
 
 
 def test_api_confirmation_isolation_auth_and_ephemeral_camera(svc):

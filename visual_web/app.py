@@ -8,6 +8,7 @@ from urllib.parse import quote
 import streamlit as st
 
 from visual_web.client import APIError, Client
+from visual_web.object_ui import object_intelligence
 from visual_web.settings_ui import (
     health_page,
     integration_page,
@@ -23,6 +24,8 @@ from visual_web.visualization import (
     inline_image,
     inline_json,
     raw_score_label,
+    strong_model_only,
+    supported_or_legacy,
 )
 
 st.set_page_config(page_title="Visual | Local intelligence", page_icon="◉", layout="wide")
@@ -157,6 +160,11 @@ def gallery_cards(api, rows, key, category=None, columns=3, show_names=False, se
                         st.caption(
                             f"{boxes} matching detection{'s' if boxes != 1 else ''} on preview"
                         )
+                        provisional = sum(not supported_or_legacy(p) for p in r.get("boxes", []))
+                        if provisional:
+                            st.caption(
+                                f"{provisional} unconfirmed candidates shown with dashed boxes"
+                            )
                         if r.get("preview_boxes_truncated"):
                             st.caption(
                                 "First 128 valid boxes shown. Inspect media for all predictions."
@@ -281,7 +289,12 @@ def details(api, id, key="detail", selected_category=None):
     controls = st.columns(4)
     boxes = controls[0].checkbox("Boxes", True, key=key + "boxes")
     labels = controls[1].checkbox("Labels", True, key=key + "labels")
-    uncertain = controls[2].checkbox("Uncertain", True, key=key + "uncertain")
+    show_candidates = controls[2].checkbox(
+        "Show all candidates",
+        False,
+        key=key + "all_candidates",
+        help="Include provisional, contradicted and not-assessed raw detections. By default only supported and legacy results are overlaid.",
+    )
     people = controls[3].checkbox(
         "Show people", selected_category == "object.other.person", key=key + "people"
     )
@@ -293,13 +306,28 @@ def details(api, id, key="detail", selected_category=None):
             if selected
             else selected_category is None or p["category"] == selected_category
         )
-        and (uncertain or not (p.get("uncertain") or p.get("competing_labels")))
         and (people or p["category"] != "object.other.person")
     ]
+    raw_candidates = [p for p in rows if not supported_or_legacy(p)]
+    supported = [p for p in rows if supported_or_legacy(p)]
+    strong = [p for p in raw_candidates if strong_model_only(p)]
+    low_evidence = [p for p in raw_candidates if not strong_model_only(p)]
+    if not show_candidates:
+        rows = supported
+    st.caption(
+        f"{len(supported)} supported or legacy localized results · "
+        f"{len(strong)} strong primary-model-only results · {len(low_evidence)} other provisional/contradicted/unassessed candidates. "
+        f"Raw candidates are {'visible' if show_candidates else 'not in the supported overlay'}. "
+        "A supported-only overlay can omit real objects. All localized detections remain indexed and searchable."
+    )
     frame_rows = [p for p in rows if p.get("timestamp") == first]
     detail = (media.get("analysis") or {}).get("frames", [])
     tiles = detail[0].get("tiles", []) if detail else []
     if detail:
+        if detail[0].get("generative_status") == "missing_model":
+            st.warning(
+                "Florence-2 concept discovery unavailable. Install the pinned model in Model management and reanalyze."
+            )
         extension = detail[0].get("extended_vocabulary")
         if extension:
             for warning in extension.get("warnings", []):
@@ -382,8 +410,24 @@ def details(api, id, key="detail", selected_category=None):
             for p in predictions
         ]
 
-    st.subheader("Localized objects")
-    st.dataframe(display_rows(rows), hide_index=True)
+    object_intelligence(
+        api, id, data, key=key, first_timestamp=first, show_candidates=show_candidates
+    )
+
+    st.subheader("Supported and legacy localized objects")
+    st.dataframe(display_rows(supported), hide_index=True)
+    if strong:
+        st.subheader("Strong primary-model results (not independently corroborated)")
+        st.caption(
+            "High raw RT-DETR scores are evidence from the primary model, not verified or calibrated. These may be real objects even when the automatic support check abstains."
+        )
+        st.dataframe(display_rows(strong), hide_index=True)
+    if low_evidence:
+        with st.expander(f"Other raw hypotheses ({len(low_evidence)})", expanded=show_candidates):
+            st.caption(
+                "All raw detections are retained. Contradicted, unassessed and ambiguous candidates are not established objects."
+            )
+            st.dataframe(display_rows(low_evidence), hide_index=True)
     st.subheader("Scene, material and semantic hypotheses")
     st.caption(
         "Image-level candidates are not localized objects or verified material identifications."
@@ -921,7 +965,7 @@ def management(api):
     with a:
         st.subheader("Retained previews")
         st.caption(
-            "Removes existing preview JPEGs; predictions and corrections remain. New jobs may create new previews."
+            "Removes existing preview JPEGs and their pixel masks; predictions, region embeddings and corrections remain. New jobs may create new previews."
         )
         confirm = st.checkbox("Confirm clearing all retained previews")
         if st.button("Clear previews", disabled=not confirm):
@@ -941,7 +985,7 @@ def management(api):
     st.divider()
     st.subheader("Danger zone: reset your tenant index")
     st.warning(
-        "Reset permanently removes indexed metadata, predictions, embeddings, previews, corrections and correction history, and cancels all tenant jobs. You must re-upload originals to build a new index. Other tenants, models, and external original files are unaffected. This is not a secure erase of backups or stale snapshot files."
+        "Reset permanently removes indexed metadata, predictions, image and object embeddings, previews, pixel masks, corrections and correction history, and cancels all tenant jobs. You must re-upload originals to build a new index. Other tenants, models, and external original files are unaffected. This is not a secure erase of backups or stale snapshot files."
     )
     if st.button("Prepare reset / show affected counts"):
         st.session_state["reset_plan"] = api.get("management/reset-plan")
@@ -1036,7 +1080,13 @@ def live_camera(api):
     result = st.session_state.get("live_camera_result")
     data = st.session_state.get("live_camera_preview")
     if result and data:
-        rows = [p for p in result["predictions"] if p.get("box")]
+        localized = [p for p in result["predictions"] if p.get("box")]
+        show_all = st.checkbox("Show all candidates", False, key="live_all_candidates")
+        rows = [p for p in localized if show_all or supported_or_legacy(p)]
+        model_only = [p for p in localized if strong_model_only(p)]
+        st.caption(
+            f"{len(localized) - len(rows)} raw candidates hidden from overlay, including {len(model_only)} strong primary-model-only results. A supported-only overlay may omit real objects."
+        )
         cols = st.columns(2)
         cols[0].metric("Frame analysis", f"{result['elapsed_seconds']:.2f} s")
         cols[1].metric("Localized detections", len(rows))
@@ -1053,6 +1103,7 @@ def live_camera(api):
                     "Evidence": evidence_label(p),
                 }
                 for p in result["predictions"]
+                if not p.get("box") or show_all or supported_or_legacy(p) or strong_model_only(p)
             ],
             hide_index=True,
         )

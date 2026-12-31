@@ -263,7 +263,10 @@ def test_model_registry_manifest_rejects_bad_hash(tmp_path):
 
 
 def test_ann_snapshot_isolation_and_stale_fallback(service, tmp_path):
-    pytest.importorskip("faiss")
+    from importlib.util import find_spec
+
+    if find_spec("faiss") is None:
+        pytest.skip("FAISS is not installed")
     from visual_core.ann import Snapshot, build
 
     s = service.store

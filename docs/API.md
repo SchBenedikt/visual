@@ -25,7 +25,10 @@ Never accept a token supplied by an untrusted frontend as proof of Nextcloud ACL
 | GET /api/v1/jobs, /jobs/{id}, POST /jobs/{id}/cancel | durable processing |
 | GET /api/v1/sync/changes?after=0 | incremental tenant-scoped cursor; upsert/delete |
 | GET /api/v1/stats, /metrics | tenant-scoped counters |
-| GET /api/v1/media/{id}/caption | explicit 501; captioning not implemented |
+| GET /api/v1/media/{id}/caption | unverified Florence object proposals (not a verified caption) |
+| GET /api/v1/media/{id}/object-intelligence | generation, localized object regions, geometry relations, generated hypotheses |
+| POST /api/v1/media/{id}/segments/{seq} | selected SAM 2.1 mask on retained preview, requires generation |
+| POST /api/v1/search/objects | region similarity; media_id, seq, generation, limit 1–12, category_only |
 
 ## Options
 `configuration={"objects":true,"scenes":true,"attributes":true,
@@ -191,3 +194,41 @@ continuously streamed video, with the same automatic recognition quality.
   model deletion, loaded-model overwrite or global configuration edits.
   Status is process-local, not a durable job; a backend restart may interrupt
   a download. Normal inference never contacts a model provider.
+
+
+## Object-level intelligence (schema 6)
+
+New indexing options `generative` and `region_embeddings` default to true.
+The default pipeline uses Florence-2 when installed and the independent crop
+contrast assessment. Missing Florence is explicit in per-frame metadata;
+`visual ensure-models` installs the default pinned checkpoints. `generative`
+proposals are unverified, independently grounded boxes only count as localized
+objects. `supporting_models` names actual distinct local models. `evidence_level`
+is `cross_detector`, `crop_supported`, `candidate`, `contradicted`, or
+`not_assessed`; `crop_evidence` contains model/revision, raw cosine similarity,
+raw margin and top alternative. Scores are not calibrated and no score is
+inflated. Provisional predictions remain available via the existing routes.
+
+`object-intelligence` returns up to 512 localized rows and an explicit truncation
+flag, current generation, up to 128 bounded geometric image-plane relations,
+and generated concept hypotheses. Region sequence IDs are stable only within
+that generation. `POST segments/{seq}` accepts `{"generation":"..."}` and
+returns a genuine mask (width, height, alternating row-major background and
+foreground run counts beginning with background, source, model, revision,
+predicted quality). This is first-frame **retained preview resolution**, not
+original pixels; absent preview or wrong timestamp fails. Each media record
+can store at most 16 masks, each at most 1,048,576 pixels and 100,000 runs.
+Only one segmentation operation is admitted at a time; it shares serialized
+model inference. No image upload is required, and no new original is retained.
+
+`POST search/objects` uses the caller's actual stored crop embedding, returns
+12 or fewer exact cosine-similarity matches, optional same-category filter,
+real box and frame timestamp, and a private base64 preview only when that
+frame was retained. It does not expose raw embeddings. Other tenants, rejected
+categories, deleted or reset generations cannot enter the results. Search is
+bounded-memory linear exact retrieval over tenant region vectors; large-scale
+object ANN is not yet implemented. Delete/reset/reindex invalidates regions and
+masks; clearing previews invalidates masks; in-flight segmentation commits
+only if generation and exact retained preview still match. Region embeddings
+are derived data retained even without previews and removed with media index
+reset/delete; no person-box region embeddings are generated.

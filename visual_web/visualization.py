@@ -5,6 +5,7 @@ import hashlib
 import html
 import io
 import json
+import math
 
 from PIL import Image, ImageDraw
 
@@ -69,6 +70,29 @@ def raw_score_label(p):
     )
 
 
+def supported_or_legacy(p):
+    """Legacy localized rows remain visible but are not newly assessed."""
+    return p.get("evidence_level") in (None, "cross_detector", "crop_supported")
+
+
+def strong_model_only(p):
+    """Existing primary-detector high raw-score convention, not calibrated evidence."""
+    score = p.get("score")
+    return (
+        p.get("evidence_level") in ("candidate", "not_assessed")
+        and p.get("score_type") == "detector_score"
+        and isinstance(score, (int, float))
+        and math.isfinite(score)
+        and score >= 0.75
+        and not p.get("competing_labels")
+        and not p.get("edge_truncated")
+    )
+
+
+def provisional_box(p):
+    return not supported_or_legacy(p) or p.get("uncertain") or p.get("competing_labels")
+
+
 def evidence_label(p):
     if not p.get("box"):
         return "Image-level hypothesis (not localized)"
@@ -81,6 +105,27 @@ def evidence_label(p):
         support = "Consistent across source passes"
     else:
         support = "Single-source candidate"
+    level = p.get("evidence_level")
+    if level is not None:
+        support = {
+            "cross_detector": "Supported: cross-detector localization",
+            "crop_supported": "Supported: crop-level semantic evidence",
+            "candidate": "Provisional: single/ambiguous candidate",
+            "contradicted": "Contradicted by crop-level evidence",
+            "not_assessed": "Not assessed by additional evidence",
+        }.get(level, "Unknown evidence state")
+    else:
+        support = "Legacy evidence (not newly assessed); " + support
+    if strong_model_only(p):
+        support = "Strong primary-model score only; not independently corroborated"
+    crop = p.get("crop_evidence")
+    if isinstance(crop, dict):
+        margin = crop.get("raw_similarity_margin")
+        if isinstance(margin, (int, float)) and math.isfinite(margin):
+            support += f"; raw crop margin {margin:.3f}"
+        alternative = crop.get("top_alternative")
+        if isinstance(alternative, str):
+            support += "; alternative: " + alternative.rsplit(".", 1)[-1].replace("_", " ")
     if p.get("edge_truncated"):
         support += "; crop edge"
     if p.get("competing_labels"):
@@ -88,7 +133,7 @@ def evidence_label(p):
             x["category"].rsplit(".", 1)[-1].replace("_", " ") for x in p["competing_labels"]
         )
         support += "; competing labels: " + alternatives
-    if p.get("uncertain") or p.get("competing_labels"):
+    if provisional_box(p):
         support += "; review suggested"
     return support
 
@@ -126,14 +171,12 @@ def boxes_on_preview(
             width = max(3, w // 220) if highlight_category else max(2, w // 400)
             if highlight_category:
                 draw.rectangle((x1, y1, x2, y2), outline="#1b1b1b", width=width + 2)
-            if p.get("uncertain") or p.get("competing_labels"):
+            if provisional_box(p):
                 _dashed_rectangle(draw, (x1, y1, x2, y2), color, width)
             else:
                 draw.rectangle((x1, y1, x2, y2), outline=color, width=width)
             if show_labels:
-                label = f"{category} raw {p['score']:.2f}" + (
-                    " ?" if p.get("uncertain") or p.get("competing_labels") else ""
-                )
+                label = f"{category} raw {p['score']:.2f}" + (" ?" if provisional_box(p) else "")
                 left, top, right, bottom = draw.textbbox((0, 0), label)
                 y = max(0, y1 - (bottom - top) - 7)
                 draw.rectangle(
@@ -162,3 +205,50 @@ def crop_preview(data, box):
     out = io.BytesIO()
     image.save(out, "JPEG", quality=85)
     return out.getvalue()
+
+
+def valid_normalized_box(box):
+    return (
+        isinstance(box, (list, tuple))
+        and len(box) == 4
+        and all(
+            isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+            for v in box
+        )
+        and 0 <= box[0] < box[2] <= 1
+        and 0 <= box[1] < box[3] <= 1
+    )
+
+
+def mask_on_preview(data, mask):
+    """Decode bounded row-major binary RLE and overlay exact preview pixels.
+
+    Counts alternate background and foreground, starting with background.
+    No resizing, arbitrary polygon drawing, or inferred contours are permitted.
+    """
+    width, height = mask.get("width"), mask.get("height")
+    if (
+        type(width) is not int
+        or type(height) is not int
+        or not 1 <= width <= 960
+        or not 1 <= height <= 960
+    ):
+        raise ValueError("Invalid mask dimensions")
+    with Image.open(io.BytesIO(data)) as original:
+        if original.format != "JPEG" or original.size != (width, height):
+            raise ValueError("Mask dimensions do not match preview")
+        image = original.convert("RGB")
+    counts = mask.get("counts")
+    total = width * height
+    if not isinstance(counts, list) or not 1 <= len(counts) <= total + 1:
+        raise ValueError("Invalid mask runs")
+    if any(type(n) is not int or not 0 <= n <= total for n in counts):
+        raise ValueError("Invalid mask runs")
+    if sum(counts) != total or any(n == 0 for n in counts[1:]) or not sum(counts[1::2]):
+        raise ValueError("Invalid mask coverage")
+    pixels = b"".join(bytes([118 if i % 2 else 0]) * n for i, n in enumerate(counts))
+    opacity = Image.frombytes("L", (width, height), pixels)
+    result = Image.composite(Image.new("RGB", (width, height), (32, 215, 164)), image, opacity)
+    output = io.BytesIO()
+    result.save(output, "JPEG", quality=92)
+    return output.getvalue()
