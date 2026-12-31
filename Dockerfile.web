@@ -1,4 +1,4 @@
-FROM python:3.12-slim AS build
+FROM python:3.15-slim AS build
 WORKDIR /build
 RUN python -m venv /opt/venv
 ENV PATH="/opt/venv/bin:$PATH"
@@ -8,7 +8,7 @@ COPY visual_service visual_service
 COPY visual_web visual_web
 RUN pip install --no-cache-dir --upgrade "pip>=25,<27" "setuptools>=84.1" \
  && pip install --no-cache-dir '.[web]'
-FROM python:3.12-slim
+FROM python:3.15-slim
 RUN groupadd --gid 10001 visual && useradd --uid 10001 --gid 10001 --no-create-home visual
 COPY --from=build /opt/venv /opt/venv
 COPY visual_web /app/visual_web
