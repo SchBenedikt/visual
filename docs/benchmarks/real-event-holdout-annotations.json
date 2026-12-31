@@ -1,0 +1,63 @@
+{
+  "protocol": "Supplementary holdout: selected object regions reviewed and annotated before inference by independent reviewer, no tuning after holdout results. Same class-aware one-to-one IoU>=.5, not statistical calibration or mAP; no person/identity annotations.",
+  "images": [
+    {
+      "file": "dj-holdout.jpg",
+      "author": "Mark Runyon / ConcertTour.net",
+      "date": "2013",
+      "title": "Afrojack at Hangout Music Festival 2013",
+      "source": "https://commons.wikimedia.org/wiki/File:Afrojack_at_Hangout_Music_Festival_2013.jpg",
+      "credit_url": "https://www.concerttour.net/afrojack-hangout-photos",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Afrojack_at_Hangout_Music_Festival_2013.jpg",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "5dfacef50beee1b065183d88c08a7e488ddbf2054346b6867ba3dfbc690c392c",
+      "original_size": [
+        900,
+        600
+      ],
+      "review_size": [
+        900,
+        600
+      ],
+      "targets": [
+        {
+          "object": "sunglasses",
+          "categories": [
+            "object.accessory.sunglasses"
+          ],
+          "box": [
+            286,
+            50,
+            433,
+            133
+          ]
+        },
+        {
+          "object": "headphones around neck",
+          "categories": [
+            "object.electronics.headphones"
+          ],
+          "box": [
+            314,
+            165,
+            486,
+            302
+          ]
+        },
+        {
+          "object": "wristwatch",
+          "categories": [
+            "object.accessory.wristwatch"
+          ],
+          "box": [
+            640,
+            476,
+            700,
+            536
+          ]
+        }
+      ]
+    }
+  ]
+}
