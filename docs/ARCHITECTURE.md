@@ -52,3 +52,24 @@ throughput. The exact vector baseline is O(n); ANN is opt-in and must be rebuilt
 after changes, with exact fallback. A continuously updated ANN engine and
 PostgreSQL/pgvector or Qdrant may be preferable for active multi-million-item
 deployments. Vector indexing is not a substitute for media-specific ACL checks.
+
+## Automatic understanding stage (taxonomy 2 / pipeline 5)
+
+1. SigLIP computes one global image vector and ranks a bounded concept catalog;
+   the same vector is reused for semantic tagging and retrieval.
+2. RT-DETR obtains closed-set objects and region geometry. Adaptive, bounded
+   overlapping tiles improve detail. Generic person rectangles can guide
+   small-accessory analysis; they are optionally excluded from output.
+3. Grounding DINO runs curated groups, image-conditioned candidate phrases,
+   focused wearables and bounded spatial crops. Literal synonyms share IDs;
+   unknown concatenated phrases are dropped rather than guessed.
+4. Class-aware NMS, edge handling and narrow incompatible-label suppression
+   merge candidates. Raw scores are never averaged across models.
+5. Image-level scene/material/attribute hypotheses and OCR are distinct from
+   entity boxes. Embedding dimension/model and SQLite schema are unchanged.
+
+The Face-aligned organization is `visual_core` (models, geometry, taxonomy, store),
+`visual_service` (service, API, client, CLI) and `visual_web` (independent UI),
+with `scripts/setup.sh`, `scripts/start.sh`, `make check`, separate deployment and
+English documentation. Face owns identity analysis. Link indexes via a shared
+caller-controlled media ID without transferring originals between them.

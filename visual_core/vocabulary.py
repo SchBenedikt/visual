@@ -61,7 +61,7 @@ GROUPS = (
             "object.electronics.camera": ("camera",),
             "object.household.lamp": ("lamp",),
             "object.household.plate": ("plate",),
-            "object.household.mug": ("mug",),
+            "object.household.cup": ("mug", "cup"),
             "object.household.candle": ("candle",),
             "object.household.picture_frame": ("picture frame",),
             "object.accessory.helmet": ("helmet",),

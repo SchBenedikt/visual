@@ -113,3 +113,40 @@ def test_default_model_set_and_material_types():
     assert "open_vocabulary" in DEFAULT_MODELS and "open_vocabulary" not in REQUIRED_MODELS
     assert "material.surface.brick" in CATEGORIES
     assert CATEGORIES["material.surface.brick"]["parent"] == "material.surface"
+
+
+def test_narrow_conflict_suppression_preserves_overlapping_parts():
+    from visual_core.tiling import suppress_conflicts
+
+    bird = {
+        "category": "object.animal.bird",
+        "score": 0.9,
+        "box": [0.1, 0.1, 0.3, 0.3],
+        "score_type": "detector_score",
+    }
+    insect = dict(
+        bird, category="object.nature.insect", score=0.5, score_type="open_vocabulary_raw_score"
+    )
+    other_insect = dict(insect, box=[0.5, 0.5, 0.7, 0.7])
+    branch = dict(insect, category="object.nature.branch")
+    rows, rejected = suppress_conflicts([bird, insect, other_insect, branch])
+    assert len(rows) == 3 and rejected[0]["category"] == "object.nature.insect"
+    assert other_insect in rows and branch in rows
+
+
+def test_ensure_missing_and_invalid_model(monkeypatch, tmp_path):
+    from visual_core import model_registry as registry
+
+    calls = []
+    monkeypatch.setattr(registry, "download", lambda root, key: calls.append(("download", key)))
+    monkeypatch.setattr(
+        registry, "verify", lambda root, key: (_ for _ in ()).throw(RuntimeError("bad manifest"))
+    )
+    registry.ensure(tmp_path, "open_vocabulary")
+    assert calls == [("download", "open_vocabulary")]
+    dest = tmp_path / "grounding-dino-tiny"
+    dest.mkdir()
+    (dest / "visual-manifest.json").write_text("{}")
+    with pytest.raises(RuntimeError, match="bad manifest"):
+        registry.ensure(tmp_path, "open_vocabulary")
+    assert len(calls) == 1

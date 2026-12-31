@@ -477,6 +477,12 @@ def create_app(settings=None, service=None):
     def scenes(request: Request, after: str = "", limit: Annotated[int, Query(ge=1, le=100)] = 50):
         return categories(request, "scene.", after, limit)
 
+    @app.get("/api/v1/materials")
+    def materials(
+        request: Request, after: str = "", limit: Annotated[int, Query(ge=1, le=100)] = 50
+    ):
+        return categories(request, "material.", after, limit)
+
     @app.get("/api/v1/tags")
     def tags(request: Request, after: str = "", limit: Annotated[int, Query(ge=1, le=100)] = 50):
         return categories(request, "", after, limit)

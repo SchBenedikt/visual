@@ -28,10 +28,12 @@ Never accept a token supplied by an untrusted frontend as proof of Nextcloud ACL
 | GET /api/v1/media/{id}/caption | explicit 501; captioning not implemented |
 
 ## Options
-`configuration={"profile":"balanced","objects":true,"scenes":true,"attributes":true,
+`configuration={"objects":true,"scenes":true,"attributes":true,
 "activities":true,"events":false,"embeddings":true,"ocr":false}`.
-Fast profile deliberately skips activity/event context scoring. Open-vocabulary
-object hints are tagged without bounding boxes, never fabricated detections.
+The automatic pipeline is the only quality mode. Legacy profile values are
+accepted and normalized to automatic, including for stored job replay. Curated
+and image-conditioned localized object candidates have boxes; semantic and
+material hypotheses have no boxes. No object is emitted merely from concept ranking.
 Scores are model outputs, **not calibrated probabilities**. Uncertain flag
 marks low-score and inherently ambiguous event/activity candidates. Video results
 include sampled timestamps and mean normalized embeddings. Consumer may group
@@ -76,7 +78,7 @@ of other tenants' activity through sequence gaps.
 
 Analyze options: detector (detector / detector_fast / detector_v2), tiling
 (auto/off/on), tile_size (128–2048), tile_budget (1–16), tile_overlap (0–.5),
-object_threshold (.05–.99 or null for profile default), custom_labels (at most
+object_threshold (.05–.99 or null for automatic default), custom_labels (at most
 16 short strings), retain_preview (false by default). Detection boxes remain
 normalized xyxy; source, tile, sources and edge_truncated annotate localization.
 
@@ -90,3 +92,21 @@ normalized xyxy; source, tile, sources and edge_truncated annotate localization.
 SQLite schema 4 is additive. Existing results have no preview; resubmit with
 retain_preview enabled to create one. Older binaries reject schema 4; back up
 the SQLite database and spool before upgrade if rollback is required.
+
+## Automatic broad recognition
+
+- `extended_vocabulary`: auto (default), required (fail if missing) or off
+  for explicit diagnostics; `extended_budget` 1–12, default eleven;
+  `extended_threshold` .10–.95, default .30 (uncalibrated raw score).
+- `detect_people`: true for backwards-compatible API callers, false by default
+  in the web app. Generic person proposals may guide accessory-region sampling.
+  No face detection or face/identity embeddings.
+- `/api/v1/materials` and `/api/v1/media/{id}/materials` provide material hypotheses.
+  They are unlocalized and uncertain. Grounded material hypotheses reference
+  their source object category; they are not independent physical assessments.
+- Per-frame `analysis.extended_vocabulary` records status, actual passes, groups,
+  proposal scores, warnings and detections. No silently missing model.
+- Old profile values map to the same pipeline and hash. Taxonomy version 2 and
+  pipeline revision 5 invalidate old analysis on resubmission; embeddings retain
+  their version and existing databases remain usable. Model installation status
+  affects cache compatibility. No automatic wholesale reindex.

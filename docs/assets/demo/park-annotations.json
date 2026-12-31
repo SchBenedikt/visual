@@ -1,0 +1,19 @@
+{
+  "image": "park.jpg",
+  "provenance": "AI-generated illustration; manually selected visible targets, not exhaustive ground truth or independent holdout. Selected after exploratory inference.",
+  "width": 1536,
+  "height": 1024,
+  "box_format": "pixel_xyxy",
+  "targets": [
+    {"category":"object.animal.dog","box":[439,631,754,742],"note":"visible upper body; lower body occluded by table"},
+    {"category":"object.vehicle.bicycle","box":[865,568,1271,1024]},
+    {"category":"object.household.cup","box":[475,719,543,764]},
+    {"category":"object.vehicle.car","box":[1273,485,1374,552],"note":"blue car only"},
+    {"category":"object.other.person","box":[1406,481,1444,568]},
+    {"category":"object.other.book","box":[312,747,459,800]},
+    {"category":"object.animal.bird","box":[494,95,568,144]},
+    {"category":"object.nature.tree_trunk","box":[0,0,338,773]},
+    {"category":"object.nature.branch","box":[325,0,887,220],"note":"prominent main branch"},
+    {"category":"object.household.plate","box":[458,745,551,774],"note":"visible saucer, treated as plate"}
+  ]
+}

@@ -144,7 +144,7 @@ def paged(api, endpoint, params=None, key="list"):
 def details(api, id, key="detail"):
     media = api.media(id)
     st.subheader(media.get("display_name") or id)
-    st.caption(f"{media['state']} · {media.get('profile') or 'profile unavailable'}")
+    st.caption(f"{media['state']} · Automatic recognition")
     if media["state"] != "done":
         st.info("Processing is asynchronous. Refresh when complete.")
         return
@@ -152,7 +152,13 @@ def details(api, id, key="detail"):
     timestamps = media.get("frames", [])
     first = timestamps[0] if timestamps else None
     options = sorted({r["category"] for r in rows})
-    selected = st.multiselect("Categories", options, default=options, key=key + "cats")
+    selected = st.multiselect(
+        "Filter categories (empty = all)",
+        options,
+        default=[],
+        format_func=lambda value: value.rsplit(".", 1)[-1].replace("_", " "),
+        key=key + "cats",
+    )
     controls = st.columns(4)
     boxes = controls[0].checkbox("Boxes", True, key=key + "boxes")
     labels = controls[1].checkbox("Labels", True, key=key + "labels")
@@ -161,7 +167,7 @@ def details(api, id, key="detail"):
     rows = [
         p
         for p in rows
-        if p["category"] in selected
+        if (not selected or p["category"] in selected)
         and (uncertain or not p.get("uncertain"))
         and (people or p["category"] != "object.other.person")
     ]
@@ -326,7 +332,7 @@ def configuration(api, key):
             )
             budget = st.slider("Tile pass budget", 2, 16, 4, key=key + "budget")
         if st.checkbox(
-            "Override profile threshold",
+            "Override detector score threshold",
             key=key + "override",
         ):
             threshold = st.slider(
@@ -492,16 +498,20 @@ def categories(api, kind):
         "Browse model categories and inspect matching indexed media.",
     )
     endpoint = (
-        kind if kind == "objects" else st.radio("Taxonomy", ["scenes", "tags"], horizontal=True)
+        kind
+        if kind == "objects"
+        else st.radio("Taxonomy", ["scenes", "materials", "tags"], horizontal=True)
     )
     rows = paged(api, endpoint, key=endpoint)
     if kind != "objects" and endpoint == "tags":
         rows = [
             r
             for r in rows
-            if r["category"].startswith(("scene.", "activity.", "event.", "attribute."))
+            if r["category"].startswith(
+                ("scene.", "activity.", "event.", "attribute.", "material.")
+            )
         ]
-    st.dataframe(rows, hide_index=True)
+    st.dataframe([{k: v for k, v in row.items() if k != "de"} for row in rows], hide_index=True)
     if rows:
         category = st.selectbox("Category", [r["category"] for r in rows])
         gallery(api, paged(api, "media", {"category": category}, key="cat" + category))

@@ -1,8 +1,24 @@
 services:
+  model-setup:
+    build: .
+    image: ${VISUAL_BACKEND_IMAGE:-visual:local}
+    command: ["ensure-models"]
+    volumes:
+      - visual-models:/models
+    init: true
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m,mode=1777
+    restart: "no"
   visual:
     build: .
     image: ${VISUAL_BACKEND_IMAGE:-visual:local}
     env_file: .env
+    depends_on:
+      model-setup:
+        condition: service_completed_successfully
     volumes:
       - visual-data:/data
       - visual-models:/models

@@ -92,3 +92,12 @@ def verify(root, key):
         if file.stat().st_size != info["size"] or checksum(file) != info["sha256"]:
             raise RuntimeError("Invalid model checksum")
     return dest
+
+
+def ensure(root, key):
+    """Fetch missing pinned weights, but fail closed on invalid installed data."""
+    repo, _ = MODELS[key]
+    manifest = Path(root) / repo.split("/")[-1] / "visual-manifest.json"
+    if not manifest.exists():
+        return download(root, key)
+    return verify(root, key)
