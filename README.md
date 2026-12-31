@@ -11,6 +11,31 @@ Face is required to deploy Visual.
 Visual is a self-hosted development release, not a production certification.
 Accuracy and throughput are presented as measured, not guaranteed.
 
+![Actual Visual Streamlit profile comparison of an AI-generated park scene: Fast and Maximum detections with object crops and real pass counts](docs/assets/screenshots/profile-comparison.jpg)
+
+These are genuine browser captures of the implemented app connected to its local
+CPU backend. The AI-generated demo is **not annotated ground truth**. On this
+image Fast produced 5 localized detections (3 small) with one pass; Maximum
+produced 14 localized detections (5 small) across 16 passes. Extra detections can
+be false positives, especially at the lower Maximum threshold. No recognition
+outcomes were edited for the screenshot.
+
+<details>
+<summary>Screenshot gallery</summary>
+
+![Actual media library with the two indexed profile results](docs/assets/screenshots/media-library.jpg)
+
+![Recognition inspector with bounding boxes, dog crop, source and raw scores](docs/assets/screenshots/recognition-inspector.jpg)
+
+![Real tenant dashboard showing processed jobs and category counts](docs/assets/screenshots/dashboard.jpg)
+
+![Actual exact semantic text retrieval of the two indexed park variants](docs/assets/screenshots/semantic-search.jpg)
+
+![Actual queue with both completed inference jobs](docs/assets/screenshots/processing-queue.jpg)
+
+</details>
+
+
 ## Highlights
 
 | Recognition | Operations | Privacy |

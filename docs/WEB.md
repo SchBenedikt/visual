@@ -47,6 +47,10 @@ user 10001 permissions and a restricted reverse proxy. No Docker socket mount.
 
 ## Supported workflows and limits
 
+- Streamlit buffers the selected upload in frontend memory (64 MiB per file,
+  configurable at deployment). Video decoding/processing itself is backend-staged
+  and sampled; the frontend does not stream arbitrary-size source videos.
+
 - Dashboard from tenant data, keyset-paginated media and categories, grid/list,
   image and sampled video submission, comparison, zoomable browser preview
   and crop inspection, tile-boundary toggles, raw model provenance and scores.

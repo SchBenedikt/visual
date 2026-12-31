@@ -391,3 +391,17 @@ def test_media_preview_pagination_and_history_are_tenant_scoped(service, monkeyp
         )
         c.delete("/api/v1/media/a", headers=a)
         assert c.get("/api/v1/media/a/preview", headers=a).status_code == 404
+
+
+def test_correction_rejects_nonfinite_box(service):
+    submit(service, "a")
+    process(service)
+    headers = {"Authorization": "Bearer " + "A" * 32, "Content-Type": "application/json"}
+    with TestClient(create_app(service.settings, service)) as c:
+        response = c.post(
+            "/api/v1/media/a/corrections",
+            headers=headers,
+            content='{"category":"object.animal.dog","action":"confirm","box":[NaN,0,1,1]}',
+        )
+        assert response.status_code == 422
+        assert c.get("/api/v1/media/a/correction-history", headers=headers).json()["results"] == []

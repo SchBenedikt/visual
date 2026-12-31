@@ -39,9 +39,9 @@ the JSON is from the repeat.
 
 | Metric | R50 global | R50 tiled | R18 global | R18 tiled |
 |---|---:|---:|---:|---:|
-| Precision | 97.37% | 95.35% | 100% | 92.11% |
+| Precision | 97.37% | 95.35% | 100.00% | 92.11% |
 | Recall | 39.36% | 43.62% | 35.11% | 37.23% |
-| F1 | 56.06% | 59.85% | 51.97% | 52.99% |
+| F1 | 56.06% | 59.85% | 51.97% | 53.03% |
 | <1% image-area objects recalled | 19/67 | 23/67 | 16/67 | 17/67 |
 | <0.1% image-area objects recalled | 0/25 | 1/25 | 0/25 | 0/25 |
 | <0.01% image-area group | no annotations | no annotations | no annotations | no annotations |
@@ -92,3 +92,30 @@ OPENBLAS_NUM_THREADS=1 python -m scripts.evaluate_multiscale \
 
 All existing initial evaluation files remain intact for comparison. No personal
 or downloaded benchmark images are included in source control.
+
+
+## Final verification and real screenshots
+
+- 42 lightweight unit/integration/frontend tests passed (including new or
+  extended tests for full-coverage tiles, limits, remapping, duplicate merging,
+  tenant preview isolation, listing, correction history, finite coordinates and
+  Streamlit login gate); 2 real inference/API tests passed on CPU in 35.14s.
+- Additional actual smoke test on the demo resized to 640 pixels: RT-DETRv2
+  emitted 13 boxes, R18 9 at .35; Grounding DINO Tiny at .25 returned 7 uncertain
+  boxes for supplied English vocabulary (bicycle, bird, dog, bench). This verifies
+  model loading/integration, not quality or comparative performance.
+- Ruff lint passed. Dependency audit found no new known vulnerabilities; the
+  existing unfixed Pillow advisory remains explicitly documented in SECURITY.md.
+  The CPU-local torch version was audited separately as torch==2.16.0 without
+  known vulnerabilities. No broad advisory suppression. No actual container scan
+  or new image publication was conducted in this environment.
+- Actual headless Chromium captures of Streamlit using a separate isolated demo
+  tenant, actual model inference, real metadata. The 1536×1024 park image is
+  AI-generated and not benchmark ground truth. Fast returned 5 localized boxes
+  and 3 smaller than 1% of image area; Maximum returned 14 and 5, respectively
+  (1 versus 16 detector passes); the latter includes visible false positives in
+  the category list. More detections do not imply better accuracy.
+  The profile comparison, media browser, recognition inspector and dashboard
+  exact semantic search and durable queue screenshots include no private information or credentials. Demo jobs were
+  processed in 15.43 and 21.63 seconds, including first-use model load for Fast;
+  do not interpret these two heterogeneous timings as a performance benchmark.

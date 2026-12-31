@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import math
 import re
 import time
 from collections import defaultdict, deque
@@ -377,7 +378,7 @@ def create_app(settings=None, service=None):
         if not re.fullmatch(r"[a-z]+(\.[a-z0-9_]+){1,4}", body.category):
             raise ValueError("Invalid category")
         if body.box and (
-            any(x < 0 or x > 1 for x in body.box)
+            any(not math.isfinite(x) or x < 0 or x > 1 for x in body.box)
             or body.box[0] >= body.box[2]
             or body.box[1] >= body.box[3]
         ):

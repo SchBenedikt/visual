@@ -52,7 +52,7 @@ jobs:
           image-ref: visual:smoke
           exit-code: '1'
           severity: 'CRITICAL,HIGH'
-          ignore-unfixed: true
+          ignore-unfixed: false
           format: table
       - uses: docker/login-action@v3
         with:
