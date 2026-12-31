@@ -471,7 +471,7 @@ class Store:
             raise ValueError("Invalid progress count")
         if planned is not None and (not isinstance(planned, int) or not completed <= planned <= 64):
             raise ValueError("Invalid progress plan")
-        if passes is not None and (not isinstance(passes, int) or not 0 <= passes <= 32):
+        if passes is not None and (not isinstance(passes, int) or not 0 <= passes <= 40):
             raise ValueError("Invalid detector pass count")
         if stage == "discovery":
             passes = 0

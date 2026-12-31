@@ -15,11 +15,13 @@ from visual_web.settings_ui import (
     model_management,
     preferences,
     settings_page,
+    source_policy,
 )
 from visual_web.visualization import (
     boxes_on_preview,
     crop_preview,
     decode_preview,
+    diagnostic_proposals,
     evidence_label,
     inline_image,
     inline_json,
@@ -263,6 +265,67 @@ def paged(api, endpoint, params=None, key="list"):
     return result["results"]
 
 
+def source_diagnostics(detail, preview, *, key):
+    """Separate unselected source proposals from indexed normal predictions."""
+    policy = detail.get("source_specialization")
+    if not isinstance(policy, dict) or not policy.get("status"):
+        return
+    status = policy["status"]
+    if status == "applied":
+        st.caption(
+            f"Automatic source specialization applied · {policy.get('closed_baseline_count', 0)} "
+            f"closed baseline results · {policy.get('broad_alternative_count', 0)} broad alternate-source results."
+        )
+    elif status == "baseline_fallback":
+        st.info("Source specialization unavailable for this analysis; baseline results used.")
+    elif status == "disabled":
+        st.caption("Source specialization disabled for this analysis.")
+    else:
+        st.caption("Source specialization status unavailable.")
+    if policy.get("novel_closed_enabled") is False:
+        st.caption("Novel alternate closed-object proposals are not emitted.")
+    proposals = diagnostic_proposals(policy)
+    count = policy.get("alternate_proposal_count", len(proposals))
+    if not count and not proposals:
+        return
+    with st.expander(f"Unselected source proposals ({count}) — diagnostics only"):
+        st.caption(
+            "These actual unselected proposals are not normal indexed detections, searchable objects, "
+            "or evidence that the pictured category is correct. Scores and objectness are raw model outputs, not probabilities."
+        )
+        if policy.get("alternate_proposals_truncated"):
+            st.warning(
+                f"Stored diagnostic sample: {len(proposals)} of {count} unselected proposals."
+            )
+        if (
+            preview
+            and proposals
+            and st.checkbox("Show alternate boxes separately", False, key=key + "_alternate_boxes")
+        ):
+            show(
+                boxes_on_preview(preview, proposals),
+                "Actual unselected alternate-source diagnostic boxes",
+            )
+        elif not preview:
+            st.caption("No retained preview for these proposals.")
+        if proposals:
+            st.dataframe(
+                [
+                    {
+                        "Object": label_for(p["category"]),
+                        "Raw model score": raw_score_label(p),
+                        "Model": p.get("model", "Unknown"),
+                        "Reason": {
+                            "alternate_broad_baseline": "Unselected baseline broad proposal",
+                            "closed_alternative_not_emitted": "Alternate closed proposal not emitted",
+                        }.get(p.get("reason"), "Unselected source proposal"),
+                    }
+                    for p in proposals
+                ],
+                hide_index=True,
+            )
+
+
 def details(api, id, key="detail", selected_category=None):
     media = api.media(id)
     st.subheader("Media details")
@@ -410,6 +473,8 @@ def details(api, id, key="detail", selected_category=None):
             for p in predictions
         ]
 
+    if detail:
+        source_diagnostics(detail[0], data, key=key + "_source")
     object_intelligence(
         api, id, data, key=key, first_timestamp=first, show_candidates=show_candidates
     )
@@ -561,7 +626,9 @@ def configuration(api, key):
     st.caption(
         "Accuracy-first recognition combines whole-image, bounded crop and extended-vocabulary passes."
     )
-    model_data = api.get("models").get("models", {})
+    model_status = api.get("models")
+    source_policy(model_status.get("source_specialization"))
+    model_data = model_status.get("models", {})
     detectors = [
         k
         for k in ("detector", "detector_fast", "detector_v2")
@@ -1107,6 +1174,7 @@ def live_camera(api):
             ],
             hide_index=True,
         )
+        source_diagnostics(result.get("analysis") or {}, data, key="live_source")
         st.caption(
             "This result is ephemeral. Stop removes the camera widget and the displayed result. Scores remain uncalibrated."
         )

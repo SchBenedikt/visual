@@ -1,0 +1,188 @@
+{
+  "protocol_sha256": "0ad2869bc19a6adf75fa9f5cf28208a3ddce5e2c20bfca7d4b6d6e0ca2fab451",
+  "judgments_sha256": "805fa5d07b678ca80458f183ecaac5b32773d63e4b703bad2dfb7c00b36125d1",
+  "seed": 20270106,
+  "population": {
+    "baseline:dj-crowd.jpg": 55,
+    "baseline:street-art.jpg": 23,
+    "candidate:dj-crowd.jpg": 51,
+    "candidate:street-art.jpg": 23
+  },
+  "inputs_sha256": {
+    "baseline": "02ff09ddae8653b786e24c95871ed36d515da5685d32309ddbdb784f1162380e",
+    "candidate": "f0aee0fc09ac88ceee1aa5f622ba051b85dc3b617598cde41ca8ed50c5dadbd2"
+  },
+  "results": {
+    "baseline": {
+      "correct": 10,
+      "incorrect": 13,
+      "indeterminate": 1,
+      "sampled": 24,
+      "conservative": 0.4166666666666667,
+      "upper": 0.4583333333333333,
+      "determinate": 0.43478260869565216
+    },
+    "baseline:dj-crowd.jpg": {
+      "correct": 5,
+      "incorrect": 6,
+      "indeterminate": 1,
+      "sampled": 12,
+      "conservative": 0.4166666666666667,
+      "upper": 0.5,
+      "determinate": 0.45454545454545453
+    },
+    "baseline:street-art.jpg": {
+      "correct": 5,
+      "incorrect": 7,
+      "indeterminate": 0,
+      "sampled": 12,
+      "conservative": 0.4166666666666667,
+      "upper": 0.4166666666666667,
+      "determinate": 0.4166666666666667
+    },
+    "candidate": {
+      "correct": 12,
+      "incorrect": 9,
+      "indeterminate": 3,
+      "sampled": 24,
+      "conservative": 0.5,
+      "upper": 0.625,
+      "determinate": 0.5714285714285714
+    },
+    "candidate:dj-crowd.jpg": {
+      "correct": 6,
+      "incorrect": 5,
+      "indeterminate": 1,
+      "sampled": 12,
+      "conservative": 0.5,
+      "upper": 0.5833333333333334,
+      "determinate": 0.5454545454545454
+    },
+    "candidate:street-art.jpg": {
+      "correct": 6,
+      "incorrect": 4,
+      "indeterminate": 2,
+      "sampled": 12,
+      "conservative": 0.5,
+      "upper": 0.6666666666666666,
+      "determinate": 0.6
+    }
+  },
+  "errors": {
+    "baseline": [
+      {
+        "id": "R02",
+        "category": "object.electronics.camera",
+        "reason": "Region shows sunglasses and surrounding face, not camera."
+      },
+      {
+        "id": "R05",
+        "category": "object.accessory.suitcase",
+        "reason": "Stacked loudspeaker enclosure, not suitcase."
+      },
+      {
+        "id": "R07",
+        "category": "object.extra.server_rack",
+        "reason": "Stage stairs, guardrails and crowd barrier, not server rack."
+      },
+      {
+        "id": "R10",
+        "category": "object.electronics.camera",
+        "reason": "Sunglasses and head region, not camera."
+      },
+      {
+        "id": "R13",
+        "category": "object.accessory.suitcase",
+        "reason": "Technical equipment flight case, not luggage suitcase."
+      },
+      {
+        "id": "R19",
+        "category": "object.electronics.headphones",
+        "reason": "Hair and cords/necklace, no visible headphones."
+      },
+      {
+        "id": "R22",
+        "category": "object.sports.basketball_hoop",
+        "reason": "DJ media deck/controller, not basketball hoop."
+      },
+      {
+        "id": "R26",
+        "category": "object.art.sculpture",
+        "reason": "Painted mural shape, not a physical sculpture."
+      },
+      {
+        "id": "R36",
+        "category": "object.electronics.headphones",
+        "reason": "Painted handcuff/chain on mural, not headphones."
+      },
+      {
+        "id": "R37",
+        "category": "object.electronics.cell_phone",
+        "reason": "Fingers near mouth, no phone."
+      },
+      {
+        "id": "R39",
+        "category": "object.accessory.handbag",
+        "reason": "Shoulder strap and clothing only; handbag itself not visible in region."
+      },
+      {
+        "id": "R42",
+        "category": "object.art.canvas",
+        "reason": "Painted background mural, no distinct canvas object."
+      },
+      {
+        "id": "R43",
+        "category": "object.accessory.wristwatch",
+        "reason": "Bracelet cluster, no visible wristwatch face."
+      }
+    ],
+    "candidate": [
+      {
+        "id": "R03",
+        "category": "object.electronics.camera",
+        "reason": "Sunglasses and head region, not camera."
+      },
+      {
+        "id": "R12",
+        "category": "object.electronics.speaker",
+        "reason": "Cylindrical stage spotlight/light fixture, not loudspeaker."
+      },
+      {
+        "id": "R20",
+        "category": "object.animal.bear",
+        "reason": "Painted mural motif and people, no actual bear."
+      },
+      {
+        "id": "R27",
+        "category": "object.animal.elephant",
+        "reason": "Painted chain/lock and person, no actual elephant."
+      },
+      {
+        "id": "R32",
+        "category": "object.electronics.speaker",
+        "reason": "Metal-framed road/flight case, not loudspeaker."
+      },
+      {
+        "id": "R40",
+        "category": "object.clothing.dress",
+        "reason": "Patterned skirt distinct from white top, not dress."
+      },
+      {
+        "id": "R46",
+        "category": "object.electronics.tv",
+        "reason": "Flight case, no television."
+      },
+      {
+        "id": "R47",
+        "category": "object.accessory.backpack",
+        "reason": "Printed shirt, no backpack."
+      },
+      {
+        "id": "R48",
+        "category": "object.electronics.tv",
+        "reason": "Speaker enclosure, not television."
+      }
+    ]
+  },
+  "notes": "Single reviewer, two public events, random localized raw candidate samples per model/image, no overall mAP, no precision calibration. Indeterminate preserved. Rates are sample diagnostics and lower/upper ambiguity bounds, not confidence intervals. Some exact same-region candidates across models were sampled independently."
+}

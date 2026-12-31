@@ -1,0 +1,278 @@
+{
+  "protocol": "Frozen manually before any inference in this holdout; selected visible portions of clearly identifiable non-person objects, approximate boxes on resized inspection copies (not inference input). For the single continuous mural, use whole visible extent including occlusions; do not treat painted depictions as separate physical objects. Original image bytes verified against Wikimedia Commons SHA-1; SHA-256 recorded. Fixed aliases and normalized xyxy boxes; one-to-one matching IoU >= 0.5. Ten broad-vocabulary objects plus two closed-vocabulary controls. Non-exhaustive selected-target diagnostic: no AP, generalized recall, precision or calibration claim. No person/identity annotations. Rendered derivatives require attribution and applicable license terms; photos are not published or committed.",
+  "images": [
+    {
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "review_size": [
+        1200,
+        800
+      ],
+      "file": "dj-crowd.jpg",
+      "author": "SeanGrayDJ (Wikimedia Commons uploader; VRT permission confirmed)",
+      "date": "2019-09-08",
+      "title": "Sean Gray 2019",
+      "source": "https://commons.wikimedia.org/wiki/File:Sean_Gray_2019.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/9/94/Sean_Gray_2019.jpg",
+      "original_size": [
+        8000,
+        5333
+      ],
+      "sha1": "a946b8a1629117bb4cb099ea6ae89d456ffb66db",
+      "targets": [
+        {
+          "object": "Headphones on foreground performer",
+          "categories": [
+            "object.electronics.headphones"
+          ],
+          "box": [
+            532,
+            376,
+            674,
+            495
+          ],
+          "normalized_box": [
+            0.44333333,
+            0.47,
+            0.56166667,
+            0.61875
+          ],
+          "group": "broad"
+        },
+        {
+          "object": "Upper right speaker cabinet",
+          "categories": [
+            "object.electronics.speaker"
+          ],
+          "box": [
+            1107,
+            225,
+            1169,
+            312
+          ],
+          "normalized_box": [
+            0.9225,
+            0.28125,
+            0.97416667,
+            0.39
+          ],
+          "group": "broad"
+        },
+        {
+          "object": "Mixing console between decks, visible portion partly occluded by arm",
+          "categories": [
+            "object.electronics.audio_mixer"
+          ],
+          "box": [
+            699,
+            509,
+            834,
+            622
+          ],
+          "normalized_box": [
+            0.5825,
+            0.63625,
+            0.695,
+            0.7775
+          ],
+          "group": "broad"
+        },
+        {
+          "object": "Red cable coil on table",
+          "categories": [
+            "object.electronics.cable"
+          ],
+          "box": [
+            386,
+            475,
+            481,
+            509
+          ],
+          "normalized_box": [
+            0.32166667,
+            0.59375,
+            0.40083333,
+            0.63625
+          ],
+          "group": "broad"
+        },
+        {
+          "object": "Handheld camera at left behind stage rail",
+          "categories": [
+            "object.electronics.camera"
+          ],
+          "box": [
+            141,
+            326,
+            168,
+            354
+          ],
+          "normalized_box": [
+            0.1175,
+            0.4075,
+            0.14,
+            0.4425
+          ],
+          "group": "broad"
+        },
+        {
+          "object": "Clear water bottle on far left tabletop",
+          "categories": [
+            "object.household.bottle"
+          ],
+          "box": [
+            229,
+            429,
+            253,
+            477
+          ],
+          "normalized_box": [
+            0.19083333,
+            0.53625,
+            0.21083333,
+            0.59625
+          ],
+          "group": "closed"
+        },
+        {
+          "object": "Small amber drink cup immediately left of bottle",
+          "categories": [
+            "object.household.cup"
+          ],
+          "box": [
+            220,
+            453,
+            237,
+            477
+          ],
+          "normalized_box": [
+            0.18333333,
+            0.56625,
+            0.1975,
+            0.59625
+          ],
+          "group": "closed"
+        }
+      ],
+      "sha256": "d050b6c76a0fbd5db28320bdbcf025112b27dc52445685e64d6d2ad5777260f2"
+    },
+    {
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "review_size": [
+        1200,
+        800
+      ],
+      "file": "street-art.jpg",
+      "author": "Fquasie",
+      "date": "2018-08-26",
+      "title": "Street Art photograph",
+      "source": "https://commons.wikimedia.org/wiki/File:Street_Art_photograph.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Street_Art_photograph.jpg",
+      "original_size": [
+        5184,
+        3456
+      ],
+      "sha1": "59bfe8a0d7132fcde3c9b02b5c0523fc53b580e3",
+      "targets": [
+        {
+          "object": "Painted background mural, continuous visible extent reaching image edges (heavily occluded)",
+          "categories": [
+            "object.art.mural",
+            "object.art.graffiti"
+          ],
+          "box": [
+            0,
+            0,
+            1200,
+            800
+          ],
+          "normalized_box": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "group": "broad"
+        },
+        {
+          "object": "Red tinted sunglasses at lower left",
+          "categories": [
+            "object.accessory.sunglasses"
+          ],
+          "box": [
+            257,
+            478,
+            323,
+            509
+          ],
+          "normalized_box": [
+            0.21416667,
+            0.5975,
+            0.26916667,
+            0.63625
+          ],
+          "group": "broad"
+        },
+        {
+          "object": "Black framed eyeglasses near center",
+          "categories": [
+            "object.accessory.eyeglasses"
+          ],
+          "box": [
+            592,
+            337,
+            655,
+            376
+          ],
+          "normalized_box": [
+            0.49333333,
+            0.42125,
+            0.54583333,
+            0.47
+          ],
+          "group": "broad"
+        },
+        {
+          "object": "Large dangling hoop earring at right",
+          "categories": [
+            "object.accessory.earrings"
+          ],
+          "box": [
+            925,
+            336,
+            965,
+            398
+          ],
+          "normalized_box": [
+            0.77083333,
+            0.42,
+            0.80416667,
+            0.4975
+          ],
+          "group": "broad"
+        },
+        {
+          "object": "Cluster of bracelets at right wrist",
+          "categories": [
+            "object.accessory.bracelet"
+          ],
+          "box": [
+            978,
+            587,
+            1012,
+            646
+          ],
+          "normalized_box": [
+            0.815,
+            0.73375,
+            0.84333333,
+            0.8075
+          ],
+          "group": "broad"
+        }
+      ],
+      "sha256": "b7be7cbf15f02fc174bd2559acc276dd4bd0ab82645bf6f1bd63b24a4b0f6c59"
+    }
+  ]
+}

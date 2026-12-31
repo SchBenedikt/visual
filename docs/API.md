@@ -232,3 +232,44 @@ masks; clearing previews invalidates masks; in-flight segmentation commits
 only if generation and exact retained preview still match. Region embeddings
 are derived data retained even without previews and removed with media index
 reset/delete; no person-box region embeddings are generated.
+
+
+## Automatic source specialization
+
+The default analysis configuration uses source specialization when both pinned
+Grounding DINO Tiny and native OWLv2 Base ensemble manifests are available.
+The resolved internal policy is frozen at admission, included in the pipeline
+fingerprint (revision 8) and persisted with the job. Queued legacy jobs lacking
+the field keep the prior baseline path; missing OWL at new admission is a visible
+compatible fallback. If an already-frozen specialization loses a required
+manifest or verification fails, the job fails explicitly rather than publishing
+a different result under its old fingerprint. Existing explicit alternate primary
+detectors, `extended_threshold`, `extended_budget`, `extended_vocabulary=off`,
+and `objects=false` preserve their prior configuration behavior. There is no
+new public speed/accuracy profile or client-controlled internal policy.
+
+Strict source specialization retains exactly the closed COCO baseline localized
+rows (including DINO closed rows), original raw geometry/scores/model/revision,
+and explicit custom-label requests. Native OWLv2 jointly compares the fixed
+existing closed and curated/dynamic vocabulary; its broad branch also uses
+existing independent Florence-proposal grounding. Novel closed OWLv2 proposals
+are not emitted as additional objects because a development test regressed
+precision. The broad branch's actual non-COCO localized rows are emitted; no
+score scaling. `score_type=owlv2_raw_score` is distinct from DINO/RT-DETR raw
+scores, `objectness_raw` is separate uncalibrated model evidence. Do not compare
+these as probability estimates. Crop evidence and region embeddings are computed
+with bounded budgets for each branch and remapped to final selected sequence IDs.
+
+`analysis.frames[i].source_specialization` (or `analysis.source_specialization`
+for the ephemeral live snapshot) reports applied/fallback state, actual native
+OWL pass and query counts, selected closed/broad counts, disabled novel closed
+admissions, and up to 512 unselected alternate-source diagnostic predictions
+per frame with explicit count/truncation. These actual alternate localized rows
+are not indexed as confirmed objects, not normal category members or region
+search entries; the authenticated detail UI can inspect their raw boxes and
+scores separately. No image bytes, embeddings or caption text are duplicated
+in the diagnostic projection. Existing result, correction, masks, deletion,
+reset, search and tenant API behavior remain compatible. The model/status and
+capabilities endpoints expose the active source availability/policy, and model
+admin can explicitly install/verify `open_vocabulary_owl` through the same pinned
+administrator-only mechanism. No database schema change or external inference.

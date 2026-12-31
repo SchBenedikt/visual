@@ -10,7 +10,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from visual_core.config import Settings
-from visual_core.engine import Engine, Options
+from visual_core.engine import Engine, Options, resolve_specialization
 from visual_core.store import Conflict, QueueFull, Store
 
 log = logging.getLogger(__name__)
@@ -92,7 +92,7 @@ class VisualService:
         force_reindex=False,
         admission=None,
     ):
-        options = options or Options()
+        options = resolve_specialization(self.settings.models, options or Options())
         from visual_core.store import valid_id
 
         valid_id(id)
@@ -205,7 +205,10 @@ class VisualService:
         start = time.perf_counter()
         retry = True  # Retain staged data until the DB confirms a terminal outcome.
         try:
-            opt = Options(**json.loads(job["options"]))
+            saved = json.loads(job["options"])
+            # Older queued jobs must retain their exact prior source policy.
+            saved.setdefault("source_specialization", False)
+            opt = Options(**saved)
 
             def report(stage, completed=0, planned=None, passes=None):
                 if not self.store.progress(job, stage, completed, planned, passes):

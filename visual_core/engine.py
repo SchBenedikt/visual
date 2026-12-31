@@ -1,9 +1,11 @@
 """Lazy local model providers; inference is serialized to bound model memory."""
 
+import copy
 import hashlib
 import json
 import threading
-from dataclasses import asdict, dataclass
+import time
+from dataclasses import asdict, dataclass, replace
 
 import numpy as np
 
@@ -17,6 +19,7 @@ from .object_intelligence import (
     pixel_box,
     valid_box,
 )
+from .source_specialization import detect_owl_extended, specialize
 from .taxonomy import CATEGORIES, VERSION, object_id, prompt
 from .tiling import Tile, area, flag_competing_labels, fuse, remap, suppress_conflicts, tile_grid
 from .vocabulary import (
@@ -58,6 +61,7 @@ class Options:
     detect_people: bool = True
     region_embeddings: bool = True
     generative: bool = True
+    source_specialization: bool | None = None  # resolved internal job policy
 
     def __post_init__(self):
         if self.profile not in LEGACY_PROFILES:
@@ -65,6 +69,18 @@ class Options:
         object.__setattr__(self, "profile", "automatic")
         if self.detector not in DETECTORS:
             raise ValueError("Unknown detector")
+        if self.source_specialization is not None and type(self.source_specialization) is not bool:
+            raise ValueError("Invalid internal specialization policy")
+        if self.source_specialization and (
+            not self.objects
+            or self.extended_vocabulary == "off"
+            or self.detector != "detector"
+            or self.extended_threshold is not None
+            or self.extended_budget is not None
+        ):
+            raise ValueError(
+                "Source specialization requires the default primary and extended detector configuration"
+            )
         if len(self.custom_labels) > 16 or any(
             not isinstance(label, str) or not 1 <= len(label.strip()) <= 80
             for label in self.custom_labels
@@ -102,8 +118,28 @@ class Options:
             raise ValueError("At least one capability required")
 
     def pipeline(self):
-        value = {"options": asdict(self), "taxonomy": VERSION, "models": MODELS, "pipeline": 7}
+        value = {"options": asdict(self), "taxonomy": VERSION, "models": MODELS, "pipeline": 8}
         return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
+
+
+def resolve_specialization(root, options):
+    """Freeze automatic installed source policy; existing jobs remain fixed."""
+    if options.source_specialization is not None:
+        return options
+    from pathlib import Path
+
+    owl = Path(root) / MODELS["open_vocabulary_owl"][0].split("/")[-1] / "visual-manifest.json"
+    dino = Path(root) / MODELS["open_vocabulary"][0].split("/")[-1] / "visual-manifest.json"
+    active = bool(
+        options.objects
+        and options.extended_vocabulary != "off"
+        and options.detector == "detector"
+        and options.extended_threshold is None
+        and options.extended_budget is None
+        and owl.is_file()
+        and dino.is_file()
+    )
+    return replace(options, source_specialization=active)
 
 
 def unit(vector):
@@ -179,6 +215,13 @@ class Engine:
 
                 proc = AutoProcessor.from_pretrained(path, **common)
                 model = Florence2ForConditionalGeneration.from_pretrained(
+                    path, use_safetensors=True, **common
+                )
+            elif key == "open_vocabulary_owl":
+                from transformers import Owlv2ForObjectDetection, Owlv2Processor
+
+                proc = Owlv2Processor.from_pretrained(path, **common)
+                model = Owlv2ForObjectDetection.from_pretrained(
                     path, use_safetensors=True, **common
                 )
             elif key == "open_vocabulary":
@@ -512,6 +555,9 @@ class Engine:
             if report_pass:
                 report_pass(completed_passes)
         merged = fuse(rows) if tiles else rows
+        # Preserve the identical primary branch (including nested provenance)
+        # for independent OWLv2 fusion; never re-fuse selected closed output.
+        alternative_primary = copy.deepcopy(merged) if options.source_specialization else None
         extended, extended_metadata = self.detect_extended(
             image,
             options,
@@ -527,7 +573,31 @@ class Engine:
         merged, suppressed = suppress_conflicts(merged)
         merged += custom
         merged = flag_competing_labels(merged)
+        alternative = None
+        owl_meta = None
+        owl_extra_seconds = 0.0
+        if alternative_primary is not None:
+            started_owl = time.perf_counter()
+            offset = completed_passes + extended_metadata["passes"]
+            owl_rows, owl_meta = detect_owl_extended(
+                self,
+                image,
+                options,
+                dynamic,
+                people_regions,
+                (lambda n: report_pass(offset + n)) if report_pass else None,
+            )
+            alternative = alternative_primary + owl_rows
+            if owl_rows:
+                alternative = fuse(alternative)
+            alternative, _ = suppress_conflicts(alternative)
+            alternative += copy.deepcopy(custom)
+            alternative = flag_competing_labels(alternative)
+            owl_extra_seconds = time.perf_counter() - started_owl
         return merged, {
+            "_specialized_rows": alternative,
+            "_owl_metadata": owl_meta,
+            "_owl_extra_seconds": owl_extra_seconds,
             "global_detections": global_count,
             "pre_merge": len(rows),
             "post_merge": len(merged),
@@ -535,7 +605,8 @@ class Engine:
             "detector_passes": 1
             + len(tiles)
             + bool(options.custom_labels)
-            + extended_metadata["passes"],
+            + extended_metadata["passes"]
+            + (owl_meta["passes"] if owl_meta else 0),
             "custom_detections": len(custom),
             "suppressed_conflicts": suppressed,
             "extended_vocabulary": extended_metadata,
@@ -735,7 +806,16 @@ class Engine:
         with self.lock:
             return self._analyze_image(image, options)[:3]
 
-    def _analyze_image(self, image, options, report_stage=None, region_sink=None):
+    def _analyze_image(
+        self, image, options, report_stage=None, region_sink=None, baseline_sink=None
+    ):
+        options = resolve_specialization(self.settings.models, options)
+        if options.source_specialization and (
+            not self.extended_model_present() or not self.model_present("open_vocabulary_owl")
+        ):
+            raise RuntimeError(
+                "Frozen source specialization requires both pinned open-vocabulary models"
+            )
         profile = QUALITY
         import time
 
@@ -765,6 +845,9 @@ class Engine:
             if options.objects
             else ([], {})
         )
+        alternative = detail.pop("_specialized_rows", None)
+        owl_meta = detail.pop("_owl_metadata", None)
+        owl_extra_seconds = detail.pop("_owl_extra_seconds", 0.0)
         detail["discovery_seconds"] = discovery_seconds
         detail["detector_seconds"] = time.perf_counter() - started
         started = time.perf_counter()
@@ -773,6 +856,13 @@ class Engine:
                 report_stage("generative", detail.get("detector_passes", 0))
             generated = self.generate_proposals(image)
             rows, passes = self.corroborate_generated(image, rows, generated, options)
+            if alternative is not None:
+                start_alternative = time.perf_counter()
+                alternative, extra_passes = self.corroborate_generated(
+                    image, alternative, generated, options
+                )
+                owl_extra_seconds += time.perf_counter() - start_alternative
+                passes += extra_passes
             detail["generative"] = generated
             detail["detector_passes"] += passes
         else:
@@ -783,10 +873,36 @@ class Engine:
                 report_stage("object_evidence", detail.get("detector_passes", 0))
             started = time.perf_counter()
             vectors = self.assess_crops(image, rows)
+            examined = len(vectors)
+            if baseline_sink is not None:
+                # Trusted benchmark only: exact actual localized baseline
+                # rows, before any alternate branch selection. Not stored/API.
+                baseline_sink.extend(copy.deepcopy(rows))
+            if alternative is not None:
+                start_alternative = time.perf_counter()
+                # Preserve the exact prior crop evidence/embedding budget of
+                # closed rows, and assess the independent broad branch with its
+                # own bounded crop budget. Remap selected indexes before storage.
+                alternative_vectors = self.assess_crops(image, alternative)
+                examined += len(alternative_vectors)
+                rows, vectors, specialized = specialize(
+                    rows, alternative, vectors, alternative_vectors
+                )
+                owl_extra_seconds += time.perf_counter() - start_alternative
+                specialized["owl"] = owl_meta
+                specialized["extra_stage_seconds"] = owl_extra_seconds
+                detail["source_specialization"] = specialized
+            else:
+                detail["source_specialization"] = {
+                    "status": "disabled"
+                    if options.extended_vocabulary == "off"
+                    else "baseline_fallback",
+                    "reason": "OWL source is not enabled for this job",
+                }
             if region_sink is not None and options.region_embeddings and options.embeddings:
                 region_sink.extend(vectors)
             detail["region_assessment_seconds"] = time.perf_counter() - started
-            detail["region_assessed"] = len(vectors)
+            detail["region_assessed"] = examined
         if options.attributes:
             brick = [
                 r
@@ -935,6 +1051,21 @@ class Engine:
         detail["size"] = list(image.size)
         return rows, vector, text, detail
 
+    def evaluate_paired_image(self, image, options):
+        """Trusted benchmark: compare actual baseline and new branch on one shared input.
+
+        Only localized baseline predictions are returned; this is never an API or
+        persisted extra data path. Extra stage time is measured, not inferred FPS.
+        """
+        options = resolve_specialization(self.settings.models, options)
+        if not options.source_specialization:
+            raise ValueError("Paired evaluation requires installed source specialization")
+        baseline = []
+        started = time.perf_counter()
+        with self.lock:
+            rows, _, _, detail = self._analyze_image(image, options, baseline_sink=baseline)
+        return baseline, rows, detail, time.perf_counter() - started
+
     def analyze_live(self, image, options):
         with self.lock:
             rows, _, text, detail = self._analyze_image(image, options)
@@ -944,6 +1075,7 @@ class Engine:
         return self.analyze(path, suffix, options, progress=progress)
 
     def analyze(self, path, suffix, options, progress=None):
+        options = resolve_specialization(self.settings.models, options)
         rows = []
         vectors = []
         texts = []
@@ -997,6 +1129,14 @@ class Engine:
     def status(self):
         return {
             "device": self.device or "not_loaded",
+            "source_specialization": {
+                "available": resolve_specialization(
+                    self.settings.models, Options()
+                ).source_specialization,
+                "closed_source": "baseline RT-DETR/DINO",
+                "broad_source": MODELS["open_vocabulary_owl"][0],
+                "novel_closed_enabled": False,
+            },
             "object_intelligence": {
                 "generative_available": self.model_present("generative"),
                 "segmentation_available": self.model_present("segmentation"),

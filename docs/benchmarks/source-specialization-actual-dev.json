@@ -1,0 +1,5757 @@
+{
+  "dataset": "coco",
+  "annotation_sha256": "98160527f74d61e603210aa62ae86e6a2daa1309c3be397749fd2e82408e9d7f",
+  "subset": false,
+  "sample": 12,
+  "seed": 20270104,
+  "image_ids": [
+    68286,
+    70048,
+    90155,
+    131273,
+    191761,
+    341828,
+    371749,
+    388846,
+    416256,
+    450439,
+    532690,
+    555412
+  ],
+  "mode": "automatic",
+  "mapping": {
+    "object.accessory.backpack": 27,
+    "object.accessory.handbag": 31,
+    "object.accessory.suitcase": 33,
+    "object.accessory.tie": 32,
+    "object.accessory.umbrella": 28,
+    "object.animal.bear": 23,
+    "object.animal.bird": 16,
+    "object.animal.cat": 17,
+    "object.animal.cow": 21,
+    "object.animal.dog": 18,
+    "object.animal.elephant": 22,
+    "object.animal.giraffe": 25,
+    "object.animal.horse": 19,
+    "object.animal.sheep": 20,
+    "object.animal.zebra": 24,
+    "object.electronics.cell_phone": 77,
+    "object.electronics.keyboard": 76,
+    "object.electronics.laptop": 73,
+    "object.electronics.mouse": 74,
+    "object.electronics.remote": 75,
+    "object.electronics.tv": 72,
+    "object.food.apple": 53,
+    "object.food.banana": 52,
+    "object.food.broccoli": 56,
+    "object.food.cake": 61,
+    "object.food.carrot": 57,
+    "object.food.donut": 60,
+    "object.food.hot_dog": 58,
+    "object.food.orange": 55,
+    "object.food.pizza": 59,
+    "object.food.sandwich": 54,
+    "object.furniture.bed": 65,
+    "object.furniture.chair": 62,
+    "object.furniture.couch": 63,
+    "object.furniture.dining_table": 67,
+    "object.furniture.potted_plant": 64,
+    "object.furniture.toilet": 70,
+    "object.household.bottle": 44,
+    "object.household.bowl": 51,
+    "object.household.clock": 85,
+    "object.household.cup": 47,
+    "object.household.fork": 48,
+    "object.household.hair_drier": 89,
+    "object.household.knife": 49,
+    "object.household.microwave": 78,
+    "object.household.oven": 79,
+    "object.household.refrigerator": 82,
+    "object.household.scissors": 87,
+    "object.household.sink": 81,
+    "object.household.spoon": 50,
+    "object.household.teddy_bear": 88,
+    "object.household.toaster": 80,
+    "object.household.toothbrush": 90,
+    "object.household.vase": 86,
+    "object.household.wine_glass": 46,
+    "object.other.bench": 15,
+    "object.other.book": 84,
+    "object.other.fire_hydrant": 11,
+    "object.other.parking_meter": 14,
+    "object.other.person": 1,
+    "object.other.stop_sign": 13,
+    "object.other.traffic_light": 10,
+    "object.sports.baseball_bat": 39,
+    "object.sports.baseball_glove": 40,
+    "object.sports.frisbee": 34,
+    "object.sports.kite": 38,
+    "object.sports.skateboard": 41,
+    "object.sports.skis": 35,
+    "object.sports.snowboard": 36,
+    "object.sports.sports_ball": 37,
+    "object.sports.surfboard": 42,
+    "object.sports.tennis_racket": 43,
+    "object.vehicle.airplane": 5,
+    "object.vehicle.bicycle": 2,
+    "object.vehicle.boat": 9,
+    "object.vehicle.bus": 6,
+    "object.vehicle.car": 3,
+    "object.vehicle.motorcycle": 4,
+    "object.vehicle.train": 7,
+    "object.vehicle.truck": 8
+  },
+  "unmapped_prediction_counts": {
+    "object.accessory.bracelet": 2,
+    "object.accessory.earrings": 1,
+    "object.accessory.eyeglasses": 1,
+    "object.accessory.necklace": 3,
+    "object.animal.wing": 2,
+    "object.art.painting": 1,
+    "object.clothing.button": 1,
+    "object.clothing.sweater": 1,
+    "object.clothing.trousers": 1,
+    "object.electronics.game_controller": 2,
+    "object.electronics.power_adapter": 1,
+    "object.food.bread": 2,
+    "object.food.cheese": 2,
+    "object.food.coffee": 1,
+    "object.food.lemon": 3,
+    "object.food.salad": 2,
+    "object.household.can": 1,
+    "object.household.carpet": 1,
+    "object.household.curtain": 2,
+    "object.household.desk": 2,
+    "object.household.lamp": 2,
+    "object.household.picture_frame": 1,
+    "object.household.pillow": 7,
+    "object.household.plate": 1,
+    "object.nature.insect": 1,
+    "object.nature.sand": 1,
+    "object.structure.canopy": 2,
+    "object.structure.tent": 3,
+    "object.tool.extension_cord": 1,
+    "object.tool.hammer": 1,
+    "object.vehicle.car_door": 1
+  },
+  "mapped_detection_count": 89,
+  "records": [
+    {
+      "image_id": 68286,
+      "image_sha256": "bccb35ba107201ec72066472b2c0f4d789c283b7959fa96e4368ae4cb638b093",
+      "seconds": 38.6517203329131,
+      "predictions": [
+        {
+          "kind": "object",
+          "category": "object.furniture.bed",
+          "score": 0.947566568851471,
+          "box": [
+            0.1854349136352539,
+            0.2689817042950073,
+            0.8566593170166016,
+            0.9926186650177169
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd",
+            "florence-community/Florence-2-base"
+          ],
+          "evidence_level": "cross_detector",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.118679940700531,
+            "raw_similarity_margin": 0.017034277319908142,
+            "top_alternative": "object.household.pillow"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.household.clock",
+          "score": 0.4625812768936157,
+          "box": [
+            0.5450303077697753,
+            0.299339732185739,
+            0.5659873008728027,
+            0.3220432052195398
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.08904843777418137,
+            "raw_similarity_margin": -0.019923195242881775,
+            "top_alternative": "object.food.strawberry"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.household.cup",
+          "label": "mug",
+          "box": [
+            0.5525948524475097,
+            0.2770440356978953,
+            0.5697454929351806,
+            0.2951544256158214
+          ],
+          "score": 0.31515851616859436,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "everyday",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.07785056531429291,
+            "raw_similarity_margin": -0.04461889714002609,
+            "top_alternative": "background.blank"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.household.carpet",
+          "label": "carpet",
+          "box": [
+            0.7234144687652588,
+            0.7985496312542691,
+            0.999787712097168,
+            0.9982415704779286
+          ],
+          "score": 0.5077690482139587,
+          "objectness_raw": 0.3029274344444275,
+          "uncertain": true,
+          "score_type": "owlv2_raw_score",
+          "source": "open_vocabulary",
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "google/owlv2-base-patch16-ensemble"
+          ],
+          "evidence_level": "crop_supported",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.1405097097158432,
+            "raw_similarity_margin": 0.020053468644618988,
+            "top_alternative": "object.furniture.couch"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.household.curtain",
+          "label": "curtain",
+          "box": [
+            0.6981321334838867,
+            0.0,
+            1.0,
+            0.6673073690445697
+          ],
+          "score": 0.49668368697166443,
+          "objectness_raw": 0.22865526378154755,
+          "uncertain": true,
+          "score_type": "owlv2_raw_score",
+          "source": "open_vocabulary",
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "google/owlv2-base-patch16-ensemble",
+            "florence-community/Florence-2-base"
+          ],
+          "evidence_level": "cross_detector",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.14235804975032806,
+            "raw_similarity_margin": 0.02220359444618225,
+            "top_alternative": "object.furniture.bed"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.household.pillow",
+          "label": "pillow",
+          "box": [
+            0.37384297847747805,
+            0.27058844227608436,
+            0.48781523704528806,
+            0.4226620783571337
+          ],
+          "score": 0.4634988605976105,
+          "objectness_raw": 0.36117714643478394,
+          "uncertain": true,
+          "score_type": "owlv2_raw_score",
+          "source": "open_vocabulary",
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "google/owlv2-base-patch16-ensemble",
+            "florence-community/Florence-2-base"
+          ],
+          "evidence_level": "cross_detector",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.12698383629322052,
+            "raw_similarity_margin": 0.027918435633182526,
+            "top_alternative": "object.furniture.bed"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.household.lamp",
+          "label": "lamp",
+          "box": [
+            0.515931510925293,
+            0.13122448113446677,
+            0.5590837001800537,
+            0.31251688472560196
+          ],
+          "score": 0.45207276940345764,
+          "objectness_raw": 0.28250399231910706,
+          "uncertain": true,
+          "score_type": "owlv2_raw_score",
+          "source": "open_vocabulary",
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "google/owlv2-base-patch16-ensemble"
+          ],
+          "evidence_level": "crop_supported",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.13704927265644073,
+            "raw_similarity_margin": 0.03342275321483612,
+            "top_alternative": "object.structure.street_lamp"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.household.pillow",
+          "label": "pillow",
+          "box": [
+            0.19324650764465331,
+            0.282851213965911,
+            0.3419438362121582,
+            0.47935219019488556
+          ],
+          "score": 0.4433637857437134,
+          "objectness_raw": 0.37017467617988586,
+          "uncertain": true,
+          "score_type": "owlv2_raw_score",
+          "source": "open_vocabulary",
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "google/owlv2-base-patch16-ensemble",
+            "florence-community/Florence-2-base"
+          ],
+          "evidence_level": "cross_detector",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.1372387558221817,
+            "raw_similarity_margin": 0.032263681292533875,
+            "top_alternative": "object.furniture.bed"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.household.lamp",
+          "label": "lamp",
+          "box": [
+            0.10519963502883911,
+            0.1783563165716786,
+            0.17373132705688477,
+            0.45944088795146004
+          ],
+          "score": 0.4429936707019806,
+          "objectness_raw": 0.2798258364200592,
+          "uncertain": true,
+          "score_type": "owlv2_raw_score",
+          "source": "open_vocabulary",
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "google/owlv2-base-patch16-ensemble",
+            "florence-community/Florence-2-base"
+          ],
+          "evidence_level": "cross_detector",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.12602271139621735,
+            "raw_similarity_margin": 0.027041129767894745,
+            "top_alternative": "object.structure.street_lamp"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.household.picture_frame",
+          "label": "picture frame",
+          "box": [
+            0.2886492252349854,
+            0.0,
+            0.44017634391784666,
+            0.11618596478238132
+          ],
+          "score": 0.4164307117462158,
+          "objectness_raw": 0.20849072933197021,
+          "uncertain": true,
+          "score_type": "owlv2_raw_score",
+          "source": "open_vocabulary",
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "google/owlv2-base-patch16-ensemble"
+          ],
+          "evidence_level": "crop_supported",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.1288570761680603,
+            "raw_similarity_margin": 0.02144026756286621,
+            "top_alternative": "object.extra.building"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.household.pillow",
+          "label": "pillow",
+          "box": [
+            0.5232855796813964,
+            0.3723996688759392,
+            0.8093744277954101,
+            0.5627099959576716
+          ],
+          "score": 0.39052143692970276,
+          "objectness_raw": 0.3587501347064972,
+          "uncertain": true,
+          "score_type": "owlv2_raw_score",
+          "source": "open_vocabulary",
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "google/owlv2-base-patch16-ensemble",
+            "florence-community/Florence-2-base"
+          ],
+          "evidence_level": "cross_detector",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.12839476764202118,
+            "raw_similarity_margin": 0.04417736828327179,
+            "top_alternative": "object.household.blanket"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.household.curtain",
+          "label": "curtain",
+          "box": [
+            0.00025991909205913544,
+            0.0,
+            0.05929250121116638,
+            0.851865591247225
+          ],
+          "score": 0.363461971282959,
+          "objectness_raw": 0.21969056129455566,
+          "uncertain": true,
+          "score_type": "owlv2_raw_score",
+          "source": "open_vocabulary",
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "google/owlv2-base-patch16-ensemble",
+            "florence-community/Florence-2-base"
+          ],
+          "evidence_level": "cross_detector",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.14312560856342316,
+            "raw_similarity_margin": 0.016198888421058655,
+            "top_alternative": "object.clothing.dress"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.household.pillow",
+          "label": "pillow",
+          "box": [
+            0.19429368972778321,
+            0.28570610838509647,
+            0.34238433837890625,
+            0.3690011696737321
+          ],
+          "score": 0.3411852717399597,
+          "objectness_raw": 0.232853963971138,
+          "uncertain": true,
+          "score_type": "owlv2_raw_score",
+          "source": "open_vocabulary",
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "google/owlv2-base-patch16-ensemble",
+            "florence-community/Florence-2-base"
+          ],
+          "evidence_level": "cross_detector",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.13833309710025787,
+            "raw_similarity_margin": 0.01958860456943512,
+            "top_alternative": "object.clothing.shirt"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.household.pillow",
+          "label": "pillow",
+          "box": [
+            0.4862500190734863,
+            0.5987157352635117,
+            0.6569456100463867,
+            0.7188275446657275
+          ],
+          "score": 0.32515981793403625,
+          "objectness_raw": 0.2617131769657135,
+          "uncertain": true,
+          "score_type": "owlv2_raw_score",
+          "source": "open_vocabulary",
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "google/owlv2-base-patch16-ensemble"
+          ],
+          "evidence_level": "crop_supported",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.13957121968269348,
+            "raw_similarity_margin": 0.03351437300443649,
+            "top_alternative": "object.household.blanket"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.household.pillow",
+          "label": "pillow",
+          "box": [
+            0.28271121978759767,
+            0.44667107420540897,
+            0.6624745845794677,
+            0.7226693408736766
+          ],
+          "score": 0.3207382559776306,
+          "objectness_raw": 0.3067120909690857,
+          "uncertain": true,
+          "score_type": "owlv2_raw_score",
+          "source": "open_vocabulary",
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "google/owlv2-base-patch16-ensemble"
+          ],
+          "evidence_level": "crop_supported",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.13910187780857086,
+            "raw_similarity_margin": 0.03921741992235184,
+            "top_alternative": "object.furniture.bed"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.household.pillow",
+          "label": "pillow",
+          "box": [
+            0.7088207244873047,
+            0.4869894642647498,
+            0.8077821731567383,
+            0.5587351647882514
+          ],
+          "score": 0.3073594570159912,
+          "objectness_raw": 0.23216629028320312,
+          "uncertain": true,
+          "score_type": "owlv2_raw_score",
+          "source": "open_vocabulary",
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "google/owlv2-base-patch16-ensemble"
+          ],
+          "evidence_level": "crop_supported",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.11942499130964279,
+            "raw_similarity_margin": 0.017265841364860535,
+            "top_alternative": "object.furniture.bed"
+          }
+        },
+        {
+          "kind": "scene",
+          "category": "scene.indoor.hotel",
+          "score": 0.9317257404327393,
+          "raw_score": 0.0036437564995139837,
+          "rank": 1,
+          "score_type": "relative_taxonomy_softmax",
+          "margin": 3.3441390991210938,
+          "box": null,
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "uncertain": false
+        },
+        {
+          "kind": "material",
+          "category": "material.surface.fabric",
+          "score": 0.00012186718959128484,
+          "box": null,
+          "rank": 1,
+          "uncertain": true,
+          "source": "image_material_retrieval",
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "score_type": "raw_sigmoid"
+        },
+        {
+          "kind": "material",
+          "category": "material.surface.plaster",
+          "score": 1.558073199703358e-05,
+          "box": null,
+          "rank": 2,
+          "uncertain": true,
+          "source": "image_material_retrieval",
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "score_type": "raw_sigmoid"
+        }
+      ]
+    },
+    {
+      "image_id": 70048,
+      "image_sha256": "5232a912f3438d7d915b7509b4602d1c768f76b72a43589d2624810e42b41988",
+      "seconds": 25.140169833786786,
+      "predictions": [
+        {
+          "kind": "object",
+          "category": "object.household.cup",
+          "score": 0.9662377834320068,
+          "box": [
+            0.05827860832214356,
+            0.4236972173055013,
+            0.5137896537780762,
+            0.9007693608601888
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile",
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd",
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "cross_detector",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.09627669304609299,
+            "raw_similarity_margin": 0.008338652551174164,
+            "top_alternative": "object.household.bowl"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.household.bowl",
+          "score": 0.9362415075302124,
+          "box": [
+            0.0,
+            0.07119487126668295,
+            0.3379422664642334,
+            0.4428946812947591
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.0,
+            0.0,
+            0.55625,
+            0.55625
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "tile",
+            "global"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd",
+            "florence-community/Florence-2-base"
+          ],
+          "evidence_level": "cross_detector",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.08862564712762833,
+            "raw_similarity_margin": -0.023554064333438873,
+            "top_alternative": "object.food.salad"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.household.wine_glass",
+          "score": 0.9346687197685242,
+          "box": [
+            0.4474799156188965,
+            0.0006083399057388306,
+            0.6257402896881104,
+            0.42023712793986
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd",
+            "florence-community/Florence-2-base"
+          ],
+          "evidence_level": "cross_detector",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.14841720461845398,
+            "raw_similarity_margin": 0.026143468916416168,
+            "top_alternative": "object.household.cup"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.furniture.dining_table",
+          "score": 0.8770359754562378,
+          "box": [
+            0.00035831332206726074,
+            0.0022636055946350098,
+            1.0,
+            0.9929528554280599
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.04853871092200279,
+            "raw_similarity_margin": -0.03592958673834801,
+            "top_alternative": "object.household.plate"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.food.donut",
+          "score": 0.5501266121864319,
+          "box": [
+            0.5720283150672912,
+            0.44375,
+            0.9245384216308594,
+            0.7871135711669922
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.44375,
+            0.44375,
+            1.0,
+            1.0
+          ],
+          "edge_truncated": true,
+          "sources": [
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.10111238807439804,
+            "raw_similarity_margin": -0.01439967006444931,
+            "top_alternative": "object.food.sandwich"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.food.cake",
+          "score": 0.5019837617874146,
+          "box": [
+            0.5750892162322998,
+            0.37620299657185874,
+            0.9228305816650391,
+            0.7859794616699218
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.07057768851518631,
+            "raw_similarity_margin": -0.03362102061510086,
+            "top_alternative": "object.food.sandwich"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.food.donut",
+          "score": 0.4707815647125244,
+          "box": [
+            0.5701914429664612,
+            0.3771842320760091,
+            0.9199223995208741,
+            0.55625
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.44375,
+            0.0,
+            1.0,
+            0.55625
+          ],
+          "edge_truncated": true,
+          "sources": [
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.10395663231611252,
+            "raw_similarity_margin": -0.016357779502868652,
+            "top_alternative": "object.food.bread"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.food.carrot",
+          "score": 0.46194902062416077,
+          "box": [
+            0.02712084650993347,
+            0.21875877380371095,
+            0.08890462517738343,
+            0.31477063496907554
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.10019273310899734,
+            "raw_similarity_margin": -0.03443139046430588,
+            "top_alternative": "object.food.strawberry"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.food.sandwich",
+          "score": 0.45150747895240784,
+          "box": [
+            0.5720283150672912,
+            0.44375,
+            0.9245384216308594,
+            0.7871135711669922
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.44375,
+            0.44375,
+            1.0,
+            1.0
+          ],
+          "edge_truncated": true,
+          "sources": [
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd",
+            "florence-community/Florence-2-base"
+          ],
+          "evidence_level": "cross_detector",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.11551205813884735,
+            "raw_similarity_margin": 0.01439967006444931,
+            "top_alternative": "object.food.donut"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.food.salad",
+          "label": "salad",
+          "box": [
+            0.025867506861686707,
+            0.03259499867757162,
+            0.32159268856048584,
+            0.3585820515950521
+          ],
+          "score": 0.5881475806236267,
+          "objectness_raw": 0.489833265542984,
+          "uncertain": true,
+          "score_type": "owlv2_raw_score",
+          "source": "open_vocabulary",
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "google/owlv2-base-patch16-ensemble"
+          ],
+          "evidence_level": "crop_supported",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.12993936240673065,
+            "raw_similarity_margin": 0.022611550986766815,
+            "top_alternative": "object.household.bowl"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.household.plate",
+          "label": "plate",
+          "box": [
+            0.4727312088012695,
+            0.28146308263142905,
+            1.0,
+            0.9055018107096354
+          ],
+          "score": 0.4189172387123108,
+          "objectness_raw": 0.3967856764793396,
+          "uncertain": true,
+          "score_type": "owlv2_raw_score",
+          "source": "open_vocabulary",
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "google/owlv2-base-patch16-ensemble",
+            "florence-community/Florence-2-base"
+          ],
+          "evidence_level": "cross_detector",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.089499332010746,
+            "raw_similarity_margin": -0.008032001554965973,
+            "top_alternative": "object.food.sandwich"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.food.cheese",
+          "label": "cheese",
+          "box": [
+            0.6747548580169678,
+            0.17434600194295247,
+            0.7797777652740479,
+            0.3459799766540527
+          ],
+          "score": 0.3562909960746765,
+          "objectness_raw": 0.2831425666809082,
+          "uncertain": true,
+          "score_type": "owlv2_raw_score",
+          "source": "open_vocabulary",
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "google/owlv2-base-patch16-ensemble"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.09195440262556076,
+            "raw_similarity_margin": 0.012271285057067871,
+            "top_alternative": "object.food.sandwich"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.food.salad",
+          "label": "salad",
+          "box": [
+            0.585425615310669,
+            0.17714077631632488,
+            0.6874103546142578,
+            0.3562825520833333
+          ],
+          "score": 0.32849323749542236,
+          "objectness_raw": 0.2681792080402374,
+          "uncertain": true,
+          "score_type": "owlv2_raw_score",
+          "source": "open_vocabulary",
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "google/owlv2-base-patch16-ensemble"
+          ],
+          "evidence_level": "crop_supported",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.12207450717687607,
+            "raw_similarity_margin": 0.017118878662586212,
+            "top_alternative": "object.accessory.badge"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.food.bread",
+          "label": "bread",
+          "box": [
+            0.36621081829071045,
+            0.13610142072041828,
+            0.4515655517578125,
+            0.25398038228352865
+          ],
+          "score": 0.30292531847953796,
+          "objectness_raw": 0.35174933075904846,
+          "uncertain": true,
+          "score_type": "owlv2_raw_score",
+          "source": "open_vocabulary",
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "google/owlv2-base-patch16-ensemble"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.114751435816288,
+            "raw_similarity_margin": -0.004485145211219788,
+            "top_alternative": "object.accessory.hat"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.food.coffee",
+          "label": "coffee",
+          "box": [
+            0.11919893026351928,
+            0.4569305419921875,
+            0.4313175678253174,
+            0.7701045989990234
+          ],
+          "score": 0.27157914638519287,
+          "objectness_raw": 0.3281897008419037,
+          "uncertain": true,
+          "score_type": "owlv2_raw_score",
+          "source": "open_vocabulary",
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "google/owlv2-base-patch16-ensemble"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.11796709150075912,
+            "raw_similarity_margin": -0.0017940700054168701,
+            "top_alternative": "object.household.cup"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.household.can",
+          "label": "can",
+          "box": [
+            0.2808912038803101,
+            0.33977057139078776,
+            0.42902483940124514,
+            0.47277355194091797
+          ],
+          "score": 0.1722499579191208,
+          "objectness_raw": 0.25213801860809326,
+          "uncertain": true,
+          "score_type": "owlv2_raw_score",
+          "source": "open_vocabulary",
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "google/owlv2-base-patch16-ensemble"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.09693265706300735,
+            "raw_similarity_margin": -0.03144059330224991,
+            "top_alternative": "object.art.logo"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.food.cheese",
+          "label": "cheese",
+          "box": [
+            0.5792106628417969,
+            0.17534933090209961,
+            0.6949295043945313,
+            0.37772839864095054
+          ],
+          "score": 0.15985006093978882,
+          "objectness_raw": 0.2127353549003601,
+          "uncertain": true,
+          "score_type": "owlv2_raw_score",
+          "source": "open_vocabulary",
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "google/owlv2-base-patch16-ensemble"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.09299112111330032,
+            "raw_similarity_margin": -0.0229884535074234,
+            "top_alternative": "object.food.salad"
+          }
+        },
+        {
+          "kind": "scene",
+          "category": "scene.urban.airport",
+          "score": 0.8335866332054138,
+          "raw_score": 9.448495984543115e-05,
+          "rank": 1,
+          "score_type": "relative_taxonomy_softmax",
+          "margin": 2.0838565826416016,
+          "box": null,
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "uncertain": false
+        }
+      ]
+    },
+    {
+      "image_id": 90155,
+      "image_sha256": "5dce15f7160f3efd68efacab3932a634602533f30e0345967e890f883b8e5604",
+      "seconds": 22.853933332953602,
+      "predictions": [
+        {
+          "kind": "object",
+          "category": "object.vehicle.train",
+          "score": 0.9542657732963562,
+          "box": [
+            0.10046865940093994,
+            0.4007604094243999,
+            0.8210745811462402,
+            0.7704407024160203
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd",
+            "florence-community/Florence-2-base"
+          ],
+          "evidence_level": "cross_detector",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.14345642924308777,
+            "raw_similarity_margin": 0.026041291654109955,
+            "top_alternative": "object.nature.branch"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.other.traffic_light",
+          "score": 0.6034452319145203,
+          "box": [
+            0.8472760200500489,
+            0.15312121567737302,
+            0.8794749259948731,
+            0.204940242007968
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.09844131022691727,
+            "raw_similarity_margin": -0.04325530678033829,
+            "top_alternative": "object.tool.saw"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.other.traffic_light",
+          "score": 0.5274577736854553,
+          "box": [
+            0.8421293735504151,
+            0.3039779841760282,
+            0.8779440879821777,
+            0.360015368852459
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.44375,
+            0.0,
+            1.0,
+            0.5573770491803278
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.10008697956800461,
+            "raw_similarity_margin": -0.036429934203624725,
+            "top_alternative": "object.accessory.lanyard"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.other.traffic_light",
+          "score": 0.5026628375053406,
+          "box": [
+            0.8409596443176269,
+            0.3098884957735656,
+            0.8601140022277832,
+            0.36056096883233313
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.09879468381404877,
+            "raw_similarity_margin": -0.01863928884267807,
+            "top_alternative": "object.art.logo"
+          }
+        },
+        {
+          "kind": "scene",
+          "category": "scene.urban.railway",
+          "score": 0.9395793080329895,
+          "raw_score": 0.39450159668922424,
+          "rank": 1,
+          "score_type": "relative_taxonomy_softmax",
+          "margin": 2.863091468811035,
+          "box": null,
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "uncertain": false
+        },
+        {
+          "kind": "material",
+          "category": "material.surface.metal",
+          "score": 2.6233810785925016e-05,
+          "box": null,
+          "rank": 1,
+          "uncertain": true,
+          "source": "image_material_retrieval",
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "score_type": "raw_sigmoid"
+        },
+        {
+          "kind": "material",
+          "category": "material.surface.brick",
+          "score": 1.3400242096395232e-05,
+          "box": null,
+          "rank": 2,
+          "uncertain": true,
+          "source": "image_material_retrieval",
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "score_type": "raw_sigmoid"
+        }
+      ]
+    },
+    {
+      "image_id": 131273,
+      "image_sha256": "b565516f74d14573c4dd58f1b5e73a3f206a073e3c383151565135c4cc7988ca",
+      "seconds": 23.251367832999676,
+      "predictions": [
+        {
+          "kind": "object",
+          "category": "object.animal.dog",
+          "score": 0.9757127165794373,
+          "box": [
+            0.23457425435384113,
+            0.0,
+            1.0,
+            0.9987153053283692
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd",
+            "florence-community/Florence-2-base"
+          ],
+          "evidence_level": "cross_detector",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.11478158831596375,
+            "raw_similarity_margin": 0.02533629536628723,
+            "top_alternative": "object.animal.animal_tail"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.vehicle.car_door",
+          "label": "car door",
+          "box": [
+            0.0020064910252889,
+            0.00912526249885559,
+            1.0,
+            0.9950994491577149
+          ],
+          "score": 0.3925884962081909,
+          "objectness_raw": 0.21477237343788147,
+          "uncertain": true,
+          "score_type": "owlv2_raw_score",
+          "source": "open_vocabulary",
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "google/owlv2-base-patch16-ensemble"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.08566204458475113,
+            "raw_similarity_margin": -0.021000735461711884,
+            "top_alternative": "object.animal.dog"
+          }
+        },
+        {
+          "kind": "scene",
+          "category": "scene.urban.street",
+          "score": 0.21929700672626495,
+          "raw_score": 1.058170141732262e-06,
+          "rank": 1,
+          "score_type": "relative_taxonomy_softmax",
+          "margin": 0.7554759979248047,
+          "box": null,
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "category": "scene.nature.mountain",
+          "score": 0.10302287340164185,
+          "raw_score": 4.971147973265033e-07,
+          "rank": 2,
+          "score_type": "relative_taxonomy_softmax",
+          "margin": null,
+          "box": null,
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "category": "scene.indoor.school",
+          "score": 0.09618377685546875,
+          "raw_score": 4.641142368200235e-07,
+          "rank": 3,
+          "score_type": "relative_taxonomy_softmax",
+          "margin": null,
+          "box": null,
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "uncertain": true
+        },
+        {
+          "kind": "material",
+          "category": "material.surface.glass",
+          "score": 1.0993661589964177e-06,
+          "box": null,
+          "rank": 1,
+          "uncertain": true,
+          "source": "image_material_retrieval",
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "score_type": "raw_sigmoid"
+        }
+      ]
+    },
+    {
+      "image_id": 191761,
+      "image_sha256": "26c0697f27e653a634840879f24189a8326ffaf72da758b2a9b8cf5271c2fd34",
+      "seconds": 23.919659833423793,
+      "predictions": [
+        {
+          "kind": "object",
+          "category": "object.food.orange",
+          "score": 0.910620391368866,
+          "box": [
+            0.5564127807617187,
+            0.5310515950520833,
+            0.8209501953125,
+            0.7375186360677083
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.10361168533563614,
+            "raw_similarity_margin": -0.04039563983678818,
+            "top_alternative": "object.food.lemon"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.food.orange",
+          "score": 0.9045990109443665,
+          "box": [
+            0.740256103515625,
+            0.531041259765625,
+            0.9932647094726562,
+            0.7797852376302083
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd",
+            "florence-community/Florence-2-base"
+          ],
+          "evidence_level": "cross_detector",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.12346633523702621,
+            "raw_similarity_margin": -0.011921487748622894,
+            "top_alternative": "object.food.lemon"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.food.banana",
+          "score": 0.7275300025939941,
+          "box": [
+            0.5886109008789062,
+            0.2874527791341146,
+            0.9993880004882812,
+            0.5387331136067708
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd",
+            "florence-community/Florence-2-base"
+          ],
+          "evidence_level": "cross_detector",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.13266903162002563,
+            "raw_similarity_margin": 0.03703580051660538,
+            "top_alternative": "object.household.plate"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.household.bowl",
+          "score": 0.5559079647064209,
+          "box": [
+            0.18706422424316407,
+            0.2667744140625,
+            1.0,
+            0.8738231608072917
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.09200562536716461,
+            "raw_similarity_margin": -0.0030544400215148926,
+            "top_alternative": "object.food.banana"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.food.orange",
+          "score": 0.498354434967041,
+          "box": [
+            0.802982666015625,
+            0.4236372884114583,
+            1.0,
+            0.5921592203776042
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.13804881274700165,
+            "raw_similarity_margin": 0.004087179899215698,
+            "top_alternative": "object.food.lemon"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.food.banana",
+          "score": 0.4706061780452728,
+          "box": [
+            0.09172942352294922,
+            0.12230447387695312,
+            0.556,
+            0.8793894856770833
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.0,
+            0.0,
+            0.556,
+            1.0
+          ],
+          "edge_truncated": true,
+          "sources": [
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.05949518084526062,
+            "raw_similarity_margin": -0.04270089417695999,
+            "top_alternative": "object.animal.wing"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.food.lemon",
+          "label": "lemon",
+          "box": [
+            0.55967626953125,
+            0.5287972005208333,
+            0.820876953125,
+            0.7419767252604167
+          ],
+          "score": 0.6328587532043457,
+          "objectness_raw": 0.6976670622825623,
+          "uncertain": true,
+          "score_type": "owlv2_raw_score",
+          "source": "open_vocabulary",
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "google/owlv2-base-patch16-ensemble",
+            "florence-community/Florence-2-base"
+          ],
+          "evidence_level": "cross_detector",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.140415221452713,
+            "raw_similarity_margin": 0.029790513217449188,
+            "top_alternative": "object.food.orange"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.food.lemon",
+          "label": "lemon",
+          "box": [
+            0.75968408203125,
+            0.5289331868489583,
+            0.9971127319335937,
+            0.75677001953125
+          ],
+          "score": 0.5359185934066772,
+          "objectness_raw": 0.6274819374084473,
+          "uncertain": true,
+          "score_type": "owlv2_raw_score",
+          "source": "open_vocabulary",
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "google/owlv2-base-patch16-ensemble"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.13277770578861237,
+            "raw_similarity_margin": 0.01250968873500824,
+            "top_alternative": "object.food.orange"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.nature.insect",
+          "label": "insect",
+          "box": [
+            0.09383115386962891,
+            0.12246441650390626,
+            0.65150439453125,
+            0.8080526529947917
+          ],
+          "score": 0.36221247911453247,
+          "objectness_raw": 0.3395276665687561,
+          "uncertain": true,
+          "score_type": "owlv2_raw_score",
+          "source": "open_vocabulary",
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "google/owlv2-base-patch16-ensemble"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.08467788249254227,
+            "raw_similarity_margin": -0.014365464448928833,
+            "top_alternative": "object.animal.wing"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.food.lemon",
+          "label": "lemon",
+          "box": [
+            0.5994788818359374,
+            0.7278336588541666,
+            0.7690280151367187,
+            0.8021255696614583
+          ],
+          "score": 0.2822991609573364,
+          "objectness_raw": 0.22324784100055695,
+          "uncertain": true,
+          "score_type": "owlv2_raw_score",
+          "source": "open_vocabulary",
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "google/owlv2-base-patch16-ensemble"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.11244936287403107,
+            "raw_similarity_margin": -0.008005090057849884,
+            "top_alternative": "object.food.bread"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.animal.wing",
+          "label": "wing",
+          "box": [
+            0.0878944091796875,
+            0.2864405721028646,
+            0.31844583129882814,
+            0.7133260091145833
+          ],
+          "score": 0.2697871923446655,
+          "objectness_raw": 0.2906095087528229,
+          "uncertain": true,
+          "score_type": "owlv2_raw_score",
+          "source": "open_vocabulary",
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "google/owlv2-base-patch16-ensemble"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.10886815935373306,
+            "raw_similarity_margin": 0.000517718493938446,
+            "top_alternative": "object.household.knife"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.animal.wing",
+          "label": "wing",
+          "box": [
+            0.49567514038085936,
+            0.29461130777994793,
+            0.6125311279296874,
+            0.8040952962239584
+          ],
+          "score": 0.2469787895679474,
+          "objectness_raw": 0.2017889767885208,
+          "uncertain": true,
+          "score_type": "owlv2_raw_score",
+          "source": "open_vocabulary",
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "google/owlv2-base-patch16-ensemble"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.1167479157447815,
+            "raw_similarity_margin": -0.008849173784255981,
+            "top_alternative": "object.art.painting"
+          }
+        },
+        {
+          "kind": "scene",
+          "category": "scene.indoor.museum",
+          "score": 0.4889209270477295,
+          "raw_score": 0.00016898660396691412,
+          "rank": 1,
+          "score_type": "relative_taxonomy_softmax",
+          "margin": 0.20191574096679688,
+          "box": null,
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "category": "scene.nature.garden",
+          "score": 0.39952847361564636,
+          "raw_score": 0.00013809399388264865,
+          "rank": 2,
+          "score_type": "relative_taxonomy_softmax",
+          "margin": null,
+          "box": null,
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "uncertain": true
+        },
+        {
+          "kind": "material",
+          "category": "material.surface.fabric",
+          "score": 2.270274762850022e-06,
+          "box": null,
+          "rank": 1,
+          "uncertain": true,
+          "source": "image_material_retrieval",
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "score_type": "raw_sigmoid"
+        }
+      ]
+    },
+    {
+      "image_id": 341828,
+      "image_sha256": "c287d4d6d8fd2b891c933dae96cd7489c160bcfad5417f3ccddf4c771cacbb33",
+      "seconds": 23.441404291894287,
+      "predictions": [
+        {
+          "kind": "object",
+          "category": "object.other.person",
+          "score": 0.9733292460441589,
+          "box": [
+            0.004950195356132159,
+            0.018853873209236493,
+            0.97694406945721,
+            0.9863597396152471
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "not_assessed"
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.cell_phone",
+          "score": 0.8338566422462463,
+          "box": [
+            0.5532877803627961,
+            0.43101586235894096,
+            0.7143429026884192,
+            0.6540952694961448
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "crop_supported",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.1448354870080948,
+            "raw_similarity_margin": 0.03364256024360657,
+            "top_alternative": "object.electronics.earbud_case"
+          }
+        },
+        {
+          "kind": "scene",
+          "category": "scene.indoor.kitchen",
+          "score": 0.24183620512485504,
+          "raw_score": 1.9611112293205224e-05,
+          "rank": 1,
+          "score_type": "relative_taxonomy_softmax",
+          "margin": 0.4458761215209961,
+          "box": null,
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "category": "scene.nature.desert",
+          "score": 0.15483878552913666,
+          "raw_score": 1.2556360161397606e-05,
+          "rank": 2,
+          "score_type": "relative_taxonomy_softmax",
+          "margin": null,
+          "box": null,
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "category": "scene.indoor.library",
+          "score": 0.06925103068351746,
+          "raw_score": 5.61582100999658e-06,
+          "rank": 3,
+          "score_type": "relative_taxonomy_softmax",
+          "margin": null,
+          "box": null,
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "uncertain": true
+        },
+        {
+          "kind": "material",
+          "category": "material.surface.wood",
+          "score": 1.5112983419385273e-05,
+          "box": null,
+          "rank": 1,
+          "uncertain": true,
+          "source": "image_material_retrieval",
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "score_type": "raw_sigmoid"
+        },
+        {
+          "kind": "material",
+          "category": "material.surface.brick",
+          "score": 8.551824976166245e-06,
+          "box": null,
+          "rank": 2,
+          "uncertain": true,
+          "source": "image_material_retrieval",
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "score_type": "raw_sigmoid"
+        }
+      ]
+    },
+    {
+      "image_id": 371749,
+      "image_sha256": "212be10f05ea75bbc3bd754f38cc23a7a3998d2050818fc0cefdbd1cfcf308d3",
+      "seconds": 26.854213499929756,
+      "predictions": [
+        {
+          "kind": "object",
+          "category": "object.other.person",
+          "score": 0.9439775347709656,
+          "box": [
+            0.44178143310546875,
+            0.0,
+            0.999416015625,
+            0.9991219075520833
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "not_assessed"
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.remote",
+          "score": 0.9273438453674316,
+          "box": [
+            0.5761649169921875,
+            0.43603841145833333,
+            0.7397904052734375,
+            0.6208435465494792
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.10285107791423798,
+            "raw_similarity_margin": -0.015395604074001312,
+            "top_alternative": "object.household.toothbrush"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.remote",
+          "score": 0.9121840000152588,
+          "box": [
+            0.2518196716308594,
+            0.47128177897135415,
+            0.3677198486328125,
+            0.5660425618489583
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.0,
+            0.0,
+            0.556,
+            1.0
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "tile",
+            "global"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.1243002638220787,
+            "raw_similarity_margin": 0.002502255141735077,
+            "top_alternative": "object.clothing.glove"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.animal.dog",
+          "score": 0.897699236869812,
+          "box": [
+            0.22226365661621095,
+            0.06416514587402344,
+            0.4209380798339844,
+            0.37058109537760414
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd",
+            "florence-community/Florence-2-base"
+          ],
+          "evidence_level": "cross_detector",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.13592897355556488,
+            "raw_similarity_margin": 0.030163712799549103,
+            "top_alternative": "object.animal.bear"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.remote",
+          "score": 0.8865602016448975,
+          "box": [
+            0.42655697631835937,
+            0.6194598795572916,
+            0.5265245361328125,
+            0.7163824055989584
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.09005078673362732,
+            "raw_similarity_margin": -0.036919429898262024,
+            "top_alternative": "object.clothing.collar"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.furniture.couch",
+          "score": 0.8459264039993286,
+          "box": [
+            0.06675572967529297,
+            0.6063258463541666,
+            0.5616105346679687,
+            0.9944873046875
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "crop_supported",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.11990011483430862,
+            "raw_similarity_margin": 0.020450912415981293,
+            "top_alternative": "object.furniture.chair"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.other.person",
+          "score": 0.6400846838951111,
+          "box": [
+            0.2765732421875,
+            0.25284794108072917,
+            0.76531201171875,
+            0.9942841796875
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "not_assessed"
+        },
+        {
+          "kind": "object",
+          "category": "object.furniture.chair",
+          "score": 0.4867589473724365,
+          "box": [
+            0.06658977508544922,
+            0.6069147135416667,
+            0.5589360961914063,
+            0.9968076171875
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.09963902086019516,
+            "raw_similarity_margin": -0.017742924392223358,
+            "top_alternative": "object.furniture.couch"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.game_controller",
+          "label": "game controller",
+          "box": [
+            0.42809884643554685,
+            0.6154420979817709,
+            0.5261325073242188,
+            0.7179964192708334
+          ],
+          "score": 0.6988040804862976,
+          "objectness_raw": 0.33073437213897705,
+          "uncertain": true,
+          "score_type": "owlv2_raw_score",
+          "source": "open_vocabulary",
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "google/owlv2-base-patch16-ensemble"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.08317957073450089,
+            "raw_similarity_margin": -0.043116144835948944,
+            "top_alternative": "object.accessory.badge"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.game_controller",
+          "label": "game controller",
+          "box": [
+            0.5788577880859375,
+            0.4378155924479167,
+            0.7353549194335938,
+            0.6240285237630209
+          ],
+          "score": 0.6002354025840759,
+          "objectness_raw": 0.46384865045547485,
+          "uncertain": true,
+          "score_type": "owlv2_raw_score",
+          "source": "open_vocabulary",
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "google/owlv2-base-patch16-ensemble"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.10799874365329742,
+            "raw_similarity_margin": -0.015529714524745941,
+            "top_alternative": "object.household.toothbrush"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.art.painting",
+          "label": "painting",
+          "box": [
+            0.1834138488769531,
+            0.0,
+            0.5222001953125,
+            0.40412752278645836
+          ],
+          "score": 0.35391297936439514,
+          "objectness_raw": 0.22933557629585266,
+          "uncertain": true,
+          "score_type": "owlv2_raw_score",
+          "source": "open_vocabulary",
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "google/owlv2-base-patch16-ensemble"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.10755544155836105,
+            "raw_similarity_margin": -0.024608679115772247,
+            "top_alternative": "object.animal.dog"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.necklace",
+          "label": "necklace",
+          "box": [
+            0.6389527893066407,
+            0.008389949798583984,
+            0.7759628295898438,
+            0.25048394775390626
+          ],
+          "score": 0.28762879967689514,
+          "objectness_raw": 0.20992134511470795,
+          "uncertain": true,
+          "score_type": "owlv2_raw_score",
+          "source": "open_vocabulary_tile",
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "google/owlv2-base-patch16-ensemble"
+          ],
+          "tile": [
+            0.358,
+            0.0,
+            1.0,
+            0.6373333333333333
+          ],
+          "edge_truncated": false,
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.11188109964132309,
+            "raw_similarity_margin": -0.007451288402080536,
+            "top_alternative": "object.accessory.hair_band"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.necklace",
+          "label": "necklace",
+          "box": [
+            0.7347462768554688,
+            0.15300919596354168,
+            0.7722993774414062,
+            0.2603220418294271
+          ],
+          "score": 0.23750294744968414,
+          "objectness_raw": 0.23415608704090118,
+          "uncertain": true,
+          "score_type": "owlv2_raw_score",
+          "source": "open_vocabulary",
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "google/owlv2-base-patch16-ensemble",
+            "florence-community/Florence-2-base"
+          ],
+          "evidence_level": "cross_detector",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.08411823213100433,
+            "raw_similarity_margin": -0.027207210659980774,
+            "top_alternative": "background.pattern"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.necklace",
+          "label": "necklace",
+          "box": [
+            0.638913330078125,
+            0.004511693954467774,
+            0.71027294921875,
+            0.09546692911783854
+          ],
+          "score": 0.209921196103096,
+          "objectness_raw": 0.21625231206417084,
+          "uncertain": true,
+          "score_type": "owlv2_raw_score",
+          "source": "open_vocabulary",
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "google/owlv2-base-patch16-ensemble"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.06867048889398575,
+            "raw_similarity_margin": -0.038387566804885864,
+            "top_alternative": "object.accessory.hair_band"
+          }
+        },
+        {
+          "kind": "scene",
+          "category": "scene.indoor.living_room",
+          "score": 0.521670937538147,
+          "raw_score": 5.916688678553328e-05,
+          "rank": 1,
+          "score_type": "relative_taxonomy_softmax",
+          "margin": 1.2019071578979492,
+          "box": null,
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "category": "scene.indoor.office",
+          "score": 0.15682490170001984,
+          "raw_score": 1.7787506294553168e-05,
+          "rank": 2,
+          "score_type": "relative_taxonomy_softmax",
+          "margin": null,
+          "box": null,
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "uncertain": true
+        },
+        {
+          "kind": "material",
+          "category": "material.surface.fabric",
+          "score": 4.51288724434562e-06,
+          "box": null,
+          "rank": 1,
+          "uncertain": true,
+          "source": "image_material_retrieval",
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "score_type": "raw_sigmoid"
+        },
+        {
+          "kind": "material",
+          "category": "material.surface.plaster",
+          "score": 2.663840405148221e-06,
+          "box": null,
+          "rank": 2,
+          "uncertain": true,
+          "source": "image_material_retrieval",
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "score_type": "raw_sigmoid"
+        }
+      ]
+    },
+    {
+      "image_id": 388846,
+      "image_sha256": "59ef9c73d5d2460a67189695079bdb5560922e4e1f0c40a346a105d61abf261d",
+      "seconds": 27.547982291784137,
+      "predictions": [
+        {
+          "kind": "object",
+          "category": "object.furniture.chair",
+          "score": 0.8954505920410156,
+          "box": [
+            0.7234033584594727,
+            0.7396382101804926,
+            0.9551583290100097,
+            0.925141595844921
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.44375,
+            0.4426229508196721,
+            1.0,
+            1.0
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "tile",
+            "global"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd",
+            "florence-community/Florence-2-base"
+          ],
+          "evidence_level": "cross_detector",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.09451277554035187,
+            "raw_similarity_margin": 0.00307270884513855,
+            "top_alternative": "object.structure.tent"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.furniture.chair",
+          "score": 0.8849979639053345,
+          "box": [
+            0.8192106246948242,
+            0.7710222516741071,
+            0.9995668411254883,
+            0.9504425263237339
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd",
+            "florence-community/Florence-2-base"
+          ],
+          "evidence_level": "cross_detector",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.11568018794059753,
+            "raw_similarity_margin": 0.02091939002275467,
+            "top_alternative": "object.accessory.umbrella"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.other.person",
+          "score": 0.850983202457428,
+          "box": [
+            0.5594347000122071,
+            0.6842667805227239,
+            0.5895438671112061,
+            0.7519139595835773
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "not_assessed"
+        },
+        {
+          "kind": "object",
+          "category": "object.other.person",
+          "score": 0.8334290385246277,
+          "box": [
+            0.6557994365692139,
+            0.5940788679993962,
+            0.670693826675415,
+            0.6608665698585242
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.44375,
+            0.4426229508196721,
+            1.0,
+            1.0
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "tile",
+            "global"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "not_assessed"
+        },
+        {
+          "kind": "object",
+          "category": "object.other.person",
+          "score": 0.8294345140457153,
+          "box": [
+            0.513591718673706,
+            0.6942197991757538,
+            0.574514102935791,
+            0.7695586229096532
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "not_assessed"
+        },
+        {
+          "kind": "object",
+          "category": "object.other.person",
+          "score": 0.804259717464447,
+          "box": [
+            0.0741230845451355,
+            0.7779115770683914,
+            0.19003405570983886,
+            0.8553240952502927
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "not_assessed"
+        },
+        {
+          "kind": "object",
+          "category": "object.furniture.chair",
+          "score": 0.7927966713905334,
+          "box": [
+            0.6916457414627075,
+            0.7178251994577448,
+            0.843639874458313,
+            0.8203093553315282
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.44375,
+            0.4426229508196721,
+            1.0,
+            1.0
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "tile",
+            "global"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.10516504943370819,
+            "raw_similarity_margin": -0.02323228120803833,
+            "top_alternative": "object.vehicle.boat"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.umbrella",
+          "score": 0.7223725914955139,
+          "box": [
+            0.05509709715843201,
+            0.6650048284954991,
+            0.16282445192337033,
+            0.7135718924100282
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.0,
+            0.4426229508196721,
+            0.55625,
+            1.0
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "tile",
+            "global"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd",
+            "florence-community/Florence-2-base"
+          ],
+          "evidence_level": "cross_detector",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.10823381692171097,
+            "raw_similarity_margin": -0.014063917100429535,
+            "top_alternative": "object.structure.roof"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.other.person",
+          "score": 0.7217499613761902,
+          "box": [
+            0.43707857131958006,
+            0.7171274940079772,
+            0.5302667617797852,
+            0.7687882506037763
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.0,
+            0.4426229508196721,
+            0.55625,
+            1.0
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "tile",
+            "global"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "not_assessed"
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.umbrella",
+          "score": 0.7140942811965942,
+          "box": [
+            0.7014306545257568,
+            0.5815170163013896,
+            0.8219501733779907,
+            0.678527153068739
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.44375,
+            0.4426229508196721,
+            1.0,
+            1.0
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "tile",
+            "global"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd",
+            "florence-community/Florence-2-base"
+          ],
+          "evidence_level": "cross_detector",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.09232081472873688,
+            "raw_similarity_margin": -0.04830104112625122,
+            "top_alternative": "object.structure.canopy"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.umbrella",
+          "score": 0.7056179642677307,
+          "box": [
+            0.21930196285247802,
+            0.6445939289602239,
+            0.3776546001434326,
+            0.7433704671033372
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd",
+            "florence-community/Florence-2-base"
+          ],
+          "evidence_level": "cross_detector",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.13269205391407013,
+            "raw_similarity_margin": -0.00044733285903930664,
+            "top_alternative": "object.structure.canopy"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.umbrella",
+          "score": 0.6827636361122131,
+          "box": [
+            0.7284988641738892,
+            0.5563147765970342,
+            0.9999940395355225,
+            0.7328683285858368
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.44375,
+            0.4426229508196721,
+            1.0,
+            1.0
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "tile",
+            "global"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd",
+            "florence-community/Florence-2-base"
+          ],
+          "evidence_level": "cross_detector",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.11206474900245667,
+            "raw_similarity_margin": 0.027740411460399628,
+            "top_alternative": "object.structure.canopy"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.umbrella",
+          "score": 0.6755110621452332,
+          "box": [
+            0.9287394523620606,
+            0.5358199626556325,
+            1.0,
+            0.5957230829243358
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.44375,
+            0.4426229508196721,
+            1.0,
+            1.0
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "tile",
+            "global"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.12419626116752625,
+            "raw_similarity_margin": -0.013041824102401733,
+            "top_alternative": "object.structure.canopy"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.other.person",
+          "score": 0.6736456751823425,
+          "box": [
+            0.3812856197357178,
+            0.7094696545210041,
+            0.4264697074890137,
+            0.7865056701231338
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "not_assessed"
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.umbrella",
+          "score": 0.6677747964859009,
+          "box": [
+            0.8936258316040039,
+            0.5418656592625924,
+            0.9580804824829101,
+            0.584000151944663
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.44375,
+            0.4426229508196721,
+            1.0,
+            1.0
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "tile",
+            "global"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.09778264164924622,
+            "raw_similarity_margin": -0.027206212282180786,
+            "top_alternative": "object.structure.canopy"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.umbrella",
+          "score": 0.667675793170929,
+          "box": [
+            0.6941965818405151,
+            0.58427366663198,
+            0.7677984714508057,
+            0.6491681708664191
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.44375,
+            0.4426229508196721,
+            1.0,
+            1.0
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "tile",
+            "global"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd",
+            "florence-community/Florence-2-base"
+          ],
+          "evidence_level": "cross_detector",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.1103096529841423,
+            "raw_similarity_margin": -0.025183431804180145,
+            "top_alternative": "object.structure.barrier"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.umbrella",
+          "score": 0.6471761465072632,
+          "box": [
+            0.12240406274795532,
+            0.6521457252234429,
+            0.22018797397613527,
+            0.7236791606250915
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.0,
+            0.4426229508196721,
+            0.55625,
+            1.0
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "tile",
+            "global"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd",
+            "florence-community/Florence-2-base"
+          ],
+          "evidence_level": "cross_detector",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.10753509402275085,
+            "raw_similarity_margin": -0.044946566224098206,
+            "top_alternative": "object.structure.canopy"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.other.person",
+          "score": 0.6241907477378845,
+          "box": [
+            0.5317131996154785,
+            0.6122479405280299,
+            0.5577364921569824,
+            0.701034599500741
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.44375,
+            0.4426229508196721,
+            1.0,
+            1.0
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "tile",
+            "global"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "not_assessed"
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.umbrella",
+          "score": 0.6040377616882324,
+          "box": [
+            0.3761455059051514,
+            0.6379688986570551,
+            0.44539828300476075,
+            0.6958468077612705
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.08320879936218262,
+            "raw_similarity_margin": -0.03179554641246796,
+            "top_alternative": "object.structure.brick"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.umbrella",
+          "score": 0.6002780199050903,
+          "box": [
+            0.0,
+            0.6672427604014198,
+            0.1816752076148987,
+            0.8033204268515808
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd",
+            "florence-community/Florence-2-base"
+          ],
+          "evidence_level": "cross_detector",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.11364161968231201,
+            "raw_similarity_margin": -0.008961677551269531,
+            "top_alternative": "object.structure.canopy"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.umbrella",
+          "score": 0.5959340929985046,
+          "box": [
+            1.390855759382248e-05,
+            0.6721820697293069,
+            0.18385142087936399,
+            0.9988527677656616
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.0,
+            0.4426229508196721,
+            0.55625,
+            1.0
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "tile",
+            "global"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd",
+            "florence-community/Florence-2-base"
+          ],
+          "evidence_level": "cross_detector",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.10144785046577454,
+            "raw_similarity_margin": 0.012188516557216644,
+            "top_alternative": "object.nature.sand"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.umbrella",
+          "score": 0.565569281578064,
+          "box": [
+            0.4838684171438217,
+            0.6182518630731301,
+            0.5343895852565765,
+            0.6533463632195001
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.44375,
+            0.4426229508196721,
+            1.0,
+            1.0
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.10723095387220383,
+            "raw_similarity_margin": -0.007029443979263306,
+            "top_alternative": "object.household.tablecloth"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.umbrella",
+          "score": 0.5585151314735413,
+          "box": [
+            0.172795832157135,
+            0.6459320568647541,
+            0.25331070423126223,
+            0.709899759404274
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.09513308107852936,
+            "raw_similarity_margin": -0.025386713445186615,
+            "top_alternative": "object.vehicle.boat"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.other.person",
+          "score": 0.533557116985321,
+          "box": [
+            0.773147988319397,
+            0.7291278705105569,
+            0.8455141067504883,
+            0.7804140899443794
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.44375,
+            0.4426229508196721,
+            1.0,
+            1.0
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "not_assessed"
+        },
+        {
+          "kind": "object",
+          "category": "object.other.person",
+          "score": 0.5335192680358887,
+          "box": [
+            0.014582115411758422,
+            0.6601075969758581,
+            0.030513903498649596,
+            0.6844772589011271
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.0,
+            0.4426229508196721,
+            0.55625,
+            1.0
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "not_assessed"
+        },
+        {
+          "kind": "object",
+          "category": "object.other.person",
+          "score": 0.5290041565895081,
+          "box": [
+            0.8429954290390015,
+            0.7277294221471567,
+            0.9083640575408936,
+            0.7815532818331931
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.44375,
+            0.4426229508196721,
+            1.0,
+            1.0
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "not_assessed"
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.umbrella",
+          "score": 0.5279170274734497,
+          "box": [
+            0.3172836065292358,
+            0.6368814151236827,
+            0.41753330230712893,
+            0.7046807353892985
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.0,
+            0.4426229508196721,
+            0.55625,
+            1.0
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd",
+            "florence-community/Florence-2-base"
+          ],
+          "evidence_level": "cross_detector",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.07580363750457764,
+            "raw_similarity_margin": -0.030225954949855804,
+            "top_alternative": "object.structure.brick"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.umbrella",
+          "score": 0.5169624090194702,
+          "box": [
+            0.426574182510376,
+            0.6277995411071062,
+            0.48305702209472656,
+            0.6769868015405445
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.0894797295331955,
+            "raw_similarity_margin": -0.03400197625160217,
+            "top_alternative": "object.extra.building"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.umbrella",
+          "score": 0.515828549861908,
+          "box": [
+            0.8635817050933838,
+            0.5191857295516503,
+            0.9231180667877197,
+            0.5564573051220361
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.44375,
+            0.4426229508196721,
+            1.0,
+            1.0
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "tile",
+            "global"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "crop_supported",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.15477919578552246,
+            "raw_similarity_margin": 0.028106242418289185,
+            "top_alternative": "object.structure.awning"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.umbrella",
+          "score": 0.4885459840297699,
+          "box": [
+            0.6004440307617187,
+            0.5422190324484045,
+            0.6319005370140076,
+            0.5600123081609293
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.44375,
+            0.4426229508196721,
+            1.0,
+            1.0
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.0854775607585907,
+            "raw_similarity_margin": -0.016652926802635193,
+            "top_alternative": "object.vehicle.car"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.umbrella",
+          "score": 0.48531052470207214,
+          "box": [
+            0.6944840669631958,
+            0.5856586518834849,
+            0.7402698755264282,
+            0.6296030620780426
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.44375,
+            0.4426229508196721,
+            1.0,
+            1.0
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "tile",
+            "global"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.09330634772777557,
+            "raw_similarity_margin": -0.029924631118774414,
+            "top_alternative": "object.household.blanket"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.umbrella",
+          "score": 0.4801253378391266,
+          "box": [
+            0.9117441177368164,
+            0.5218222481863839,
+            0.9516726016998291,
+            0.5423211984388722
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.44375,
+            0.0,
+            1.0,
+            0.5573770491803278
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.09956778585910797,
+            "raw_similarity_margin": -0.012153424322605133,
+            "top_alternative": "object.art.canvas"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.sports.surfboard",
+          "score": 0.47563979029655457,
+          "box": [
+            0.29172549247741697,
+            0.801481939311329,
+            0.37574841976165774,
+            0.8642531669670301
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.08183267712593079,
+            "raw_similarity_margin": -0.029682978987693787,
+            "top_alternative": "object.vehicle.boat"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.umbrella",
+          "score": 0.4750570058822632,
+          "box": [
+            0.17388697862625122,
+            0.64498954969491,
+            0.25228128433227537,
+            0.7834829647591298
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.0,
+            0.4426229508196721,
+            0.55625,
+            1.0
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.12158443033695221,
+            "raw_similarity_margin": -0.014935791492462158,
+            "top_alternative": "object.structure.canopy"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.other.person",
+          "score": 0.473460853099823,
+          "box": [
+            0.4354864120483398,
+            0.7156834479517344,
+            0.47402052879333495,
+            0.7730516348845506
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "not_assessed"
+        },
+        {
+          "kind": "object",
+          "category": "object.other.person",
+          "score": 0.4519370496273041,
+          "box": [
+            0.691618013381958,
+            0.7215992483098836,
+            0.8466928958892822,
+            0.784330845995865
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.44375,
+            0.4426229508196721,
+            1.0,
+            1.0
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "not_assessed"
+        },
+        {
+          "kind": "object",
+          "category": "object.other.person",
+          "score": 0.45030996203422546,
+          "box": [
+            0.10600000619888306,
+            0.7841133278482691,
+            0.15707191228866574,
+            0.8280543521639893
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.0,
+            0.4426229508196721,
+            0.55625,
+            1.0
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "not_assessed"
+        },
+        {
+          "kind": "object",
+          "category": "object.nature.sand",
+          "label": "sand",
+          "box": [
+            0.007097035646438599,
+            0.5927815135803938,
+            0.9970093727111816,
+            1.0
+          ],
+          "score": 0.4738427996635437,
+          "objectness_raw": 0.3072262108325958,
+          "uncertain": true,
+          "score_type": "owlv2_raw_score",
+          "source": "open_vocabulary",
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "google/owlv2-base-patch16-ensemble"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.0832652673125267,
+            "raw_similarity_margin": -0.011202782392501831,
+            "top_alternative": "object.accessory.umbrella"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.structure.tent",
+          "label": "tent",
+          "box": [
+            0.8998008728027344,
+            0.5433799868724385,
+            0.9610464096069335,
+            0.5854198446876829
+          ],
+          "score": 0.3270759582519531,
+          "objectness_raw": 0.30172133445739746,
+          "uncertain": true,
+          "score_type": "owlv2_raw_score",
+          "source": "open_vocabulary",
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "google/owlv2-base-patch16-ensemble"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.12591552734375,
+            "raw_similarity_margin": 1.5273690223693848e-05,
+            "top_alternative": "object.structure.canopy"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.structure.canopy",
+          "label": "event canopy",
+          "box": [
+            0.0024222135543823242,
+            0.6071033343777444,
+            0.5736031532287598,
+            0.8655482700892857
+          ],
+          "score": 0.23903441429138184,
+          "objectness_raw": 0.23665042221546173,
+          "uncertain": true,
+          "score_type": "owlv2_raw_score",
+          "source": "open_vocabulary",
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "google/owlv2-base-patch16-ensemble"
+          ],
+          "evidence_level": "not_assessed"
+        },
+        {
+          "kind": "object",
+          "category": "object.structure.tent",
+          "label": "tent",
+          "box": [
+            0.4444872856140137,
+            0.6235983354983899,
+            0.5094537258148193,
+            0.6776726251463701
+          ],
+          "score": 0.2295556515455246,
+          "objectness_raw": 0.22917935252189636,
+          "uncertain": true,
+          "score_type": "owlv2_raw_score",
+          "source": "open_vocabulary",
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "google/owlv2-base-patch16-ensemble"
+          ],
+          "evidence_level": "not_assessed"
+        },
+        {
+          "kind": "object",
+          "category": "object.structure.tent",
+          "label": "tent",
+          "box": [
+            0.3580275535583496,
+            0.6370611615147468,
+            0.4436351776123047,
+            0.7069632108094263
+          ],
+          "score": 0.20446275174617767,
+          "objectness_raw": 0.2034325897693634,
+          "uncertain": true,
+          "score_type": "owlv2_raw_score",
+          "source": "open_vocabulary",
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "google/owlv2-base-patch16-ensemble"
+          ],
+          "evidence_level": "not_assessed"
+        },
+        {
+          "kind": "object",
+          "category": "object.structure.canopy",
+          "label": "event canopy",
+          "box": [
+            0.9076975822448731,
+            0.45655719122786154,
+            0.961983585357666,
+            0.5320379538614242
+          ],
+          "score": 0.1988702416419983,
+          "objectness_raw": 0.20974372327327728,
+          "uncertain": true,
+          "score_type": "owlv2_raw_score",
+          "source": "open_vocabulary",
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "google/owlv2-base-patch16-ensemble"
+          ],
+          "evidence_level": "not_assessed"
+        },
+        {
+          "kind": "scene",
+          "category": "scene.nature.beach",
+          "score": 0.908694326877594,
+          "raw_score": 0.014274765737354755,
+          "rank": 1,
+          "score_type": "relative_taxonomy_softmax",
+          "margin": 3.34737491607666,
+          "box": null,
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "uncertain": false
+        },
+        {
+          "kind": "material",
+          "category": "material.surface.concrete",
+          "score": 5.12561291543534e-06,
+          "box": null,
+          "rank": 1,
+          "uncertain": true,
+          "source": "image_material_retrieval",
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "score_type": "raw_sigmoid"
+        },
+        {
+          "kind": "material",
+          "category": "material.surface.fabric",
+          "score": 4.852292477153242e-06,
+          "box": null,
+          "rank": 2,
+          "uncertain": true,
+          "source": "image_material_retrieval",
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "score_type": "raw_sigmoid"
+        }
+      ]
+    },
+    {
+      "image_id": 416256,
+      "image_sha256": "0b7f35a9bfd6b2cc01f6798ac97688ea06263b48f89348c5170d264d8cdb67d5",
+      "seconds": 23.766917834058404,
+      "predictions": [
+        {
+          "kind": "object",
+          "category": "object.animal.cat",
+          "score": 0.9545716047286987,
+          "box": [
+            0.24089138793945314,
+            0.2349163818359375,
+            0.720607421875,
+            0.6290047200520833
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd",
+            "florence-community/Florence-2-base"
+          ],
+          "evidence_level": "cross_detector",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.11970359086990356,
+            "raw_similarity_margin": 0.032146796584129333,
+            "top_alternative": "object.electronics.mouse"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.keyboard",
+          "score": 0.7945315837860107,
+          "box": [
+            0.061745048522949215,
+            0.331064453125,
+            0.27460623168945314,
+            0.5644521077473958
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.0,
+            0.0,
+            0.556,
+            1.0
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "tile",
+            "global"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.1319553405046463,
+            "raw_similarity_margin": 0.012616470456123352,
+            "top_alternative": "object.household.carpet"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.keyboard",
+          "score": 0.7250379323959351,
+          "box": [
+            0.24209141540527343,
+            0.5553001302083334,
+            0.6271224975585937,
+            0.833048828125
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.124198317527771,
+            "raw_similarity_margin": -0.001930519938468933,
+            "top_alternative": "object.extra.computer"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.other.book",
+          "score": 0.7141110897064209,
+          "box": [
+            0.0,
+            0.174324951171875,
+            0.1867712707519531,
+            0.5292034912109375
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.0,
+            0.0,
+            0.556,
+            1.0
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "tile",
+            "global"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd",
+            "florence-community/Florence-2-base"
+          ],
+          "evidence_level": "cross_detector",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.0895632803440094,
+            "raw_similarity_margin": -0.01616629958152771,
+            "top_alternative": "object.art.drawing"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.tool.extension_cord",
+          "label": "extension cord",
+          "box": [
+            0.12223905181884766,
+            0.8974983723958333,
+            0.25358616638183595,
+            1.0
+          ],
+          "score": 0.4236488938331604,
+          "objectness_raw": 0.23735934495925903,
+          "uncertain": true,
+          "score_type": "owlv2_raw_score",
+          "source": "open_vocabulary",
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "google/owlv2-base-patch16-ensemble"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.10018466413021088,
+            "raw_similarity_margin": -0.030647888779640198,
+            "top_alternative": "object.art.guitar"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.tool.hammer",
+          "label": "hammer",
+          "box": [
+            0.3616341247558594,
+            0.2458774617513021,
+            0.7890402221679688,
+            0.4023609619140625
+          ],
+          "score": 0.3338632583618164,
+          "objectness_raw": 0.21469029784202576,
+          "uncertain": true,
+          "score_type": "owlv2_raw_score",
+          "source": "open_vocabulary",
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "google/owlv2-base-patch16-ensemble"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.09949064999818802,
+            "raw_similarity_margin": -0.04924424737691879,
+            "top_alternative": "object.household.carpet"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.household.desk",
+          "label": "desk",
+          "box": [
+            0.01520073413848877,
+            0.1598348185221354,
+            0.9948873291015625,
+            0.9979834798177083
+          ],
+          "score": 0.32359611988067627,
+          "objectness_raw": 0.23019921779632568,
+          "uncertain": true,
+          "score_type": "owlv2_raw_score",
+          "source": "open_vocabulary",
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "google/owlv2-base-patch16-ensemble"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.09987404197454453,
+            "raw_similarity_margin": -0.020853973925113678,
+            "top_alternative": "object.animal.cat"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.power_adapter",
+          "label": "power adapter",
+          "box": [
+            0.21014053344726563,
+            0.06923853556315104,
+            0.2834913330078125,
+            0.18606500244140625
+          ],
+          "score": 0.3134946823120117,
+          "objectness_raw": 0.2846560776233673,
+          "uncertain": true,
+          "score_type": "owlv2_raw_score",
+          "source": "open_vocabulary",
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "google/owlv2-base-patch16-ensemble"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.10391926020383835,
+            "raw_similarity_margin": -0.02955222874879837,
+            "top_alternative": "object.accessory.wallet"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.household.desk",
+          "label": "desk",
+          "box": [
+            0.35792831420898436,
+            0.0,
+            1.0,
+            0.6812734781901042
+          ],
+          "score": 0.23859986662864685,
+          "objectness_raw": 0.20370055735111237,
+          "uncertain": true,
+          "score_type": "owlv2_raw_score",
+          "source": "open_vocabulary",
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "google/owlv2-base-patch16-ensemble"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.0779419019818306,
+            "raw_similarity_margin": -0.03185569494962692,
+            "top_alternative": "object.animal.cat"
+          }
+        },
+        {
+          "kind": "scene",
+          "category": "scene.indoor.office",
+          "score": 0.5110445618629456,
+          "raw_score": 0.00013447745004668832,
+          "rank": 1,
+          "score_type": "relative_taxonomy_softmax",
+          "margin": 1.66357421875,
+          "box": null,
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "uncertain": false
+        },
+        {
+          "kind": "scene",
+          "category": "scene.indoor.server_room",
+          "score": 0.09682280570268631,
+          "raw_score": 2.5480954718659632e-05,
+          "rank": 2,
+          "score_type": "relative_taxonomy_softmax",
+          "margin": null,
+          "box": null,
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "category": "scene.indoor.living_room",
+          "score": 0.09030913561582565,
+          "raw_score": 2.376678639848251e-05,
+          "rank": 3,
+          "score_type": "relative_taxonomy_softmax",
+          "margin": null,
+          "box": null,
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "uncertain": true
+        },
+        {
+          "kind": "material",
+          "category": "material.surface.wood",
+          "score": 4.7584003368683625e-06,
+          "box": null,
+          "rank": 1,
+          "uncertain": true,
+          "source": "image_material_retrieval",
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "score_type": "raw_sigmoid"
+        },
+        {
+          "kind": "material",
+          "category": "material.surface.concrete",
+          "score": 2.985276751132915e-06,
+          "box": null,
+          "rank": 2,
+          "uncertain": true,
+          "source": "image_material_retrieval",
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "score_type": "raw_sigmoid"
+        }
+      ]
+    },
+    {
+      "image_id": 450439,
+      "image_sha256": "78606863d9db34150c552041ef05bcb17bbb2f2f3b706b5bd30c80ae1f9d38b9",
+      "seconds": 20.04755474999547,
+      "predictions": [
+        {
+          "kind": "object",
+          "category": "object.sports.kite",
+          "score": 0.9493601322174072,
+          "box": [
+            0.5191734619140626,
+            0.0891719720302484,
+            0.9592946166992188,
+            0.8111522055079794
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd",
+            "florence-community/Florence-2-base"
+          ],
+          "evidence_level": "cross_detector",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.1433866322040558,
+            "raw_similarity_margin": 0.04877111315727234,
+            "top_alternative": "object.animal.wing"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.sports.kite",
+          "score": 0.9017136693000793,
+          "box": [
+            0.03471505737304687,
+            0.6889769725310497,
+            0.30665869140625,
+            0.9459765833667201
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd",
+            "florence-community/Florence-2-base"
+          ],
+          "evidence_level": "cross_detector",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.12384199351072311,
+            "raw_similarity_margin": 0.05357193946838379,
+            "top_alternative": "object.animal.wing"
+          }
+        },
+        {
+          "kind": "scene",
+          "category": "scene.indoor.museum",
+          "score": 0.19399872422218323,
+          "raw_score": 2.9136517696315423e-05,
+          "rank": 1,
+          "score_type": "relative_taxonomy_softmax",
+          "margin": 0.044189453125,
+          "box": null,
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "category": "scene.urban.stadium",
+          "score": 0.18561267852783203,
+          "raw_score": 2.7877060347236693e-05,
+          "rank": 2,
+          "score_type": "relative_taxonomy_softmax",
+          "margin": null,
+          "box": null,
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "category": "scene.urban.city",
+          "score": 0.07279032468795776,
+          "raw_score": 1.093252285500057e-05,
+          "rank": 3,
+          "score_type": "relative_taxonomy_softmax",
+          "margin": null,
+          "box": null,
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "uncertain": true
+        },
+        {
+          "kind": "material",
+          "category": "material.surface.fabric",
+          "score": 5.49168271390954e-06,
+          "box": null,
+          "rank": 1,
+          "uncertain": true,
+          "source": "image_material_retrieval",
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "score_type": "raw_sigmoid"
+        },
+        {
+          "kind": "material",
+          "category": "material.surface.glass",
+          "score": 1.2590189726324752e-06,
+          "box": null,
+          "rank": 2,
+          "uncertain": true,
+          "source": "image_material_retrieval",
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "score_type": "raw_sigmoid"
+        }
+      ]
+    },
+    {
+      "image_id": 532690,
+      "image_sha256": "351e9f13f945d031fb6a17669b91c0fddffaaf92b057bd1b25ef094e763e4a27",
+      "seconds": 25.54063916672021,
+      "predictions": [
+        {
+          "kind": "object",
+          "category": "object.other.person",
+          "score": 0.9653707146644592,
+          "box": [
+            0.7086056218002782,
+            0.0,
+            0.9995400399872751,
+            0.9983190536499024
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "not_assessed"
+        },
+        {
+          "kind": "object",
+          "category": "object.other.person",
+          "score": 0.9653205871582031,
+          "box": [
+            0.10498222437771884,
+            0.05545380711555481,
+            0.9455949031945431,
+            0.9925830841064454
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "not_assessed"
+        },
+        {
+          "kind": "object",
+          "category": "object.furniture.couch",
+          "score": 0.9114848971366882,
+          "box": [
+            0.000606238842010498,
+            0.38639233112335203,
+            0.338728615731904,
+            0.9955410957336426
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.11489592492580414,
+            "raw_similarity_margin": -0.003125786781311035,
+            "top_alternative": "object.tool.extension_cord"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.remote",
+          "score": 0.8397542238235474,
+          "box": [
+            0.12407129461115057,
+            0.7766166210174561,
+            0.21637493191343365,
+            0.9275068283081055
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.0,
+            0.44375,
+            0.5568181818181818,
+            1.0
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "tile",
+            "global"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.10786585509777069,
+            "raw_similarity_margin": -0.030594870448112488,
+            "top_alternative": "object.tool.extension_cord"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.other.person",
+          "score": 0.8003275394439697,
+          "box": [
+            0.233070301287102,
+            0.0006007403135299683,
+            0.7226591977206144,
+            0.27382969856262207
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "not_assessed"
+        },
+        {
+          "kind": "object",
+          "category": "object.other.person",
+          "score": 0.578535795211792,
+          "box": [
+            0.1966405203848174,
+            0.0003849118947982788,
+            0.2921900315718217,
+            0.39153056144714354
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "not_assessed"
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.remote",
+          "score": 0.5742163062095642,
+          "box": [
+            0.12415929274125533,
+            0.8553801536560058,
+            0.1822480143922748,
+            0.9277307510375976
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.09286849200725555,
+            "raw_similarity_margin": -0.028380416333675385,
+            "top_alternative": "object.extra.tool"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.clothing.trousers",
+          "label": "trousers",
+          "box": [
+            0.32548320654666785,
+            0.6018476486206055,
+            0.8530144546971177,
+            0.9980676651000977
+          ],
+          "score": 0.6291196942329407,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "florence_grounded",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny",
+            "florence-community/Florence-2-base"
+          ],
+          "sources": [
+            "florence_grounded"
+          ],
+          "evidence_level": "cross_detector",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.14114895462989807,
+            "raw_similarity_margin": -0.01560068130493164,
+            "top_alternative": "object.clothing.jeans"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.eyeglasses",
+          "label": "eyeglasses",
+          "box": [
+            0.4181418563380386,
+            0.1849583387374878,
+            0.643953207767371,
+            0.24303524494171141
+          ],
+          "score": 0.6243035793304443,
+          "objectness_raw": 0.34998708963394165,
+          "uncertain": true,
+          "score_type": "owlv2_raw_score",
+          "source": "open_vocabulary_tile",
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "google/owlv2-base-patch16-ensemble"
+          ],
+          "tile": [
+            0.0,
+            0.0,
+            1.0,
+            0.6546875
+          ],
+          "edge_truncated": false,
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.1429649442434311,
+            "raw_similarity_margin": 0.014341488480567932,
+            "top_alternative": "object.other.person"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.bracelet",
+          "label": "bracelet",
+          "box": [
+            0.7974411357532848,
+            0.6944862365722656,
+            0.8706509561249705,
+            0.7264617919921875
+          ],
+          "score": 0.45484527945518494,
+          "objectness_raw": 0.34150364995002747,
+          "uncertain": true,
+          "score_type": "owlv2_raw_score",
+          "source": "open_vocabulary",
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "google/owlv2-base-patch16-ensemble",
+            "florence-community/Florence-2-base"
+          ],
+          "evidence_level": "cross_detector",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.1346903294324875,
+            "raw_similarity_margin": 0.0053877681493759155,
+            "top_alternative": "object.accessory.buckle"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.earrings",
+          "label": "earrings",
+          "box": [
+            0.39817489277232776,
+            0.25555617809295655,
+            0.40616572986949573,
+            0.2628675937652588
+          ],
+          "score": 0.42783504724502563,
+          "objectness_raw": 0.24256746470928192,
+          "uncertain": true,
+          "score_type": "owlv2_raw_score",
+          "source": "open_vocabulary_tile",
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "google/owlv2-base-patch16-ensemble",
+            "florence-community/Florence-2-base"
+          ],
+          "tile": [
+            0.0,
+            0.0,
+            1.0,
+            0.6546875
+          ],
+          "edge_truncated": false,
+          "evidence_level": "cross_detector",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.07173335552215576,
+            "raw_similarity_margin": -0.05427110195159912,
+            "top_alternative": "background.blank"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.clothing.sweater",
+          "label": "sweater",
+          "box": [
+            0.16443086392951733,
+            0.2730383396148682,
+            0.8267070307876124,
+            0.7333617687225342
+          ],
+          "score": 0.4151760935783386,
+          "objectness_raw": 0.22568154335021973,
+          "uncertain": true,
+          "score_type": "owlv2_raw_score",
+          "source": "open_vocabulary",
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "google/owlv2-base-patch16-ensemble"
+          ],
+          "evidence_level": "crop_supported",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.12885692715644836,
+            "raw_similarity_margin": 0.015597760677337646,
+            "top_alternative": "object.other.person"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.clothing.button",
+          "label": "button",
+          "box": [
+            0.4576485951741536,
+            0.6869434356689453,
+            0.4738658269246419,
+            0.7002978324890137
+          ],
+          "score": 0.3556305766105652,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "florence_grounded",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny",
+            "florence-community/Florence-2-base"
+          ],
+          "sources": [
+            "florence_grounded"
+          ],
+          "evidence_level": "cross_detector",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.1053478792309761,
+            "raw_similarity_margin": -0.012371234595775604,
+            "top_alternative": "background.blank"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.bracelet",
+          "label": "bracelet",
+          "box": [
+            0.10479157621210272,
+            0.7673397541046143,
+            0.1952249642574426,
+            0.8247006416320801
+          ],
+          "score": 0.32918184995651245,
+          "objectness_raw": 0.30338695645332336,
+          "uncertain": true,
+          "score_type": "owlv2_raw_score",
+          "source": "open_vocabulary",
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "google/owlv2-base-patch16-ensemble"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.12372574210166931,
+            "raw_similarity_margin": 0.009290486574172974,
+            "top_alternative": "object.clothing.collar"
+          }
+        },
+        {
+          "kind": "scene",
+          "category": "scene.indoor.library",
+          "score": 0.2100353091955185,
+          "raw_score": 4.539446308626793e-06,
+          "rank": 1,
+          "score_type": "relative_taxonomy_softmax",
+          "margin": 0.19457435607910156,
+          "box": null,
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "category": "scene.indoor.museum",
+          "score": 0.17289792001247406,
+          "raw_score": 3.7368067751231138e-06,
+          "rank": 2,
+          "score_type": "relative_taxonomy_softmax",
+          "margin": null,
+          "box": null,
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "category": "scene.urban.airport",
+          "score": 0.08816464990377426,
+          "raw_score": 1.9054878066526726e-06,
+          "rank": 3,
+          "score_type": "relative_taxonomy_softmax",
+          "margin": null,
+          "box": null,
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "uncertain": true
+        },
+        {
+          "kind": "material",
+          "category": "material.surface.glass",
+          "score": 2.0661809685407206e-06,
+          "box": null,
+          "rank": 1,
+          "uncertain": true,
+          "source": "image_material_retrieval",
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "score_type": "raw_sigmoid"
+        },
+        {
+          "kind": "material",
+          "category": "material.surface.fabric",
+          "score": 1.0089516990774428e-06,
+          "box": null,
+          "rank": 2,
+          "uncertain": true,
+          "source": "image_material_retrieval",
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "score_type": "raw_sigmoid"
+        }
+      ]
+    },
+    {
+      "image_id": 555412,
+      "image_sha256": "110933a17bcc31cf2b1aee13da2064db5fd74a554bf4b35d4dd7b2c4db967e14",
+      "seconds": 23.10882700001821,
+      "predictions": [
+        {
+          "kind": "object",
+          "category": "object.food.pizza",
+          "score": 0.9802507162094116,
+          "box": [
+            4.2557716369628906e-05,
+            0.0,
+            1.0,
+            0.9899538562783592
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd",
+            "florence-community/Florence-2-base"
+          ],
+          "evidence_level": "cross_detector",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.13932643830776215,
+            "raw_similarity_margin": 0.03822772949934006,
+            "top_alternative": "object.food.bread"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.food.sandwich",
+          "score": 0.6413449645042419,
+          "box": [
+            0.44381110481917857,
+            0.4426229508196721,
+            1.0,
+            0.9995945521763393
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.44375,
+            0.4426229508196721,
+            1.0,
+            1.0
+          ],
+          "edge_truncated": true,
+          "sources": [
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.09820831567049026,
+            "raw_similarity_margin": -0.0427660271525383,
+            "top_alternative": "object.food.pizza"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.food.donut",
+          "score": 0.5307639837265015,
+          "box": [
+            0.44381110481917857,
+            0.4426229508196721,
+            1.0,
+            0.9995945521763393
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.44375,
+            0.4426229508196721,
+            1.0,
+            1.0
+          ],
+          "edge_truncated": true,
+          "sources": [
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.07689737528562546,
+            "raw_similarity_margin": -0.0640769675374031,
+            "top_alternative": "object.food.pizza"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.food.broccoli",
+          "score": 0.4628801643848419,
+          "box": [
+            0.0,
+            8.026498262999487e-05,
+            0.5560106754302978,
+            0.5573770491803278
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.0,
+            0.0,
+            0.55625,
+            0.5573770491803278
+          ],
+          "edge_truncated": true,
+          "sources": [
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.11260474473237991,
+            "raw_similarity_margin": -0.03909655660390854,
+            "top_alternative": "object.food.salad"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.furniture.dining_table",
+          "score": 0.45276129245758057,
+          "box": [
+            0.0,
+            0.44279952713700593,
+            0.5561326503753662,
+            1.0
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.0,
+            0.4426229508196721,
+            0.55625,
+            1.0
+          ],
+          "edge_truncated": true,
+          "sources": [
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "contradicted",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.04807912930846214,
+            "raw_similarity_margin": -0.0844767726957798,
+            "top_alternative": "object.food.pizza"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.food.broccoli",
+          "score": 0.45114725828170776,
+          "box": [
+            0.0005468279123306274,
+            0.5476404408939549,
+            0.2722005367279053,
+            0.8007052061987705
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.07087016850709915,
+            "raw_similarity_margin": -0.04653486609458923,
+            "top_alternative": "object.food.pasta"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.food.bread",
+          "label": "bread",
+          "box": [
+            0.007818043231964111,
+            0.3397064208984375,
+            0.9955509185791016,
+            1.0
+          ],
+          "score": 0.3674646317958832,
+          "objectness_raw": 0.2534831166267395,
+          "uncertain": true,
+          "score_type": "owlv2_raw_score",
+          "source": "open_vocabulary",
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "google/owlv2-base-patch16-ensemble"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.1014290526509285,
+            "raw_similarity_margin": -0.026001952588558197,
+            "top_alternative": "object.food.pizza"
+          }
+        },
+        {
+          "kind": "scene",
+          "category": "scene.indoor.restaurant",
+          "score": 0.6957064867019653,
+          "raw_score": 1.4007076970301569e-05,
+          "rank": 1,
+          "score_type": "relative_taxonomy_softmax",
+          "margin": 2.0831222534179688,
+          "box": null,
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "uncertain": false
+        },
+        {
+          "kind": "material",
+          "category": "material.surface.wood",
+          "score": 9.201918146573007e-06,
+          "box": null,
+          "rank": 1,
+          "uncertain": true,
+          "source": "image_material_retrieval",
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "score_type": "raw_sigmoid"
+        },
+        {
+          "kind": "material",
+          "category": "material.surface.glass",
+          "score": 1.1679622957672109e-06,
+          "box": null,
+          "rank": 2,
+          "uncertain": true,
+          "source": "image_material_retrieval",
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "score_type": "raw_sigmoid"
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "engine_sha256": "2e2d892ab68277dc262938f4f998e5226906775b141b240e95fd0958c6ed751d",
+    "model_manifests": {
+      "open_vocabulary_owl": {
+        "repo": "google/owlv2-base-patch16-ensemble",
+        "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+        "manifest_sha256": "313d480a92c47c2072df266c5ecf85a7ad5954f016ed3aaa16ce74ff04a5a5b1"
+      },
+      "segmentation": {
+        "repo": "facebook/sam2.1-hiera-tiny",
+        "revision": "de431c4043854a71d8101e17995dfe596bf101a5",
+        "manifest_sha256": "9f97ded404a116d28a350d59f95ac316c859432ff824f201876fc16e919b641c"
+      },
+      "generative": {
+        "repo": "florence-community/Florence-2-base",
+        "revision": "00921df66db728a9ceb750f5eca43e5c203a2051",
+        "manifest_sha256": "1f1af0c8675da6ae6542567e6803f52f0d4b53f0734055dc383ab40ea8ff4682"
+      },
+      "detector": {
+        "repo": "PekingU/rtdetr_r50vd",
+        "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+        "manifest_sha256": "fb17d539ed8784f1dc4257ebd7fef8e965142059b179f8cf02a1726a31f88f34"
+      },
+      "semantic": {
+        "repo": "google/siglip2-base-patch16-224",
+        "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+        "manifest_sha256": "0e80798603a242dd278c38cab7d4935bcdc24b2d46e5120b37c630df96c62f83"
+      },
+      "open_vocabulary": {
+        "repo": "IDEA-Research/grounding-dino-tiny",
+        "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+        "manifest_sha256": "4781a4d3e6205521a3f31b6150e87b1e3ea0b7b8921618acbbf66406d5051a54"
+      }
+    },
+    "cpu_threads": 2,
+    "peak_rss_bytes": 4833247232
+  },
+  "metrics": {
+    "AP": 0.7270738368970334,
+    "AP50": 0.8516703711187446,
+    "AP75": 0.7727668371232728,
+    "AP_small": 0.25445544554455446,
+    "AP_medium": 0.7624532453245324,
+    "AP_large": 0.8287747524752476,
+    "AR1": 0.6131746031746032,
+    "AR10": 0.7278654970760233,
+    "AR100": 0.7431119465329991,
+    "AR_small": 0.2545454545454545,
+    "AR_medium": 0.7768518518518519,
+    "AR_large": 0.8489583333333333
+  },
+  "fixed_score": {
+    "iou": 0.5,
+    "score_threshold": 0.5,
+    "max_detections": 100,
+    "by_area": {
+      "all": {
+        "tp": 49,
+        "fp": 12,
+        "fn": 16,
+        "gt": 65,
+        "ignored_detections": 9,
+        "precision": 0.8032786885245902,
+        "recall": 0.7538461538461538
+      },
+      "small": {
+        "tp": 11,
+        "fp": 3,
+        "fn": 12,
+        "gt": 23,
+        "ignored_detections": 56,
+        "precision": 0.7857142857142857,
+        "recall": 0.4782608695652174
+      },
+      "medium": {
+        "tp": 16,
+        "fp": 3,
+        "fn": 1,
+        "gt": 17,
+        "ignored_detections": 51,
+        "precision": 0.8421052631578947,
+        "recall": 0.9411764705882353
+      },
+      "large": {
+        "tp": 22,
+        "fp": 6,
+        "fn": 3,
+        "gt": 25,
+        "ignored_detections": 42,
+        "precision": 0.7857142857142857,
+        "recall": 0.88
+      }
+    }
+  },
+  "error_examples": {
+    "false_positives": [
+      {
+        "image_id": 388846,
+        "category": "chair",
+        "score": 0.7927966713905334,
+        "bbox_xywh": [
+          442.6532745361328,
+          306.51136016845703,
+          97.27624511718751,
+          43.76073455810549
+        ]
+      },
+      {
+        "image_id": 416256,
+        "category": "book",
+        "score": 0.7141110897064209,
+        "bbox_xywh": [
+          0.0,
+          65.37185668945312,
+          93.38563537597655,
+          133.07945251464844
+        ]
+      },
+      {
+        "image_id": 555412,
+        "category": "sandwich",
+        "score": 0.6413449645042419,
+        "bbox_xywh": [
+          284.0391070842743,
+          189.0,
+          355.9608929157257,
+          237.8268737792969
+        ]
+      },
+      {
+        "image_id": 90155,
+        "category": "traffic light",
+        "score": 0.6034452319145203,
+        "bbox_xywh": [
+          542.2566528320312,
+          65.38275909423828,
+          20.6072998046875,
+          22.12672424316406
+        ]
+      },
+      {
+        "image_id": 388846,
+        "category": "umbrella",
+        "score": 0.6002780199050903,
+        "bbox_xywh": [
+          0.0,
+          284.91265869140625,
+          116.27213287353516,
+          58.10516357421873
+        ]
+      },
+      {
+        "image_id": 532690,
+        "category": "person",
+        "score": 0.578535795211792,
+        "bbox_xywh": [
+          103.8261947631836,
+          0.24634361267089844,
+          50.450141906738274,
+          250.33321571350098
+        ]
+      },
+      {
+        "image_id": 532690,
+        "category": "remote",
+        "score": 0.5742163062095642,
+        "bbox_xywh": [
+          65.55610656738281,
+          547.4432983398438,
+          30.67084503173829,
+          46.304382324218736
+        ]
+      },
+      {
+        "image_id": 70048,
+        "category": "donut",
+        "score": 0.5501266121864319,
+        "bbox_xywh": [
+          366.0981216430664,
+          213.0,
+          225.60646820068365,
+          164.81451416015628
+        ]
+      },
+      {
+        "image_id": 555412,
+        "category": "donut",
+        "score": 0.5307639837265015,
+        "bbox_xywh": [
+          284.0391070842743,
+          189.0,
+          355.9608929157257,
+          237.8268737792969
+        ]
+      },
+      {
+        "image_id": 90155,
+        "category": "traffic light",
+        "score": 0.5274577736854553,
+        "bbox_xywh": [
+          538.9627990722656,
+          129.79859924316406,
+          22.921417236328097,
+          23.927963256835938
+        ]
+      },
+      {
+        "image_id": 90155,
+        "category": "traffic light",
+        "score": 0.5026628375053406,
+        "bbox_xywh": [
+          538.2141723632812,
+          132.3223876953125,
+          12.258789062500028,
+          21.63714599609374
+        ]
+      },
+      {
+        "image_id": 70048,
+        "category": "cake",
+        "score": 0.5019837617874146,
+        "bbox_xywh": [
+          368.0570983886719,
+          180.5774383544922,
+          222.55447387695312,
+          196.69270324707028
+        ]
+      }
+    ],
+    "false_negatives": [
+      {
+        "image_id": 388846,
+        "category": "person",
+        "bbox_xywh": [
+          172.63,
+          307.93,
+          23.48,
+          28.64
+        ]
+      },
+      {
+        "image_id": 388846,
+        "category": "person",
+        "bbox_xywh": [
+          441.83,
+          304.23,
+          99.41,
+          29.2
+        ]
+      },
+      {
+        "image_id": 388846,
+        "category": "person",
+        "bbox_xywh": [
+          256.0,
+          302.09,
+          18.73,
+          30.36
+        ]
+      },
+      {
+        "image_id": 388846,
+        "category": "person",
+        "bbox_xywh": [
+          119.13,
+          335.32,
+          27.18,
+          18.45
+        ]
+      },
+      {
+        "image_id": 388846,
+        "category": "person",
+        "bbox_xywh": [
+          72.43,
+          339.73,
+          24.57,
+          12.11
+        ]
+      },
+      {
+        "image_id": 388846,
+        "category": "person",
+        "bbox_xywh": [
+          369.7,
+          273.2,
+          10.46,
+          13.17
+        ]
+      },
+      {
+        "image_id": 388846,
+        "category": "person",
+        "bbox_xywh": [
+          605.81,
+          220.29,
+          4.12,
+          12.51
+        ]
+      },
+      {
+        "image_id": 388846,
+        "category": "backpack",
+        "bbox_xywh": [
+          542.86,
+          310.89,
+          31.97,
+          23.15
+        ]
+      },
+      {
+        "image_id": 388846,
+        "category": "umbrella",
+        "bbox_xywh": [
+          384.96,
+          231.27,
+          18.5,
+          7.55
+        ]
+      },
+      {
+        "image_id": 388846,
+        "category": "umbrella",
+        "bbox_xywh": [
+          251.56,
+          271.06,
+          48.85,
+          21.08
+        ]
+      },
+      {
+        "image_id": 70048,
+        "category": "bowl",
+        "bbox_xywh": [
+          37.4,
+          203.22,
+          291.74,
+          225.66
+        ]
+      },
+      {
+        "image_id": 70048,
+        "category": "sandwich",
+        "bbox_xywh": [
+          369.62,
+          179.81,
+          221.75,
+          197.65
+        ]
+      },
+      {
+        "image_id": 341828,
+        "category": "sandwich",
+        "bbox_xywh": [
+          37.65,
+          440.64,
+          249.52,
+          166.04
+        ]
+      },
+      {
+        "image_id": 388846,
+        "category": "chair",
+        "bbox_xywh": [
+          544.51,
+          382.87,
+          6.8,
+          10.99
+        ]
+      },
+      {
+        "image_id": 388846,
+        "category": "chair",
+        "bbox_xywh": [
+          473.03,
+          313.47,
+          48.24,
+          7.89
+        ]
+      },
+      {
+        "image_id": 388846,
+        "category": "chair",
+        "bbox_xywh": [
+          453.76,
+          307.75,
+          19.26,
+          9.44
+        ]
+      }
+    ],
+    "limit": 20
+  },
+  "occlusion": "Not measured: COCO instance labels do not encode occlusion severity."
+}

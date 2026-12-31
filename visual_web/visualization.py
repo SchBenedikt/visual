@@ -58,16 +58,19 @@ def raw_score_label(p):
     """Keep distinct model score scales explicit; never present a probability."""
     labels = {
         "open_vocabulary_raw_score": "Grounding DINO raw",
+        "owlv2_raw_score": "OWLv2 class raw",
         "detector_score": "RT-DETR raw",
         "raw_sigmoid": "SigLIP raw",
         "relative_taxonomy_softmax": "Relative scene ranking",
     }
     score = p.get("score")
-    return (
-        f"{labels.get(p.get('score_type'), 'Raw model score')} {score:.2f}"
-        if isinstance(score, (int, float))
-        else "Score unavailable"
-    )
+    if not isinstance(score, (int, float)) or not math.isfinite(score):
+        return "Score unavailable"
+    label = f"{labels.get(p.get('score_type'), 'Raw model score')} {score:.2f}"
+    objectness = p.get("objectness_raw")
+    if isinstance(objectness, (int, float)) and math.isfinite(objectness):
+        label += f" · raw objectness {objectness:.2f}"
+    return label
 
 
 def supported_or_legacy(p):
@@ -252,3 +255,20 @@ def mask_on_preview(data, mask):
     output = io.BytesIO()
     result.save(output, "JPEG", quality=92)
     return output.getvalue()
+
+
+def diagnostic_proposals(detail):
+    """Only actual bounded, valid localized alternate proposals may be overlaid."""
+    rows = detail.get("alternate_proposals", [])
+    if not isinstance(rows, list):
+        return []
+    return [
+        dict(row, uncertain=True)
+        for row in rows[:256]
+        if isinstance(row, dict)
+        and isinstance(row.get("category"), str)
+        and row["category"] != "object.other.person"
+        and valid_normalized_box(row.get("box"))
+        and isinstance(row.get("score"), (int, float))
+        and math.isfinite(row["score"])
+    ]

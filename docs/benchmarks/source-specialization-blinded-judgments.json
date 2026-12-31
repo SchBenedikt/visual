@@ -1,0 +1,581 @@
+{
+  "seed": 20270106,
+  "records": [
+    {
+      "sample_id": "R01",
+      "category": "object.accessory.earrings",
+      "box": [
+        0.7840799873257861,
+        0.417339077702275,
+        0.7949182486828462,
+        0.4365123466209129
+      ],
+      "judgment": "correct",
+      "reason": "Visible small earring stud and pendant attachment."
+    },
+    {
+      "sample_id": "R02",
+      "category": "object.electronics.camera",
+      "box": [
+        0.24849311828613282,
+        0.40781885415690045,
+        0.2572584228515625,
+        0.4201547539348162
+      ],
+      "judgment": "incorrect",
+      "reason": "Region shows sunglasses and surrounding face, not camera."
+    },
+    {
+      "sample_id": "R03",
+      "category": "object.electronics.camera",
+      "box": [
+        0.5320211334228515,
+        0.4553171383514204,
+        0.5395995864868164,
+        0.46702764809031033
+      ],
+      "judgment": "incorrect",
+      "reason": "Sunglasses and head region, not camera."
+    },
+    {
+      "sample_id": "R04",
+      "category": "object.accessory.bracelet",
+      "box": [
+        0.4160645096390336,
+        0.5594053621645327,
+        0.4375274564013069,
+        0.6023133595784506
+      ],
+      "judgment": "indeterminate",
+      "reason": "Narrow shiny curved detail near arm/neck; bracelet not independently clear."
+    },
+    {
+      "sample_id": "R05",
+      "category": "object.accessory.suitcase",
+      "box": [
+        0.9236988067626953,
+        0.2814806357526251,
+        0.9678709411621094,
+        0.34155225369310194
+      ],
+      "judgment": "incorrect",
+      "reason": "Stacked loudspeaker enclosure, not suitcase."
+    },
+    {
+      "sample_id": "R06",
+      "category": "object.electronics.speaker",
+      "box": [
+        0.8933965454101562,
+        0.37933751322104114,
+        0.9564639892578125,
+        0.5076100184728343
+      ],
+      "judgment": "correct",
+      "reason": "Upright large loudspeaker cabinet."
+    },
+    {
+      "sample_id": "R07",
+      "category": "object.extra.server_rack",
+      "box": [
+        0.1654579620361328,
+        0.4485355407955185,
+        0.23833134460449218,
+        0.5578780833225905
+      ],
+      "judgment": "incorrect",
+      "reason": "Stage stairs, guardrails and crowd barrier, not server rack."
+    },
+    {
+      "sample_id": "R08",
+      "category": "object.household.cup",
+      "box": [
+        0.18194802856445313,
+        0.5637276043436796,
+        0.19635325622558594,
+        0.5957409615322637
+      ],
+      "judgment": "correct",
+      "reason": "Clear drink cup with amber contents."
+    },
+    {
+      "sample_id": "R09",
+      "category": "object.electronics.speaker",
+      "box": [
+        0.0,
+        0.4605034213564129,
+        0.1425306396484375,
+        0.9655236631000375
+      ],
+      "judgment": "correct",
+      "reason": "Visible foreground stack of speaker cabinets."
+    },
+    {
+      "sample_id": "R10",
+      "category": "object.electronics.camera",
+      "box": [
+        0.5321207885742187,
+        0.4555408614405588,
+        0.5398052368164062,
+        0.46680900649552315
+      ],
+      "judgment": "incorrect",
+      "reason": "Sunglasses and head region, not camera."
+    },
+    {
+      "sample_id": "R11",
+      "category": "object.electronics.camera",
+      "box": [
+        0.12340939331054687,
+        0.40974300090533,
+        0.13630616760253905,
+        0.43223374068301146
+      ],
+      "judgment": "correct",
+      "reason": "Handheld camera body and lens."
+    },
+    {
+      "sample_id": "R12",
+      "category": "object.electronics.speaker",
+      "box": [
+        0.688755859375,
+        0.5227602878744375,
+        0.7177095031738281,
+        0.5685413016536189
+      ],
+      "judgment": "incorrect",
+      "reason": "Cylindrical stage spotlight/light fixture, not loudspeaker."
+    },
+    {
+      "sample_id": "R13",
+      "category": "object.accessory.suitcase",
+      "box": [
+        0.3661146240234375,
+        0.5150315638623898,
+        0.41089889526367185,
+        0.5555644926782534
+      ],
+      "judgment": "incorrect",
+      "reason": "Technical equipment flight case, not luggage suitcase."
+    },
+    {
+      "sample_id": "R14",
+      "category": "object.clothing.dress",
+      "box": [
+        0.6702789495020737,
+        0.49804373140688296,
+        0.8622964929651331,
+        1.0
+      ],
+      "judgment": "correct",
+      "reason": "Visible yellow dress."
+    },
+    {
+      "sample_id": "R15",
+      "category": "object.accessory.eyeglasses",
+      "box": [
+        0.4991881759078414,
+        0.4204106154265227,
+        0.5410286232277199,
+        0.4734119485925745
+      ],
+      "judgment": "correct",
+      "reason": "Black-framed eyeglasses."
+    },
+    {
+      "sample_id": "R16",
+      "category": "object.accessory.bracelet",
+      "box": [
+        0.8093419958043981,
+        0.7296454818160446,
+        0.8410014399775753,
+        0.8031000914397063
+      ],
+      "judgment": "correct",
+      "reason": "Cluster of wrist bracelets."
+    },
+    {
+      "sample_id": "R17",
+      "category": "object.clothing.dress",
+      "box": [
+        0.43414250126591436,
+        0.47955813231291594,
+        0.5555555555555556,
+        1.0
+      ],
+      "judgment": "indeterminate",
+      "reason": "Black clothing region; dress versus separate garments uncertain."
+    },
+    {
+      "sample_id": "R18",
+      "category": "object.accessory.sunglasses",
+      "box": [
+        0.6368663635253906,
+        0.4283196810327684,
+        0.6421616821289062,
+        0.431430868867323
+      ],
+      "judgment": "correct",
+      "reason": "Visible dark-lensed sunglasses despite blur."
+    },
+    {
+      "sample_id": "R19",
+      "category": "object.electronics.headphones",
+      "box": [
+        0.09693891030770763,
+        0.27387359407212997,
+        0.2206470583692009,
+        0.6186051545319734
+      ],
+      "judgment": "incorrect",
+      "reason": "Hair and cords/necklace, no visible headphones."
+    },
+    {
+      "sample_id": "R20",
+      "category": "object.animal.bear",
+      "box": [
+        0.23549254431768699,
+        0.0,
+        0.5008660775643808,
+        0.5540143825389721
+      ],
+      "judgment": "incorrect",
+      "reason": "Painted mural motif and people, no actual bear."
+    },
+    {
+      "sample_id": "R21",
+      "category": "object.electronics.speaker",
+      "box": [
+        0.9683892822265625,
+        0.12815867520040314,
+        0.9894478759765625,
+        0.1956821443796292
+      ],
+      "judgment": "indeterminate",
+      "reason": "Dark mounted fixture on truss, speaker versus lighting uncertain."
+    },
+    {
+      "sample_id": "R22",
+      "category": "object.sports.basketball_hoop",
+      "box": [
+        0.3188663635253906,
+        0.6345426343785159,
+        0.4546182861328125,
+        0.7900373228893212
+      ],
+      "judgment": "incorrect",
+      "reason": "DJ media deck/controller, not basketball hoop."
+    },
+    {
+      "sample_id": "R23",
+      "category": "object.electronics.cell_phone",
+      "box": [
+        0.10186659240722658,
+        0.459352132417059,
+        0.10826563262939454,
+        0.4909347971943559
+      ],
+      "judgment": "correct",
+      "reason": "Narrow edge of a handheld smartphone, visible in context."
+    },
+    {
+      "sample_id": "R24",
+      "category": "object.art.graffiti",
+      "box": [
+        0.0,
+        0.002211838960647583,
+        0.505811290976442,
+        0.5692449852272317
+      ],
+      "judgment": "correct",
+      "reason": "Painted graffiti mural motif, partially occluded."
+    },
+    {
+      "sample_id": "R25",
+      "category": "object.household.cup",
+      "box": [
+        0.18194802856445313,
+        0.5637276043436796,
+        0.19635325622558594,
+        0.5957409615322637
+      ],
+      "judgment": "correct",
+      "reason": "Clear drink cup with amber contents."
+    },
+    {
+      "sample_id": "R26",
+      "category": "object.art.sculpture",
+      "box": [
+        0.4326119599518953,
+        0.02595791110286006,
+        0.5888503745750144,
+        0.5030479431152344
+      ],
+      "judgment": "incorrect",
+      "reason": "Painted mural shape, not a physical sculpture."
+    },
+    {
+      "sample_id": "R27",
+      "category": "object.animal.elephant",
+      "box": [
+        0.7058872849232068,
+        0.0,
+        1.0,
+        0.5543367951004593
+      ],
+      "judgment": "incorrect",
+      "reason": "Painted chain/lock and person, no actual elephant."
+    },
+    {
+      "sample_id": "R28",
+      "category": "object.electronics.speaker",
+      "box": [
+        0.7339998779296875,
+        0.5061375753709216,
+        0.7617808227539062,
+        0.5699064382441872
+      ],
+      "judgment": "correct",
+      "reason": "Visible stage loudspeaker cabinet."
+    },
+    {
+      "sample_id": "R29",
+      "category": "object.accessory.earrings",
+      "box": [
+        0.7822196395308884,
+        0.41293822394477,
+        0.7965952555338541,
+        0.4450107150607639
+      ],
+      "judgment": "correct",
+      "reason": "Small earring stud and pendant attachment."
+    },
+    {
+      "sample_id": "R30",
+      "category": "object.household.bottle",
+      "box": [
+        0.19460803222656248,
+        0.5328027055340862,
+        0.2115227813720703,
+        0.5958065059425101
+      ],
+      "judgment": "correct",
+      "reason": "Water bottle."
+    },
+    {
+      "sample_id": "R31",
+      "category": "object.electronics.speaker",
+      "box": [
+        0.6370411987304687,
+        0.4593289094728577,
+        0.6758690185546875,
+        0.5365212034736546
+      ],
+      "judgment": "correct",
+      "reason": "Loudspeaker enclosure with rear connectors."
+    },
+    {
+      "sample_id": "R32",
+      "category": "object.electronics.speaker",
+      "box": [
+        0.8797757568359375,
+        0.48202428240143913,
+        0.9488526611328125,
+        0.6035387435103365
+      ],
+      "judgment": "incorrect",
+      "reason": "Metal-framed road/flight case, not loudspeaker."
+    },
+    {
+      "sample_id": "R33",
+      "category": "object.structure.stage",
+      "box": [
+        0.09900999450683594,
+        0.5498100436697215,
+        0.9807171630859375,
+        0.9954736245722389
+      ],
+      "judgment": "indeterminate",
+      "reason": "DJ booth and performer on stage; stage extent not independently clear from box."
+    },
+    {
+      "sample_id": "R34",
+      "category": "object.structure.balcony",
+      "box": [
+        0.001027524471282959,
+        0.18958832250624064,
+        0.41495928955078126,
+        0.2969663066710224
+      ],
+      "judgment": "correct",
+      "reason": "Raised balcony/terrace with railing."
+    },
+    {
+      "sample_id": "R35",
+      "category": "object.accessory.sunglasses",
+      "box": [
+        0.21353523819534867,
+        0.6019451706497757,
+        0.26973437085563756,
+        0.6326382248489945
+      ],
+      "judgment": "correct",
+      "reason": "Red-framed sunglasses."
+    },
+    {
+      "sample_id": "R36",
+      "category": "object.electronics.headphones",
+      "box": [
+        0.00020668096840381622,
+        0.06837590093965884,
+        0.06122571450692636,
+        0.15303742444073712
+      ],
+      "judgment": "incorrect",
+      "reason": "Painted handcuff/chain on mural, not headphones."
+    },
+    {
+      "sample_id": "R37",
+      "category": "object.electronics.cell_phone",
+      "box": [
+        0.5423582689261731,
+        0.46986861140639696,
+        0.5999943297586323,
+        0.5002457609883061
+      ],
+      "judgment": "incorrect",
+      "reason": "Fingers near mouth, no phone."
+    },
+    {
+      "sample_id": "R38",
+      "category": "object.accessory.necklace",
+      "box": [
+        0.3502736739170404,
+        0.487160152859158,
+        0.4026894746003328,
+        0.531551961545591
+      ],
+      "judgment": "correct",
+      "reason": "Thin necklace chain visible."
+    },
+    {
+      "sample_id": "R39",
+      "category": "object.accessory.handbag",
+      "box": [
+        0.09618669086032444,
+        0.621678387677228,
+        0.23089943403079186,
+        0.9966056258590134
+      ],
+      "judgment": "incorrect",
+      "reason": "Shoulder strap and clothing only; handbag itself not visible in region."
+    },
+    {
+      "sample_id": "R40",
+      "category": "object.clothing.dress",
+      "box": [
+        0.33314299877778986,
+        0.716456377947772,
+        0.49130884806315106,
+        0.9986818808096426
+      ],
+      "judgment": "incorrect",
+      "reason": "Patterned skirt distinct from white top, not dress."
+    },
+    {
+      "sample_id": "R41",
+      "category": "object.accessory.necklace",
+      "box": [
+        0.3514764338363836,
+        0.48477964048032407,
+        0.40514175980179395,
+        0.5332537403813115
+      ],
+      "judgment": "correct",
+      "reason": "Thin necklace chain visible."
+    },
+    {
+      "sample_id": "R42",
+      "category": "object.art.canvas",
+      "box": [
+        0.0022188127040863037,
+        0.0017051100730895996,
+        0.9973072004906925,
+        0.9968809198450159
+      ],
+      "judgment": "incorrect",
+      "reason": "Painted background mural, no distinct canvas object."
+    },
+    {
+      "sample_id": "R43",
+      "category": "object.accessory.wristwatch",
+      "box": [
+        0.8020249354986497,
+        0.7187761377405237,
+        0.8477050404489777,
+        0.8109399301034433
+      ],
+      "judgment": "incorrect",
+      "reason": "Bracelet cluster, no visible wristwatch face."
+    },
+    {
+      "sample_id": "R44",
+      "category": "object.clothing.dress",
+      "box": [
+        0.6715884267547985,
+        0.4996235458939164,
+        0.8616007110218943,
+        0.9983301515932437
+      ],
+      "judgment": "correct",
+      "reason": "Visible yellow dress."
+    },
+    {
+      "sample_id": "R45",
+      "category": "object.accessory.earrings",
+      "box": [
+        0.7688272735218943,
+        0.4115308125813802,
+        0.8033860759970582,
+        0.4953370977331091
+      ],
+      "judgment": "correct",
+      "reason": "Large dangling hoop earring."
+    },
+    {
+      "sample_id": "R46",
+      "category": "object.electronics.tv",
+      "box": [
+        0.8798466796875,
+        0.4821396460569801,
+        0.94745947265625,
+        0.606780233334896
+      ],
+      "judgment": "incorrect",
+      "reason": "Flight case, no television."
+    },
+    {
+      "sample_id": "R47",
+      "category": "object.accessory.backpack",
+      "box": [
+        0.2128626976484134,
+        0.7265463228578921,
+        0.31523546760464893,
+        0.9986793376781322
+      ],
+      "judgment": "incorrect",
+      "reason": "Printed shirt, no backpack."
+    },
+    {
+      "sample_id": "R48",
+      "category": "object.electronics.tv",
+      "box": [
+        0.893880126953125,
+        0.37915027617692904,
+        0.9440996704101563,
+        0.5023916442287408
+      ],
+      "judgment": "incorrect",
+      "reason": "Speaker enclosure, not television."
+    }
+  ]
+}

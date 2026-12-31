@@ -44,7 +44,7 @@ can be false positives. No recognition results were drawn or invented.
 | Recognition | Operations | Privacy |
 |---|---|---|
 | RT-DETR global + adaptive multiscale overlapping tiles; class-aware merge | Durable tenant-scoped jobs, cancellation, retries, deduplication | No image upload to external AI services |
-| Pinned Grounding DINO + image-conditioned concept retrieval; optional diagnostic detectors | REST API, bounded media pages, exact search and opt-in ANN | Verified local safetensors, no remote model code |
+| Pinned Grounding DINO + native OWLv2 source specialization + image-conditioned concept retrieval | REST API, bounded media pages, exact search and opt-in ANN | Verified local safetensors, no remote model code |
 | SigLIP 2 visual/text embeddings, material hypotheses, optional OCR, sampled video | Standalone Streamlit web interface, review/history and JSON result export | Opt-in bounded JPEG preview, no retained original |
 
 ## One automatic, accuracy-first pipeline
@@ -52,12 +52,20 @@ can be false positives. No recognition results were drawn or invented.
 Visual automatically combines global RT-DETR, adaptive full-coverage tiles,
 SigLIP 2 image-conditioned concept retrieval and Grounding DINO localization.
 The default vocabulary extends beyond COCO into architecture, art, foliage,
-wearables, tools and ordinary objects. The image-conditioned pass ranks a
+wearables, tools and ordinary objects. With the verified OWLv2 checkpoint
+installed, the automatic source-specialized pipeline preserves the exact
+closed COCO RT-DETR/DINO detections and uses an independent native OWLv2
+joint-vocabulary branch for broader objects. Primary RT-DETR, concept retrieval,
+Florence generation and semantic features are shared rather than recomputed
+for each branch; only the additional grounded branch and its bounded crop
+evidence add work. No unvalidated novel closed-category proposals are promoted.
+Alternate-source proposals remain inspectable as explicit raw diagnostics,
+separate from normal indexed detections and gallery results. The image-conditioned pass ranks a
 larger local concept bank and grounds the leading phrases; its ranking scores
 are proposals only, not detected objects. The pinned native Florence-2 model
 also proposes additional concepts and approximate locations. A new Florence
-concept becomes an object only when independently localized by RT-DETR or
-Grounding DINO. Existing real detector boxes can be corroborated by matching
+concept becomes an object only when independently localized by RT-DETR,
+Grounding DINO or OWLv2. Existing real detector boxes can be corroborated by matching
 Florence proposals. Actual crop-level SigLIP 2 contrast against alternative
 concepts adds independent semantic evidence. Raw detector scores are unchanged;
 strongly disagreeing or unassessed candidates stay inspectable without being
@@ -66,22 +74,28 @@ unlocalized image-level hypotheses.
 
 No speed/quality profiles are selectable. Legacy API profile values are
 accepted but map to the same automatic pipeline. Bounds remain explicit:
-up to nine regular adaptive tiles by default, twelve additional grounding
-passes per frame (hard limit twelve), up to one additional Florence-proposal
-grounding pass, and sampled video. At most 32 non-person object regions per
-frame receive batched crop evidence and embeddings. Supported-only presentation
+up to nine regular adaptive tiles by default, up to twelve DINO grounding
+passes per frame, up to four additional OWLv2 joint-vocabulary passes and at
+most one Florence-proposal grounding pass per source branch, and sampled video. At most 32 non-person object regions per
+source branch per frame receive batched crop evidence and embeddings; retained
+region vectors are remapped to actual final prediction sequences (up to 64 per
+frame in the dual-source pipeline). Supported-only presentation
 is automatic, not a required human verification workflow. Users can inspect
 all provisional raw candidates or supply optional category corrections. The web app suppresses
 person boxes by default; generic person rectangles may guide accessory crops
 without identifying people. Use [Face](https://github.com/SchBenedikt/face)
 separately for face and identity analysis. No private media leave the backend.
 
-Missing Grounding DINO and Florence weights are reported; `visual ensure-models`
-installs the default five pinned checkpoints safely, including SAM 2.1. Existing corrupted weights fail
+Missing OWLv2, Grounding DINO and Florence weights are reported; compatible
+existing model directories retain their prior baseline behavior when OWLv2 is
+absent. `visual ensure-models` installs the default six pinned checkpoints
+safely, including OWLv2 and SAM 2.1. Existing corrupted weights fail
 verification rather than being silently reused. Use `extended_vocabulary=required`
 when a degraded base-only result is unacceptable.
 
 ## Accuracy and performance
+
+See [source-specialized quality evaluation](docs/SOURCE_SPECIALIZATION.md) for paired actual inference, closed-object invariant, broader event targets, blinded raw error review, and resource limitations.
 
 The historical paired 12-image COCO diagnostic uses an independent seed (2027), fixed
 IoU≥.5 and same-category one-to-one matching. The 48-image prior test and

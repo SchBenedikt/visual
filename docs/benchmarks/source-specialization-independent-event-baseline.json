@@ -1,0 +1,2886 @@
+{
+  "protocol": "Actual paired shared-stage localized output, fixed selected real-event target boxes, not exhaustive precision or AP.",
+  "results": {
+    "dj-crowd.jpg": {
+      "source": {
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "review_size": [
+          1200,
+          800
+        ],
+        "file": "dj-crowd.jpg",
+        "author": "SeanGrayDJ (Wikimedia Commons uploader; VRT permission confirmed)",
+        "date": "2019-09-08",
+        "title": "Sean Gray 2019",
+        "source": "https://commons.wikimedia.org/wiki/File:Sean_Gray_2019.jpg",
+        "download": "https://upload.wikimedia.org/wikipedia/commons/9/94/Sean_Gray_2019.jpg",
+        "original_size": [
+          8000,
+          5333
+        ],
+        "sha1": "a946b8a1629117bb4cb099ea6ae89d456ffb66db",
+        "targets": [
+          {
+            "object": "Headphones on foreground performer",
+            "categories": [
+              "object.electronics.headphones"
+            ],
+            "box": [
+              532,
+              376,
+              674,
+              495
+            ],
+            "normalized_box": [
+              0.44333333,
+              0.47,
+              0.56166667,
+              0.61875
+            ],
+            "group": "broad"
+          },
+          {
+            "object": "Upper right speaker cabinet",
+            "categories": [
+              "object.electronics.speaker"
+            ],
+            "box": [
+              1107,
+              225,
+              1169,
+              312
+            ],
+            "normalized_box": [
+              0.9225,
+              0.28125,
+              0.97416667,
+              0.39
+            ],
+            "group": "broad"
+          },
+          {
+            "object": "Mixing console between decks, visible portion partly occluded by arm",
+            "categories": [
+              "object.electronics.audio_mixer"
+            ],
+            "box": [
+              699,
+              509,
+              834,
+              622
+            ],
+            "normalized_box": [
+              0.5825,
+              0.63625,
+              0.695,
+              0.7775
+            ],
+            "group": "broad"
+          },
+          {
+            "object": "Red cable coil on table",
+            "categories": [
+              "object.electronics.cable"
+            ],
+            "box": [
+              386,
+              475,
+              481,
+              509
+            ],
+            "normalized_box": [
+              0.32166667,
+              0.59375,
+              0.40083333,
+              0.63625
+            ],
+            "group": "broad"
+          },
+          {
+            "object": "Handheld camera at left behind stage rail",
+            "categories": [
+              "object.electronics.camera"
+            ],
+            "box": [
+              141,
+              326,
+              168,
+              354
+            ],
+            "normalized_box": [
+              0.1175,
+              0.4075,
+              0.14,
+              0.4425
+            ],
+            "group": "broad"
+          },
+          {
+            "object": "Clear water bottle on far left tabletop",
+            "categories": [
+              "object.household.bottle"
+            ],
+            "box": [
+              229,
+              429,
+              253,
+              477
+            ],
+            "normalized_box": [
+              0.19083333,
+              0.53625,
+              0.21083333,
+              0.59625
+            ],
+            "group": "closed"
+          },
+          {
+            "object": "Small amber drink cup immediately left of bottle",
+            "categories": [
+              "object.household.cup"
+            ],
+            "box": [
+              220,
+              453,
+              237,
+              477
+            ],
+            "normalized_box": [
+              0.18333333,
+              0.56625,
+              0.1975,
+              0.59625
+            ],
+            "group": "closed"
+          }
+        ],
+        "sha256": "d050b6c76a0fbd5db28320bdbcf025112b27dc52445685e64d6d2ad5777260f2"
+      },
+      "localized_candidates": 55,
+      "selected_match": {
+        "selected_targets": 7,
+        "matched": 4,
+        "targets": [
+          {
+            "object": "Headphones on foreground performer",
+            "matched": true,
+            "iou": 0.9552109856224628,
+            "category": "object.electronics.headphones",
+            "raw_score": 0.8573616147041321,
+            "prediction_index": 1
+          },
+          {
+            "object": "Upper right speaker cabinet",
+            "matched": false,
+            "best_class_aware_iou": 0.4502995642279877
+          },
+          {
+            "object": "Mixing console between decks, visible portion partly occluded by arm",
+            "matched": false,
+            "best_class_aware_iou": 0.1735077676985362
+          },
+          {
+            "object": "Red cable coil on table",
+            "matched": true,
+            "iou": 0.6056593384301234,
+            "category": "object.electronics.cable",
+            "raw_score": 0.3803349435329437,
+            "prediction_index": 29
+          },
+          {
+            "object": "Handheld camera at left behind stage rail",
+            "matched": false,
+            "best_class_aware_iou": 0.36832761215579374
+          },
+          {
+            "object": "Clear water bottle on far left tabletop",
+            "matched": true,
+            "iou": 0.7436844944823546,
+            "category": "object.household.bottle",
+            "raw_score": 0.9182706475257874,
+            "prediction_index": 0
+          },
+          {
+            "object": "Small amber drink cup immediately left of bottle",
+            "matched": true,
+            "iou": 0.7645917087741194,
+            "category": "object.household.cup",
+            "raw_score": 0.7871490716934204,
+            "prediction_index": 2
+          }
+        ]
+      },
+      "predictions": [
+        {
+          "kind": "object",
+          "category": "object.household.bottle",
+          "score": 0.9182706475257874,
+          "box": [
+            0.19460803222656248,
+            0.5328027055340862,
+            0.2115227813720703,
+            0.5958065059425101
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.0,
+            0.44440277517344834,
+            0.294125,
+            1.0
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "tile",
+            "global"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "crop_supported",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.12332826852798462,
+            "raw_similarity_margin": 0.030243858695030212,
+            "top_alternative": "object.household.jar"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.headphones",
+          "label": "headphones",
+          "box": [
+            0.44266717529296873,
+            0.47109847441636976,
+            0.5655350341796875,
+            0.6185846362712123
+          ],
+          "score": 0.8573616147041321,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "wearables_focus",
+          "sources": [
+            "open_vocabulary",
+            "open_vocabulary_tile"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "crop_supported",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.14466173946857452,
+            "raw_similarity_margin": 0.03226086497306824,
+            "top_alternative": "object.other.person"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.household.cup",
+          "score": 0.7871490716934204,
+          "box": [
+            0.18194802856445313,
+            0.5637276043436796,
+            0.19635325622558594,
+            0.5957409615322637
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.0,
+            0.44440277517344834,
+            0.294125,
+            1.0
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "tile",
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd",
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "cross_detector",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.11462566256523132,
+            "raw_similarity_margin": 0.007181234657764435,
+            "top_alternative": "object.food.beer_glass"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.cell_phone",
+          "score": 0.7289068102836609,
+          "box": [
+            0.10186659240722658,
+            0.459352132417059,
+            0.10826563262939454,
+            0.4909347971943559
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.0,
+            0.44440277517344834,
+            0.294125,
+            1.0
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.11530463397502899,
+            "raw_similarity_margin": -0.026125863194465637,
+            "top_alternative": "object.household.knife"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.suitcase",
+          "score": 0.6812792420387268,
+          "box": [
+            0.9241481323242188,
+            0.3283450607508673,
+            0.9673442687988282,
+            0.3888911117247562
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.705875,
+            0.0,
+            1.0,
+            0.5555972248265516
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.10118105262517929,
+            "raw_similarity_margin": -0.03269689530134201,
+            "top_alternative": "object.structure.window"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.suitcase",
+          "score": 0.6597774624824524,
+          "box": [
+            0.9236988067626953,
+            0.2814806357526251,
+            0.9678709411621094,
+            0.34155225369310194
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.705875,
+            0.0,
+            1.0,
+            0.5555972248265516
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.12565231323242188,
+            "raw_similarity_margin": -0.016557976603507996,
+            "top_alternative": "object.accessory.buckle"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.suitcase",
+          "score": 0.6179647445678711,
+          "box": [
+            0.32114873504638675,
+            0.5051881599533564,
+            0.3677867584228516,
+            0.5555972248265516
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.23525,
+            0.0,
+            0.529375,
+            0.5555972248265516
+          ],
+          "edge_truncated": true,
+          "sources": [
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.1270429939031601,
+            "raw_similarity_margin": -0.0023568421602249146,
+            "top_alternative": "object.vehicle.wheel"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.tv",
+          "score": 0.6174131035804749,
+          "box": [
+            0.8798466796875,
+            0.4821396460569801,
+            0.94745947265625,
+            0.606780233334896
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.08234800398349762,
+            "raw_similarity_margin": -0.052578553557395935,
+            "top_alternative": "object.accessory.suitcase"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.suitcase",
+          "score": 0.5980698466300964,
+          "box": [
+            0.2387230370044708,
+            0.527294354212568,
+            0.29760688018798825,
+            0.5555549705987484
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.23525,
+            0.0,
+            0.529375,
+            0.5555972248265516
+          ],
+          "edge_truncated": true,
+          "sources": [
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.11974558234214783,
+            "raw_similarity_margin": -0.019954189658164978,
+            "top_alternative": "object.electronics.speaker"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.vehicle.bicycle",
+          "score": 0.574965238571167,
+          "box": [
+            0.09949274444580078,
+            0.5738227596744327,
+            0.12234591674804687,
+            0.6380858779870031
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.0,
+            0.44440277517344834,
+            0.294125,
+            1.0
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.11285454034805298,
+            "raw_similarity_margin": -0.02983783185482025,
+            "top_alternative": "object.vehicle.wheel"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.tv",
+          "score": 0.5714647769927979,
+          "box": [
+            0.893880126953125,
+            0.37915027617692904,
+            0.9440996704101563,
+            0.5023916442287408
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.0875278189778328,
+            "raw_similarity_margin": -0.05632644146680832,
+            "top_alternative": "object.electronics.speaker"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.suitcase",
+          "score": 0.5694826245307922,
+          "box": [
+            0.3661146240234375,
+            0.5150315638623898,
+            0.41089889526367185,
+            0.5555644926782534
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.23525,
+            0.0,
+            0.529375,
+            0.5555972248265516
+          ],
+          "edge_truncated": true,
+          "sources": [
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.10806958377361298,
+            "raw_similarity_margin": -0.02074594795703888,
+            "top_alternative": "object.electronics.usb_connector"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.suitcase",
+          "score": 0.561316728591919,
+          "box": [
+            0.24942768764495848,
+            0.47571814791158823,
+            0.35212208557128905,
+            0.5546797175311738
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.23525,
+            0.0,
+            0.529375,
+            0.5555972248265516
+          ],
+          "edge_truncated": true,
+          "sources": [
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.10400281101465225,
+            "raw_similarity_margin": -0.0296596959233284,
+            "top_alternative": "object.electronics.speaker"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.handbag",
+          "score": 0.552683413028717,
+          "box": [
+            0.2167564697265625,
+            0.6824457442896822,
+            0.3007027587890625,
+            0.7396330648351069
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.09031356871128082,
+            "raw_similarity_margin": -0.04500238597393036,
+            "top_alternative": "object.electronics.usb_connector"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.camera",
+          "label": "camera",
+          "box": [
+            0.12340939331054687,
+            0.40974300090533,
+            0.13630616760253905,
+            0.43223374068301146
+          ],
+          "score": 0.4893307089805603,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "everyday",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny",
+            "florence-community/Florence-2-base"
+          ],
+          "evidence_level": "cross_detector",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.10660576820373535,
+            "raw_similarity_margin": -0.018756940960884094,
+            "top_alternative": "object.clothing.glove"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.speaker",
+          "label": "speaker",
+          "box": [
+            0.89522705078125,
+            0.3802952146789448,
+            0.9464146118164063,
+            0.5018143681587521
+          ],
+          "score": 0.46799153089523315,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "everyday",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "crop_supported",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.1462750881910324,
+            "raw_similarity_margin": 0.024746499955654144,
+            "top_alternative": "object.electronics.amplifier"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.handbag",
+          "score": 0.4552474617958069,
+          "box": [
+            0.08203266143798829,
+            0.5690064758380895,
+            0.10560894012451172,
+            0.6370215338165667
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.0,
+            0.44440277517344834,
+            0.294125,
+            1.0
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.10041070729494095,
+            "raw_similarity_margin": -0.037358351051807404,
+            "top_alternative": "object.accessory.buckle"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.sunglasses",
+          "label": "sunglasses",
+          "box": [
+            0.45903394317626955,
+            0.42416144785370496,
+            0.46805907440185546,
+            0.42911844988511244
+          ],
+          "score": 0.4460285007953644,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary_tile",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "eyewear_region",
+          "tile": [
+            0.347125,
+            0.41008813050815673,
+            0.69375,
+            0.8036752297018563
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "open_vocabulary_tile"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.12205378711223602,
+            "raw_similarity_margin": 0.00206572562456131,
+            "top_alternative": "object.accessory.eyeglasses"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.sunglasses",
+          "label": "sunglasses",
+          "box": [
+            0.5111348114013672,
+            0.45650298345520374,
+            0.5191349029541016,
+            0.46147377504856263
+          ],
+          "score": 0.4436646103858948,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary_tile",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "eyewear_region",
+          "tile": [
+            0.347125,
+            0.41008813050815673,
+            0.69375,
+            0.8036752297018563
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "open_vocabulary_tile"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.07444871217012405,
+            "raw_similarity_margin": -0.037927985191345215,
+            "top_alternative": "object.other.person"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.speaker",
+          "label": "speaker",
+          "box": [
+            0.6370411987304687,
+            0.4593289094728577,
+            0.6758690185546875,
+            0.5365212034736546
+          ],
+          "score": 0.42980512976646423,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "everyday",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "crop_supported",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.14215423166751862,
+            "raw_similarity_margin": 0.016588881611824036,
+            "top_alternative": "object.electronics.amplifier"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.sunglasses",
+          "label": "sunglasses",
+          "box": [
+            0.6472911376953125,
+            0.4288577128592205,
+            0.6528770141601562,
+            0.4324693563573248
+          ],
+          "score": 0.4250207841396332,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary_tile",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "eyewear_region",
+          "tile": [
+            0.347125,
+            0.41008813050815673,
+            0.69375,
+            0.8036752297018563
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "open_vocabulary_tile"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.07962819188833237,
+            "raw_similarity_margin": -0.03415662795305252,
+            "top_alternative": "object.clothing.shorts"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.microphone",
+          "label": "microphone",
+          "box": [
+            0.1244554672241211,
+            0.4099701116573692,
+            0.1364467010498047,
+            0.4319415776474311
+          ],
+          "score": 0.41514500975608826,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "wearables_audio",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.09309691935777664,
+            "raw_similarity_margin": -0.030997775495052338,
+            "top_alternative": "object.accessory.backpack"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.speaker",
+          "label": "speaker",
+          "box": [
+            0.8801522216796875,
+            0.482292869134399,
+            0.9459014892578125,
+            0.6047648028050582
+          ],
+          "score": 0.4138932526111603,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "everyday",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.10972462594509125,
+            "raw_similarity_margin": -0.019334495067596436,
+            "top_alternative": "object.accessory.suitcase"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.speaker",
+          "label": "speaker",
+          "box": [
+            0.5998314208984376,
+            0.45653166128058786,
+            0.6415291137695313,
+            0.545776481635571
+          ],
+          "score": 0.4094664454460144,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "everyday",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.1519719362258911,
+            "raw_similarity_margin": 0.006963714957237244,
+            "top_alternative": "object.electronics.amplifier"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.nature.waterfall",
+          "label": "waterfall",
+          "box": [
+            0.53264990234375,
+            0.3153734248283096,
+            0.8819144897460938,
+            0.5065929871349382
+          ],
+          "score": 0.40768134593963623,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "outdoors_travel",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.044707510620355606,
+            "raw_similarity_margin": -0.07363616302609444,
+            "top_alternative": "object.structure.barrier"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.sunglasses",
+          "label": "sunglasses",
+          "box": [
+            0.6368663635253906,
+            0.4283196810327684,
+            0.6421616821289062,
+            0.431430868867323
+          ],
+          "score": 0.4046459197998047,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary_tile",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "eyewear_region",
+          "tile": [
+            0.347125,
+            0.41008813050815673,
+            0.69375,
+            0.8036752297018563
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "open_vocabulary_tile"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.09363110363483429,
+            "raw_similarity_margin": -0.018220961093902588,
+            "top_alternative": "object.other.person"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.audio_mixer",
+          "label": "audio mixer",
+          "box": [
+            0.319271728515625,
+            0.6357382504863586,
+            0.4537272644042969,
+            0.7912555081567598
+          ],
+          "score": 0.4046035706996918,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "everyday",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.1139683648943901,
+            "raw_similarity_margin": -0.017835013568401337,
+            "top_alternative": "object.electronics.turntable"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.nature.tree",
+          "label": "tree",
+          "box": [
+            0.15720272827148438,
+            0.2523754154922769,
+            0.21189894104003906,
+            0.40438028475412524
+          ],
+          "score": 0.40107205510139465,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "nature",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.06582203507423401,
+            "raw_similarity_margin": -0.030635014176368713,
+            "top_alternative": "object.structure.balcony"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.speaker",
+          "label": "speaker",
+          "box": [
+            0.23980062866210938,
+            0.5277730218246062,
+            0.29669363403320315,
+            0.5627478487424995
+          ],
+          "score": 0.3943711817264557,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "everyday",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.13918063044548035,
+            "raw_similarity_margin": 0.013859823346138,
+            "top_alternative": "object.electronics.amplifier"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.cable",
+          "label": "cable",
+          "box": [
+            0.309905029296875,
+            0.5883995984612319,
+            0.38607415771484377,
+            0.6336323602012235
+          ],
+          "score": 0.3803349435329437,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "work_technology",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.13925549387931824,
+            "raw_similarity_margin": -0.01529480516910553,
+            "top_alternative": "object.tool.extension_cord"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.speaker",
+          "label": "speaker",
+          "box": [
+            0.08265160369873047,
+            0.25628697588277,
+            0.13343833923339843,
+            0.3696063828696325
+          ],
+          "score": 0.371745228767395,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "everyday",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.13178704679012299,
+            "raw_similarity_margin": 0.01215340942144394,
+            "top_alternative": "object.electronics.amplifier"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.monitor",
+          "label": "computer monitor",
+          "box": [
+            0.5981809692382812,
+            0.4537605072484999,
+            0.6420810546875,
+            0.5465734980018282
+          ],
+          "score": 0.35328951478004456,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "work_technology",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.10344527661800385,
+            "raw_similarity_margin": -0.052292197942733765,
+            "top_alternative": "object.electronics.speaker"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.bracelet",
+          "label": "bracelet",
+          "box": [
+            0.13555929565429686,
+            0.44238565081216014,
+            0.14220979309082032,
+            0.4549258632863773
+          ],
+          "score": 0.3523575961589813,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "wearables_audio",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "not_assessed"
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.wristwatch",
+          "label": "wristwatch",
+          "box": [
+            0.5706468505859374,
+            0.6232244526269219,
+            0.593946533203125,
+            0.6539112765592772
+          ],
+          "score": 0.34705424308776855,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "wearables_audio",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "not_assessed"
+        },
+        {
+          "kind": "object",
+          "category": "object.household.lamp",
+          "label": "lamp",
+          "box": [
+            0.05793452453613281,
+            0.00012442842335453315,
+            0.13800030517578124,
+            0.064830214226646
+          ],
+          "score": 0.34421873092651367,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "everyday",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "not_assessed"
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.speaker",
+          "label": "speaker",
+          "box": [
+            0.92404443359375,
+            0.33125117194824677,
+            0.9675279541015624,
+            0.39125048159748266
+          ],
+          "score": 0.3405146300792694,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "everyday",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "not_assessed"
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.hat",
+          "label": "hat",
+          "box": [
+            0.4164879150390625,
+            0.4438362114429027,
+            0.43208578491210936,
+            0.4599739845800909
+          ],
+          "score": 0.3370046019554138,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "wearables_audio",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "not_assessed"
+        },
+        {
+          "kind": "object",
+          "category": "object.structure.stage",
+          "label": "stage",
+          "box": [
+            0.09900999450683594,
+            0.5498100436697215,
+            0.9807171630859375,
+            0.9954736245722389
+          ],
+          "score": 0.3331191837787628,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "public_space_infrastructure",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "not_assessed"
+        },
+        {
+          "kind": "object",
+          "category": "object.sports.basketball_hoop",
+          "label": "basketball hoop",
+          "box": [
+            0.3188663635253906,
+            0.6345426343785159,
+            0.4546182861328125,
+            0.7900373228893212
+          ],
+          "score": 0.33092203736305237,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "outdoors_travel",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "not_assessed"
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.headphone_cable",
+          "label": "headphone cable",
+          "box": [
+            0.30590884399414064,
+            0.5782085013125821,
+            0.4040289611816406,
+            0.6348177675411354
+          ],
+          "score": 0.32774218916893005,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "image_conditioned",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "not_assessed"
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.camera",
+          "label": "camera",
+          "box": [
+            0.24849311828613282,
+            0.40781885415690045,
+            0.2572584228515625,
+            0.4201547539348162
+          ],
+          "score": 0.32765376567840576,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "everyday",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "not_assessed"
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.camera",
+          "label": "camera",
+          "box": [
+            0.5321207885742187,
+            0.4555408614405588,
+            0.5398052368164062,
+            0.46680900649552315
+          ],
+          "score": 0.3270919919013977,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "everyday",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "not_assessed"
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.speaker",
+          "label": "speaker",
+          "box": [
+            0.9236885375976562,
+            0.2816229862633016,
+            0.9677805786132813,
+            0.3385692562816426
+          ],
+          "score": 0.32507479190826416,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "everyday",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "not_assessed"
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.speaker",
+          "label": "speaker",
+          "box": [
+            0.08766212463378906,
+            0.3588029427620476,
+            0.16759091186523437,
+            0.4762116479936246
+          ],
+          "score": 0.3232124149799347,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "everyday",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "not_assessed"
+        },
+        {
+          "kind": "object",
+          "category": "object.extra.server_rack",
+          "label": "server rack",
+          "box": [
+            0.1654579620361328,
+            0.4485355407955185,
+            0.23833134460449218,
+            0.5578780833225905
+          ],
+          "score": 0.32208678126335144,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "work_technology",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "not_assessed"
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.turntable",
+          "label": "turntable",
+          "box": [
+            0.10108405303955079,
+            0.5581494625884821,
+            0.99316650390625,
+            0.9979896509645134
+          ],
+          "score": 0.3215606212615967,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "everyday",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "not_assessed"
+        },
+        {
+          "kind": "object",
+          "category": "object.household.lamp",
+          "label": "lamp",
+          "box": [
+            0.9196121826171875,
+            0.0005364566901689977,
+            0.9895042114257813,
+            0.09641523234240226
+          ],
+          "score": 0.3180229961872101,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "everyday",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "not_assessed"
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.speaker",
+          "label": "speaker",
+          "box": [
+            0.05960317611694336,
+            0.3213066188340873,
+            0.08554962921142578,
+            0.39104484130355804
+          ],
+          "score": 0.3138452172279358,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "everyday",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "not_assessed"
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.eyeglasses",
+          "label": "eyeglasses",
+          "box": [
+            0.21576309204101562,
+            0.6807643647894009,
+            0.30231207275390626,
+            0.7478001707382101
+          ],
+          "score": 0.3119978606700897,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary_tile",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "wearables_focus",
+          "tile": [
+            0.0,
+            0.0,
+            0.555625,
+            1.0
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "open_vocabulary_tile"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "not_assessed"
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.audio_mixer",
+          "label": "audio mixer",
+          "box": [
+            0.31871743774414063,
+            0.6318309475641055,
+            0.8005031127929687,
+            0.8219248444238703
+          ],
+          "score": 0.30959296226501465,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "everyday",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "not_assessed"
+        },
+        {
+          "kind": "object",
+          "category": "object.structure.bollard",
+          "label": "bollard",
+          "box": [
+            0.7451012573242187,
+            0.628623059693184,
+            0.8947909545898437,
+            0.7209800893317551
+          ],
+          "score": 0.30813920497894287,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "public_space_infrastructure",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "not_assessed"
+        },
+        {
+          "kind": "object",
+          "category": "object.structure.street_lamp",
+          "label": "street lamp",
+          "box": [
+            0.05394263076782226,
+            0.0006753355348487967,
+            0.1415346221923828,
+            0.069666749649148
+          ],
+          "score": 0.3069317042827606,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "public_space_infrastructure",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "not_assessed"
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.speaker",
+          "label": "speaker",
+          "box": [
+            0.6273363647460938,
+            0.532403544996953,
+            0.6693026733398437,
+            0.5742179717531174
+          ],
+          "score": 0.304142028093338,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "everyday",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "not_assessed"
+        },
+        {
+          "kind": "object",
+          "category": "object.structure.balcony",
+          "label": "balcony",
+          "box": [
+            0.001027524471282959,
+            0.18958832250624064,
+            0.41495928955078126,
+            0.2969663066710224
+          ],
+          "score": 0.30262720584869385,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "image_conditioned",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "not_assessed"
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.speaker",
+          "label": "speaker",
+          "box": [
+            0.24991455078125,
+            0.47784175475810986,
+            0.35335101318359374,
+            0.5634827426958325
+          ],
+          "score": 0.3014252781867981,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "everyday",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "not_assessed"
+        }
+      ]
+    },
+    "street-art.jpg": {
+      "source": {
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "review_size": [
+          1200,
+          800
+        ],
+        "file": "street-art.jpg",
+        "author": "Fquasie",
+        "date": "2018-08-26",
+        "title": "Street Art photograph",
+        "source": "https://commons.wikimedia.org/wiki/File:Street_Art_photograph.jpg",
+        "download": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Street_Art_photograph.jpg",
+        "original_size": [
+          5184,
+          3456
+        ],
+        "sha1": "59bfe8a0d7132fcde3c9b02b5c0523fc53b580e3",
+        "targets": [
+          {
+            "object": "Painted background mural, continuous visible extent reaching image edges (heavily occluded)",
+            "categories": [
+              "object.art.mural",
+              "object.art.graffiti"
+            ],
+            "box": [
+              0,
+              0,
+              1200,
+              800
+            ],
+            "normalized_box": [
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "group": "broad"
+          },
+          {
+            "object": "Red tinted sunglasses at lower left",
+            "categories": [
+              "object.accessory.sunglasses"
+            ],
+            "box": [
+              257,
+              478,
+              323,
+              509
+            ],
+            "normalized_box": [
+              0.21416667,
+              0.5975,
+              0.26916667,
+              0.63625
+            ],
+            "group": "broad"
+          },
+          {
+            "object": "Black framed eyeglasses near center",
+            "categories": [
+              "object.accessory.eyeglasses"
+            ],
+            "box": [
+              592,
+              337,
+              655,
+              376
+            ],
+            "normalized_box": [
+              0.49333333,
+              0.42125,
+              0.54583333,
+              0.47
+            ],
+            "group": "broad"
+          },
+          {
+            "object": "Large dangling hoop earring at right",
+            "categories": [
+              "object.accessory.earrings"
+            ],
+            "box": [
+              925,
+              336,
+              965,
+              398
+            ],
+            "normalized_box": [
+              0.77083333,
+              0.42,
+              0.80416667,
+              0.4975
+            ],
+            "group": "broad"
+          },
+          {
+            "object": "Cluster of bracelets at right wrist",
+            "categories": [
+              "object.accessory.bracelet"
+            ],
+            "box": [
+              978,
+              587,
+              1012,
+              646
+            ],
+            "normalized_box": [
+              0.815,
+              0.73375,
+              0.84333333,
+              0.8075
+            ],
+            "group": "broad"
+          }
+        ],
+        "sha256": "b7be7cbf15f02fc174bd2559acc276dd4bd0ab82645bf6f1bd63b24a4b0f6c59"
+      },
+      "localized_candidates": 23,
+      "selected_match": {
+        "selected_targets": 5,
+        "matched": 4,
+        "targets": [
+          {
+            "object": "Painted background mural, continuous visible extent reaching image edges (heavily occluded)",
+            "matched": true,
+            "iou": 0.9766053054291235,
+            "category": "object.art.mural",
+            "raw_score": 0.35769757628440857,
+            "prediction_index": 13
+          },
+          {
+            "object": "Red tinted sunglasses at lower left",
+            "matched": true,
+            "iou": 0.7391184617598098,
+            "category": "object.accessory.sunglasses",
+            "raw_score": 0.8678375482559204,
+            "prediction_index": 0
+          },
+          {
+            "object": "Black framed eyeglasses near center",
+            "matched": false,
+            "best_class_aware_iou": 0.0
+          },
+          {
+            "object": "Large dangling hoop earring at right",
+            "matched": true,
+            "iou": 0.8101448356795914,
+            "category": "object.accessory.earrings",
+            "raw_score": 0.3489585518836975,
+            "prediction_index": 15
+          },
+          {
+            "object": "Cluster of bracelets at right wrist",
+            "matched": true,
+            "iou": 0.6903760185787206,
+            "category": "object.accessory.bracelet",
+            "raw_score": 0.5630248188972473,
+            "prediction_index": 8
+          }
+        ]
+      },
+      "predictions": [
+        {
+          "kind": "object",
+          "category": "object.accessory.sunglasses",
+          "label": "sunglasses",
+          "box": [
+            0.21379178836021895,
+            0.6011392805311415,
+            0.26259627165617766,
+            0.6338529586791992
+          ],
+          "score": 0.8678375482559204,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary_tile",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "eyewear_region",
+          "tile": [
+            0.0,
+            0.1333912037037037,
+            0.2629243827160494,
+            0.7161458333333334
+          ],
+          "edge_truncated": true,
+          "sources": [
+            "open_vocabulary_tile"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "crop_supported",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.1383049190044403,
+            "raw_similarity_margin": 0.022347182035446167,
+            "top_alternative": "object.accessory.eyeglasses"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.handbag",
+          "score": 0.8465725779533386,
+          "box": [
+            0.09618669086032444,
+            0.621678387677228,
+            0.23089943403079186,
+            0.9966056258590134
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global",
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.10694696009159088,
+            "raw_similarity_margin": -0.0169239342212677,
+            "top_alternative": "object.clothing.dress"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.animal.elephant",
+          "score": 0.8058369755744934,
+          "box": [
+            0.7058872849232068,
+            0.0,
+            1.0,
+            0.5543367951004593
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.7058256172839507,
+            0.0,
+            1.0,
+            0.5555555555555556
+          ],
+          "edge_truncated": true,
+          "sources": [
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.053863730281591415,
+            "raw_similarity_margin": -0.0798838771879673,
+            "top_alternative": "object.art.mural"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.structure.market_stall",
+          "label": "market stall",
+          "box": [
+            0.004879683256149292,
+            0.005291104316711426,
+            0.9943731802481192,
+            0.9929582101327402
+          ],
+          "score": 0.6471177339553833,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "public_space_infrastructure",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.06351977586746216,
+            "raw_similarity_margin": -0.05878882855176926,
+            "top_alternative": "object.art.mural"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.backpack",
+          "score": 0.613143801689148,
+          "box": [
+            0.2128626976484134,
+            0.7265463228578921,
+            0.31523546760464893,
+            0.9986793376781322
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.05772429704666138,
+            "raw_similarity_margin": -0.06443756073713303,
+            "top_alternative": "object.clothing.t_shirt"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.animal.bear",
+          "score": 0.5880802869796753,
+          "box": [
+            0.23549254431768699,
+            0.0,
+            0.5008660775643808,
+            0.5540143825389721
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.2353395061728395,
+            0.0,
+            0.5295138888888888,
+            0.5555555555555556
+          ],
+          "edge_truncated": true,
+          "sources": [
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.06439096480607986,
+            "raw_similarity_margin": -0.061672233045101166,
+            "top_alternative": "object.art.mural"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.cell_phone",
+          "score": 0.5801097750663757,
+          "box": [
+            0.5423582689261731,
+            0.46986861140639696,
+            0.5999943297586323,
+            0.5002457609883061
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.4704861111111111,
+            0.4444444444444444,
+            0.7646604938271605,
+            1.0
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "tile"
+          ],
+          "supporting_models": [
+            "PekingU/rtdetr_r50vd"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.0968841090798378,
+            "raw_similarity_margin": -0.023369163274765015,
+            "top_alternative": "object.other.person"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.art.poster",
+          "label": "poster",
+          "box": [
+            0.002779662609100342,
+            0.0017158091068267822,
+            0.997023688422309,
+            0.9961942743372034
+          ],
+          "score": 0.5684594511985779,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "image_conditioned",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.07386521250009537,
+            "raw_similarity_margin": -0.049959033727645874,
+            "top_alternative": "object.art.mural"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.bracelet",
+          "label": "bracelet",
+          "box": [
+            0.8093419958043981,
+            0.7296454818160446,
+            0.8410014399775753,
+            0.8031000914397063
+          ],
+          "score": 0.5630248188972473,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "wearables_audio",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny",
+            "florence-community/Florence-2-base"
+          ],
+          "evidence_level": "cross_detector",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.15956300497055054,
+            "raw_similarity_margin": 0.03608075529336929,
+            "top_alternative": "object.accessory.necklace"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.clothing.dress",
+          "label": "dress",
+          "box": [
+            0.6715884267547985,
+            0.4996235458939164,
+            0.8616007110218943,
+            0.9983301515932437
+          ],
+          "score": 0.4858566224575043,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "image_conditioned",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "crop_supported",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.14364972710609436,
+            "raw_similarity_margin": 0.027346298098564148,
+            "top_alternative": "object.other.person"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.wristwatch",
+          "label": "wristwatch",
+          "box": [
+            0.8020249354986497,
+            0.7187761377405237,
+            0.8477050404489777,
+            0.8109399301034433
+          ],
+          "score": 0.4385519325733185,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "wearables_audio",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.09851212799549103,
+            "raw_similarity_margin": -0.057151034474372864,
+            "top_alternative": "object.accessory.bracelet"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.headphones",
+          "label": "headphones",
+          "box": [
+            0.09693891030770763,
+            0.27387359407212997,
+            0.2206470583692009,
+            0.6186051545319734
+          ],
+          "score": 0.3907962739467621,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary_tile",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "wearables_focus",
+          "tile": [
+            0.0,
+            0.0,
+            0.5555555555555556,
+            1.0
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "open_vocabulary_tile",
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.07135692983865738,
+            "raw_similarity_margin": -0.04664478451013565,
+            "top_alternative": "object.other.person"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.clothing.dress",
+          "label": "dress",
+          "box": [
+            0.31929976851851855,
+            0.5128260718451606,
+            0.4838577082127701,
+            0.9982739907723887
+          ],
+          "score": 0.37329572439193726,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "image_conditioned",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.10526714473962784,
+            "raw_similarity_margin": -0.04182777553796768,
+            "top_alternative": "object.clothing.shorts"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.art.mural",
+          "label": "wall mural",
+          "box": [
+            0.0057434141635894775,
+            0.003523111343383789,
+            0.994611292709539,
+            0.991122493037471
+          ],
+          "score": 0.35769757628440857,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "architecture_art",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "crop_supported",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.12325459718704224,
+            "raw_similarity_margin": 0.024609871208667755,
+            "top_alternative": "object.art.painting"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.necklace",
+          "label": "necklace",
+          "box": [
+            0.3514764338363836,
+            0.48477964048032407,
+            0.40514175980179395,
+            0.5332537403813115
+          ],
+          "score": 0.35351547598838806,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "wearables_audio",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.12287027388811111,
+            "raw_similarity_margin": -0.00880623608827591,
+            "top_alternative": "object.clothing.collar"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.earrings",
+          "label": "earrings",
+          "box": [
+            0.7688272735218943,
+            0.4115308125813802,
+            0.8033860759970582,
+            0.4953370977331091
+          ],
+          "score": 0.3489585518836975,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "wearables_audio",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.13892453908920288,
+            "raw_similarity_margin": -0.0035860389471054077,
+            "top_alternative": "object.accessory.bracelet"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.headphones",
+          "label": "headphones",
+          "box": [
+            0.00020668096840381622,
+            0.06837590093965884,
+            0.06122571450692636,
+            0.15303742444073712
+          ],
+          "score": 0.3414158523082733,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "wearables_audio",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.08789346367120743,
+            "raw_similarity_margin": -0.0473797544836998,
+            "top_alternative": "object.clothing.collar"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.structure.barrier",
+          "label": "crowd barrier",
+          "box": [
+            0.8581955521195023,
+            0.8129470260054977,
+            0.9966312926492573,
+            0.9950573532669632
+          ],
+          "score": 0.3352069854736328,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "public_space_infrastructure",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.07788759469985962,
+            "raw_similarity_margin": -0.07330380380153656,
+            "top_alternative": "object.household.vase"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.art.sculpture",
+          "label": "sculpture",
+          "box": [
+            0.4326119599518953,
+            0.02595791110286006,
+            0.5888503745750144,
+            0.5030479431152344
+          ],
+          "score": 0.3153102695941925,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "image_conditioned",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.1337733119726181,
+            "raw_similarity_margin": -0.005687713623046875,
+            "top_alternative": "object.art.mural"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.earrings",
+          "label": "earrings",
+          "box": [
+            0.7822196395308884,
+            0.41293822394477,
+            0.7965952555338541,
+            0.4450107150607639
+          ],
+          "score": 0.30880802869796753,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "wearables_audio",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.10880129039287567,
+            "raw_similarity_margin": -0.024993613362312317,
+            "top_alternative": "object.art.symbol"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.sunglasses",
+          "label": "sunglasses",
+          "box": [
+            0.0024464093608620725,
+            0.004425484825063635,
+            0.06776439996413243,
+            0.053691373931037054
+          ],
+          "score": 0.3069561719894409,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "wearables_audio",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.060072630643844604,
+            "raw_similarity_margin": -0.054085880517959595,
+            "top_alternative": "object.art.drawing"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.art.canvas",
+          "label": "canvas",
+          "box": [
+            0.0022188127040863037,
+            0.0017051100730895996,
+            0.9973072004906925,
+            0.9968809198450159
+          ],
+          "score": 0.30505499243736267,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "image_conditioned",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "candidate",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.08648066967725754,
+            "raw_similarity_margin": -0.03660784661769867,
+            "top_alternative": "object.art.mural"
+          }
+        },
+        {
+          "kind": "object",
+          "category": "object.extra.server_rack",
+          "label": "server rack",
+          "box": [
+            0.6526314535258729,
+            0.0011111795902252197,
+            0.9986699422200521,
+            0.6804837827329282
+          ],
+          "score": 0.3045411705970764,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "work_technology",
+          "sources": [
+            "open_vocabulary"
+          ],
+          "supporting_models": [
+            "IDEA-Research/grounding-dino-tiny"
+          ],
+          "evidence_level": "contradicted",
+          "crop_evidence": {
+            "model": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "similarity": 0.02643522247672081,
+            "raw_similarity_margin": -0.08931156620383263,
+            "top_alternative": "object.art.mural"
+          }
+        }
+      ]
+    }
+  },
+  "timings": {
+    "dj-crowd.jpg": {
+      "seconds": 242.94025212479755,
+      "extra_stage_seconds": 207.46173491701484,
+      "detector_passes": 25
+    },
+    "street-art.jpg": {
+      "seconds": 71.51929645892233,
+      "extra_stage_seconds": 42.02168274996802,
+      "detector_passes": 27
+    }
+  },
+  "provenance": {
+    "engine_sha256": "3ae52da20e1f9b1bb70486a22777d02979bd65a456d0d24611003707143ab447",
+    "model_manifests": {
+      "open_vocabulary_owl": {
+        "repo": "google/owlv2-base-patch16-ensemble",
+        "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+        "manifest_sha256": "313d480a92c47c2072df266c5ecf85a7ad5954f016ed3aaa16ce74ff04a5a5b1"
+      },
+      "segmentation": {
+        "repo": "facebook/sam2.1-hiera-tiny",
+        "revision": "de431c4043854a71d8101e17995dfe596bf101a5",
+        "manifest_sha256": "9f97ded404a116d28a350d59f95ac316c859432ff824f201876fc16e919b641c"
+      },
+      "generative": {
+        "repo": "florence-community/Florence-2-base",
+        "revision": "00921df66db728a9ceb750f5eca43e5c203a2051",
+        "manifest_sha256": "1f1af0c8675da6ae6542567e6803f52f0d4b53f0734055dc383ab40ea8ff4682"
+      },
+      "detector": {
+        "repo": "PekingU/rtdetr_r50vd",
+        "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+        "manifest_sha256": "fb17d539ed8784f1dc4257ebd7fef8e965142059b179f8cf02a1726a31f88f34"
+      },
+      "semantic": {
+        "repo": "google/siglip2-base-patch16-224",
+        "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+        "manifest_sha256": "0e80798603a242dd278c38cab7d4935bcdc24b2d46e5120b37c630df96c62f83"
+      },
+      "open_vocabulary": {
+        "repo": "IDEA-Research/grounding-dino-tiny",
+        "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+        "manifest_sha256": "4781a4d3e6205521a3f31b6150e87b1e3ea0b7b8921618acbbf66406d5051a54"
+      }
+    },
+    "cpu_threads": 2,
+    "peak_rss_bytes": 5820710912
+  }
+}

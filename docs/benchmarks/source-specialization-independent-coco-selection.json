@@ -1,0 +1,235 @@
+{
+  "dataset": "COCO val2017",
+  "official_annotation_sha256": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+  "selection_seed": 20270105,
+  "sample_size": 20,
+  "excluded_image_ids": [
+    6471,
+    44195,
+    49091,
+    68286,
+    70048,
+    76625,
+    90155,
+    94326,
+    109827,
+    124277,
+    131273,
+    141597,
+    142620,
+    181753,
+    191761,
+    218362,
+    218997,
+    231580,
+    243148,
+    267300,
+    276707,
+    298994,
+    331569,
+    333956,
+    335450,
+    341828,
+    371749,
+    388846,
+    416256,
+    432468,
+    445602,
+    445792,
+    450439,
+    452084,
+    459887,
+    471789,
+    509258,
+    516677,
+    532690,
+    555412
+  ],
+  "image_ids": [
+    7386,
+    18519,
+    37988,
+    102644,
+    234607,
+    243867,
+    277197,
+    363461,
+    387916,
+    396526,
+    445365,
+    466156,
+    472678,
+    474164,
+    478136,
+    492362,
+    507575,
+    535578,
+    562448,
+    566524
+  ],
+  "selection_algorithm": "random.Random(seed).sample(sorted(all_ids - excluded), n), then sort IDs",
+  "subset_annotation_sha256": "7017ad78f51506b8289b0ee0a44227668882629661496a36b7de64839f3faea6",
+  "mapping_sha256": "d989316aabcc8915bf6dfbbd1f299f06f2bd03b9923c90bff0dce0a49c98208e",
+  "images": [
+    {
+      "image_id": 7386,
+      "file": "000000007386.jpg",
+      "sha256": "1bb19f0a2a950a944d178c921fddaddda6f133df6367e9f75ffcaafe2cd43f83",
+      "source": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000007386.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "image_id": 18519,
+      "file": "000000018519.jpg",
+      "sha256": "87b0a064b596b4e821ebb371077c053e836c0ea667ca491075804bb3c9ce95ea",
+      "source": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000018519.jpg",
+      "width": 515,
+      "height": 640
+    },
+    {
+      "image_id": 37988,
+      "file": "000000037988.jpg",
+      "sha256": "0c5fec72e3f1ed81b648718bbb7436be61218bc24b78f56c2dd365196050fb59",
+      "source": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000037988.jpg",
+      "width": 640,
+      "height": 480
+    },
+    {
+      "image_id": 102644,
+      "file": "000000102644.jpg",
+      "sha256": "90c88dcef8f0c6af6a20dbefa8d1039ed80f64fe319e954de0b15398f610e6c3",
+      "source": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000102644.jpg",
+      "width": 375,
+      "height": 500
+    },
+    {
+      "image_id": 234607,
+      "file": "000000234607.jpg",
+      "sha256": "d7c0ea1fd165bb9f10a7b2795d6b3f6701446cc30ac5b59d611e33c9ed560653",
+      "source": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000234607.jpg",
+      "width": 375,
+      "height": 500
+    },
+    {
+      "image_id": 243867,
+      "file": "000000243867.jpg",
+      "sha256": "92fa8e2adf6ad0fc3a2dc38f41ee25e1923fa45d7926dad96e4ac3d58b2bc4f6",
+      "source": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000243867.jpg",
+      "width": 640,
+      "height": 428
+    },
+    {
+      "image_id": 277197,
+      "file": "000000277197.jpg",
+      "sha256": "b16875ab1105517e2911558218b3b64f8dbb7dbd1e01c450c805865335e36a84",
+      "source": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000277197.jpg",
+      "width": 600,
+      "height": 416
+    },
+    {
+      "image_id": 363461,
+      "file": "000000363461.jpg",
+      "sha256": "0d41b0b09df6077778df7c39231ce37ecfc7c30273c55c70926fab0a88515eb8",
+      "source": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000363461.jpg",
+      "width": 640,
+      "height": 478
+    },
+    {
+      "image_id": 387916,
+      "file": "000000387916.jpg",
+      "sha256": "dc1916be24b981565d21c53ce855fc5863dee819d94bc500c5c0e68112bbe78e",
+      "source": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000387916.jpg",
+      "width": 640,
+      "height": 423
+    },
+    {
+      "image_id": 396526,
+      "file": "000000396526.jpg",
+      "sha256": "caa0324ee298c1429128662941b4a24b7432c5c8cd7223653ad46e9c72b9786f",
+      "source": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000396526.jpg",
+      "width": 500,
+      "height": 338
+    },
+    {
+      "image_id": 445365,
+      "file": "000000445365.jpg",
+      "sha256": "399b2d073af4c30c7e10a60a4c1f4ef3ba4892ab8ee2e1d4e23692bf76ee11d2",
+      "source": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000445365.jpg",
+      "width": 427,
+      "height": 640
+    },
+    {
+      "image_id": 466156,
+      "file": "000000466156.jpg",
+      "sha256": "e43e0f3812afca36cf093b4d3373eb11cbe4bbc8bfbc4e5a57cb5a04b3580e9b",
+      "source": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000466156.jpg",
+      "width": 500,
+      "height": 375
+    },
+    {
+      "image_id": 472678,
+      "file": "000000472678.jpg",
+      "sha256": "29b13646cfdb4a3b4388c9289e19a38b42679a5aed2bac7def1587033786e94d",
+      "source": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000472678.jpg",
+      "width": 640,
+      "height": 480
+    },
+    {
+      "image_id": 474164,
+      "file": "000000474164.jpg",
+      "sha256": "c1ac8270b67fc383f20fd7ca99786dac0267445f78d3f3e72f980b5e33e4a638",
+      "source": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000474164.jpg",
+      "width": 633,
+      "height": 640
+    },
+    {
+      "image_id": 478136,
+      "file": "000000478136.jpg",
+      "sha256": "526077bd0069192c70bd094935f99c2715acf3507cafde02ee050744e9d54a6e",
+      "source": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000478136.jpg",
+      "width": 533,
+      "height": 640
+    },
+    {
+      "image_id": 492362,
+      "file": "000000492362.jpg",
+      "sha256": "f42e9fe48bafa7571d3d862c19a2601e405eba5beb056a694e0e698eb42845a6",
+      "source": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000492362.jpg",
+      "width": 427,
+      "height": 640
+    },
+    {
+      "image_id": 507575,
+      "file": "000000507575.jpg",
+      "sha256": "386c8ba5d7aa67edba9b5cdaf91af5d3490d5d3cf57b43aa0ef86544e7c93af8",
+      "source": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000507575.jpg",
+      "width": 640,
+      "height": 480
+    },
+    {
+      "image_id": 535578,
+      "file": "000000535578.jpg",
+      "sha256": "24d70ca8f5760938bb45611d54d2d9fbdfc3f9d291b54b81fa3b732284cabb2f",
+      "source": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000535578.jpg",
+      "width": 427,
+      "height": 640
+    },
+    {
+      "image_id": 562448,
+      "file": "000000562448.jpg",
+      "sha256": "3e982aad07400785837896bf9a1ca3f7a0ba42aad1bce8e6f05093c1158df682",
+      "source": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000562448.jpg",
+      "width": 640,
+      "height": 480
+    },
+    {
+      "image_id": 566524,
+      "file": "000000566524.jpg",
+      "sha256": "c355d98afe0f944e0080573f41b2a36b39256afb64de3fce77b62f36f87ed7a9",
+      "source": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000566524.jpg",
+      "width": 640,
+      "height": 480
+    }
+  ]
+}
