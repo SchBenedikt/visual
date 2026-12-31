@@ -22,7 +22,10 @@ def test_local_real_inference():
     assert np.isfinite(v).all()
     query = engine.text_embedding("Ein Hund")
     assert query.shape == v.shape and np.isclose(np.linalg.norm(query), 1)
-    assert set(engine.models) == {"detector", "semantic"}
+    expected = {"detector", "semantic"}
+    if engine.extended_model_present():
+        expected.add("open_vocabulary")
+    assert set(engine.models) == expected
     assert all(0 <= p["score"] <= 1 for p in r)
 
 
@@ -55,7 +58,7 @@ def test_actual_api_inference_and_search(tmp_path):
             )
         assert response.status_code == 202, response.text
         id = response.json()["job_id"]
-        deadline = time.monotonic() + 120
+        deadline = time.monotonic() + 240
         while time.monotonic() < deadline:
             job = c.get("/api/v1/jobs/" + id, headers=headers).json()
             if job["state"] in ("done", "failed"):

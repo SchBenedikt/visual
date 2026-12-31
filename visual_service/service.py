@@ -100,6 +100,12 @@ class VisualService:
                     + str(self.settings.max_frames)
                     + "|"
                     + self.settings.ocr_languages
+                    + "|extended-installed:"
+                    + str(
+                        (
+                            self.settings.models / "grounding-dino-tiny" / "visual-manifest.json"
+                        ).is_file()
+                    )
                 ).encode()
             ).hexdigest()
             result = self.store.submit(

@@ -40,7 +40,7 @@ def test_remap_and_fusion_preserves_other_labels():
     assert len(result) == 2 and dog["score"] == 0.7
 
 
-def test_engine_escalation_is_bounded_and_fast_default_is_global(monkeypatch):
+def test_engine_escalation_is_bounded_and_legacy_profiles_are_identical(monkeypatch):
     eng = Engine(Settings(tokens={"test": "x" * 32}))
     calls = []
 
@@ -57,11 +57,17 @@ def test_engine_escalation_is_bounded_and_fast_default_is_global(monkeypatch):
 
     monkeypatch.setattr(eng, "_detect", mock)
     image = Image.new("RGB", (1536, 1024))
-    _, meta = eng.detect_multiscale(image, Options(profile="fast"))
-    assert meta["detector_passes"] == 1
+    _, meta = eng.detect_multiscale(image, Options(profile="fast", extended_vocabulary="off"))
+    assert 1 < meta["detector_passes"] <= 10
+    for legacy in ("fast", "balanced", "accurate", "maximum"):
+        assert Options(profile=legacy).pipeline() == Options().pipeline()
+        assert Options(profile=legacy).profile == "automatic"
     calls.clear()
     rows, meta = eng.detect_multiscale(
-        image, Options(profile="maximum", tiling="on", tile_size=320, tile_budget=4)
+        image,
+        Options(
+            profile="maximum", tiling="on", tile_size=320, tile_budget=4, extended_vocabulary="off"
+        ),
     )
     assert 1 < len(calls) <= 5 and len(meta["tiles"]) == len(calls) - 1
     assert all(0 <= v <= 1 for p in rows for v in p["box"])
@@ -75,6 +81,9 @@ def test_reject_unsafe_limits():
         {"object_threshold": float("nan")},
         {"custom_labels": ("x",) * 17},
         {"detector": "untrusted"},
+        {"extended_budget": 13},
+        {"extended_threshold": float("nan")},
+        {"extended_vocabulary": "unknown"},
     ):
         with pytest.raises(ValueError):
             Options(**kwargs)

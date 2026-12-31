@@ -18,6 +18,7 @@ MODELS = {
     ),
 }
 REQUIRED_MODELS = ("detector", "semantic")
+DEFAULT_MODELS = (*REQUIRED_MODELS, "open_vocabulary")
 DETECTORS = ("detector", "detector_fast", "detector_v2")
 
 
@@ -40,7 +41,9 @@ def download(root, key):
     for entry in metadata["siblings"]:
         name = entry["rfilename"]
         if "/" in name or not (
-            name.endswith(".json") or name.endswith(".safetensors") or name == "tokenizer.model"
+            name.endswith(".json")
+            or name.endswith(".safetensors")
+            or name in {"tokenizer.model", "vocab.txt"}
         ):
             continue
         target = dest / name

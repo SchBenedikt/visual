@@ -32,23 +32,22 @@ def main():
         page.get_by_role("heading", name="Overview", exact=True).wait_for(timeout=30000)
         page.get_by_text("Image analysis", exact=True).click()
         page.locator('input[type="file"]').set_input_files(str(args.sample))
-        page.get_by_label("Compare Fast and Maximum").focus()
-        page.keyboard.press("Space")
-        page.wait_for_timeout(500)
         page.get_by_role("button", name="Analyze", exact=True).click()
         page.get_by_role("button", name="Refresh processing", exact=True).wait_for(timeout=30000)
         deadline = time.monotonic() + 300
         while time.monotonic() < deadline:
             page.get_by_role("button", name="Refresh processing", exact=True).click()
             page.wait_for_timeout(2000)
-            if page.locator('img[alt="Actual annotated result"]').count() >= 2:
+            if page.locator('img[alt="Actual annotated result"]').count() >= 1:
                 break
-        assert page.locator('img[alt="Actual annotated result"]').count() >= 2, (
-            "Both real recognition results required"
+        assert page.locator('img[alt="Actual annotated result"]').count() >= 1, (
+            "Actual recognition result required"
         )
         page.locator('img[alt="Actual annotated result"]').first.scroll_into_view_if_needed()
         page.wait_for_timeout(500)
-        page.screenshot(path=str(args.output / "profile-comparison.jpg"), type="jpeg", quality=88)
+        page.screenshot(
+            path=str(args.output / "accuracy-first-analysis.jpg"), type="jpeg", quality=88
+        )
         page.get_by_text("Media library", exact=True).click()
         page.get_by_role("heading", name="Media library", exact=True).wait_for()
         page.get_by_role("heading", name="Media library", exact=True).scroll_into_view_if_needed()

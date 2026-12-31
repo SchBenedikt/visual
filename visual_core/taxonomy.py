@@ -1,8 +1,10 @@
-"""Versioned stable labels and bilingual presentation; scores are model-specific."""
+"""Stable taxonomy IDs; legacy query aliases are retained for indexed libraries."""
 
 import re
 
-VERSION = "1"
+from .vocabulary import DISCOVERY, GROUPS, MATERIALS
+
+VERSION = "2"
 # Grouped by semantic category, not by an arbitrary model label.
 _GROUPS = {
     "scene.nature": "beach:Strand|mountain:Berg|forest:Wald|lake:See|river:Fluss|ocean:Ozean|desert:Wüste|countryside:Landschaft|garden:Garten|ski_resort:Skigebiet",
@@ -77,6 +79,26 @@ for label in (
         "en": label,
         "de": _DE.get(label, label),
         "parent": "object.other",
+    }
+
+
+# Preserve legacy IDs and aliases; add curated English IDs without changing
+# previously stored categories or the multilingual semantic query path.
+for group in [*(group for _, group in GROUPS), DISCOVERY]:
+    for key, aliases in group.items():
+        CATEGORIES.setdefault(
+            key,
+            {
+                "en": aliases[0],
+                "de": aliases[0],
+                "parent": key.rsplit(".", 1)[0],
+            },
+        )
+for key, phrase in MATERIALS.items():
+    CATEGORIES[key] = {
+        "en": phrase,
+        "de": phrase,
+        "parent": key.rsplit(".", 1)[0],
     }
 
 

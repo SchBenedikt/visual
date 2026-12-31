@@ -97,7 +97,13 @@ def fuse(rows, iou_threshold=0.5):
     """
     out = []
     for row in sorted(
-        rows, key=lambda x: (not x.get("edge_truncated", False), x["score"]), reverse=True
+        rows,
+        key=lambda x: (
+            not x.get("edge_truncated", False),
+            x.get("score_type") == "detector_score",
+            x["score"],
+        ),
+        reverse=True,
     ):
         candidate = None
         a = row["box"]
@@ -113,9 +119,9 @@ def fuse(rows, iou_threshold=0.5):
                 candidate = kept
                 break
         if candidate is None:
-            out.append(dict(row, sources=[row.get("source", "global")]))
+            out.append(dict(row, sources=list(row.get("sources", [row.get("source", "global")]))))
         else:
-            source = row.get("source", "global")
-            if source not in candidate["sources"]:
-                candidate["sources"].append(source)
+            for source in row.get("sources", [row.get("source", "global")]):
+                if source not in candidate["sources"]:
+                    candidate["sources"].append(source)
     return sorted(out, key=lambda x: x["score"], reverse=True)
