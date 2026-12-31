@@ -67,6 +67,12 @@ def test_actual_api_inference_and_search(tmp_path):
         assert job["state"] == "done", job
         media = c.get("/api/v1/media/sample", headers=headers).json()
         assert media["embedding_version"] and media["predictions"]
+        assert job["progress"]["stage"] == "done"
+        assert job["progress"]["frames_completed"] == 1
+        assert (
+            job["progress"]["detector_passes_completed"]
+            == media["analysis"]["frames"][0]["detector_passes"]
+        )
         assert any(
             p["kind"] == "object" and p["model"].startswith("PekingU") for p in media["predictions"]
         )
@@ -84,3 +90,32 @@ def test_actual_api_inference_and_search(tmp_path):
             ).json()["results"]
             == []
         )
+
+
+@pytest.mark.inference
+def test_actual_ephemeral_live_recognition(tmp_path):
+    model_dir = os.getenv("VISUAL_TEST_MODELS")
+    photo = os.getenv("VISUAL_TEST_IMAGE")
+    if not model_dir or not photo:
+        pytest.skip("Set verified models and a non-private sample image")
+    from fastapi.testclient import TestClient
+
+    from visual_service.http_api import create_app
+
+    s = Settings(data=tmp_path, models=Path(model_dir), tokens={"alice": "A" * 32}, device="cpu")
+    headers = {"Authorization": "Bearer " + "A" * 32}
+    with TestClient(create_app(s)) as c:
+        before = c.get("/api/v1/stats", headers=headers).json()
+        with open(photo, "rb") as f:
+            res = c.post(
+                "/api/v1/live/recognize",
+                headers=headers,
+                files={"file": ("camera.jpg", f, "image/jpeg")},
+            )
+        assert res.status_code == 200, res.text
+        result = res.json()
+        assert result["retained"] is False and result["quality_mode"] == "automatic"
+        assert result["elapsed_seconds"] > 0
+        assert any(p.get("box") for p in result["predictions"])
+        assert c.get("/api/v1/stats", headers=headers).json() == before
+        assert not list((tmp_path / "spool").glob("*.upload"))

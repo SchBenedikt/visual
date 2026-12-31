@@ -73,3 +73,17 @@ The Face-aligned organization is `visual_core` (models, geometry, taxonomy, stor
 with `scripts/setup.sh`, `scripts/start.sh`, `make check`, separate deployment and
 English documentation. Face owns identity analysis. Link indexes via a shared
 caller-controlled media ID without transferring originals between them.
+
+### Management and progress (schema 5)
+
+Job progress is a derived, generation-fenced side table, updated when the
+decoder announces planned sample slots and actual model stages/passes complete.
+Polling is read-only and tenant-filtered. A cancellation or deletion fences
+the obsolete generation before it can commit results. A single worker owns
+cleanup of retired internal source paths; reset and batch-delete retire them
+transactionally. HTTP upload admission captures a tenant reset epoch/change
+cursor before multipart consumption, preventing already-admitted uploads from
+resurrecting records deleted or reset during transfer. Set-based tombstones
+preserve sequence continuity without materializing a full tenant library.
+Camera snapshots use the same local Engine under its inference lock, a
+single global live slot, strict request bounds, and no store writes.

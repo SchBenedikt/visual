@@ -41,3 +41,23 @@ specific to Pillow ImageMath arithmetic; this application does not invoke that
 API. It remains tracked, not waived for unrelated software. CI may use a
 narrow documented exception only for this exact advisory and should fail on
 new ones. Never use blanket audit exceptions.
+
+### Destructive management and camera snapshots
+
+Index management requires the authenticated tenant token. The reset preview
+is a tenant-bound, revision/count/epoch-specific plan; exact confirmation is
+required and a stale plan is rejected. Reset is logical deletion, not a
+guarantee of secure erasure from WAL pages, prior immutable ANN files or
+backups. The internal retirement queue only processes generated, path-checked
+spool files, after current worker use. All external originals and other
+tenant records are outside management scope.
+
+Live camera recognition starts only through explicit browser interaction.
+The UI uses Streamlit's local camera widget and an authenticated backend
+request; no third-party camera relay, no face identity processing, no
+permanent live-media index. Requests are bounded by byte/pixel and concurrency
+limits and multipart temporary files are closed. Use HTTPS or localhost.
+The displayed snapshot is session-local and cleared on Stop/navigation;
+browser and infrastructure operators remain responsible for their own
+retention settings. This is a manual sampled camera mode, not a background
+continuous stream.

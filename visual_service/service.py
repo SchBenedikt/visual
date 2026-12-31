@@ -194,8 +194,8 @@ class VisualService:
         try:
             opt = Options(**json.loads(job["options"]))
 
-            def report(stage, completed=0, planned=None):
-                if not self.store.progress(job, stage, completed, planned):
+            def report(stage, completed=0, planned=None, passes=None):
+                if not self.store.progress(job, stage, completed, planned, passes):
                     raise WorkCancelled()
 
             if hasattr(self.engine, "analyze_with_progress"):

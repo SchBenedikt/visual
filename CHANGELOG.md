@@ -30,3 +30,16 @@
 - Paired COCO diagnostic and evaluation script; detector-only R18 ~2× throughput
   with recall trade-off, bounded R50 tiling improves small-object recall.
 - CI upgrades setuptools before dependency auditing.
+
+## Unreleased — index management and live processing
+
+- Tenant-bound reset plan with affected counts, typed confirmation, stale-plan
+  rejection, retained change-feed tombstones and generation/source fencing.
+- Transactional selected-item deletion, preview and finished-job cleanup;
+  explicit exact-original force reindex via UI, REST API and native CLI.
+- Durable job stage/frame/pass counters, elapsed time and automatic same-page
+  result display; live queue polling and cooperative cancellation.
+- Opt-in manual camera snapshot recognition with actual latency, bounded
+  concurrency, no persistent frame index, and explicit Stop.
+- Measured synthetic 100,000-record management benchmark and actual
+  synthetic-camera browser validation.

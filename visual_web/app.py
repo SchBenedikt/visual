@@ -467,6 +467,13 @@ def job_status(api, job, key):
         )
     elif completed is not None:
         st.caption(f"Completed sampled frames: {completed}. Total not yet known.")
+    if (
+        progress.get("detector_passes_completed") is not None
+        and progress.get("stage") == "detection"
+    ):
+        st.caption(
+            f"Completed detector passes in this frame: {progress['detector_passes_completed']}. The adaptive total is not known in advance."
+        )
     st.caption(
         f"Attempt {job.get('attempts', 0)}. Stage and elapsed time are reported by the backend, not estimated percentages."
     )
@@ -697,6 +704,7 @@ def queue(api):
                     "Stage": p.get("stage"),
                     "Frames": p.get("frames_completed"),
                     "Planned slots": p.get("frames_planned"),
+                    "Detector passes": p.get("detector_passes_completed"),
                     "Elapsed seconds": p.get("elapsed_seconds"),
                     "Attempts": r["attempts"],
                     "Error": r.get("error"),

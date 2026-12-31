@@ -198,7 +198,8 @@ def test_actual_durable_stage_and_cancel_fence(svc):
             progress("decoding", 0, 1)
             progress("discovery", 0, 1)
             seen.append(svc.store.job("alice", job["id"])["progress"])
-            progress("detection", 0, 1)
+            progress("detection", 0, 1, 3)
+            assert svc.store.job("alice", job["id"])["progress"]["detector_passes_completed"] == 3
             svc.store.cancel("alice", job["id"])
             progress("semantics", 0, 1)  # raises cancellation before next model stage
             pytest.fail("Cancelled worker continued")

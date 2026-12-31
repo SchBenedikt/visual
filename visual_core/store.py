@@ -90,7 +90,8 @@ CREATE TABLE IF NOT EXISTS correction_history(
 CREATE INDEX IF NOT EXISTS correction_history_lookup ON correction_history(tenant,media_id,seq);
 CREATE TABLE IF NOT EXISTS job_progress(
  job_id TEXT PRIMARY KEY, stage TEXT NOT NULL, frames_completed INTEGER NOT NULL DEFAULT 0,
- frames_planned INTEGER, started REAL NOT NULL, updated REAL NOT NULL,
+ frames_planned INTEGER, detector_passes_completed INTEGER NOT NULL DEFAULT 0,
+ started REAL NOT NULL, updated REAL NOT NULL,
  FOREIGN KEY(job_id) REFERENCES jobs(id) ON DELETE CASCADE
 ) WITHOUT ROWID;
 CREATE TABLE IF NOT EXISTS tenant_reset_epoch(
@@ -145,6 +146,12 @@ class Store:
             if version not in (0, 1, 2, 3, 4, 5):
                 raise RuntimeError("Unsupported database schema")
             c.executescript(SCHEMA)
+            if "detector_passes_completed" not in {
+                r[1] for r in c.execute("PRAGMA table_info(job_progress)")
+            }:
+                c.execute(
+                    "ALTER TABLE job_progress ADD COLUMN detector_passes_completed INTEGER NOT NULL DEFAULT 0"
+                )
             if version == 1:
                 c.execute("BEGIN IMMEDIATE")
                 c.execute("""INSERT OR IGNORE INTO category_members
@@ -425,13 +432,13 @@ class Store:
             c.execute(
                 """INSERT INTO job_progress(job_id,stage,frames_completed,frames_planned,started,updated)
                          VALUES(?,'decoding',0,NULL,?,?) ON CONFLICT(job_id) DO UPDATE SET
-                         stage='decoding',frames_completed=0,frames_planned=NULL,started=excluded.started,
+                         stage='decoding',frames_completed=0,frames_planned=NULL,detector_passes_completed=0,started=excluded.started,
                          updated=excluded.updated""",
                 (row["id"], now, now),
             )
             return dict(row, attempts=row["attempts"] + 1, state="running")
 
-    def progress(self, job, stage, completed=0, planned=None):
+    def progress(self, job, stage, completed=0, planned=None, passes=None):
         """Only the currently running generation can update durable progress."""
         if stage not in {
             "decoding",
@@ -447,13 +454,18 @@ class Store:
             raise ValueError("Invalid progress count")
         if planned is not None and (not isinstance(planned, int) or not completed <= planned <= 64):
             raise ValueError("Invalid progress plan")
+        if passes is not None and (not isinstance(passes, int) or not 0 <= passes <= 32):
+            raise ValueError("Invalid detector pass count")
+        if stage == "discovery":
+            passes = 0
         with self.connect(write=True) as c:
             if not self._current(c, job):
                 return False
             c.execute(
-                """UPDATE job_progress SET stage=?,frames_completed=?,frames_planned=?,updated=?
+                """UPDATE job_progress SET stage=?,frames_completed=?,frames_planned=?,
+                         detector_passes_completed=coalesce(?,detector_passes_completed),updated=?
                          WHERE job_id=?""",
-                (stage, completed, planned, time.time(), job["id"]),
+                (stage, completed, planned, passes, time.time(), job["id"]),
             )
             return True
 
@@ -1080,6 +1092,7 @@ class Store:
         progress_updated = out.pop("progress_updated")
         completed = out.pop("frames_completed")
         planned = out.pop("frames_planned")
+        detector_passes = out.pop("detector_passes_completed")
         state = out["state"]
         if state in ("done", "failed", "cancelled"):
             stage = state
@@ -1089,8 +1102,9 @@ class Store:
             stage = "analysis"
         out["progress"] = {
             "stage": stage,
-            "frames_completed": completed or 0,
+            "frames_completed": completed,
             "frames_planned": planned,
+            "detector_passes_completed": detector_passes,
             "started": started,
             "updated": progress_updated,
             "elapsed_seconds": max(
@@ -1103,7 +1117,7 @@ class Store:
 
     def jobs(self, tenant, after="", limit=50, state=None):
         sql = """SELECT j.id,j.media_id,j.state,j.attempts,j.error,j.created,j.updated,
-                      p.stage,p.frames_completed,p.frames_planned,p.started,p.updated AS progress_updated
+                      p.stage,p.frames_completed,p.frames_planned,p.detector_passes_completed,p.started,p.updated AS progress_updated
                FROM jobs j LEFT JOIN job_progress p ON p.job_id=j.id WHERE j.tenant=? AND j.id>?"""
         args = [tenant, after]
         if state:
@@ -1117,7 +1131,7 @@ class Store:
         with self.connect() as c:
             r = c.execute(
                 """SELECT j.id,j.media_id,j.state,j.attempts,j.error,j.created,j.updated,
-                            p.stage,p.frames_completed,p.frames_planned,p.started,p.updated AS progress_updated
+                            p.stage,p.frames_completed,p.frames_planned,p.detector_passes_completed,p.started,p.updated AS progress_updated
                             FROM jobs j LEFT JOIN job_progress p ON p.job_id=j.id
                             WHERE j.tenant=? AND j.id=?""",
                 (tenant, id),

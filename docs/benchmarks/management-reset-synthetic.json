@@ -1,0 +1,14 @@
+{
+  "protocol": "Synthetic SQLite metadata, category members, previews and corrections; no inference or actual photos. Other tenant preserved.",
+  "platform": "macOS-27.0-arm64-arm-64bit",
+  "count": 100000,
+  "seed_seconds": 2.090151915792376,
+  "plan_seconds": 0.004063542000949383,
+  "reset_seconds": 1.416579999960959,
+  "removed_media": 100000,
+  "removed_previews": 10000,
+  "removed_corrections": 1000,
+  "tombstones": 100000,
+  "other_tenant_preserved": true,
+  "integrity": "ok"
+}

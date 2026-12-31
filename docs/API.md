@@ -89,8 +89,8 @@ normalized xyxy; source, tile, sources and edge_truncated annotate localization.
 - GET /api/v1/overview: counts, bounded category list and bounded duration sample.
 - GET /api/v1/settings: safe nonsecret runtime limits.
 
-SQLite schema 4 is additive. Existing results have no preview; resubmit with
-retain_preview enabled to create one. Older binaries reject schema 4; back up
+The earlier schema-4 migration was additive. Older results may lack previews; resubmit with
+retain_preview enabled to create one. Older binaries reject newer schema revisions; back up
 the SQLite database and spool before upgrade if rollback is required.
 
 ## Automatic broad recognition
@@ -110,3 +110,55 @@ the SQLite database and spool before upgrade if rollback is required.
   pipeline revision 5 invalidate old analysis on resubmission; embeddings retain
   their version and existing databases remain usable. Model installation status
   affects cache compatibility. No automatic wholesale reindex.
+
+## Tenant index management, reindex and job progress (schema 5)
+
+All operations below are scoped to the authenticated tenant; no tenant name,
+filesystem path or external source URL can be supplied. Existing endpoints
+remain compatible. Migration from schema 4 is additive; back up the SQLite
+database and pending spool before upgrade. Older versions do not support
+schema 5.
+
+| Endpoint | Body / behavior |
+| --- | --- |
+| GET /api/v1/management/reset-plan | Affected media, preview, correction/history, exclusion and job counts; current revision and plan token |
+| POST /api/v1/management/reset | `{"revision":123,"plan_token":"<from plan>","confirmation":"RESET INDEX","clear_exclusions":false}`; stale plan returns 409 |
+| POST /api/v1/management/delete-selected | `{"ids":["media-1","media-2"],"confirmation":"DELETE SELECTED"}`; 1–100 unique IDs, all-or-nothing |
+| POST /api/v1/management/clear-previews | `{"confirmation":"CLEAR PREVIEWS","ids":["media-1"]}`; omit IDs to clear all currently retained previews of this tenant |
+| POST /api/v1/management/clear-finished-jobs | `{"confirmation":"CLEAR FINISHED JOBS"}`; only terminal jobs whose staging paths are already cleared |
+| POST /api/v1/analyze and /analyze/batch | Optional multipart `force_reindex=true`; bypasses idempotent and duplicate cache reuse with the same original hash |
+| GET /api/v1/jobs/{id}, /api/v1/jobs | `progress` now includes actual stage, completed sampled frames, planned sample slots when known, completed detector passes, start/update time and elapsed seconds; list supports state filter |
+| POST /api/v1/live/recognize | Multipart `file` only; authenticated one-frame ephemeral automatic recognition, returns predictions/analysis and latency; no index update |
+
+Reset generates contiguous tenant-local delete events and preserves the
+incremental sync cursor. It invalidates stale searchable snapshots without
+deleting other tenants' data or the shared model cache. It clears job
+history and active generation ownership; the single worker removes internal
+retired source staging files only after current model work can no longer use
+them. Queued or executing uploads admitted before reset/deletion cannot
+silently resurrect a deleted index. Exclusions remain unless explicitly
+cleared. SQLite WAL, filesystem/snapshot artifacts and backups are not
+securely erased by logical reset; administrators must manage their retention.
+
+Force reindex needs the exact original bytes, not a stored preview. Existing
+original hash is checked to prevent accidental substitution; use ordinary
+ingestion with an updated source intentionally when needed. Corrections and
+their history survive reindex; previously indexed predictions are replaced
+when a new analysis is queued. A failed or cancelled job can be resubmitted
+from the original source. Terminal originals are never retained for retry.
+
+Progress is based on actual model/decoder milestones, not estimated
+percentages. Video may skip duplicate/undecodable samples; planned slots
+are a bound for that video rather than a promise to produce that many unique
+frames. Cancellation is cooperative at stage/pass boundaries; native
+inference already running is not preempted. Terminal status cannot be
+published by a stale generation.
+
+Live recognition accepts an encoded image up to the lower of configured
+upload limit and 4 MiB, decoded up to the lower of configured pixel limit
+and 8.5 million pixels. There is one live frame in flight globally; queued
+or running durable jobs take precedence (429 Retry-After). Frames are not
+written to indexed media or the staging spool. Multipart temporaries are
+closed, and the request-scoped decoded image is discarded. The response is
+private/no-store. The browser camera mode is explicit manual samples, not
+continuously streamed video, with the same automatic recognition quality.

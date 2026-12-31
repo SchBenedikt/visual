@@ -230,13 +230,16 @@ class Engine:
             )
         return rows
 
-    def detect_multiscale(self, image, options, dynamic=None):
+    def detect_multiscale(self, image, options, dynamic=None, report_pass=None):
         """Global pass and affordable full-coverage overlapping crops."""
         profile = QUALITY
         threshold = (
             profile["object"] if options.object_threshold is None else options.object_threshold
         )
         rows = [dict(r, source="global") for r in self._detect(image, threshold, options.detector)]
+        completed_passes = 1
+        if report_pass:
+            report_pass(completed_passes)
         # Generic person rectangles can guide accessory crops without producing
         # person output or performing any face detection/identification.
         people_regions = [r["box"] for r in rows if r["category"] == "object.other.person"]
@@ -263,14 +266,25 @@ class Engine:
                     for row in self._detect(crop, threshold, options.detector)
                     if options.detect_people or row["category"] != "object.other.person"
                 )
+            completed_passes += 1
+            if report_pass:
+                report_pass(completed_passes)
         custom = (
             self.detect_custom(image, options.custom_labels, threshold)
             if options.custom_labels
             else []
         )
+        if options.custom_labels:
+            completed_passes += 1
+            if report_pass:
+                report_pass(completed_passes)
         merged = fuse(rows) if tiles else rows
         extended, extended_metadata = self.detect_extended(
-            image, options, dynamic=dynamic, people_regions=people_regions
+            image,
+            options,
+            dynamic=dynamic,
+            people_regions=people_regions,
+            report_pass=(lambda n: report_pass(completed_passes + n)) if report_pass else None,
         )
         # Curated synonyms have a shared stable category ID. Never merge
         # different classes (e.g. tree and foliage, mural and brick wall).
@@ -325,7 +339,7 @@ class Engine:
             if np.isfinite(score)
         ]
 
-    def detect_extended(self, image, options, dynamic=None, people_regions=()):
+    def detect_extended(self, image, options, dynamic=None, people_regions=(), report_pass=None):
         budget = options.extended_budget or DEFAULT_PASSES
         meta = {
             "mode": options.extended_vocabulary,
@@ -379,6 +393,8 @@ class Engine:
                     row = remap(row, tile, *image.size)
                     row["source"] = "open_vocabulary_tile"
                 rows.append(row)
+            if report_pass:
+                report_pass(meta["passes"])
 
         # Always test the concrete foundational groups within the budget.
         # Reserve a pass for image-conditioned proposals and a focused
@@ -503,10 +519,17 @@ class Engine:
             dynamic = self.discover_concepts(z)
         discovery_seconds = time.perf_counter() - started
         if report_stage:
-            report_stage("detection")
+            report_stage("detection", 0)
         started = time.perf_counter()
         rows, detail = (
-            self.detect_multiscale(image, options, dynamic=dynamic) if options.objects else ([], {})
+            self.detect_multiscale(
+                image,
+                options,
+                dynamic=dynamic,
+                report_pass=(lambda n: report_stage("detection", n)) if report_stage else None,
+            )
+            if options.objects
+            else ([], {})
         )
         detail["discovery_seconds"] = discovery_seconds
         detail["detector_seconds"] = time.perf_counter() - started
@@ -675,9 +698,9 @@ class Engine:
         preview = None
         planned = None
 
-        def stage(name):
+        def stage(name, passes=None):
             if progress:
-                progress(name, len(timestamps), planned)
+                progress(name, len(timestamps), planned, passes)
 
         def plan(count):
             nonlocal planned

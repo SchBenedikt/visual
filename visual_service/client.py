@@ -62,7 +62,7 @@ def media_paths(root):
                 yield path, str(path.relative_to(root))
 
 
-def index(client, root, profile="automatic", batch_size=16):
+def index(client, root, profile="automatic", batch_size=16, force_reindex=False):
     capabilities = client.get("/api/v1/capabilities")
     capabilities.raise_for_status()
     batch_size = min(batch_size, capabilities.json()["max_batch"])
@@ -88,6 +88,7 @@ def index(client, root, profile="automatic", batch_size=16):
                     data={
                         "ids": json.dumps(ids),
                         "configuration": json.dumps({"profile": profile}),
+                        "force_reindex": "true" if force_reindex else "false",
                     },
                 )
             if response.status_code == 429:
