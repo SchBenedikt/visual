@@ -1,0 +1,178 @@
+{
+  "method": "synthetic SQLite metadata, normalized random vectors; no ML inference or actual photos",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "logical_cpus": 9,
+  "seed": 2026,
+  "dimension": 768,
+  "vector_max": 1000000,
+  "results": [
+    {
+      "media": 10000,
+      "vectors": 10000,
+      "insert_ms": 1095.492,
+      "insert_rows_per_second": 9128.32,
+      "lookup": {
+        "p50_ms": 0.691,
+        "p95_ms": 3.86,
+        "p99_ms": 9.402
+      },
+      "batch_1000": {
+        "p50_ms": 30.322,
+        "p95_ms": 67.543,
+        "p99_ms": 71.969
+      },
+      "category_directory": {
+        "p50_ms": 5.808,
+        "p95_ms": 7.489,
+        "p99_ms": 7.941
+      },
+      "exact_search": {
+        "p50_ms": 121.156,
+        "p95_ms": 174.532,
+        "p99_ms": 177.799
+      },
+      "db_bytes": 49938432,
+      "peak_rss_kib": 55940
+    },
+    {
+      "media": 50000,
+      "vectors": 50000,
+      "insert_ms": 4085.281,
+      "insert_rows_per_second": 9791.25,
+      "lookup": {
+        "p50_ms": 0.433,
+        "p95_ms": 1.429,
+        "p99_ms": 3.344
+      },
+      "batch_1000": {
+        "p50_ms": 28.328,
+        "p95_ms": 39.308,
+        "p99_ms": 41.34
+      },
+      "category_directory": {
+        "p50_ms": 20.995,
+        "p95_ms": 35.981,
+        "p99_ms": 39.894
+      },
+      "exact_search": {
+        "p50_ms": 421.024,
+        "p95_ms": 464.647,
+        "p99_ms": 471.38
+      },
+      "db_bytes": 249335808,
+      "peak_rss_kib": 61992
+    },
+    {
+      "media": 100000,
+      "vectors": 100000,
+      "insert_ms": 6431.041,
+      "insert_rows_per_second": 7774.79,
+      "lookup": {
+        "p50_ms": 0.525,
+        "p95_ms": 1.713,
+        "p99_ms": 6.576
+      },
+      "batch_1000": {
+        "p50_ms": 33.711,
+        "p95_ms": 80.79,
+        "p99_ms": 86.343
+      },
+      "category_directory": {
+        "p50_ms": 29.018,
+        "p95_ms": 35.493,
+        "p99_ms": 37.318
+      },
+      "exact_search": {
+        "p50_ms": 754.298,
+        "p95_ms": 893.233,
+        "p99_ms": 913.206
+      },
+      "db_bytes": 498552832,
+      "peak_rss_kib": 61992
+    },
+    {
+      "media": 200000,
+      "vectors": 200000,
+      "insert_ms": 9987.84,
+      "insert_rows_per_second": 10012.17,
+      "lookup": {
+        "p50_ms": 1.397,
+        "p95_ms": 4.38,
+        "p99_ms": 6.09
+      },
+      "batch_1000": {
+        "p50_ms": 42.572,
+        "p95_ms": 63.279,
+        "p99_ms": 63.982
+      },
+      "category_directory": {
+        "p50_ms": 61.77,
+        "p95_ms": 73.825,
+        "p99_ms": 78.752
+      },
+      "exact_search": {
+        "p50_ms": 1458.476,
+        "p95_ms": 1855.24,
+        "p99_ms": 1916.576
+      },
+      "db_bytes": 997130240,
+      "peak_rss_kib": 61992
+    },
+    {
+      "media": 500000,
+      "vectors": 500000,
+      "insert_ms": 33030.509,
+      "insert_rows_per_second": 9082.51,
+      "lookup": {
+        "p50_ms": 0.583,
+        "p95_ms": 2.204,
+        "p99_ms": 2.907
+      },
+      "batch_1000": {
+        "p50_ms": 35.003,
+        "p95_ms": 54.773,
+        "p99_ms": 86.511
+      },
+      "category_directory": {
+        "p50_ms": 129.577,
+        "p95_ms": 161.384,
+        "p99_ms": 166.051
+      },
+      "exact_search": {
+        "p50_ms": 3812.949,
+        "p95_ms": 4080.075,
+        "p99_ms": 4105.548
+      },
+      "db_bytes": 2492870656,
+      "peak_rss_kib": 62128
+    },
+    {
+      "media": 1000000,
+      "vectors": 1000000,
+      "insert_ms": 37961.353,
+      "insert_rows_per_second": 13171.29,
+      "lookup": {
+        "p50_ms": 0.743,
+        "p95_ms": 3.238,
+        "p99_ms": 13.094
+      },
+      "batch_1000": {
+        "p50_ms": 37.171,
+        "p95_ms": 57.315,
+        "p99_ms": 57.532
+      },
+      "category_directory": {
+        "p50_ms": 292.331,
+        "p95_ms": 404.538,
+        "p99_ms": 450.332
+      },
+      "exact_search": {
+        "p50_ms": 13194.41,
+        "p95_ms": 21451.689,
+        "p99_ms": 22736.11
+      },
+      "db_bytes": 4985753600,
+      "peak_rss_kib": 62128
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+services:
+  visual:
+    build: .
+    image: visual:local
+    env_file: .env
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - visual-data:/data
+      - visual-models:/models
+    restart: unless-stopped
+    init: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    read_only: true
+    tmpfs:
+      - /tmp:size=1024m,mode=1777
+volumes:
+  visual-data:
+  visual-models:

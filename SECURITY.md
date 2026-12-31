@@ -1,0 +1,43 @@
+# Security and privacy
+
+No external inference: only explicit model download uses internet. Service
+process does not fetch caller URLs or accept caller-controlled filesystem paths.
+Images are staged at random local filenames, byte/pixel limited; FFmpeg uses
+a small explicit video demuxer allowlist, local protocol whitelist, timeouts,
+duration/frame bounds and process thread limits. Use container isolation and
+security-patched media decoders for hostile files; parsing media is not risk-free.
+No remote model code/pickle weights. Treat local model/index directories as
+administrator-owned; FAISS binary files are not safe to load from untrusted sources.
+
+Each API request is authenticated before multipart processing. Bearer secrets
+are server-side, separate by tenant, TLS-required outside loopback, and must
+not be logged. Do not expose service directly to the internet. Tenant-scoped
+primary keys/joins, result reuse, correction, search, OCR and sync prevent
+cross-tenant records; authorization tests use synthetic accounts. This does
+not implement arbitrary per-file access control: the consuming application
+must verify current permissions, deletion, and revocation. Do not use global
+administrator tokens for untrusted clients. API access logs are disabled in
+native service; application errors omit private payloads. Metrics are tenant
+scoped; admin access to the underlying data is sensitive. No face identity,
+ethnicity, medical or other sensitive inferred personal characteristics.
+
+Bounded queue, upload and rate policies help with resource exhaustion but
+are not a complete internet-facing abuse defense. Configure a reverse-proxy
+body/concurrency cap and disk quotas. One worker per directory; separate
+tenant processes are an option for hard resource isolation. Source files are
+temporarily retained while waiting and removed after terminal processing;
+crash cleanup runs on restart. SQLite metadata and derived OCR/embeddings
+can remain sensitive. No external privacy claims or formal penetration audit
+have been made. Report vulnerabilities privately to maintainers rather than
+posting exploitable details in public issues.
+
+## Dependency audit snapshot (2026-12-31)
+
+The initial audit identified vulnerabilities in Transformers 4.57.6,
+PyTorch 2.9.1, pytest 8.4.2 and setuptools 78.1.0; these were upgraded and
+the real inference/API tests rerun. Final resolved dependency audit has one
+unfixed advisory, [CVE-2026-137940](https://www.cve.org/CVERecord?id=CVE-2026-137940),
+specific to Pillow ImageMath arithmetic; this application does not invoke that
+API. It remains tracked, not waived for unrelated software. CI may use a
+narrow documented exception only for this exact advisory and should fail on
+new ones. Never use blanket audit exceptions.

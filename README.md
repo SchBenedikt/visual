@@ -33,7 +33,7 @@ sudo apt install python3-venv ffmpeg tesseract-ocr tesseract-ocr-eng tesseract-o
 python3 -m venv .venv
 source .venv/bin/activate
 # CPU-only PyTorch on Linux: avoid downloading GPU wheels.
-pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cpu
+pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
 pip install -e '.[inference,ann]'
 visual download-models
 visual verify-models

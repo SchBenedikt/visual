@@ -1,0 +1,45 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.11', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -e '.[ann,dev]'
+      - run: ruff check .
+      - run: pytest -q -m 'not inference'
+      - run: python -m compileall -q visual_core visual_service
+      # ImageMath arithmetic is not called by Visual; the unfixed advisory remains
+      # documented in SECURITY.md. New advisories still fail this check.
+      - run: pip-audit --ignore-vuln CVE-2026-137940
+  inference-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -c constraints-linux-cpu.txt '.[inference,ann,dev]'
+      - run: pip-audit --skip-editable --ignore-vuln CVE-2026-137940
+      - run: |
+          echo 'torch==2.16.0' > /tmp/torch-audit.txt
+          pip-audit --no-deps --disable-pip -r /tmp/torch-audit.txt
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t visual:test .
+      - run: |
+          docker run -d --name visual-test -p 127.0.0.1:8080:8080 -e 'VISUAL_TOKENS_JSON={"test":"abcdefgh0123456789abcdefgh0123456789"}' visual:test
+          trap 'docker logs visual-test; docker rm -f visual-test' EXIT
+          for i in $(seq 1 60); do curl -fsS http://127.0.0.1:8080/health && exit 0; sleep 2; done
+          exit 1

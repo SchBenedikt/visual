@@ -1,0 +1,83 @@
+"""Pinned, safetensors-only models. Explicit download; no network during inference."""
+
+import hashlib
+import json
+import os
+import tempfile
+from pathlib import Path
+from urllib.request import urlopen
+
+MODELS = {
+    "detector": ("PekingU/rtdetr_r50vd", "df939e661d8c52e80608d1ec566561aabd25a4e7"),
+    "semantic": ("google/siglip2-base-patch16-224", "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2"),
+}
+
+
+def checksum(path):
+    with open(path, "rb") as f:
+        return hashlib.file_digest(f, "sha256").hexdigest()
+
+
+def download(root, key):
+    repo, rev = MODELS[key]
+    dest = Path(root) / repo.split("/")[-1]
+    dest.mkdir(parents=True, exist_ok=True)
+    with urlopen(
+        f"https://huggingface.co/api/models/{repo}/revision/{rev}?blobs=true", timeout=60
+    ) as r:
+        metadata = json.load(r)
+    if metadata["sha"] != rev:
+        raise RuntimeError("Unexpected revision")
+    files = {}
+    for entry in metadata["siblings"]:
+        name = entry["rfilename"]
+        if "/" in name or not (
+            name.endswith(".json") or name.endswith(".safetensors") or name == "tokenizer.model"
+        ):
+            continue
+        target = dest / name
+        lfs = entry.get("lfs") or {}
+        expected = lfs.get("sha256")
+        if not target.is_file() or not expected or checksum(target) != expected:
+            temp = None
+            try:
+                with tempfile.NamedTemporaryFile(dir=dest, delete=False) as w:
+                    temp = Path(w.name)
+                    with urlopen(
+                        f"https://huggingface.co/{repo}/resolve/{rev}/{name}", timeout=120
+                    ) as r:
+                        while chunk := r.read(1024 * 1024):
+                            w.write(chunk)
+                if expected and checksum(temp) != expected:
+                    raise RuntimeError("Model checksum mismatch")
+                if entry.get("size") is not None and temp.stat().st_size != entry["size"]:
+                    raise RuntimeError("Model size mismatch")
+                os.replace(temp, target)
+            finally:
+                if temp:
+                    temp.unlink(missing_ok=True)
+        files[name] = {"sha256": checksum(target), "size": target.stat().st_size}
+    if "model.safetensors" not in files:
+        raise RuntimeError("No safetensors weights found")
+    manifest = {"model": repo, "revision": rev, "files": files}
+    tmp = dest / "visual-manifest.tmp"
+    tmp.write_text(json.dumps(manifest, indent=2))
+    os.replace(tmp, dest / "visual-manifest.json")
+    return dest
+
+
+def verify(root, key):
+    repo, rev = MODELS[key]
+    dest = Path(root) / repo.split("/")[-1]
+    manifest = json.loads((dest / "visual-manifest.json").read_text())
+    if manifest["model"] != repo or manifest["revision"] != rev:
+        raise RuntimeError("Wrong model or version; explicit migration required")
+    if "model.safetensors" not in manifest["files"]:
+        raise RuntimeError("Missing weights")
+    for name, info in manifest["files"].items():
+        if Path(name).name != name:
+            raise RuntimeError("Invalid manifest filename")
+        file = dest / name
+        if file.stat().st_size != info["size"] or checksum(file) != info["sha256"]:
+            raise RuntimeError("Invalid model checksum")
+    return dest

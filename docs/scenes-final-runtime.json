@@ -1,0 +1,1321 @@
+{
+  "source": "dpdl-benchmark/Places365-Validation",
+  "seed": 2027,
+  "protocol": "Seeded row-window sampling, up to 3 per explicitly mapped Places365 class; One label per reference. Top1 match/abstention, not multi-label precision. Other scenes might also be valid. Retrieval against this same small labeled collection; text queries are category names, not natural-language benchmark.",
+  "sample_size": 37,
+  "taxonomy_scene_count": 36,
+  "top1": 0.8648648648648649,
+  "top5": 0.972972972972973,
+  "thresholds": [
+    {
+      "threshold": 0.25,
+      "accepted": 3,
+      "correct": 3,
+      "precision_among_accepted_top1": 1.0,
+      "recall_reference": 0.08108108108108109,
+      "coverage": 0.08108108108108109,
+      "f1": 0.15
+    },
+    {
+      "threshold": 0.45,
+      "accepted": 2,
+      "correct": 2,
+      "precision_among_accepted_top1": 1.0,
+      "recall_reference": 0.05405405405405406,
+      "coverage": 0.05405405405405406,
+      "f1": 0.10256410256410257
+    },
+    {
+      "threshold": 0.55,
+      "accepted": 2,
+      "correct": 2,
+      "precision_among_accepted_top1": 1.0,
+      "recall_reference": 0.05405405405405406,
+      "coverage": 0.05405405405405406,
+      "f1": 0.10256410256410257
+    },
+    {
+      "threshold": 0.65,
+      "accepted": 2,
+      "correct": 2,
+      "precision_among_accepted_top1": 1.0,
+      "recall_reference": 0.05405405405405406,
+      "coverage": 0.05405405405405406,
+      "f1": 0.10256410256410257
+    },
+    {
+      "threshold": 0.8,
+      "accepted": 0,
+      "correct": 0,
+      "precision_among_accepted_top1": 0.0,
+      "recall_reference": 0.0,
+      "coverage": 0.0,
+      "f1": 0.0
+    },
+    {
+      "threshold": 0.9,
+      "accepted": 0,
+      "correct": 0,
+      "precision_among_accepted_top1": 0.0,
+      "recall_reference": 0.0,
+      "coverage": 0.0,
+      "f1": 0.0
+    }
+  ],
+  "margin_rule": {
+    "margin_threshold": 1.5,
+    "raw_minimum": 1e-05,
+    "accepted": 25,
+    "correct": 25,
+    "precision": 1.0,
+    "recall_reference": 0.6756756756756757,
+    "coverage": 0.6756756756756757,
+    "f1": 0.8064516129032258
+  },
+  "retrieval": {
+    "en": {
+      "macro_recall_at_5": 0.9791666666666666,
+      "macro_recall_at_10": 1.0,
+      "mrr": 1.0,
+      "queries": [
+        {
+          "category": "scene.indoor.church",
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "category": "scene.indoor.kitchen",
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "category": "scene.indoor.library",
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "category": "scene.indoor.living_room",
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "category": "scene.indoor.office",
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "category": "scene.indoor.restaurant",
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "category": "scene.indoor.server_room",
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "category": "scene.indoor.swimming_pool",
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "category": "scene.nature.beach",
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "category": "scene.nature.desert",
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "category": "scene.nature.forest",
+          "recall_at_5": 0.6666666666666666,
+          "recall_at_10": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "category": "scene.nature.lake",
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "category": "scene.nature.mountain",
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "category": "scene.urban.airport",
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "category": "scene.urban.stadium",
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "category": "scene.urban.train_station",
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "reciprocal_rank": 1.0
+        }
+      ]
+    },
+    "de": {
+      "macro_recall_at_5": 0.9791666666666666,
+      "macro_recall_at_10": 1.0,
+      "mrr": 1.0,
+      "queries": [
+        {
+          "category": "scene.indoor.church",
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "category": "scene.indoor.kitchen",
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "category": "scene.indoor.library",
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "category": "scene.indoor.living_room",
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "category": "scene.indoor.office",
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "category": "scene.indoor.restaurant",
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "category": "scene.indoor.server_room",
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "category": "scene.indoor.swimming_pool",
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "category": "scene.nature.beach",
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "category": "scene.nature.desert",
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "category": "scene.nature.forest",
+          "recall_at_5": 0.6666666666666666,
+          "recall_at_10": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "category": "scene.nature.lake",
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "category": "scene.nature.mountain",
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "category": "scene.urban.airport",
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "category": "scene.urban.stadium",
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "category": "scene.urban.train_station",
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "reciprocal_rank": 1.0
+        }
+      ]
+    }
+  },
+  "records": [
+    {
+      "row": 5507,
+      "label": "forest_path",
+      "category": "scene.nature.forest",
+      "top5": [
+        [
+          "scene.indoor.industrial_facility",
+          0.00341103901155293
+        ],
+        [
+          "scene.indoor.museum",
+          0.002538591157644987
+        ],
+        [
+          "scene.indoor.castle",
+          0.0010764335747808218
+        ],
+        [
+          "scene.urban.village",
+          0.0006082721520215273
+        ],
+        [
+          "scene.nature.garden",
+          0.0005371401784941554
+        ]
+      ],
+      "ms": 401.8982450002113
+    },
+    {
+      "row": 5530,
+      "label": "forest/broadleaf",
+      "category": "scene.nature.forest",
+      "top5": [
+        [
+          "scene.nature.forest",
+          0.00045214363490231335
+        ],
+        [
+          "scene.nature.garden",
+          0.00011412858293624595
+        ],
+        [
+          "scene.nature.countryside",
+          0.00011045160499634221
+        ],
+        [
+          "scene.nature.mountain",
+          3.283858313807286e-05
+        ],
+        [
+          "scene.urban.village",
+          1.866553611762356e-05
+        ]
+      ],
+      "ms": 364.91600599993035
+    },
+    {
+      "row": 5538,
+      "label": "lake/natural",
+      "category": "scene.nature.lake",
+      "top5": [
+        [
+          "scene.nature.lake",
+          0.0027947884518653154
+        ],
+        [
+          "scene.urban.village",
+          0.0011126830941066146
+        ],
+        [
+          "scene.nature.countryside",
+          0.000989822088740766
+        ],
+        [
+          "scene.nature.river",
+          0.0008829474099911749
+        ],
+        [
+          "scene.indoor.church",
+          0.0003638768394012004
+        ]
+      ],
+      "ms": 328.33714400021563
+    },
+    {
+      "row": 5543,
+      "label": "mountain",
+      "category": "scene.nature.mountain",
+      "top5": [
+        [
+          "scene.nature.desert",
+          0.00398863572627306
+        ],
+        [
+          "scene.nature.mountain",
+          0.003912440501153469
+        ],
+        [
+          "scene.nature.ski_resort",
+          9.25720451050438e-05
+        ],
+        [
+          "scene.nature.countryside",
+          3.290686436230317e-05
+        ],
+        [
+          "scene.urban.city",
+          3.210838622180745e-05
+        ]
+      ],
+      "ms": 741.1320209998848
+    },
+    {
+      "row": 5547,
+      "label": "library/indoor",
+      "category": "scene.indoor.library",
+      "top5": [
+        [
+          "scene.indoor.library",
+          0.06433902680873871
+        ],
+        [
+          "scene.indoor.museum",
+          0.011477326042950153
+        ],
+        [
+          "scene.indoor.concert_hall",
+          0.00603118073195219
+        ],
+        [
+          "scene.indoor.university",
+          0.001997052924707532
+        ],
+        [
+          "scene.urban.city",
+          0.00016393125406466424
+        ]
+      ],
+      "ms": 507.3672050002642
+    },
+    {
+      "row": 23779,
+      "label": "server_room",
+      "category": "scene.indoor.server_room",
+      "top5": [
+        [
+          "scene.indoor.server_room",
+          0.02620164304971695
+        ],
+        [
+          "scene.indoor.library",
+          0.006262209266424179
+        ],
+        [
+          "scene.indoor.museum",
+          0.005355744156986475
+        ],
+        [
+          "scene.indoor.data_center",
+          0.0026551950722932816
+        ],
+        [
+          "scene.indoor.castle",
+          0.0010921909706667066
+        ]
+      ],
+      "ms": 681.9624630002181
+    },
+    {
+      "row": 23798,
+      "label": "server_room",
+      "category": "scene.indoor.server_room",
+      "top5": [
+        [
+          "scene.indoor.server_room",
+          0.00477301562204957
+        ],
+        [
+          "scene.indoor.data_center",
+          0.0004297226550988853
+        ],
+        [
+          "scene.indoor.office",
+          0.00011199430446140468
+        ],
+        [
+          "scene.indoor.castle",
+          9.671118459664285e-05
+        ],
+        [
+          "scene.indoor.museum",
+          2.813532410073094e-05
+        ]
+      ],
+      "ms": 512.2039419998146
+    },
+    {
+      "row": 4055,
+      "label": "stadium/soccer",
+      "category": "scene.urban.stadium",
+      "top5": [
+        [
+          "scene.urban.stadium",
+          0.07748138159513474
+        ],
+        [
+          "scene.indoor.school",
+          0.001541975885629654
+        ],
+        [
+          "scene.indoor.data_center",
+          0.0005954541848041117
+        ],
+        [
+          "scene.indoor.industrial_facility",
+          0.00032760584144853055
+        ],
+        [
+          "scene.urban.airport",
+          0.00026044106925837696
+        ]
+      ],
+      "ms": 580.332824999914
+    },
+    {
+      "row": 4070,
+      "label": "office",
+      "category": "scene.indoor.office",
+      "top5": [
+        [
+          "scene.indoor.office",
+          0.0022455542348325253
+        ],
+        [
+          "scene.indoor.library",
+          0.0002498396788723767
+        ],
+        [
+          "scene.indoor.classroom",
+          6.013325764797628e-05
+        ],
+        [
+          "scene.indoor.school",
+          3.1018444133223966e-05
+        ],
+        [
+          "scene.indoor.museum",
+          2.653942101460416e-05
+        ]
+      ],
+      "ms": 381.2055590001364
+    },
+    {
+      "row": 4093,
+      "label": "airport_terminal",
+      "category": "scene.urban.airport",
+      "top5": [
+        [
+          "scene.urban.airport",
+          0.18780773878097534
+        ],
+        [
+          "scene.indoor.museum",
+          0.02563370205461979
+        ],
+        [
+          "scene.urban.train_station",
+          0.018855204805731773
+        ],
+        [
+          "scene.indoor.data_center",
+          0.009255543351173401
+        ],
+        [
+          "scene.indoor.concert_hall",
+          0.004387445282191038
+        ]
+      ],
+      "ms": 296.6849929998716
+    },
+    {
+      "row": 33500,
+      "label": "library/indoor",
+      "category": "scene.indoor.library",
+      "top5": [
+        [
+          "scene.indoor.library",
+          0.177144855260849
+        ],
+        [
+          "scene.indoor.classroom",
+          0.007082129362970591
+        ],
+        [
+          "scene.indoor.school",
+          0.0020744067151099443
+        ],
+        [
+          "scene.indoor.museum",
+          0.0010091210715472698
+        ],
+        [
+          "scene.indoor.office",
+          0.0004197539237793535
+        ]
+      ],
+      "ms": 438.698555999963
+    },
+    {
+      "row": 33501,
+      "label": "server_room",
+      "category": "scene.indoor.server_room",
+      "top5": [
+        [
+          "scene.indoor.server_room",
+          0.7728646397590637
+        ],
+        [
+          "scene.indoor.data_center",
+          0.15323905646800995
+        ],
+        [
+          "scene.indoor.office",
+          0.0030078671406954527
+        ],
+        [
+          "scene.indoor.library",
+          0.0014275902649387717
+        ],
+        [
+          "scene.indoor.classroom",
+          0.0006934735574759543
+        ]
+      ],
+      "ms": 440.55494199983514
+    },
+    {
+      "row": 33513,
+      "label": "desert/sand",
+      "category": "scene.nature.desert",
+      "top5": [
+        [
+          "scene.nature.desert",
+          0.012407145462930202
+        ],
+        [
+          "scene.nature.beach",
+          5.2872659580316395e-05
+        ],
+        [
+          "scene.nature.mountain",
+          2.5151530280709267e-05
+        ],
+        [
+          "scene.urban.village",
+          1.5985206118784845e-05
+        ],
+        [
+          "scene.indoor.museum",
+          1.0905989256571047e-05
+        ]
+      ],
+      "ms": 835.391730000083
+    },
+    {
+      "row": 33525,
+      "label": "train_station/platform",
+      "category": "scene.urban.train_station",
+      "top5": [
+        [
+          "scene.urban.train_station",
+          0.6678431630134583
+        ],
+        [
+          "scene.urban.railway",
+          0.01268857717514038
+        ],
+        [
+          "scene.urban.city",
+          0.0022319951094686985
+        ],
+        [
+          "scene.urban.street",
+          0.0017266857903450727
+        ],
+        [
+          "scene.urban.stadium",
+          0.000577225408051163
+        ]
+      ],
+      "ms": 470.95379999973375
+    },
+    {
+      "row": 33534,
+      "label": "library/indoor",
+      "category": "scene.indoor.library",
+      "top5": [
+        [
+          "scene.indoor.library",
+          0.11539770662784576
+        ],
+        [
+          "scene.indoor.museum",
+          0.0007428883109241724
+        ],
+        [
+          "scene.indoor.classroom",
+          0.0005123267183080316
+        ],
+        [
+          "scene.indoor.school",
+          0.0003289892338216305
+        ],
+        [
+          "scene.indoor.office",
+          0.00028568075504153967
+        ]
+      ],
+      "ms": 477.1073140000226
+    },
+    {
+      "row": 16501,
+      "label": "swimming_pool/indoor",
+      "category": "scene.indoor.swimming_pool",
+      "top5": [
+        [
+          "scene.indoor.swimming_pool",
+          0.005320955067873001
+        ],
+        [
+          "scene.indoor.castle",
+          9.462027264817152e-06
+        ],
+        [
+          "scene.nature.garden",
+          7.0119449446792714e-06
+        ],
+        [
+          "scene.nature.ocean",
+          5.810558377561392e-06
+        ],
+        [
+          "scene.nature.lake",
+          4.50425341114169e-06
+        ]
+      ],
+      "ms": 1601.8633720000253
+    },
+    {
+      "row": 16525,
+      "label": "forest_path",
+      "category": "scene.nature.forest",
+      "top5": [
+        [
+          "scene.nature.forest",
+          0.029696963727474213
+        ],
+        [
+          "scene.nature.countryside",
+          0.006498143542557955
+        ],
+        [
+          "scene.urban.village",
+          0.0005030554602853954
+        ],
+        [
+          "scene.urban.street",
+          0.00040124592487700284
+        ],
+        [
+          "scene.indoor.church",
+          0.0001419509353581816
+        ]
+      ],
+      "ms": 1935.555886000202
+    },
+    {
+      "row": 20778,
+      "label": "restaurant",
+      "category": "scene.indoor.restaurant",
+      "top5": [
+        [
+          "scene.indoor.restaurant",
+          0.029217083007097244
+        ],
+        [
+          "scene.indoor.hotel",
+          0.00023162722936831415
+        ],
+        [
+          "scene.indoor.kitchen",
+          0.0002282151544932276
+        ],
+        [
+          "scene.indoor.museum",
+          0.00017338387260679156
+        ],
+        [
+          "scene.indoor.office",
+          0.0001148439769167453
+        ]
+      ],
+      "ms": 1029.2475449996346
+    },
+    {
+      "row": 20793,
+      "label": "stadium/soccer",
+      "category": "scene.urban.stadium",
+      "top5": [
+        [
+          "scene.urban.stadium",
+          0.010164896957576275
+        ],
+        [
+          "scene.indoor.university",
+          3.230088987038471e-05
+        ],
+        [
+          "scene.urban.city",
+          3.1331557693192735e-05
+        ],
+        [
+          "scene.indoor.museum",
+          3.026994818355888e-05
+        ],
+        [
+          "scene.urban.airport",
+          2.6182176952715963e-05
+        ]
+      ],
+      "ms": 1431.9910600002004
+    },
+    {
+      "row": 32007,
+      "label": "office",
+      "category": "scene.indoor.office",
+      "top5": [
+        [
+          "scene.indoor.office",
+          0.0004643086576834321
+        ],
+        [
+          "scene.indoor.classroom",
+          0.0003139919135719538
+        ],
+        [
+          "scene.indoor.server_room",
+          0.00022439156600739807
+        ],
+        [
+          "scene.indoor.kitchen",
+          0.00019240555411670357
+        ],
+        [
+          "scene.indoor.museum",
+          8.563794835936278e-05
+        ]
+      ],
+      "ms": 1145.6725789998927
+    },
+    {
+      "row": 32013,
+      "label": "church/indoor",
+      "category": "scene.indoor.church",
+      "top5": [
+        [
+          "scene.indoor.museum",
+          0.00575178163126111
+        ],
+        [
+          "scene.indoor.church",
+          0.0016490480629727244
+        ],
+        [
+          "scene.indoor.castle",
+          0.0014858524082228541
+        ],
+        [
+          "scene.indoor.library",
+          0.0003618924820329994
+        ],
+        [
+          "scene.indoor.concert_hall",
+          0.00032035476760938764
+        ]
+      ],
+      "ms": 1300.5403680003838
+    },
+    {
+      "row": 32036,
+      "label": "church/indoor",
+      "category": "scene.indoor.church",
+      "top5": [
+        [
+          "scene.indoor.church",
+          0.012255189940333366
+        ],
+        [
+          "scene.indoor.museum",
+          0.008538613095879555
+        ],
+        [
+          "scene.indoor.concert_hall",
+          9.779603715287521e-05
+        ],
+        [
+          "scene.indoor.school",
+          2.408066939096898e-05
+        ],
+        [
+          "scene.indoor.living_room",
+          2.3666816559853032e-05
+        ]
+      ],
+      "ms": 1125.0079589999586
+    },
+    {
+      "row": 32039,
+      "label": "kitchen",
+      "category": "scene.indoor.kitchen",
+      "top5": [
+        [
+          "scene.indoor.kitchen",
+          0.02564070373773575
+        ],
+        [
+          "scene.indoor.living_room",
+          4.8287220124620944e-05
+        ],
+        [
+          "scene.nature.garden",
+          3.8047768612159416e-05
+        ],
+        [
+          "scene.indoor.office",
+          5.319682713889051e-06
+        ],
+        [
+          "scene.indoor.swimming_pool",
+          3.6581027416104916e-06
+        ]
+      ],
+      "ms": 374.0341739999167
+    },
+    {
+      "row": 9358,
+      "label": "church/indoor",
+      "category": "scene.indoor.church",
+      "top5": [
+        [
+          "scene.indoor.church",
+          0.03173469379544258
+        ],
+        [
+          "scene.indoor.concert_hall",
+          0.0002394392795395106
+        ],
+        [
+          "scene.indoor.museum",
+          0.00011339116463204846
+        ],
+        [
+          "scene.urban.city",
+          4.875850572716445e-05
+        ],
+        [
+          "scene.indoor.library",
+          2.7916992621612735e-05
+        ]
+      ],
+      "ms": 559.8658640001304
+    },
+    {
+      "row": 9381,
+      "label": "kitchen",
+      "category": "scene.indoor.kitchen",
+      "top5": [
+        [
+          "scene.indoor.kitchen",
+          0.05442085862159729
+        ],
+        [
+          "scene.indoor.office",
+          0.0003755774814635515
+        ],
+        [
+          "scene.indoor.living_room",
+          0.00027408465393818915
+        ],
+        [
+          "scene.indoor.hotel",
+          0.000189518352271989
+        ],
+        [
+          "scene.indoor.museum",
+          2.5657225705799647e-05
+        ]
+      ],
+      "ms": 581.5884049998203
+    },
+    {
+      "row": 20408,
+      "label": "living_room",
+      "category": "scene.indoor.living_room",
+      "top5": [
+        [
+          "scene.indoor.living_room",
+          0.007234846241772175
+        ],
+        [
+          "scene.indoor.library",
+          0.00023252048413269222
+        ],
+        [
+          "scene.indoor.hotel",
+          2.8427088182070293e-05
+        ],
+        [
+          "scene.indoor.office",
+          2.4711214791750535e-05
+        ],
+        [
+          "scene.urban.village",
+          1.860653173935134e-05
+        ]
+      ],
+      "ms": 768.8110629997027
+    },
+    {
+      "row": 9239,
+      "label": "office",
+      "category": "scene.indoor.office",
+      "top5": [
+        [
+          "scene.indoor.office",
+          0.005121235270053148
+        ],
+        [
+          "scene.indoor.library",
+          0.0001199830585392192
+        ],
+        [
+          "scene.indoor.server_room",
+          0.00010173310147365555
+        ],
+        [
+          "scene.indoor.living_room",
+          8.322814392158762e-05
+        ],
+        [
+          "scene.indoor.classroom",
+          3.4557644539745525e-05
+        ]
+      ],
+      "ms": 536.4501560002282
+    },
+    {
+      "row": 17827,
+      "label": "lake/natural",
+      "category": "scene.nature.lake",
+      "top5": [
+        [
+          "scene.nature.lake",
+          0.10827289521694183
+        ],
+        [
+          "scene.nature.countryside",
+          0.03813907504081726
+        ],
+        [
+          "scene.nature.river",
+          0.02459285780787468
+        ],
+        [
+          "scene.urban.village",
+          0.011714884079992771
+        ],
+        [
+          "scene.indoor.castle",
+          0.0042451354674994946
+        ]
+      ],
+      "ms": 424.8130690002654
+    },
+    {
+      "row": 17830,
+      "label": "airport_terminal",
+      "category": "scene.urban.airport",
+      "top5": [
+        [
+          "scene.urban.airport",
+          0.418133944272995
+        ],
+        [
+          "scene.indoor.concert_hall",
+          0.001357303699478507
+        ],
+        [
+          "scene.urban.train_station",
+          0.0006065706838853657
+        ],
+        [
+          "scene.indoor.museum",
+          0.000569238793104887
+        ],
+        [
+          "scene.urban.stadium",
+          0.0005160053842701018
+        ]
+      ],
+      "ms": 457.46742100027404
+    },
+    {
+      "row": 17848,
+      "label": "beach",
+      "category": "scene.nature.beach",
+      "top5": [
+        [
+          "scene.nature.ocean",
+          0.10500816255807877
+        ],
+        [
+          "scene.nature.beach",
+          0.0777556523680687
+        ],
+        [
+          "scene.nature.lake",
+          0.0008874674676917493
+        ],
+        [
+          "scene.nature.desert",
+          0.00032818762701936066
+        ],
+        [
+          "scene.nature.river",
+          0.00025449247914366424
+        ]
+      ],
+      "ms": 577.9391569999461
+    },
+    {
+      "row": 30457,
+      "label": "swimming_pool/indoor",
+      "category": "scene.indoor.swimming_pool",
+      "top5": [
+        [
+          "scene.indoor.swimming_pool",
+          0.17311544716358185
+        ],
+        [
+          "scene.indoor.hotel",
+          0.00017361281788907945
+        ],
+        [
+          "scene.indoor.sports_hall",
+          0.00014270564133767039
+        ],
+        [
+          "scene.indoor.living_room",
+          2.3170325221144594e-05
+        ],
+        [
+          "scene.indoor.museum",
+          1.6083269656519406e-05
+        ]
+      ],
+      "ms": 356.6244310000002
+    },
+    {
+      "row": 30492,
+      "label": "desert/sand",
+      "category": "scene.nature.desert",
+      "top5": [
+        [
+          "scene.nature.desert",
+          0.014847829006612301
+        ],
+        [
+          "scene.nature.mountain",
+          8.969079499365762e-05
+        ],
+        [
+          "scene.urban.village",
+          4.9400121497455984e-05
+        ],
+        [
+          "scene.nature.beach",
+          4.683557926909998e-05
+        ],
+        [
+          "scene.nature.ski_resort",
+          2.7929294446948916e-05
+        ]
+      ],
+      "ms": 254.3668470002558
+    },
+    {
+      "row": 9165,
+      "label": "mountain",
+      "category": "scene.nature.mountain",
+      "top5": [
+        [
+          "scene.nature.countryside",
+          0.028248226270079613
+        ],
+        [
+          "scene.nature.mountain",
+          0.01970304176211357
+        ],
+        [
+          "scene.urban.village",
+          0.002577359089627862
+        ],
+        [
+          "scene.nature.lake",
+          0.0025059960316866636
+        ],
+        [
+          "scene.indoor.castle",
+          0.0009863568702712655
+        ]
+      ],
+      "ms": 411.7343249999976
+    },
+    {
+      "row": 9181,
+      "label": "beach",
+      "category": "scene.nature.beach",
+      "top5": [
+        [
+          "scene.nature.beach",
+          0.1963273584842682
+        ],
+        [
+          "scene.nature.ocean",
+          0.021965743973851204
+        ],
+        [
+          "scene.nature.lake",
+          0.00021353298507165164
+        ],
+        [
+          "scene.nature.river",
+          9.029244392877445e-05
+        ],
+        [
+          "scene.indoor.castle",
+          7.529249705839902e-05
+        ]
+      ],
+      "ms": 446.8618679998144
+    },
+    {
+      "row": 14151,
+      "label": "lake/natural",
+      "category": "scene.nature.lake",
+      "top5": [
+        [
+          "scene.nature.lake",
+          0.0006306433351710439
+        ],
+        [
+          "scene.nature.river",
+          0.0003504860505927354
+        ],
+        [
+          "scene.indoor.castle",
+          2.9574966902146116e-05
+        ],
+        [
+          "scene.indoor.library",
+          2.4973945983219892e-05
+        ],
+        [
+          "scene.indoor.hotel",
+          2.130117172782775e-05
+        ]
+      ],
+      "ms": 1168.4795480000503
+    },
+    {
+      "row": 14164,
+      "label": "swimming_pool/indoor",
+      "category": "scene.indoor.swimming_pool",
+      "top5": [
+        [
+          "scene.indoor.swimming_pool",
+          0.0628216564655304
+        ],
+        [
+          "scene.indoor.hotel",
+          0.0009793133940547705
+        ],
+        [
+          "scene.nature.garden",
+          4.6631463192170486e-05
+        ],
+        [
+          "scene.indoor.museum",
+          4.576787614496425e-05
+        ],
+        [
+          "scene.nature.ski_resort",
+          3.611994907259941e-05
+        ]
+      ],
+      "ms": 379.1874060002556
+    },
+    {
+      "row": 14167,
+      "label": "train_station/platform",
+      "category": "scene.urban.train_station",
+      "top5": [
+        [
+          "scene.urban.train_station",
+          0.1169021725654602
+        ],
+        [
+          "scene.urban.railway",
+          0.027606088668107986
+        ],
+        [
+          "scene.urban.street",
+          6.01856954745017e-05
+        ],
+        [
+          "scene.urban.stadium",
+          5.3317206038627774e-05
+        ],
+        [
+          "scene.urban.airport",
+          4.8883975978242233e-05
+        ]
+      ],
+      "ms": 362.3303310000665
+    }
+  ]
+}

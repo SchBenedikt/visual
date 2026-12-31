@@ -1,0 +1,66 @@
+{
+  "method": "same synthetic corpus as storage baseline, new transactional materialized category index; IVF SQ8 approximate candidates followed by exact cosine rerank",
+  "initial_media": 1000000,
+  "dimension": 768,
+  "migration_seconds": 16.184741105000057,
+  "category_directory": {
+    "p50_ms": 0.486,
+    "p95_ms": 1.308,
+    "p99_ms": 2.787
+  },
+  "category_page": {
+    "p50_ms": 1.451,
+    "p95_ms": 3.776,
+    "p99_ms": 7.367
+  },
+  "ann_build_seconds": 29.647662330999992,
+  "ann_manifest": {
+    "version": "synthetic-v1",
+    "cursor": 0,
+    "count": 1000000,
+    "dimension": 768,
+    "nlist": 128,
+    "nprobe": 48
+  },
+  "ann_bytes": 815058981,
+  "ann_first_query_ms": 2988.3439190000445,
+  "ann_recall_at_20_random_vectors": [
+    0.4,
+    0.4,
+    0.5,
+    0.55,
+    0.6
+  ],
+  "ann_warm": {
+    "p50_ms": 95.934,
+    "p95_ms": 150.328,
+    "p99_ms": 524.141
+  },
+  "peak_rss_kib": 976076,
+  "metadata_only_extension": {
+    "media": 5000000,
+    "additional_metadata_only": 4000000,
+    "insert_seconds": 100.14854344500009,
+    "lookup": {
+      "p50_ms": 1.081,
+      "p95_ms": 4.718,
+      "p99_ms": 6.346
+    },
+    "batch_1000": {
+      "p50_ms": 29.335,
+      "p95_ms": 81.095,
+      "p99_ms": 232.253
+    },
+    "category_page": {
+      "p50_ms": 1.436,
+      "p95_ms": 3.067,
+      "p99_ms": 3.473
+    },
+    "category_directory": {
+      "p50_ms": 0.881,
+      "p95_ms": 3.969,
+      "p99_ms": 6.238
+    },
+    "database_bytes": 6299152384
+  }
+}
