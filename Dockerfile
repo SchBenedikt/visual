@@ -1,4 +1,4 @@
-FROM python:3.12-slim AS build
+FROM python:3.15-slim AS build
 WORKDIR /build
 RUN python -m venv /opt/venv
 ENV PATH="/opt/venv/bin:$PATH"
@@ -9,7 +9,7 @@ COPY visual_core visual_core
 COPY visual_service visual_service
 RUN pip install --no-cache-dir -c constraints-linux-cpu.txt 'setuptools>=84.1' '.[inference,ann]'
 
-FROM python:3.12-slim AS runtime
+FROM python:3.15-slim AS runtime
 RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg tesseract-ocr tesseract-ocr-eng tesseract-ocr-deu libgomp1 && rm -rf /var/lib/apt/lists/* \
  && groupadd --gid 10001 visual && useradd --uid 10001 --gid 10001 --no-create-home visual \
  && mkdir -p /data /models && chown -R visual:visual /data /models
