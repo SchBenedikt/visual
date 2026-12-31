@@ -10,3 +10,16 @@
   snapshots and reproducible evaluation scripts/results.
 - Native CLI, Docker/Compose and GitHub CI definitions.
 - No production release or claims of generalized 90% accuracy.
+
+## Unreleased — recognition and web workspace
+
+- Adaptive overlapping tiles, original-coordinate remapping, class-specific duplicate
+  suppression, raw-score and crop-edge provenance.
+- Pinned optional RT-DETR R18/R50v2 and Grounding DINO Tiny, explicit selection.
+- Additive schema 4 with tenant-private optional JPEG previews and correction
+  history; paginated media, keyword and overview APIs.
+- Standalone authenticated Streamlit application, separate Docker/Compose and
+  release-triggered GHCR workflow.
+- Paired COCO diagnostic and evaluation script; detector-only R18 ~2× throughput
+  with recall trade-off, bounded R50 tiling improves small-object recall.
+- CI upgrades setuptools before dependency auditing.

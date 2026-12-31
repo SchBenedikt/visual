@@ -327,3 +327,81 @@ def test_database_failure_retains_staged_input(service, monkeypatch):
     with pytest.raises(RuntimeError):
         service.process(j)
     assert Path(j["path"]).is_file()
+
+
+def test_media_preview_pagination_and_history_are_tenant_scoped(service, monkeypatch):
+    from visual_core.media import thumbnail_jpeg
+
+    original = service.engine.analyze
+
+    def analyze(path, suffix, options):
+        result = original(path, suffix, options)
+        if options.retain_preview:
+            result["preview"] = thumbnail_jpeg(image_rgb(path.read_bytes(), 10000))
+        result["analysis"] = {"profile": options.profile, "frames": []}
+        return result
+
+    monkeypatch.setattr(service.engine, "analyze", analyze)
+    submit(service, "a", options=Options(retain_preview=True))
+    process(service)
+    submit(service, "b")
+    process(service)
+    submit(service, "z", "bob", options=Options(retain_preview=True))
+    process(service)
+    a = {"Authorization": "Bearer " + "A" * 32}
+    b = {"Authorization": "Bearer " + "B" * 32}
+    with TestClient(create_app(service.settings, service)) as c:
+        first = c.get("/api/v1/media", headers=a, params={"limit": 1}).json()
+        assert first["results"][0]["id"] == "a" and first["next_cursor"] == "a"
+        assert (
+            c.get("/api/v1/media", headers=a, params={"after": "a", "limit": 1}).json()["results"][
+                0
+            ]["id"]
+            == "b"
+        )
+        assert c.get("/api/v1/media/a/preview", headers=a).headers["content-type"] == "image/jpeg"
+        assert c.get("/api/v1/media/a/preview", headers=b).status_code == 404
+        assert c.get("/api/v1/media/b/preview", headers=a).status_code == 404
+        assert c.get("/api/v1/media/a/preview").status_code == 401
+        assert (
+            c.get("/api/v1/media/a/preview", headers=a).headers["cache-control"]
+            == "private, no-store"
+        )
+        assert c.get("/api/v1/media/z", headers=a).status_code == 404
+        for action in ("confirm", "reject"):
+            assert (
+                c.post(
+                    "/api/v1/media/a/corrections",
+                    headers=a,
+                    json={"category": "object.animal.dog", "action": action},
+                ).status_code
+                == 200
+            )
+        assert [
+            x["action"]
+            for x in c.get("/api/v1/media/a/correction-history", headers=a).json()["results"]
+        ] == ["confirm", "reject"]
+        assert c.get("/api/v1/media/a/correction-history", headers=b).status_code == 404
+        assert c.get("/api/v1/overview", headers=a).json()["media"]["done"] == 2
+        assert (
+            c.get("/api/v1/search/keyword", headers=b, params={"text": "dog"}).json()["results"][0][
+                "id"
+            ]
+            == "z"
+        )
+        c.delete("/api/v1/media/a", headers=a)
+        assert c.get("/api/v1/media/a/preview", headers=a).status_code == 404
+
+
+def test_correction_rejects_nonfinite_box(service):
+    submit(service, "a")
+    process(service)
+    headers = {"Authorization": "Bearer " + "A" * 32, "Content-Type": "application/json"}
+    with TestClient(create_app(service.settings, service)) as c:
+        response = c.post(
+            "/api/v1/media/a/corrections",
+            headers=headers,
+            content='{"category":"object.animal.dog","action":"confirm","box":[NaN,0,1,1]}',
+        )
+        assert response.status_code == 422
+        assert c.get("/api/v1/media/a/correction-history", headers=headers).json()["results"] == []

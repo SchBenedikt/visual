@@ -1,0 +1,44 @@
+services:
+  visual:
+    build: .
+    image: ${VISUAL_BACKEND_IMAGE:-visual:local}
+    env_file: .env
+    volumes:
+      - visual-data:/data
+      - visual-models:/models
+    restart: unless-stopped
+    init: true
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    read_only: true
+    tmpfs:
+      - /tmp:size=1024m,mode=1777
+    mem_limit: ${VISUAL_MEMORY_LIMIT:-8g}
+    cpus: ${VISUAL_CPU_LIMIT:-4}
+    networks: [backend]
+  visual-web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    image: ${VISUAL_WEB_IMAGE:-visual-web:local}
+    environment:
+      VISUAL_WEB_API_URL: http://visual:8080
+    depends_on:
+      visual:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${VISUAL_WEB_PORT:-8501}:8501"
+    restart: unless-stopped
+    init: true
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    read_only: true
+    tmpfs:
+      - /tmp:size=512m,mode=1777
+    mem_limit: 2g
+    networks: [backend]
+volumes:
+  visual-data:
+  visual-models:
+networks:
+  backend: {}

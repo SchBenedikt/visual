@@ -1,0 +1,121 @@
+"""Bounded deterministic whole-image slicing and class-aware duplicate suppression."""
+
+import math
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Tile:
+    left: int
+    top: int
+    right: int
+    bottom: int
+
+    def bounds(self):
+        return self.left, self.top, self.right, self.bottom
+
+    def normalized(self, width, height):
+        return [self.left / width, self.top / height, self.right / width, self.bottom / height]
+
+
+def tile_grid(width: int, height: int, size: int, overlap: float, budget: int) -> list[Tile]:
+    """Enlarge crops if necessary to cover every pixel within the pass budget."""
+    if width <= 0 or height <= 0 or size < 128 or not 0 <= overlap <= 0.5 or not 1 <= budget <= 16:
+        raise ValueError("Invalid tile geometry/budget")
+    ideal_cols = max(1, math.ceil((width / size - overlap) / (1 - overlap)))
+    ideal_rows = max(1, math.ceil((height / size - overlap) / (1 - overlap)))
+
+    def extent(length, count):
+        return min(length, math.ceil(length / (count - (count - 1) * overlap)))
+
+    def loss(shape):
+        c, r = shape
+        w, h = extent(width, c), extent(height, r)
+        return (max(w / size, h / size), abs(math.log(w / h)), -c * r, c, r)
+
+    cols, rows = min(
+        (
+            (c, r)
+            for c in range(1, min(ideal_cols, budget) + 1)
+            for r in range(1, min(ideal_rows, budget // c) + 1)
+        ),
+        key=loss,
+    )
+    if cols == rows == 1:
+        return []
+    crop_width, crop_height = extent(width, cols), extent(height, rows)
+
+    def starts(length, crop, count):
+        return (
+            [round(i * (length - crop) / (count - 1)) for i in range(count)] if count > 1 else [0]
+        )
+
+    return [
+        Tile(x, y, x + crop_width, y + crop_height)
+        for y in starts(height, crop_height, rows)
+        for x in starts(width, crop_width, cols)
+    ]
+
+
+def remap(row, tile: Tile, width, height):
+    x1, y1, x2, y2 = row["box"]
+    cw, ch = tile.right - tile.left, tile.bottom - tile.top
+    box = [
+        (tile.left + x1 * cw) / width,
+        (tile.top + y1 * ch) / height,
+        (tile.left + x2 * cw) / width,
+        (tile.top + y2 * ch) / height,
+    ]
+    clipped = (
+        (x1 <= 0.015 and tile.left > 0)
+        or (y1 <= 0.015 and tile.top > 0)
+        or (x2 >= 0.985 and tile.right < width)
+        or (y2 >= 0.985 and tile.bottom < height)
+    )
+    return dict(
+        row,
+        box=box,
+        source="tile",
+        tile=tile.normalized(width, height),
+        edge_truncated=clipped,
+        uncertain=row["uncertain"] or clipped,
+    )
+
+
+def area(box):
+    return max(0.0, box[2] - box[0]) * max(0.0, box[3] - box[1])
+
+
+def overlap(a, b):
+    return area([max(a[0], b[0]), max(a[1], b[1]), min(a[2], b[2]), min(a[3], b[3])])
+
+
+def fuse(rows, iou_threshold=0.5):
+    """Class-aware NMS and suppression of internal crop-edge fragments.
+
+    Scores are not averaged or treated as independent calibrated evidence.
+    """
+    out = []
+    for row in sorted(
+        rows, key=lambda x: (not x.get("edge_truncated", False), x["score"]), reverse=True
+    ):
+        candidate = None
+        a = row["box"]
+        for kept in out:
+            if row["category"] != kept["category"]:
+                continue
+            b = kept["box"]
+            intersect = overlap(a, b)
+            union = area(a) + area(b) - intersect
+            if (union > 0 and intersect / union >= iou_threshold) or (
+                row.get("edge_truncated", False) and area(a) > 0 and intersect / area(a) >= 0.8
+            ):
+                candidate = kept
+                break
+        if candidate is None:
+            out.append(dict(row, sources=[row.get("source", "global")]))
+        else:
+            source = row.get("source", "global")
+            if source not in candidate["sources"]:
+                candidate["sources"].append(source)
+    return sorted(out, key=lambda x: x["score"], reverse=True)

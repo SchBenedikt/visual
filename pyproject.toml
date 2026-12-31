@@ -17,11 +17,14 @@ dependencies = [
 [project.optional-dependencies]
 inference = ["torch>=2.16,<3", "transformers==5.27.1", "sentencepiece>=0.2,<1", "pillow-heif>=1,<2"]
 ann = ["faiss-cpu>=1.12,<2"]
+web = ["streamlit>=1.54,<2"]
 dev = ["pytest>=9.0.3,<10", "httpx>=0.28,<1", "ruff>=0.14,<1", "pip-audit>=2.9,<3"]
 [project.scripts]
 visual = "visual_service.__main__:main"
 [tool.setuptools.packages.find]
-include = ["visual_core*", "visual_service*"]
+include = ["visual_core*", "visual_service*", "visual_web*"]
+[tool.setuptools.package-data]
+visual_web = ["reports/*.json"]
 [tool.ruff]
 line-length = 100
 target-version = "py311"

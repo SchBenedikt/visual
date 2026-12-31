@@ -1,58 +1,136 @@
 # Visual
 
-Local visual recognition and semantic media search. Visual is the independent
-sister project to [Face](https://github.com/SchBenedikt/face): Face recognizes
-people; Visual indexes objects, scenes, visual attributes, and searchable image
-embeddings. Applications can combine results using their own stable media IDs.
-No Nextcloud or Face server is required.
+**Private visual intelligence · local object detection · semantic media search**
 
-**Development status:** initial implementation; not yet a production-certified release.
-Accuracy, throughput and hardware compatibility are documented as measured, not
-advertised. In particular, 90% precision is an evaluation target, not a guarantee.
+Visual turns photographs and sampled videos into searchable visual metadata.
+It is the independent sister project to [Face](https://github.com/SchBenedikt/face):
+Face indexes people; Visual indexes objects, scenes, visual attributes and text.
+Combine both using your application’s stable media IDs. Neither Nextcloud nor
+Face is required to deploy Visual.
 
-## What works
+Visual is a self-hosted development release, not a production certification.
+Accuracy and throughput are presented as measured, not guaranteed.
 
-- Real local RT-DETR object detection (COCO categories, normalized bounding boxes)
-  and SigLIP 2 multilingual visual/text embeddings, scene and context labels.
-- Four configurable profiles; no face identification or sensitive-person inference.
-- OCR through local Tesseract (opt-in), sampled video through FFmpeg.
-- Persistent, tenant-isolated SQLite job queue, per-content result reuse within
-  a tenant, retries, cancellation and generation fencing.
-- Versioned HTTP API and embeddable Python service; batch media operations,
-  cursor-based synchronization, correction and exclusion, exact search and
-  optional FAISS IVF-SQ8 approximate search with authoritative exact reranking.
-- Local verified safetensors model files; no remote-code execution or media
-  transmission during inference.
+![Actual Visual Streamlit profile comparison of an AI-generated park scene: Fast and Maximum detections with object crops and real pass counts](docs/assets/screenshots/profile-comparison.jpg)
 
-## Quick start (Linux/macOS)
+These are genuine browser captures of the implemented app connected to its local
+CPU backend. The AI-generated demo is **not annotated ground truth**. On this
+image Fast produced 5 localized detections (3 small) with one pass; Maximum
+produced 14 localized detections (5 small) across 16 passes. Extra detections can
+be false positives, especially at the lower Maximum threshold. No recognition
+outcomes were edited for the screenshot.
 
-Python 3.11–3.13 (tested on 3.12). Install FFmpeg, Tesseract and the desired OCR
-language data through your operating system package manager. On Debian/Ubuntu:
+<details>
+<summary>Screenshot gallery</summary>
+
+![Actual media library with the two indexed profile results](docs/assets/screenshots/media-library.jpg)
+
+![Recognition inspector with bounding boxes, dog crop, source and raw scores](docs/assets/screenshots/recognition-inspector.jpg)
+
+![Real tenant dashboard showing processed jobs and category counts](docs/assets/screenshots/dashboard.jpg)
+
+![Actual exact semantic text retrieval of the two indexed park variants](docs/assets/screenshots/semantic-search.jpg)
+
+![Actual queue with both completed inference jobs](docs/assets/screenshots/processing-queue.jpg)
+
+</details>
+
+
+## Highlights
+
+| Recognition | Operations | Privacy |
+|---|---|---|
+| RT-DETR global + adaptive multiscale overlapping tiles; class-aware merge | Durable tenant-scoped jobs, cancellation, retries, deduplication | No image upload to external AI services |
+| Optional pinned R18, RT-DETRv2, Grounding DINO | REST API, bounded media pages, exact search and opt-in ANN | Verified local safetensors, no remote model code |
+| SigLIP 2 visual/text embeddings, local optional OCR, sampled video | Standalone Streamlit web interface, review/history and JSON result export | Opt-in bounded JPEG preview, no retained original |
+
+## Recognition profiles
+
+| Profile | Default object score | Extra work |
+|---|---:|---|
+| Fast | .75 | One global pass; optional explicitly downloaded R18 selector |
+| Balanced | .55 | Up to 4 tiles if high resolution and missing/small/uncertain global evidence |
+| Accurate | .45 | Up to 9 tiles on eligible images, semantic mirror consistency |
+| Maximum | .35 | Up to 16 tiles on eligible images, semantic mirror consistency |
+
+Override tiling, threshold, tile size (128–2048), overlap (0–.5), and budget
+(1–16) per job. Tiles cover the full image without silently dropping regions.
+Raw detector scores are not calibrated probabilities; uncertain or crop-edge
+detections are marked. Optional custom English vocabulary is always flagged
+uncertain. Completely invisible objects cannot be verified.
+
+## Accuracy and performance
+
+The new paired 12-image COCO diagnostic uses an independent seed (2027), fixed
+IoU≥.5 and same-category one-to-one matching. The 48-image prior test and
+results under different hardware must not be compared as if identical.
+At threshold .75, global R50 precision is 97.4%, recall 39.4%; bounded tiled
+R50 precision 95.3%, recall 43.6%. At .90 both observed precision values are
+100% on this *small* diagnostic, with recall only 17.0% and 24.5%. These are
+not universal guarantees. 99.9% is an aspirational engineering objective,
+not a demonstrated operating point.
+See [revision evaluation](docs/REVISION_REPORT.md) for paired results, actual
+coverage, runtime cost, limitations, and reproducible commands.
+
+## Quick start (native CPU)
+
+Python 3.11–3.13 (3.12 validated). Install FFmpeg, Tesseract and desired OCR
+language data through your OS package manager.
+
 ```bash
-sudo apt install python3-venv ffmpeg tesseract-ocr tesseract-ocr-eng tesseract-ocr-deu
 python3 -m venv .venv
 source .venv/bin/activate
-# CPU-only PyTorch on Linux: avoid downloading GPU wheels.
 pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
-pip install -e '.[inference,ann]'
+pip install -e '.[inference,ann,web]'
 visual download-models
 visual verify-models
 visual doctor
 ```
 
-On Apple Silicon install PyTorch using PyPI rather than the Linux CPU index;
-try `VISUAL_DEVICE=mps` or use `cpu`. No physical Mac/GPU test is implied.
+On macOS install PyTorch from PyPI rather than the Linux wheel index. Native
+MPS/CUDA are optional and have not been independently measured here.
 
-Generate and store a high-entropy secret in a local password manager:
+Generate a tenant credential; do not copy it into logs or code:
+
 ```bash
 TOKEN=$(visual token)
 export VISUAL_TOKENS_JSON="$(python -c 'import json,sys; print(json.dumps({"local":sys.argv[1]}))' "$TOKEN")"
 visual serve --host 127.0.0.1 --port 8080
 ```
-In another shell, set TOKEN to that secret without pasting it into logs or code.
+
+In another terminal:
+
+```bash
+export VISUAL_WEB_API_URL=http://127.0.0.1:8080
+streamlit run visual_web/app.py --server.address=127.0.0.1 --browser.gatherUsageStats=false
+```
+
+Open localhost:8501 and use your tenant token. See [web documentation](docs/WEB.md).
+
+## Docker / TrueNAS SCALE
+
+Copy .env.example to .env, generate a unique secret and configure volumes.
+
+```bash
+docker compose -f docker-compose.web.yml build
+docker compose -f docker-compose.web.yml run --rm visual download-models
+docker compose -f docker-compose.web.yml up -d
+```
+
+The web service publishes only to loopback; the backend stays internal. Use a
+restricted HTTPS reverse proxy for remote access. The backend-only
+`docker-compose.yml` remains supported. CPU is first-class. Native macOS
+is required for MPS; Docker Desktop Linux containers cannot directly use Apple
+Metal. Release-triggered GHCR builds configure tags, image scanning, SBOM and
+provenance; no image publication is claimed until CI confirms it. See
+[installation and hardware](docs/INSTALLATION.md).
+
+## API and large libraries
+
 ```bash
 curl -H "Authorization: Bearer $TOKEN" \
   -F 'media_id=nextcloud-file-123' -F 'file=@photo.jpg' \
+  -F 'configuration={"profile":"accurate","retain_preview":true}' \
   http://127.0.0.1:8080/api/v1/analyze
 curl -H "Authorization: Bearer $TOKEN" \
   http://127.0.0.1:8080/api/v1/media/nextcloud-file-123
@@ -61,39 +139,31 @@ curl -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
   http://127.0.0.1:8080/api/v1/search
 ```
 
-The analysis response contains a durable job ID; poll the job or sync changes.
-The first request loads models; the core recognition weights require about
-1.7 GB on disk. Individual source uploads are temporarily staged and removed
-when the job reaches a terminal state. Results remain until deleted.
+Analysis returns a durable job ID; poll or sync changes. Individual source
+uploads are staged temporarily and removed after terminal job state. Metadata,
+corrections and optional private previews remain until deleted. Exact search
+remains default; approximate IVF-SQ8 has measured recall/latency limitations
+and is explicit opt-in. Chunked retrieval and the paginated web client avoid
+materializing a whole library. Synthetic scaling is not real image ingestion.
 
-## Docker / TrueNAS SCALE
+## Architecture and docs
 
-Copy `.env.example` to `.env`, replace its sample password with a generated
-secret, and run:
-```bash
-docker compose build
-docker compose run --rm visual download-models
-docker compose up -d
-docker compose logs -f visual
+```text
+Browser / Streamlit ── authenticated API ── durable queue ── local inference
+CLI / integration  ─────────────────────── tenant SQLite ─── vector search
+                                            │
+                                   pinned model manifests
 ```
 
-The compose service publishes only to localhost. For a remote client put it
-behind authenticated HTTPS and restrict network access. Persistent data and
-model volumes are separate. No GPU is required. Native macOS is recommended for
-MPS because Docker Desktop Linux containers cannot directly use Apple Metal.
-See [installation and hardware](docs/INSTALLATION.md). The Docker files and CI
-are included; a local Docker daemon was not available during this implementation.
-
-## Documentation
-
-- [Implementation report](docs/IMPLEMENTATION_REPORT.md)
+- [Web application and deployment](docs/WEB.md)
+- [Revision audit](docs/REVISION_AUDIT.md) and [implementation report](docs/REVISION_REPORT.md)
 - [Architecture and Face comparison](docs/ARCHITECTURE.md)
-- [API and integration](docs/API.md), [Face/Nextcloud integration](docs/INTEGRATION.md)
+- [API](docs/API.md), [Face/Nextcloud integration](docs/INTEGRATION.md)
 - [Model provenance, licenses and evaluation](docs/MODELS.md)
-- [Configuration and deployment](docs/INSTALLATION.md)
-- [Security and privacy](SECURITY.md)
-- [Performance and validation](docs/EVALUATION.md)
+- [Configuration and hardware](docs/INSTALLATION.md)
+- [Security and privacy](SECURITY.md), [prior evaluation](docs/EVALUATION.md)
 - [Contributing](CONTRIBUTING.md)
 
-Software: MIT. Model weights and evaluation datasets have separate licenses;
-weights and datasets are not included in this repository.
+Software: MIT. Model weights and evaluation datasets retain separate licenses;
+weights and datasets are not included. The project demo photograph is
+AI-generated, not annotated evaluation ground truth.

@@ -10,7 +10,15 @@ from urllib.request import urlopen
 MODELS = {
     "detector": ("PekingU/rtdetr_r50vd", "df939e661d8c52e80608d1ec566561aabd25a4e7"),
     "semantic": ("google/siglip2-base-patch16-224", "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2"),
+    "detector_fast": ("PekingU/rtdetr_r18vd", "ac77a11ff0170a41b771c03264987f8ce2b0d753"),
+    "detector_v2": ("PekingU/rtdetr_v2_r50vd", "282494075698cab9faa1096ae26856890030c817"),
+    "open_vocabulary": (
+        "IDEA-Research/grounding-dino-tiny",
+        "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+    ),
 }
+REQUIRED_MODELS = ("detector", "semantic")
+DETECTORS = ("detector", "detector_fast", "detector_v2")
 
 
 def checksum(path):

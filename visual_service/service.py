@@ -113,6 +113,7 @@ class VisualService:
                 self.settings.max_queue,
                 priority,
                 captured,
+                display_name=Path(filename or "").name[:256],
             )
             consumed = result.pop("consumed")
             return result

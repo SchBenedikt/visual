@@ -73,6 +73,20 @@ CREATE INDEX IF NOT EXISTS changes_tenant ON changes(tenant,seq);
 CREATE TABLE IF NOT EXISTS keyword_doc(docid INTEGER PRIMARY KEY,tenant TEXT NOT NULL,media_id TEXT NOT NULL,UNIQUE(tenant,media_id));
 CREATE VIRTUAL TABLE IF NOT EXISTS keyword USING fts5(tenant UNINDEXED, media_id UNINDEXED, text);
 CREATE TABLE IF NOT EXISTS metrics(key TEXT PRIMARY KEY, value REAL NOT NULL);
+CREATE INDEX IF NOT EXISTS media_state ON media(tenant,state,id);
+CREATE INDEX IF NOT EXISTS jobs_state_tenant ON jobs(tenant,state);
+CREATE TABLE IF NOT EXISTS media_details(
+ tenant TEXT NOT NULL, media_id TEXT NOT NULL, display_name TEXT NOT NULL DEFAULT '',
+ suffix TEXT NOT NULL DEFAULT '', profile TEXT, analysis TEXT, preview BLOB,
+ duration REAL, PRIMARY KEY(tenant,media_id),
+ FOREIGN KEY(tenant,media_id) REFERENCES media(tenant,id) ON DELETE CASCADE
+) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS correction_history(
+ tenant TEXT NOT NULL, media_id TEXT NOT NULL, seq INTEGER PRIMARY KEY AUTOINCREMENT,
+ category TEXT NOT NULL, action TEXT NOT NULL, payload TEXT NOT NULL, updated REAL NOT NULL,
+ FOREIGN KEY(tenant,media_id) REFERENCES media(tenant,id) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS correction_history_lookup ON correction_history(tenant,media_id,seq);
 
 """
 
@@ -114,7 +128,7 @@ class Store:
         with self.connect() as c:
             c.execute("PRAGMA journal_mode=WAL")
             version = c.execute("PRAGMA user_version").fetchone()[0]
-            if version not in (0, 1, 2, 3):
+            if version not in (0, 1, 2, 3, 4):
                 raise RuntimeError("Unsupported database schema")
             c.executescript(SCHEMA)
             if version == 1:
@@ -136,6 +150,8 @@ class Store:
                    ON CONFLICT(tenant) DO UPDATE SET seq=max(tenant_change_seq.seq,excluded.seq)""")
                 c.execute("PRAGMA user_version=3")
                 c.commit()
+            if version < 4:
+                c.execute("PRAGMA user_version=4")
 
     @contextmanager
     def connect(self, write=False):
@@ -184,6 +200,7 @@ class Store:
         max_queue,
         priority=0,
         captured=None,
+        display_name="",
     ):
         valid_id(id)
         now = time.time()
@@ -245,6 +262,13 @@ class Store:
               captured=excluded.captured,frames=NULL,ocr=NULL,embedding_version=NULL,embedding=NULL""",
                 (tenant, id, hash, pipeline, generation, now, captured),
             )
+            c.execute(
+                """INSERT INTO media_details(tenant,media_id,display_name,suffix,profile)
+                VALUES(?,?,?,?,?) ON CONFLICT(tenant,media_id) DO UPDATE SET
+                display_name=excluded.display_name,suffix=excluded.suffix,profile=excluded.profile,
+                analysis=NULL,preview=NULL,duration=NULL""",
+                (tenant, id, display_name, suffix, options.get("profile")),
+            )
             cached = c.execute(
                 """SELECT id,frames,ocr,embedding_version,embedding FROM media
                WHERE tenant=? AND hash=? AND pipeline=? AND state='done' AND id!=? LIMIT 1""",
@@ -267,6 +291,12 @@ class Store:
                     """INSERT INTO predictions SELECT tenant,?,seq,kind,category,score,payload
                     FROM predictions WHERE tenant=? AND media_id=?""",
                     (id, tenant, cached["id"]),
+                )
+                c.execute(
+                    """UPDATE media_details SET (analysis,preview,duration)=
+                    (SELECT analysis,preview,duration FROM media_details WHERE tenant=? AND media_id=?)
+                    WHERE tenant=? AND media_id=?""",
+                    (tenant, cached["id"], tenant, id),
                 )
                 self._refresh_keywords(c, tenant, id)
                 self.metric(c, "cache_hits")
@@ -365,6 +395,15 @@ class Store:
                     id,
                     job["generation"],
                 ),
+            )
+            preview = result.get("preview")
+            if preview is not None and (
+                not isinstance(preview, bytes) or len(preview) > 256 * 1024
+            ):
+                raise ValueError("Invalid preview")
+            c.execute(
+                """UPDATE media_details SET analysis=?,preview=?,duration=? WHERE tenant=? AND media_id=?""",
+                (dumps(result.get("analysis") or {}), preview, elapsed, t, id),
             )
             self._refresh_keywords(c, t, id)
             c.execute(
@@ -540,6 +579,11 @@ class Store:
                DO UPDATE SET action=excluded.action,payload=excluded.payload""",
                 (tenant, id, category, action, dumps(payload)),
             )
+            c.execute(
+                """INSERT INTO correction_history(tenant,media_id,category,action,payload,updated)
+                VALUES(?,?,?,?,?,?)""",
+                (tenant, id, category, action, dumps(payload), time.time()),
+            )
             self._refresh_keywords(c, tenant, id)
             c.execute(
                 "UPDATE media SET updated=? WHERE tenant=? AND id=?", (time.time(), tenant, id)
@@ -557,6 +601,15 @@ class Store:
             if not row:
                 raise Missing()
             out = dict(row)
+            detail = c.execute(
+                """SELECT display_name,suffix,profile,analysis,duration,preview IS NOT NULL AS has_preview
+                FROM media_details WHERE tenant=? AND media_id=?""",
+                (tenant, id),
+            ).fetchone()
+            if detail:
+                out.update(dict(detail))
+                out["analysis"] = json.loads(out["analysis"] or "{}")
+                out["has_preview"] = bool(out["has_preview"])
             out["predictions"] = [
                 json.loads(r[0])
                 for r in c.execute(
@@ -654,6 +707,90 @@ class Store:
             {"id": id, "score": score}
             for score, id in sorted(heap, reverse=True)[offset : offset + limit]
         ]
+
+    def media_list(self, tenant, after="", limit=50, state=None, category=None, minimum=0):
+        """Stable keyset pagination; never materialize predictions, BLOBs or all media."""
+        limit = min(limit, 100)
+        sql = """SELECT m.id,m.state,m.updated,m.captured,m.embedding_version,
+            d.display_name,d.suffix,d.profile,d.preview IS NOT NULL AS has_preview
+            FROM media m LEFT JOIN media_details d ON d.tenant=m.tenant AND d.media_id=m.id
+            WHERE m.tenant=? AND m.id>?"""
+        args = [tenant, after]
+        if state:
+            sql += " AND m.state=?"
+            args.append(state)
+        if category:
+            sql += """ AND EXISTS(SELECT 1 FROM category_members p WHERE p.tenant=m.tenant
+                 AND p.media_id=m.id AND p.category=? AND p.score>=?)"""
+            args.extend((category, minimum))
+        sql += " ORDER BY m.id LIMIT ?"
+        with self.connect() as c:
+            return [dict(r) for r in c.execute(sql, (*args, limit))]
+
+    def preview(self, tenant, id):
+        with self.connect() as c:
+            row = c.execute(
+                """SELECT preview FROM media_details WHERE tenant=? AND media_id=? AND preview IS NOT NULL""",
+                (tenant, id),
+            ).fetchone()
+            if not row:
+                raise Missing()
+            return row[0]
+
+    def keyword_search(self, tenant, text, limit=50):
+        expression = match_expression(text)
+        if not expression:
+            return []
+        with self.connect() as c:
+            return [
+                dict(r)
+                for r in c.execute(
+                    """SELECT m.id,m.state,d.display_name FROM keyword
+                JOIN media m ON m.tenant=keyword.tenant AND m.id=keyword.media_id
+                LEFT JOIN media_details d ON d.tenant=m.tenant AND d.media_id=m.id
+                WHERE keyword.tenant=? AND keyword MATCH ? AND m.state='done'
+                ORDER BY rank LIMIT ?""",
+                    (tenant, expression, min(limit, 100)),
+                )
+            ]
+
+    def correction_log(self, tenant, id, after=0, limit=50):
+        with self.connect() as c:
+            if not c.execute(
+                "SELECT 1 FROM media WHERE tenant=? AND id=?", (tenant, id)
+            ).fetchone():
+                raise Missing()
+            return [
+                dict(seq=r[0], category=r[1], action=r[2], **json.loads(r[3]), updated=r[4])
+                for r in c.execute(
+                    """SELECT seq,category,action,payload,updated FROM correction_history
+                    WHERE tenant=? AND media_id=? AND seq>? ORDER BY seq LIMIT ?""",
+                    (tenant, id, after, min(limit, 100)),
+                )
+            ]
+
+    def overview(self, tenant):
+        data = self.stats(tenant)
+        with self.connect() as c:
+            data["categories"] = [
+                dict(r)
+                for r in c.execute(
+                    """SELECT category,count FROM category_counts WHERE tenant=? ORDER BY count DESC,category LIMIT 20""",
+                    (tenant,),
+                )
+            ]
+            data["embedding_count"] = c.execute(
+                "SELECT count(*) FROM media WHERE tenant=? AND state='done' AND embedding_version IS NOT NULL",
+                (tenant,),
+            ).fetchone()[0]
+            sample = c.execute(
+                """SELECT duration FROM media_details WHERE tenant=? AND duration IS NOT NULL
+                ORDER BY media_id DESC LIMIT 1000""",
+                (tenant,),
+            ).fetchall()
+            data["duration_sample"] = len(sample)
+            data["mean_seconds"] = sum(r[0] for r in sample) / len(sample) if sample else None
+        return data
 
     def categories(self, tenant, prefix, after, limit):
         with self.connect() as c:

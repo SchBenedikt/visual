@@ -154,3 +154,18 @@ def ocr(image, languages):
         "words": words,
         "configured_languages": languages,
     }
+
+
+def thumbnail_jpeg(image):
+    """Bounded EXIF-free preview, never retain a full original."""
+    img = image.copy()
+    img.thumbnail((960, 960))
+    for quality in (82, 65, 45, 28):
+        buffer = io.BytesIO()
+        img.save(buffer, "JPEG", quality=quality, optimize=True)
+        if buffer.tell() <= 256 * 1024:
+            return buffer.getvalue()
+    img.thumbnail((480, 480))
+    buffer = io.BytesIO()
+    img.save(buffer, "JPEG", quality=50)
+    return buffer.getvalue() if buffer.tell() <= 256 * 1024 else None
