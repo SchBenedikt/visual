@@ -234,9 +234,10 @@ fabricated boxes. Original filenames are optional details, not navigation.
 Raw scores are explicitly model-specific values, not probabilities.
 Dashed boxes and competing-label notes identify review candidates; observed
 support from distinct model families is distinguished from correlated passes.
-The default detail and camera overlays show independently supported candidates,
-with all raw candidates accessible explicitly. Category browsing still includes
-all indexed matches and visibly distinguishes provisional evidence. Optional
+The default detail, category and camera overlays show independently supported
+and strong primary-model-only detections. The latter are dashed and explicitly
+not independently corroborated; all lower-evidence raw candidates are accessible
+explicitly. Category browsing still includes all indexed matching media. Optional
 confirmation/rejection remains a separate human correction.
 
 The model workspace provides installed/loaded status cards and administrator-

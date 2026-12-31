@@ -13,8 +13,8 @@ from .visualization import (
     inline_image,
     mask_on_preview,
     raw_score_label,
-    supported_or_legacy,
     valid_normalized_box,
+    visible_localized,
 )
 
 
@@ -86,7 +86,7 @@ def object_intelligence(api, media_id, preview, *, key, first_timestamp, show_ca
         raise
     generation = data.get("generation")
     all_objects = [r for r in data.get("objects", []) if valid_normalized_box(r.get("box"))]
-    objects = [r for r in all_objects if show_candidates or supported_or_legacy(r)]
+    objects = visible_localized(all_objects, show_candidates)
     st.subheader("Object intelligence")
     st.caption(
         "Inspect an individual recognized region, segment it, or compare its visual embedding "

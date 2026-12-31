@@ -1,0 +1,84 @@
+{
+  "protocol": "Display-only subset of the frozen prior independent 20-image actual predictions. Not model inference, threshold fitting, or new recognition. Fixed evidence policy before evaluation.",
+  "raw_source": "source-specialization-independent-coco-pair.json",
+  "results": {
+    "prior_supported_only": {
+      "mapped": 63,
+      "metrics": {
+        "AP": 0.47272257824238006,
+        "AP50": 0.5439635179734189,
+        "AP75": 0.5049215056640799,
+        "AP_small": 0.161995128084237,
+        "AP_medium": 0.49931123547137324,
+        "AP_large": 0.6552999417588817,
+        "AR1": 0.3783877383877383,
+        "AR10": 0.487043797043797,
+        "AR100": 0.4882722982722983,
+        "AR_small": 0.16277777777777777,
+        "AR_medium": 0.5032608695652174,
+        "AR_large": 0.6833333333333333
+      },
+      "fixed_all_emitted": {
+        "tp": 56,
+        "fp": 7,
+        "fn": 83,
+        "gt": 139,
+        "ignored_detections": 0,
+        "precision": 0.8888888888888888,
+        "recall": 0.4028776978417266
+      }
+    },
+    "new_supported_and_strong": {
+      "mapped": 100,
+      "metrics": {
+        "AP": 0.5602492253391158,
+        "AP50": 0.6474333244135223,
+        "AP75": 0.6017460529836766,
+        "AP_small": 0.34460238881030963,
+        "AP_medium": 0.5555556238853698,
+        "AP_large": 0.7328771112405358,
+        "AR1": 0.4626802662096779,
+        "AR10": 0.5858037334507923,
+        "AR100": 0.5870322346792936,
+        "AR_small": 0.349,
+        "AR_medium": 0.5605072463768117,
+        "AR_large": 0.7704481792717087
+      },
+      "fixed_all_emitted": {
+        "tp": 85,
+        "fp": 15,
+        "fn": 54,
+        "gt": 139,
+        "ignored_detections": 0,
+        "precision": 0.85,
+        "recall": 0.6115107913669064
+      }
+    },
+    "all_raw": {
+      "mapped": 159,
+      "metrics": {
+        "AP": 0.5900786893920035,
+        "AP50": 0.6909081656235122,
+        "AP75": 0.6257413173749806,
+        "AP_small": 0.421995128084237,
+        "AP_medium": 0.5848414521337466,
+        "AP_large": 0.7546156086196855,
+        "AR1": 0.48488633782751434,
+        "AR10": 0.6387680002385885,
+        "AR100": 0.6399965014670898,
+        "AR_small": 0.4308888888888888,
+        "AR_medium": 0.6152173913043478,
+        "AR_large": 0.8368347338935574
+      },
+      "fixed_all_emitted": {
+        "tp": 100,
+        "fp": 59,
+        "fn": 39,
+        "gt": 139,
+        "ignored_detections": 0,
+        "precision": 0.6289308176100629,
+        "recall": 0.7194244604316546
+      }
+    }
+  }
+}

@@ -81,8 +81,11 @@ def supported_or_legacy(p):
 def strong_model_only(p):
     """Existing primary-detector high raw-score convention, not calibrated evidence."""
     score = p.get("score")
+    crop = p.get("crop_evidence") or {}
+    margin = crop.get("raw_similarity_margin") if isinstance(crop, dict) else None
     return (
         p.get("evidence_level") in ("candidate", "not_assessed")
+        and not (isinstance(margin, (int, float)) and math.isfinite(margin) and margin <= -0.08)
         and p.get("score_type") == "detector_score"
         and isinstance(score, (int, float))
         and math.isfinite(score)
@@ -90,6 +93,18 @@ def strong_model_only(p):
         and not p.get("competing_labels")
         and not p.get("edge_truncated")
     )
+
+
+def default_visible(p):
+    """Show supported and plausible primary-only detections without conflating evidence."""
+    return supported_or_legacy(p) or strong_model_only(p)
+
+
+def visible_localized(rows, show_all=False):
+    """Identical default evidence policy for detail, category, live and object views."""
+    return [
+        p for p in rows if valid_normalized_box(p.get("box")) and (show_all or default_visible(p))
+    ]
 
 
 def provisional_box(p):
