@@ -1,0 +1,783 @@
+{
+  "seed": 20270106,
+  "population": {
+    "baseline:dj-crowd.jpg": 55,
+    "baseline:street-art.jpg": 23,
+    "candidate:dj-crowd.jpg": 51,
+    "candidate:street-art.jpg": 23
+  },
+  "inputs_sha256": {
+    "baseline": "02ff09ddae8653b786e24c95871ed36d515da5685d32309ddbdb784f1162380e",
+    "candidate": "f0aee0fc09ac88ceee1aa5f622ba051b85dc3b617598cde41ca8ed50c5dadbd2"
+  },
+  "records": [
+    {
+      "model": "candidate",
+      "image": "street-art.jpg",
+      "prediction_index": 13,
+      "category": "object.accessory.earrings",
+      "box": [
+        0.7840799873257861,
+        0.417339077702275,
+        0.7949182486828462,
+        0.4365123466209129
+      ],
+      "raw_score": 0.42263054847717285,
+      "evidence_level": "candidate",
+      "source": "open_vocabulary_tile",
+      "sample_id": "R01"
+    },
+    {
+      "model": "baseline",
+      "image": "dj-crowd.jpg",
+      "prediction_index": 40,
+      "category": "object.electronics.camera",
+      "box": [
+        0.24849311828613282,
+        0.40781885415690045,
+        0.2572584228515625,
+        0.4201547539348162
+      ],
+      "raw_score": 0.32765376567840576,
+      "evidence_level": "not_assessed",
+      "source": "open_vocabulary",
+      "sample_id": "R02"
+    },
+    {
+      "model": "candidate",
+      "image": "dj-crowd.jpg",
+      "prediction_index": 41,
+      "category": "object.electronics.camera",
+      "box": [
+        0.5320211334228515,
+        0.4553171383514204,
+        0.5395995864868164,
+        0.46702764809031033
+      ],
+      "raw_score": 0.3335285782814026,
+      "evidence_level": "not_assessed",
+      "source": "open_vocabulary_tile",
+      "sample_id": "R03"
+    },
+    {
+      "model": "candidate",
+      "image": "street-art.jpg",
+      "prediction_index": 19,
+      "category": "object.accessory.bracelet",
+      "box": [
+        0.4160645096390336,
+        0.5594053621645327,
+        0.4375274564013069,
+        0.6023133595784506
+      ],
+      "raw_score": 0.2561566233634949,
+      "evidence_level": "candidate",
+      "source": "open_vocabulary",
+      "sample_id": "R04"
+    },
+    {
+      "model": "baseline",
+      "image": "dj-crowd.jpg",
+      "prediction_index": 5,
+      "category": "object.accessory.suitcase",
+      "box": [
+        0.9236988067626953,
+        0.2814806357526251,
+        0.9678709411621094,
+        0.34155225369310194
+      ],
+      "raw_score": 0.6597774624824524,
+      "evidence_level": "candidate",
+      "source": "tile",
+      "sample_id": "R05"
+    },
+    {
+      "model": "candidate",
+      "image": "dj-crowd.jpg",
+      "prediction_index": 17,
+      "category": "object.electronics.speaker",
+      "box": [
+        0.8933965454101562,
+        0.37933751322104114,
+        0.9564639892578125,
+        0.5076100184728343
+      ],
+      "raw_score": 0.47651997208595276,
+      "evidence_level": "crop_supported",
+      "source": "open_vocabulary",
+      "sample_id": "R06"
+    },
+    {
+      "model": "baseline",
+      "image": "dj-crowd.jpg",
+      "prediction_index": 44,
+      "category": "object.extra.server_rack",
+      "box": [
+        0.1654579620361328,
+        0.4485355407955185,
+        0.23833134460449218,
+        0.5578780833225905
+      ],
+      "raw_score": 0.32208678126335144,
+      "evidence_level": "not_assessed",
+      "source": "open_vocabulary",
+      "sample_id": "R07"
+    },
+    {
+      "model": "baseline",
+      "image": "dj-crowd.jpg",
+      "prediction_index": 2,
+      "category": "object.household.cup",
+      "box": [
+        0.18194802856445313,
+        0.5637276043436796,
+        0.19635325622558594,
+        0.5957409615322637
+      ],
+      "raw_score": 0.7871490716934204,
+      "evidence_level": "cross_detector",
+      "source": "tile",
+      "sample_id": "R08"
+    },
+    {
+      "model": "candidate",
+      "image": "dj-crowd.jpg",
+      "prediction_index": 50,
+      "category": "object.electronics.speaker",
+      "box": [
+        0.0,
+        0.4605034213564129,
+        0.1425306396484375,
+        0.9655236631000375
+      ],
+      "raw_score": 0.18553940951824188,
+      "evidence_level": "not_assessed",
+      "source": "open_vocabulary",
+      "sample_id": "R09"
+    },
+    {
+      "model": "baseline",
+      "image": "dj-crowd.jpg",
+      "prediction_index": 41,
+      "category": "object.electronics.camera",
+      "box": [
+        0.5321207885742187,
+        0.4555408614405588,
+        0.5398052368164062,
+        0.46680900649552315
+      ],
+      "raw_score": 0.3270919919013977,
+      "evidence_level": "not_assessed",
+      "source": "open_vocabulary",
+      "sample_id": "R10"
+    },
+    {
+      "model": "baseline",
+      "image": "dj-crowd.jpg",
+      "prediction_index": 14,
+      "category": "object.electronics.camera",
+      "box": [
+        0.12340939331054687,
+        0.40974300090533,
+        0.13630616760253905,
+        0.43223374068301146
+      ],
+      "raw_score": 0.4893307089805603,
+      "evidence_level": "cross_detector",
+      "source": "open_vocabulary",
+      "sample_id": "R11"
+    },
+    {
+      "model": "candidate",
+      "image": "dj-crowd.jpg",
+      "prediction_index": 27,
+      "category": "object.electronics.speaker",
+      "box": [
+        0.688755859375,
+        0.5227602878744375,
+        0.7177095031738281,
+        0.5685413016536189
+      ],
+      "raw_score": 0.423574835062027,
+      "evidence_level": "candidate",
+      "source": "open_vocabulary_tile",
+      "sample_id": "R12"
+    },
+    {
+      "model": "baseline",
+      "image": "dj-crowd.jpg",
+      "prediction_index": 11,
+      "category": "object.accessory.suitcase",
+      "box": [
+        0.3661146240234375,
+        0.5150315638623898,
+        0.41089889526367185,
+        0.5555644926782534
+      ],
+      "raw_score": 0.5694826245307922,
+      "evidence_level": "candidate",
+      "source": "tile",
+      "sample_id": "R13"
+    },
+    {
+      "model": "candidate",
+      "image": "street-art.jpg",
+      "prediction_index": 5,
+      "category": "object.clothing.dress",
+      "box": [
+        0.6702789495020737,
+        0.49804373140688296,
+        0.8622964929651331,
+        1.0
+      ],
+      "raw_score": 0.6018789410591125,
+      "evidence_level": "crop_supported",
+      "source": "open_vocabulary",
+      "sample_id": "R14"
+    },
+    {
+      "model": "candidate",
+      "image": "street-art.jpg",
+      "prediction_index": 8,
+      "category": "object.accessory.eyeglasses",
+      "box": [
+        0.4991881759078414,
+        0.4204106154265227,
+        0.5410286232277199,
+        0.4734119485925745
+      ],
+      "raw_score": 0.5574712157249451,
+      "evidence_level": "candidate",
+      "source": "open_vocabulary",
+      "sample_id": "R15"
+    },
+    {
+      "model": "baseline",
+      "image": "street-art.jpg",
+      "prediction_index": 8,
+      "category": "object.accessory.bracelet",
+      "box": [
+        0.8093419958043981,
+        0.7296454818160446,
+        0.8410014399775753,
+        0.8031000914397063
+      ],
+      "raw_score": 0.5630248188972473,
+      "evidence_level": "cross_detector",
+      "source": "open_vocabulary",
+      "sample_id": "R16"
+    },
+    {
+      "model": "candidate",
+      "image": "street-art.jpg",
+      "prediction_index": 21,
+      "category": "object.clothing.dress",
+      "box": [
+        0.43414250126591436,
+        0.47955813231291594,
+        0.5555555555555556,
+        1.0
+      ],
+      "raw_score": 0.19436928629875183,
+      "evidence_level": "candidate",
+      "source": "open_vocabulary_tile",
+      "sample_id": "R17"
+    },
+    {
+      "model": "baseline",
+      "image": "dj-crowd.jpg",
+      "prediction_index": 25,
+      "category": "object.accessory.sunglasses",
+      "box": [
+        0.6368663635253906,
+        0.4283196810327684,
+        0.6421616821289062,
+        0.431430868867323
+      ],
+      "raw_score": 0.4046459197998047,
+      "evidence_level": "candidate",
+      "source": "open_vocabulary_tile",
+      "sample_id": "R18"
+    },
+    {
+      "model": "baseline",
+      "image": "street-art.jpg",
+      "prediction_index": 11,
+      "category": "object.electronics.headphones",
+      "box": [
+        0.09693891030770763,
+        0.27387359407212997,
+        0.2206470583692009,
+        0.6186051545319734
+      ],
+      "raw_score": 0.3907962739467621,
+      "evidence_level": "candidate",
+      "source": "open_vocabulary_tile",
+      "sample_id": "R19"
+    },
+    {
+      "model": "candidate",
+      "image": "street-art.jpg",
+      "prediction_index": 3,
+      "category": "object.animal.bear",
+      "box": [
+        0.23549254431768699,
+        0.0,
+        0.5008660775643808,
+        0.5540143825389721
+      ],
+      "raw_score": 0.5880802869796753,
+      "evidence_level": "candidate",
+      "source": "tile",
+      "sample_id": "R20"
+    },
+    {
+      "model": "candidate",
+      "image": "dj-crowd.jpg",
+      "prediction_index": 47,
+      "category": "object.electronics.speaker",
+      "box": [
+        0.9683892822265625,
+        0.12815867520040314,
+        0.9894478759765625,
+        0.1956821443796292
+      ],
+      "raw_score": 0.2745470702648163,
+      "evidence_level": "not_assessed",
+      "source": "open_vocabulary_tile",
+      "sample_id": "R21"
+    },
+    {
+      "model": "baseline",
+      "image": "dj-crowd.jpg",
+      "prediction_index": 38,
+      "category": "object.sports.basketball_hoop",
+      "box": [
+        0.3188663635253906,
+        0.6345426343785159,
+        0.4546182861328125,
+        0.7900373228893212
+      ],
+      "raw_score": 0.33092203736305237,
+      "evidence_level": "not_assessed",
+      "source": "open_vocabulary",
+      "sample_id": "R22"
+    },
+    {
+      "model": "candidate",
+      "image": "dj-crowd.jpg",
+      "prediction_index": 2,
+      "category": "object.electronics.cell_phone",
+      "box": [
+        0.10186659240722658,
+        0.459352132417059,
+        0.10826563262939454,
+        0.4909347971943559
+      ],
+      "raw_score": 0.7289068102836609,
+      "evidence_level": "candidate",
+      "source": "tile",
+      "sample_id": "R23"
+    },
+    {
+      "model": "candidate",
+      "image": "street-art.jpg",
+      "prediction_index": 12,
+      "category": "object.art.graffiti",
+      "box": [
+        0.0,
+        0.002211838960647583,
+        0.505811290976442,
+        0.5692449852272317
+      ],
+      "raw_score": 0.4309602379798889,
+      "evidence_level": "candidate",
+      "source": "open_vocabulary_tile",
+      "sample_id": "R24"
+    },
+    {
+      "model": "candidate",
+      "image": "dj-crowd.jpg",
+      "prediction_index": 1,
+      "category": "object.household.cup",
+      "box": [
+        0.18194802856445313,
+        0.5637276043436796,
+        0.19635325622558594,
+        0.5957409615322637
+      ],
+      "raw_score": 0.7871490716934204,
+      "evidence_level": "cross_detector",
+      "source": "tile",
+      "sample_id": "R25"
+    },
+    {
+      "model": "baseline",
+      "image": "street-art.jpg",
+      "prediction_index": 18,
+      "category": "object.art.sculpture",
+      "box": [
+        0.4326119599518953,
+        0.02595791110286006,
+        0.5888503745750144,
+        0.5030479431152344
+      ],
+      "raw_score": 0.3153102695941925,
+      "evidence_level": "candidate",
+      "source": "open_vocabulary",
+      "sample_id": "R26"
+    },
+    {
+      "model": "candidate",
+      "image": "street-art.jpg",
+      "prediction_index": 1,
+      "category": "object.animal.elephant",
+      "box": [
+        0.7058872849232068,
+        0.0,
+        1.0,
+        0.5543367951004593
+      ],
+      "raw_score": 0.8058369755744934,
+      "evidence_level": "candidate",
+      "source": "tile",
+      "sample_id": "R27"
+    },
+    {
+      "model": "candidate",
+      "image": "dj-crowd.jpg",
+      "prediction_index": 23,
+      "category": "object.electronics.speaker",
+      "box": [
+        0.7339998779296875,
+        0.5061375753709216,
+        0.7617808227539062,
+        0.5699064382441872
+      ],
+      "raw_score": 0.4419288635253906,
+      "evidence_level": "candidate",
+      "source": "open_vocabulary",
+      "sample_id": "R28"
+    },
+    {
+      "model": "baseline",
+      "image": "street-art.jpg",
+      "prediction_index": 19,
+      "category": "object.accessory.earrings",
+      "box": [
+        0.7822196395308884,
+        0.41293822394477,
+        0.7965952555338541,
+        0.4450107150607639
+      ],
+      "raw_score": 0.30880802869796753,
+      "evidence_level": "candidate",
+      "source": "open_vocabulary",
+      "sample_id": "R29"
+    },
+    {
+      "model": "candidate",
+      "image": "dj-crowd.jpg",
+      "prediction_index": 0,
+      "category": "object.household.bottle",
+      "box": [
+        0.19460803222656248,
+        0.5328027055340862,
+        0.2115227813720703,
+        0.5958065059425101
+      ],
+      "raw_score": 0.9182706475257874,
+      "evidence_level": "crop_supported",
+      "source": "tile",
+      "sample_id": "R30"
+    },
+    {
+      "model": "baseline",
+      "image": "dj-crowd.jpg",
+      "prediction_index": 19,
+      "category": "object.electronics.speaker",
+      "box": [
+        0.6370411987304687,
+        0.4593289094728577,
+        0.6758690185546875,
+        0.5365212034736546
+      ],
+      "raw_score": 0.42980512976646423,
+      "evidence_level": "crop_supported",
+      "source": "open_vocabulary",
+      "sample_id": "R31"
+    },
+    {
+      "model": "candidate",
+      "image": "dj-crowd.jpg",
+      "prediction_index": 26,
+      "category": "object.electronics.speaker",
+      "box": [
+        0.8797757568359375,
+        0.48202428240143913,
+        0.9488526611328125,
+        0.6035387435103365
+      ],
+      "raw_score": 0.42402565479278564,
+      "evidence_level": "candidate",
+      "source": "open_vocabulary",
+      "sample_id": "R32"
+    },
+    {
+      "model": "baseline",
+      "image": "dj-crowd.jpg",
+      "prediction_index": 37,
+      "category": "object.structure.stage",
+      "box": [
+        0.09900999450683594,
+        0.5498100436697215,
+        0.9807171630859375,
+        0.9954736245722389
+      ],
+      "raw_score": 0.3331191837787628,
+      "evidence_level": "not_assessed",
+      "source": "open_vocabulary",
+      "sample_id": "R33"
+    },
+    {
+      "model": "baseline",
+      "image": "dj-crowd.jpg",
+      "prediction_index": 53,
+      "category": "object.structure.balcony",
+      "box": [
+        0.001027524471282959,
+        0.18958832250624064,
+        0.41495928955078126,
+        0.2969663066710224
+      ],
+      "raw_score": 0.30262720584869385,
+      "evidence_level": "not_assessed",
+      "source": "open_vocabulary",
+      "sample_id": "R34"
+    },
+    {
+      "model": "candidate",
+      "image": "street-art.jpg",
+      "prediction_index": 7,
+      "category": "object.accessory.sunglasses",
+      "box": [
+        0.21353523819534867,
+        0.6019451706497757,
+        0.26973437085563756,
+        0.6326382248489945
+      ],
+      "raw_score": 0.5833066701889038,
+      "evidence_level": "crop_supported",
+      "source": "open_vocabulary_tile",
+      "sample_id": "R35"
+    },
+    {
+      "model": "baseline",
+      "image": "street-art.jpg",
+      "prediction_index": 16,
+      "category": "object.electronics.headphones",
+      "box": [
+        0.00020668096840381622,
+        0.06837590093965884,
+        0.06122571450692636,
+        0.15303742444073712
+      ],
+      "raw_score": 0.3414158523082733,
+      "evidence_level": "candidate",
+      "source": "open_vocabulary",
+      "sample_id": "R36"
+    },
+    {
+      "model": "baseline",
+      "image": "street-art.jpg",
+      "prediction_index": 6,
+      "category": "object.electronics.cell_phone",
+      "box": [
+        0.5423582689261731,
+        0.46986861140639696,
+        0.5999943297586323,
+        0.5002457609883061
+      ],
+      "raw_score": 0.5801097750663757,
+      "evidence_level": "candidate",
+      "source": "tile",
+      "sample_id": "R37"
+    },
+    {
+      "model": "candidate",
+      "image": "street-art.jpg",
+      "prediction_index": 14,
+      "category": "object.accessory.necklace",
+      "box": [
+        0.3502736739170404,
+        0.487160152859158,
+        0.4026894746003328,
+        0.531551961545591
+      ],
+      "raw_score": 0.38929179310798645,
+      "evidence_level": "candidate",
+      "source": "open_vocabulary",
+      "sample_id": "R38"
+    },
+    {
+      "model": "baseline",
+      "image": "street-art.jpg",
+      "prediction_index": 1,
+      "category": "object.accessory.handbag",
+      "box": [
+        0.09618669086032444,
+        0.621678387677228,
+        0.23089943403079186,
+        0.9966056258590134
+      ],
+      "raw_score": 0.8465725779533386,
+      "evidence_level": "candidate",
+      "source": "global",
+      "sample_id": "R39"
+    },
+    {
+      "model": "candidate",
+      "image": "street-art.jpg",
+      "prediction_index": 17,
+      "category": "object.clothing.dress",
+      "box": [
+        0.33314299877778986,
+        0.716456377947772,
+        0.49130884806315106,
+        0.9986818808096426
+      ],
+      "raw_score": 0.3103015720844269,
+      "evidence_level": "candidate",
+      "source": "open_vocabulary_tile",
+      "sample_id": "R40"
+    },
+    {
+      "model": "baseline",
+      "image": "street-art.jpg",
+      "prediction_index": 14,
+      "category": "object.accessory.necklace",
+      "box": [
+        0.3514764338363836,
+        0.48477964048032407,
+        0.40514175980179395,
+        0.5332537403813115
+      ],
+      "raw_score": 0.35351547598838806,
+      "evidence_level": "candidate",
+      "source": "open_vocabulary",
+      "sample_id": "R41"
+    },
+    {
+      "model": "baseline",
+      "image": "street-art.jpg",
+      "prediction_index": 21,
+      "category": "object.art.canvas",
+      "box": [
+        0.0022188127040863037,
+        0.0017051100730895996,
+        0.9973072004906925,
+        0.9968809198450159
+      ],
+      "raw_score": 0.30505499243736267,
+      "evidence_level": "candidate",
+      "source": "open_vocabulary",
+      "sample_id": "R42"
+    },
+    {
+      "model": "baseline",
+      "image": "street-art.jpg",
+      "prediction_index": 10,
+      "category": "object.accessory.wristwatch",
+      "box": [
+        0.8020249354986497,
+        0.7187761377405237,
+        0.8477050404489777,
+        0.8109399301034433
+      ],
+      "raw_score": 0.4385519325733185,
+      "evidence_level": "candidate",
+      "source": "open_vocabulary",
+      "sample_id": "R43"
+    },
+    {
+      "model": "baseline",
+      "image": "street-art.jpg",
+      "prediction_index": 9,
+      "category": "object.clothing.dress",
+      "box": [
+        0.6715884267547985,
+        0.4996235458939164,
+        0.8616007110218943,
+        0.9983301515932437
+      ],
+      "raw_score": 0.4858566224575043,
+      "evidence_level": "crop_supported",
+      "source": "open_vocabulary",
+      "sample_id": "R44"
+    },
+    {
+      "model": "baseline",
+      "image": "street-art.jpg",
+      "prediction_index": 15,
+      "category": "object.accessory.earrings",
+      "box": [
+        0.7688272735218943,
+        0.4115308125813802,
+        0.8033860759970582,
+        0.4953370977331091
+      ],
+      "raw_score": 0.3489585518836975,
+      "evidence_level": "candidate",
+      "source": "open_vocabulary",
+      "sample_id": "R45"
+    },
+    {
+      "model": "candidate",
+      "image": "dj-crowd.jpg",
+      "prediction_index": 6,
+      "category": "object.electronics.tv",
+      "box": [
+        0.8798466796875,
+        0.4821396460569801,
+        0.94745947265625,
+        0.606780233334896
+      ],
+      "raw_score": 0.6174131035804749,
+      "evidence_level": "candidate",
+      "source": "global",
+      "sample_id": "R46"
+    },
+    {
+      "model": "candidate",
+      "image": "street-art.jpg",
+      "prediction_index": 2,
+      "category": "object.accessory.backpack",
+      "box": [
+        0.2128626976484134,
+        0.7265463228578921,
+        0.31523546760464893,
+        0.9986793376781322
+      ],
+      "raw_score": 0.613143801689148,
+      "evidence_level": "candidate",
+      "source": "global",
+      "sample_id": "R47"
+    },
+    {
+      "model": "candidate",
+      "image": "dj-crowd.jpg",
+      "prediction_index": 9,
+      "category": "object.electronics.tv",
+      "box": [
+        0.893880126953125,
+        0.37915027617692904,
+        0.9440996704101563,
+        0.5023916442287408
+      ],
+      "raw_score": 0.5714647769927979,
+      "evidence_level": "candidate",
+      "source": "global",
+      "sample_id": "R48"
+    }
+  ]
+}

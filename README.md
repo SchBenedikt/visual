@@ -64,8 +64,8 @@ separate from normal indexed detections and gallery results. The image-condition
 larger local concept bank and grounds the leading phrases; its ranking scores
 are proposals only, not detected objects. The pinned native Florence-2 model
 also proposes additional concepts and approximate locations. A new Florence
-concept becomes an object only when independently localized by RT-DETR or
-Grounding DINO. Existing real detector boxes can be corroborated by matching
+concept becomes an object only when independently localized by RT-DETR,
+Grounding DINO or OWLv2. Existing real detector boxes can be corroborated by matching
 Florence proposals. Actual crop-level SigLIP 2 contrast against alternative
 concepts adds independent semantic evidence. Raw detector scores are unchanged;
 strongly disagreeing or unassessed candidates stay inspectable without being
@@ -74,9 +74,9 @@ unlocalized image-level hypotheses.
 
 No speed/quality profiles are selectable. Legacy API profile values are
 accepted but map to the same automatic pipeline. Bounds remain explicit:
-up to nine regular adaptive tiles by default, twelve additional grounding
-passes per frame (hard limit twelve), up to one additional Florence-proposal
-grounding pass, and sampled video. At most 32 non-person object regions per
+up to nine regular adaptive tiles by default, up to twelve DINO grounding
+passes per frame, up to four additional OWLv2 joint-vocabulary passes and at
+most one Florence-proposal grounding pass per source branch, and sampled video. At most 32 non-person object regions per
 source branch per frame receive batched crop evidence and embeddings; retained
 region vectors are remapped to actual final prediction sequences (up to 64 per
 frame in the dual-source pipeline). Supported-only presentation
@@ -86,8 +86,10 @@ person boxes by default; generic person rectangles may guide accessory crops
 without identifying people. Use [Face](https://github.com/SchBenedikt/face)
 separately for face and identity analysis. No private media leave the backend.
 
-Missing OWLv2, Grounding DINO and Florence weights are reported; compatible existing model directories retain their prior baseline behavior when OWLv2 is absent. `visual ensure-models`
-installs the default six pinned checkpoints safely, including OWLv2 and SAM 2.1. Existing corrupted weights fail
+Missing OWLv2, Grounding DINO and Florence weights are reported; compatible
+existing model directories retain their prior baseline behavior when OWLv2 is
+absent. `visual ensure-models` installs the default six pinned checkpoints
+safely, including OWLv2 and SAM 2.1. Existing corrupted weights fail
 verification rather than being silently reused. Use `extended_vocabulary=required`
 when a degraded base-only result is unacceptable.
 
