@@ -134,3 +134,39 @@ python -m scripts.capture_management_screenshots \
 Set `VISUAL_SCREENSHOT_TOKEN` to a new isolated demo tenant's token and run
 the local backend/frontend first. Tests capture actual automatic analysis,
 camera result, stop behavior and the reset confirmation screen.
+
+## Visual-first gallery and score interpretation
+
+Category search shows indexed English labels and the exact number of matching
+media. Select an object and navigate all results with keyset Next/Previous
+controls; each page is at most twelve images. Gold boxes highlight only the
+selected category on the actual retained preview frame. Image-level tags
+and scenes/materials have no location, and results whose preview was not
+retained are shown as placeholders. Files are not reconstructed from names.
+Open any visual card to inspect scores and category corrections. Filenames
+can be explicitly shown as optional information.
+
+A numeric Grounding DINO raw value of 0.40 does **not** mean a 40% chance
+of correctness. Dashed boxes mark uncertain/competing candidates. Actual
+cross-pass or cross-detector localization evidence is described without
+equating it to independent verification. False positives remain possible.
+Use Confirm/Reject to review a category; corrections are stored separately.
+
+Settings has real browser-session recognition defaults, with deployment
+limits clearly read-only. Model management has status cards (manifest
+present is not freshly verified) and optional administrator actions; a
+deployment owner may configure a distinct admin credential to verify or
+install pinned missing checkpoints. No tenant can modify global model
+files using only their tenant token. Invalid existing files need offline
+repair; loaded model files cannot be removed or overwritten here.
+
+![Actual selected-object gallery](assets/screenshots/selected-object-gallery.jpg)
+![Actual model cards](assets/screenshots/model-cards.jpg)
+![Actual session settings](assets/screenshots/settings-cards.jpg)
+
+The synthetic-only Playwright test `scripts/capture_gallery_screenshots.py`
+submits the public AI demonstration/crop, duplicates its indexed metadata
+to test both pages, checks actual selected-category overlay cards and
+opens a result. It also checks persisted browser-session preferences and
+optional admin verification. The separate real-event metrics use only real
+licensed photographs, with no identifiable source images in this repo.

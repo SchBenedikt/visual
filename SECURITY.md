@@ -61,3 +61,22 @@ The displayed snapshot is session-local and cleared on Stop/navigation;
 browser and infrastructure operators remain responsible for their own
 retention settings. This is a manual sampled camera mode, not a background
 continuous stream.
+
+### Visual gallery and shared model administration
+
+Gallery responses are authenticated, tenant-scoped, bounded to twelve
+previews and returned private/no-store. Only selected-category positions
+for the retained preview frame are included, and no external source is
+fetched. Preview bytes are validated and keep the original private-session
+delivery model.
+
+Optional model maintenance requires a separate deployment administrator
+credential (`VISUAL_ADMIN_TOKEN`) and tenant bearer token. A tenant bearer
+alone never authorizes shared model changes. Admin verification and
+install-missing are limited to pinned checkpoint IDs through the existing
+safe model loader, one operation at a time. No arbitrary URLs, remote
+Python code, loaded-model replacement, deletion, or global setting writes.
+Keep the admin token out of URLs, logs and public screenshots. Do not run
+out-of-band model maintenance concurrently; invalid installed manifests
+must be repaired offline by the administrator. Downloading can use network
+access only after explicit admin action; no photo is sent to the model host.

@@ -4,7 +4,7 @@ import re
 
 from .vocabulary import DISCOVERY, GROUPS, MATERIALS
 
-VERSION = "2"
+VERSION = "3"
 # Grouped by semantic category, not by an arbitrary model label.
 _GROUPS = {
     "scene.nature": "beach:Strand|mountain:Berg|forest:Wald|lake:See|river:Fluss|ocean:Ozean|desert:Wüste|countryside:Landschaft|garden:Garten|ski_resort:Skigebiet",

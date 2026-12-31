@@ -1,0 +1,961 @@
+{
+  "annotations": {
+    "protocol": "Supplementary holdout: selected object regions reviewed and annotated before inference by independent reviewer, no tuning after holdout results. Same class-aware one-to-one IoU>=.5, not statistical calibration or mAP; no person/identity annotations.",
+    "images": [
+      {
+        "file": "dj-holdout.jpg",
+        "author": "Mark Runyon / ConcertTour.net",
+        "date": "2013",
+        "title": "Afrojack at Hangout Music Festival 2013",
+        "source": "https://commons.wikimedia.org/wiki/File:Afrojack_at_Hangout_Music_Festival_2013.jpg",
+        "credit_url": "https://www.concerttour.net/afrojack-hangout-photos",
+        "download": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Afrojack_at_Hangout_Music_Festival_2013.jpg",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "sha256": "5dfacef50beee1b065183d88c08a7e488ddbf2054346b6867ba3dfbc690c392c",
+        "original_size": [
+          900,
+          600
+        ],
+        "review_size": [
+          900,
+          600
+        ],
+        "targets": [
+          {
+            "object": "sunglasses",
+            "categories": [
+              "object.accessory.sunglasses"
+            ],
+            "box": [
+              286,
+              50,
+              433,
+              133
+            ]
+          },
+          {
+            "object": "headphones around neck",
+            "categories": [
+              "object.electronics.headphones"
+            ],
+            "box": [
+              314,
+              165,
+              486,
+              302
+            ]
+          },
+          {
+            "object": "wristwatch",
+            "categories": [
+              "object.accessory.wristwatch"
+            ],
+            "box": [
+              640,
+              476,
+              700,
+              536
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "platform": "macOS-27.0-arm64-arm-64bit",
+  "threads": 4,
+  "device": "cpu",
+  "options": "automatic, extended required, generic person output off",
+  "timing": "first image includes model loading; subsequent images warm; RSS process cumulative peak, native units",
+  "license_notice": "Source photograph: CC BY 4.0, Mark Runyon / ConcertTour.net; attribution and credit link in frozen annotation. No source photo redistributed.",
+  "results": {
+    "dj-holdout.jpg": {
+      "seconds": 20.80349370930344,
+      "detector_passes": 19,
+      "localized_candidates": 30,
+      "peak_process_rss_native_units": 3627778048,
+      "detail": {
+        "global_detections": 2,
+        "pre_merge": 7,
+        "post_merge": 30,
+        "tiles": [
+          [
+            0.0,
+            0.0,
+            0.38555555555555554,
+            0.5566666666666666
+          ],
+          [
+            0.30666666666666664,
+            0.0,
+            0.6922222222222222,
+            0.5566666666666666
+          ],
+          [
+            0.6144444444444445,
+            0.0,
+            1.0,
+            0.5566666666666666
+          ],
+          [
+            0.0,
+            0.44333333333333336,
+            0.38555555555555554,
+            1.0
+          ],
+          [
+            0.30666666666666664,
+            0.44333333333333336,
+            0.6922222222222222,
+            1.0
+          ],
+          [
+            0.6144444444444445,
+            0.44333333333333336,
+            1.0,
+            1.0
+          ]
+        ],
+        "detector_passes": 19,
+        "custom_detections": 0,
+        "suppressed_conflicts": [],
+        "extended_vocabulary": {
+          "mode": "required",
+          "budget": 12,
+          "passes": 12,
+          "groups": [
+            "architecture_art",
+            "wearables_audio",
+            "nature",
+            "everyday",
+            "work_technology",
+            "outdoors_travel",
+            "public_space_infrastructure",
+            "image_conditioned",
+            "wearables_focus",
+            "eyewear_region"
+          ],
+          "status": "applied",
+          "warnings": [],
+          "threshold": 0.3,
+          "discovery_candidates": [
+            {
+              "category": "object.clothing.t_shirt",
+              "raw_score": 0.0004606706788763404
+            },
+            {
+              "category": "object.clothing.shirt",
+              "raw_score": 0.0002499716938473284
+            },
+            {
+              "category": "object.accessory.earbuds",
+              "raw_score": 0.00013575359480455518
+            },
+            {
+              "category": "object.tool.saw",
+              "raw_score": 8.827581041259691e-05
+            },
+            {
+              "category": "object.accessory.lanyard",
+              "raw_score": 7.088069833116606e-05
+            },
+            {
+              "category": "object.household.can",
+              "raw_score": 6.0701684560626745e-05
+            },
+            {
+              "category": "object.tool.wrench",
+              "raw_score": 5.2375788072822616e-05
+            },
+            {
+              "category": "object.accessory.hair_band",
+              "raw_score": 4.9730231694411486e-05
+            }
+          ],
+          "discovery_method": "SigLIP concept retrieval; grounding required",
+          "detections": 29
+        },
+        "discovery_seconds": 4.576995459385216,
+        "detector_seconds": 14.977239375002682,
+        "semantic_seconds": 1.2492147916927934,
+        "ocr_seconds": 3.3387914299964905e-07,
+        "size": [
+          900,
+          600
+        ]
+      },
+      "predictions": [
+        {
+          "kind": "object",
+          "category": "object.accessory.sunglasses",
+          "label": "sunglasses",
+          "box": [
+            0.3104261779785156,
+            0.08197316487630209,
+            0.47893096923828127,
+            0.24699780782063802
+          ],
+          "score": 0.8487452268600464,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary_tile",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "eyewear_region",
+          "tile": [
+            0.19,
+            0.0,
+            1.0,
+            0.605
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "open_vocabulary_tile",
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.household.clock",
+          "score": 0.7780595421791077,
+          "box": [
+            0.7194185723198785,
+            0.8026698557535807,
+            0.7645751274956597,
+            0.852625020345052
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": false,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.6144444444444445,
+            0.44333333333333336,
+            1.0,
+            1.0
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "tile",
+            "global"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.headphones",
+          "label": "headphones",
+          "box": [
+            0.3494812689887153,
+            0.2759186045328776,
+            0.5384268866644966,
+            0.46777425130208333
+          ],
+          "score": 0.7575841546058655,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "wearables_audio",
+          "sources": [
+            "open_vocabulary",
+            "open_vocabulary_tile"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.hat",
+          "label": "hat",
+          "box": [
+            0.28824222140842015,
+            0.03944080352783203,
+            0.4398146226671007,
+            0.25046577453613283
+          ],
+          "score": 0.6788405776023865,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "wearables_audio",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.wristwatch",
+          "label": "wristwatch",
+          "box": [
+            0.7087984212239583,
+            0.7967213948567708,
+            0.7812019856770833,
+            0.8881782023111979
+          ],
+          "score": 0.666494607925415,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "wearables_audio",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.structure.market_stall",
+          "label": "market stall",
+          "box": [
+            0.006038218604193794,
+            0.008879601955413818,
+            0.9913593207465278,
+            0.988167724609375
+          ],
+          "score": 0.6140543818473816,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "public_space_infrastructure",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.earbuds",
+          "label": "earbuds",
+          "box": [
+            0.3450967407226562,
+            0.27276283264160156,
+            0.5409849717881945,
+            0.4975813802083333
+          ],
+          "score": 0.5541577339172363,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "image_conditioned",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.structure.fence",
+          "label": "fence",
+          "box": [
+            0.0029879212379455566,
+            0.8722209676106771,
+            0.9968682861328125,
+            0.9961966959635417
+          ],
+          "score": 0.508216142654419,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "architecture_art",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.other.traffic_light",
+          "score": 0.5029886364936829,
+          "box": [
+            0.0,
+            0.44378972311814624,
+            0.31237874348958333,
+            0.9983631896972657
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.0,
+            0.44333333333333336,
+            0.38555555555555554,
+            1.0
+          ],
+          "edge_truncated": true,
+          "sources": [
+            "tile"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.keyboard",
+          "score": 0.5019134283065796,
+          "box": [
+            0.3067523624499639,
+            0.8914670817057292,
+            0.6922222222222222,
+            0.9997560119628907
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.30666666666666664,
+            0.44333333333333336,
+            0.6922222222222222,
+            1.0
+          ],
+          "edge_truncated": true,
+          "sources": [
+            "tile"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.vehicle.car",
+          "score": 0.47294923663139343,
+          "box": [
+            0.0003742203116416931,
+            0.6579263814290365,
+            0.2069656032986111,
+            0.8071661376953125
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "global",
+          "sources": [
+            "global"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.furniture.bed",
+          "score": 0.46784308552742004,
+          "box": [
+            0.6144444444444445,
+            0.0005270630121231079,
+            0.9997591484917535,
+            0.5566666666666666
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.6144444444444445,
+            0.0,
+            1.0,
+            0.5566666666666666
+          ],
+          "edge_truncated": true,
+          "sources": [
+            "tile"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.other.traffic_light",
+          "score": 0.46449074149131775,
+          "box": [
+            0.0,
+            0.0,
+            0.3854935370551215,
+            0.5564600118001302
+          ],
+          "model": "PekingU/rtdetr_r50vd",
+          "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+          "uncertain": true,
+          "score_type": "detector_score",
+          "source": "tile",
+          "tile": [
+            0.0,
+            0.0,
+            0.38555555555555554,
+            0.5566666666666666
+          ],
+          "edge_truncated": true,
+          "sources": [
+            "tile"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.structure.bridge",
+          "label": "bridge",
+          "box": [
+            0.0020027458667755127,
+            0.8724575805664062,
+            0.9983024766710069,
+            0.9978611246744792
+          ],
+          "score": 0.45559534430503845,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "outdoors_travel",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.headphones",
+          "label": "headphones",
+          "box": [
+            0.4871422831217448,
+            0.2765557861328125,
+            0.537837651570638,
+            0.38743896484375
+          ],
+          "score": 0.38635608553886414,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary_tile",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "wearables_focus",
+          "tile": [
+            0.4444444444444444,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "edge_truncated": false,
+          "sources": [
+            "open_vocabulary_tile"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.earrings",
+          "label": "earrings",
+          "box": [
+            0.4073453097873264,
+            0.6526399230957032,
+            0.4578652615017361,
+            0.77391845703125
+          ],
+          "score": 0.38579919934272766,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "wearables_audio",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.extra.server_rack",
+          "label": "server rack",
+          "box": [
+            0.002130180597305298,
+            0.8727121988932292,
+            0.9976234266493056,
+            0.9970487467447917
+          ],
+          "score": 0.3834311366081238,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "work_technology",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.structure.door",
+          "label": "door",
+          "box": [
+            0.5453279622395834,
+            0.003346949815750122,
+            0.997984619140625,
+            0.8826833089192708
+          ],
+          "score": 0.3435274064540863,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "architecture_art",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.nature.insect",
+          "label": "insect",
+          "box": [
+            0.38781358506944447,
+            0.6499089050292969,
+            0.4609878200954861,
+            0.7907625325520833
+          ],
+          "score": 0.3348720669746399,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "nature",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.structure.barrier",
+          "label": "crowd barrier",
+          "box": [
+            0.0035437345504760742,
+            0.8699105834960937,
+            0.9961182996961806,
+            0.9955088297526041
+          ],
+          "score": 0.33243632316589355,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "public_space_infrastructure",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.art.mural",
+          "label": "wall mural",
+          "box": [
+            0.002320736779106988,
+            0.008492231369018555,
+            0.3093832058376736,
+            0.9503119913736979
+          ],
+          "score": 0.3267001509666443,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "architecture_art",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.nature.waterfall",
+          "label": "waterfall",
+          "box": [
+            0.0010603517293930054,
+            0.0022207796573638916,
+            0.3100644259982639,
+            0.9519829305013021
+          ],
+          "score": 0.3176848292350769,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "outdoors_travel",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.electronics.microphone",
+          "label": "microphone",
+          "box": [
+            0.34937940809461804,
+            0.3684035237630208,
+            0.4173442586263021,
+            0.9208049519856771
+          ],
+          "score": 0.31599679589271545,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "wearables_audio",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.art.graffiti",
+          "label": "graffiti",
+          "box": [
+            0.30258758544921877,
+            0.2579260508219401,
+            0.8180196126302083,
+            0.918560791015625
+          ],
+          "score": 0.3125428557395935,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "architecture_art",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.eyeglasses",
+          "label": "eyeglasses",
+          "box": [
+            0.4444444444444444,
+            0.07831157048543294,
+            0.47867762035793726,
+            0.17455220540364583
+          ],
+          "score": 0.3119829297065735,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary_tile",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "wearables_focus",
+          "tile": [
+            0.4444444444444444,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "edge_truncated": true,
+          "sources": [
+            "open_vocabulary_tile"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.lanyard",
+          "label": "lanyard",
+          "box": [
+            0.001517653465270996,
+            0.003616631031036377,
+            0.3108102756076389,
+            0.9495116170247396
+          ],
+          "score": 0.3108721971511841,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "image_conditioned",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.accessory.hair_band",
+          "label": "hair band",
+          "box": [
+            0.30736484103732636,
+            0.07972941716512044,
+            0.4816734483506944,
+            0.2441820780436198
+          ],
+          "score": 0.3095742166042328,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "image_conditioned",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.art.mural",
+          "label": "wall mural",
+          "box": [
+            0.0064633486005995005,
+            0.0062728822231292725,
+            0.9915805392795138,
+            0.9821781412760416
+          ],
+          "score": 0.3058122396469116,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "architecture_art",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.structure.street_lamp",
+          "label": "street lamp",
+          "box": [
+            0.3224161105685764,
+            0.3534061686197917,
+            0.4505509440104167,
+            0.9306791178385416
+          ],
+          "score": 0.3046509921550751,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "public_space_infrastructure",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "object",
+          "category": "object.structure.bridge",
+          "label": "bridge",
+          "box": [
+            0.003325611220465766,
+            0.002572000026702881,
+            0.996517333984375,
+            0.9927169799804687
+          ],
+          "score": 0.30003851652145386,
+          "uncertain": true,
+          "score_type": "open_vocabulary_raw_score",
+          "source": "open_vocabulary",
+          "model": "IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "vocabulary_group": "outdoors_travel",
+          "sources": [
+            "open_vocabulary"
+          ]
+        },
+        {
+          "kind": "scene",
+          "category": "scene.urban.stadium",
+          "score": 0.27560386061668396,
+          "raw_score": 7.60061084292829e-06,
+          "rank": 1,
+          "score_type": "relative_taxonomy_softmax",
+          "margin": 0.9723186492919922,
+          "box": null,
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "category": "scene.urban.city",
+          "score": 0.10423478484153748,
+          "raw_score": 2.874603296731948e-06,
+          "rank": 2,
+          "score_type": "relative_taxonomy_softmax",
+          "margin": null,
+          "box": null,
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "uncertain": true
+        },
+        {
+          "kind": "scene",
+          "category": "scene.indoor.concert_hall",
+          "score": 0.09107653051614761,
+          "raw_score": 2.5117235509242164e-06,
+          "rank": 3,
+          "score_type": "relative_taxonomy_softmax",
+          "margin": null,
+          "box": null,
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "uncertain": true
+        },
+        {
+          "kind": "material",
+          "category": "material.surface.glass",
+          "score": 3.000329570568283e-06,
+          "box": null,
+          "rank": 1,
+          "uncertain": true,
+          "source": "image_material_retrieval",
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "score_type": "raw_sigmoid"
+        },
+        {
+          "kind": "material",
+          "category": "material.surface.wood",
+          "score": 1.932210125232814e-06,
+          "box": null,
+          "rank": 2,
+          "uncertain": true,
+          "source": "image_material_retrieval",
+          "model": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "score_type": "raw_sigmoid"
+        }
+      ],
+      "selected_match": {
+        "selected_targets": 3,
+        "matched": 3,
+        "targets": [
+          {
+            "object": "sunglasses",
+            "matched": true,
+            "iou": 0.7930853075918393,
+            "category": "object.accessory.sunglasses",
+            "raw_score": 0.8487452268600464,
+            "prediction_index": 0
+          },
+          {
+            "object": "headphones around neck",
+            "matched": true,
+            "iou": 0.830722847947412,
+            "category": "object.electronics.headphones",
+            "raw_score": 0.7575841546058655,
+            "prediction_index": 2
+          },
+          {
+            "object": "wristwatch",
+            "matched": true,
+            "iou": 0.8478414646410394,
+            "category": "object.accessory.wristwatch",
+            "raw_score": 0.666494607925415,
+            "prediction_index": 4
+          }
+        ]
+      }
+    }
+  }
+}

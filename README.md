@@ -61,7 +61,7 @@ are distinct image-level hypotheses.
 
 No speed/quality profiles are selectable. Legacy API profile values are
 accepted but map to the same automatic pipeline. Bounds remain explicit:
-up to nine regular adaptive tiles by default, eleven additional grounding
+up to nine regular adaptive tiles by default, twelve additional grounding
 passes per frame (hard limit twelve), and sampled video. Extra localized
 objects, crop-edge fragments and raw scores remain uncertain; keep all
 model provenance and review questionable results. The web app suppresses
@@ -201,3 +201,40 @@ media index and no realtime frame-rate claim is made.
 
 See [Index management verification](docs/MANAGEMENT_REPORT.md) for measured
 100,000-record reset, actual browser/fake-camera validation and limitations.
+
+## Visual galleries, model controls and real-event evaluation
+
+Choose an object category to browse **every matching media record** through
+bounded keyset pages. Each card uses the actual retained thumbnail and only
+the selected category's normalized boxes from that preview frame. Missing
+previews and nonlocalized tags/materials remain visible as results without
+fabricated boxes. Original filenames are optional details, not navigation.
+
+Raw scores are explicitly model-specific values, not probabilities.
+Dashed boxes and competing-label notes identify review candidates; observed
+support from distinct model families or passes is distinguished from single
+sources, not promoted to fabricated certainty. Confirmation/rejection remains
+a separate human correction.
+
+The model workspace provides installed/loaded status cards and administrator-
+only pinned verification/install-missing controls, while Settings provides
+actual session recognition defaults and readable deployment limits. The
+automatic quality pipeline is unchanged in principle; an additional bounded
+public-space vocabulary group broadens common architecture and equipment.
+
+On three actual licensed event/market photographs, the previous pipeline
+matched **11/18 selected visible targets**; the development retest matched
+**15/18** after adding broader infrastructure vocabulary. A separately
+predeclared accessory holdout matched 3/3 selected objects. These small,
+non-exhaustive diagnostics are not generalized accuracy, mAP or calibration.
+See [real-event and gallery evaluation](docs/REAL_EVENT_GALLERY_REPORT.md)
+for exact data provenance, measured outcomes, residual false positives and
+reproducible commands.
+
+![Actual visual-first selected object gallery](docs/assets/screenshots/selected-object-gallery.jpg)
+
+![Actual recognition settings cards](docs/assets/screenshots/settings-cards.jpg)
+
+![Actual model status cards](docs/assets/screenshots/model-cards.jpg)
+
+The gallery screenshot uses duplicate synthetic demo records intentionally to test pagination; all highlighted boxes are actual model results. Real-event diagnostic originals are linked, not redistributed.
