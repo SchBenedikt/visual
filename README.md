@@ -211,6 +211,9 @@ CLI / integration  ────────────────────�
 ```
 
 - [Web application and deployment](docs/WEB.md)
+- [Fundamental high-accuracy recognition review](docs/HIGH_ACCURACY_REVIEW.md)
+- [Reproducible quality protocol](docs/QUALITY_PROTOCOL.md)
+- [High-resolution OCR and measured results](docs/OCR.md)
 - [Product integration validation](docs/PRODUCT_INTEGRATION.md)
 - [Revision audit](docs/REVISION_AUDIT.md) and [implementation report](docs/REVISION_REPORT.md)
 - [Architecture and Face comparison](docs/ARCHITECTURE.md)
