@@ -126,3 +126,26 @@ def test_strong_primary_is_separate_from_independent_evidence():
     assert not strong_model_only(dict(row, evidence_level="contradicted"))
     assert not strong_model_only(dict(row, score_type="open_vocabulary_raw_score"))
     assert not strong_model_only(dict(row, competing_labels=[{"category": "object.animal.cat"}]))
+
+
+def test_default_overlay_keeps_strong_primary_without_promoting_ambiguous_boxes():
+    from visual_web.visualization import provisional_box, visible_localized
+
+    strong = {
+        "box": [0, 0, 1, 1],
+        "score": 0.9,
+        "score_type": "detector_score",
+        "evidence_level": "candidate",
+    }
+    supported = dict(strong, evidence_level="cross_detector")
+    weak = dict(strong, score=0.4)
+    contradicted = dict(strong, evidence_level="contradicted")
+    crop_disagrees = dict(strong, crop_evidence={"raw_similarity_margin": -0.09})
+    conflict = dict(strong, competing_labels=[{"category": "object.other.cat"}])
+    invalid = dict(strong, box=None)
+    rows = [supported, strong, weak, contradicted, crop_disagrees, conflict, invalid]
+    assert visible_localized(rows) == [supported, strong]
+    assert visible_localized(rows, True) == rows[:-1]
+    assert not provisional_box(supported)
+    assert provisional_box(strong)
+    assert "not independently corroborated" in evidence_label(strong)

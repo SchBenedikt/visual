@@ -28,6 +28,7 @@ from visual_web.visualization import (
     raw_score_label,
     strong_model_only,
     supported_or_legacy,
+    visible_localized,
 )
 
 st.set_page_config(page_title="Visual | Local intelligence", page_icon="◉", layout="wide")
@@ -125,7 +126,16 @@ def page_data(api, endpoint, params, key, limit=12):
     return data
 
 
-def gallery_cards(api, rows, key, category=None, columns=3, show_names=False, selectable=False):
+def gallery_cards(
+    api,
+    rows,
+    key,
+    category=None,
+    columns=3,
+    show_names=False,
+    selectable=False,
+    show_candidates=False,
+):
     """Visual-first cards, with a truthful placeholder for missing originals."""
     if not rows:
         st.info("No matching media on this page.")
@@ -142,7 +152,11 @@ def gallery_cards(api, rows, key, category=None, columns=3, show_names=False, se
                         data = api.preview(r["id"])
                     if data:
                         if category and r.get("boxes"):
-                            data = boxes_on_preview(data, r["boxes"], highlight_category=category)
+                            data = boxes_on_preview(
+                                data,
+                                visible_localized(r["boxes"], show_candidates),
+                                highlight_category=category,
+                            )
                         show(
                             data,
                             "Matching media preview" if not category else "Selected object preview",
@@ -162,10 +176,16 @@ def gallery_cards(api, rows, key, category=None, columns=3, show_names=False, se
                         st.caption(
                             f"{boxes} matching detection{'s' if boxes != 1 else ''} on preview"
                         )
-                        provisional = sum(not supported_or_legacy(p) for p in r.get("boxes", []))
+                        shown = visible_localized(r.get("boxes", []), show_candidates)
+                        provisional = sum(not supported_or_legacy(p) for p in shown)
+                        hidden = len(r.get("boxes", [])) - len(shown)
                         if provisional:
                             st.caption(
-                                f"{provisional} unconfirmed candidates shown with dashed boxes"
+                                f"{provisional} provisional detections shown with dashed boxes"
+                            )
+                        if hidden:
+                            st.caption(
+                                f"{hidden} lower-evidence boxes hidden; all matching media remain listed"
                             )
                         if r.get("preview_boxes_truncated"):
                             st.caption(
@@ -356,7 +376,7 @@ def details(api, id, key="detail", selected_category=None):
         "Show all candidates",
         False,
         key=key + "all_candidates",
-        help="Include provisional, contradicted and not-assessed raw detections. By default only supported and legacy results are overlaid.",
+        help="Include lower-evidence and contradicted raw detections. Supported and strong primary-model-only results are overlaid by default.",
     )
     people = controls[3].checkbox(
         "Show people", selected_category == "object.other.person", key=key + "people"
@@ -375,13 +395,12 @@ def details(api, id, key="detail", selected_category=None):
     supported = [p for p in rows if supported_or_legacy(p)]
     strong = [p for p in raw_candidates if strong_model_only(p)]
     low_evidence = [p for p in raw_candidates if not strong_model_only(p)]
-    if not show_candidates:
-        rows = supported
+    rows = visible_localized(rows, show_candidates)
     st.caption(
         f"{len(supported)} supported or legacy localized results · "
         f"{len(strong)} strong primary-model-only results · {len(low_evidence)} other provisional/contradicted/unassessed candidates. "
-        f"Raw candidates are {'visible' if show_candidates else 'not in the supported overlay'}. "
-        "A supported-only overlay can omit real objects. All localized detections remain indexed and searchable."
+        f"Lower-evidence candidates are {'visible' if show_candidates else 'hidden from the default overlay'}. "
+        "Strong primary-only detections are dashed, not verified. All localized detections remain indexed and searchable."
     )
     frame_rows = [p for p in rows if p.get("timestamp") == first]
     detail = (media.get("analysis") or {}).get("frames", [])
@@ -459,7 +478,7 @@ def details(api, id, key="detail", selected_category=None):
                 {k: v for k, v in pred.items() if k not in ("revision", "model")}, expanded=False
             )
     st.caption(
-        "Raw model scores are NOT probabilities. A Grounding DINO raw score of 0.40 does not mean a 40% chance of being correct. Dashed boxes and ? indicate candidates needing review. Consistency across passes is not verification."
+        "Raw model scores are NOT probabilities. A Grounding DINO raw score of 0.40 does not mean a 40% chance of being correct. Dashed boxes and ? indicate provisional evidence, not required manual review. Consistency across passes is not verification."
     )
 
     def display_rows(predictions):
@@ -931,14 +950,22 @@ def categories(api, kind):
     )
     st.subheader(by_id[category]["label"].title())
     st.caption(
-        "Gold outlines highlight only the selected localized category. Dashed outlines and ? are review candidates. Materials, scenes and tags without a box are shown without a fabricated position."
+        "Gold outlines highlight only the selected localized category. Dashed outlines and ? indicate provisional evidence. All matching media remain listed. Materials, scenes and tags without a box are shown without a fabricated position."
     )
     show_names = st.checkbox("Show original filenames", False, key="category_names_" + kind)
+    show_candidates = st.checkbox(
+        "Show all candidate boxes", False, key="category_candidates_" + kind
+    )
     page = page_data(
         api, "gallery", {"category": category, "state": "done"}, "category_gallery_" + kind
     )
     id, _ = gallery_cards(
-        api, page["results"], "category_cards_" + kind, category=category, show_names=show_names
+        api,
+        page["results"],
+        "category_cards_" + kind,
+        category=category,
+        show_names=show_names,
+        show_candidates=show_candidates,
     )
     if id:
         details(
@@ -1149,10 +1176,10 @@ def live_camera(api):
     if result and data:
         localized = [p for p in result["predictions"] if p.get("box")]
         show_all = st.checkbox("Show all candidates", False, key="live_all_candidates")
-        rows = [p for p in localized if show_all or supported_or_legacy(p)]
+        rows = visible_localized(localized, show_all)
         model_only = [p for p in localized if strong_model_only(p)]
         st.caption(
-            f"{len(localized) - len(rows)} raw candidates hidden from overlay, including {len(model_only)} strong primary-model-only results. A supported-only overlay may omit real objects."
+            f"{len(model_only)} strong primary-model-only results shown with dashed boxes; {len(localized) - len(rows)} lower-evidence candidates hidden from overlay."
         )
         cols = st.columns(2)
         cols[0].metric("Frame analysis", f"{result['elapsed_seconds']:.2f} s")
