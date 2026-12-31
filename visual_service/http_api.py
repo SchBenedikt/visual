@@ -232,6 +232,8 @@ def create_app(settings=None, service=None):
             "semantic_search": True,
             "video": "sampled",
             "captioning": False,
+            "tiling": {"max_budget": 16, "box_format": "normalized_xyxy", "scores": "uncalibrated"},
+            "previews": "opt-in JPEG; full originals are not retained",
             "max_batch": settings.max_batch,
             "max_upload_bytes": settings.max_upload,
         }
@@ -306,6 +308,17 @@ def create_app(settings=None, service=None):
             return Response(status_code=304, headers=headers)
         return Response(body, media_type="application/json", headers=headers)
 
+    @app.get("/api/v1/media/{id}/preview")
+    def preview(request: Request, id: str):
+        return Response(svc.store.preview(tenant(request), id), media_type="image/jpeg",
+                        headers={"Cache-Control": "private, no-store"})
+
+    @app.get("/api/v1/media/{id}/correction-history")
+    def correction_history(request: Request, id: str, after: Annotated[int, Query(ge=0)] = 0,
+                           limit: Annotated[int, Query(ge=1, le=100)] = 50):
+        rows = svc.store.correction_log(tenant(request), id, after, limit)
+        return {"results": rows, "next_cursor": rows[-1]["seq"] if len(rows) == limit else None}
+
     @app.get("/api/v1/media/{id}/{kind}")
     def details(
         request: Request,
@@ -332,12 +345,17 @@ def create_app(settings=None, service=None):
     @app.get("/api/v1/media")
     def media_category(
         request: Request,
-        category: str,
+        category: str | None = None,
         after: str = "",
         limit: Annotated[int, Query(ge=1, le=100)] = 50,
         minimum: Annotated[float, Query(ge=0, le=1)] = 0,
+        state: Literal["pending", "running", "done", "cancelled", "failed"] | None = None,
     ):
-        rows = svc.store.by_category(tenant(request), category, after, limit, minimum)
+        rows = (
+            svc.store.by_category(tenant(request), category, after, limit, minimum)
+            if category and state is None
+            else svc.store.media_list(tenant(request), after, limit, state, category, minimum)
+        )
         return {"results": rows, "next_cursor": rows[-1]["id"] if len(rows) == limit else None}
 
     @app.post("/api/v1/media/{id}/exclude")
@@ -456,6 +474,24 @@ def create_app(settings=None, service=None):
     ):
         changes = svc.store.changes(tenant(request), after, limit)
         return {"results": changes, "next_cursor": changes[-1]["seq"] if changes else after}
+
+    @app.get("/api/v1/search/keyword")
+    def keyword_search(request: Request, text: Annotated[str, Query(min_length=1,max_length=256)],
+                       limit: Annotated[int, Query(ge=1,le=100)] = 50):
+        return {"mode": "keyword", "results": svc.store.keyword_search(tenant(request), text, limit)}
+
+    @app.get("/api/v1/overview")
+    def overview(request: Request):
+        return svc.store.overview(tenant(request))
+
+    @app.get("/api/v1/settings")
+    def settings_info(request: Request):
+        from visual_core.engine import PROFILES
+
+        return {"device": settings.device, "threads": settings.threads,
+                "max_queue": settings.max_queue, "max_frames": settings.max_frames,
+                "max_pixels": settings.max_pixels, "ocr_languages": settings.ocr_languages,
+                "profiles": PROFILES, "backend": "pytorch"}
 
     @app.get("/api/v1/stats")
     def stats(request: Request):
