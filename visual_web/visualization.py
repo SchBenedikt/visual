@@ -9,6 +9,8 @@ import math
 
 from PIL import Image, ImageDraw
 
+MAX_INLINE_EXPORT_BYTES = 2 * 1024**2
+
 
 def inline_image(data, alt="Preview"):
     return (
@@ -20,16 +22,49 @@ def inline_image(data, alt="Preview"):
     )
 
 
-def inline_json(data, name="visual-result.json"):
-    encoded = base64.b64encode(json.dumps(data, ensure_ascii=False, indent=2).encode()).decode(
-        "ascii"
-    )
+def inline_download(data, name, mime_type, label):
+    """Private, inline downloads; avoid a public Streamlit media file URL."""
+    if mime_type not in {"application/json", "text/csv", "image/jpeg"}:
+        raise ValueError("Unsupported export format")
+    if len(data) > MAX_INLINE_EXPORT_BYTES:
+        raise ValueError("Export exceeds inline download size")
+    encoded = base64.b64encode(data).decode("ascii")
     return (
         '<a download="'
         + html.escape(name, quote=True)
-        + '" href="data:application/json;base64,'
+        + '" href="data:'
+        + mime_type
+        + ";base64,"
         + encoded
-        + '">Download JSON</a>'
+        + '">'
+        + html.escape(label)
+        + "</a>"
+    )
+
+
+def inline_json(data, name="visual-result.json"):
+    return inline_download(
+        json.dumps(data, ensure_ascii=False, indent=2).encode("utf-8"),
+        name,
+        "application/json",
+        "Download JSON",
+    )
+
+
+def inline_zoom_image(data, alt="Preview", zoom=100):
+    """Scrollable magnification of the retained image, with no new inferred detail."""
+    if zoom not in (100, 150, 200, 300):
+        raise ValueError("Unsupported zoom")
+    return (
+        '<div style="width:100%;max-height:70vh;overflow:auto;border-radius:12px;'
+        'background:#141a23" aria-label="Scrollable preview">'
+        '<img style="display:block;width:'
+        + str(zoom)
+        + '%;height:auto;max-width:none" alt="'
+        + html.escape(alt, quote=True)
+        + '" src="data:image/jpeg;base64,'
+        + base64.b64encode(data).decode("ascii")
+        + '"/></div>'
     )
 
 
@@ -179,7 +214,7 @@ def boxes_on_preview(
         )
     if show_boxes:
         for p in predictions:
-            if not p.get("box") or (
+            if not valid_normalized_box(p.get("box")) or (
                 highlight_category is not None and p.get("category") != highlight_category
             ):
                 continue
@@ -194,7 +229,13 @@ def boxes_on_preview(
             else:
                 draw.rectangle((x1, y1, x2, y2), outline=color, width=width)
             if show_labels:
-                label = f"{category} raw {p['score']:.2f}" + (" ?" if provisional_box(p) else "")
+                score = p.get("score")
+                score_text = (
+                    f" raw {score:.2f}"
+                    if type(score) in (int, float) and math.isfinite(score)
+                    else " score unavailable"
+                )
+                label = category + score_text + (" ?" if provisional_box(p) else "")
                 left, top, right, bottom = draw.textbbox((0, 0), label)
                 y = max(0, y1 - (bottom - top) - 7)
                 draw.rectangle(

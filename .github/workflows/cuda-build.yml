@@ -1,0 +1,19 @@
+name: CUDA image build (experimental)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f Dockerfile.cuda -t visual:cuda-test .
+      - name: Validate installed accelerator wheels without a host GPU
+        run: |
+          docker run --rm --entrypoint python visual:cuda-test -c "import torch, torchvision; print(torch.__version__, torchvision.__version__, torch.version.cuda); assert torch.version.cuda.startswith('13.2')"
+      - name: Validate Compose override
+        run: |
+          cp .env.example .env
+          docker compose -f docker-compose.yml -f docker-compose.cuda.yml config --quiet
+          docker compose -f docker-compose.web.yml -f docker-compose.cuda.yml config --quiet

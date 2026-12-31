@@ -36,6 +36,8 @@ can be false positives. No recognition results were drawn or invented.
 
 ![Actual queue with the completed inference job](docs/assets/screenshots/processing-queue.jpg)
 
+![Actual measured benchmark dashboard](docs/assets/screenshots/product-benchmark.jpg)
+
 </details>
 
 
@@ -45,7 +47,7 @@ can be false positives. No recognition results were drawn or invented.
 |---|---|---|
 | RT-DETR global + adaptive multiscale overlapping tiles; class-aware merge | Durable tenant-scoped jobs, cancellation, retries, deduplication | No image upload to external AI services |
 | Pinned Grounding DINO + native OWLv2 source specialization + image-conditioned concept retrieval | REST API, bounded media pages, exact search and opt-in ANN | Verified local safetensors, no remote model code |
-| SigLIP 2 visual/text embeddings, material hypotheses, optional OCR, sampled video | Standalone Streamlit web interface, review/history and JSON result export | Opt-in bounded JPEG preview, no retained original |
+| SigLIP 2 visual/text embeddings, material hypotheses, optional OCR, sampled video | Standalone Streamlit web interface, batch uploads, review/history, private JSON/CSV and annotated JPEG export | Opt-in bounded JPEG preview, no retained original |
 
 ## One automatic, accuracy-first pipeline
 
@@ -103,8 +105,12 @@ results under different hardware must not be compared as if identical.
 At threshold .75, global R50 precision is 97.4%, recall 39.4%; bounded tiled
 R50 precision 95.3%, recall 43.6%. At .90 both observed precision values are
 100% on this *small* diagnostic, with recall only 17.0% and 24.5%. These are
-not universal guarantees. 99.9% is an aspirational engineering objective,
-not a demonstrated operating point.
+not universal guarantees. Precision, recall and F1 ≥ 96% are current development goals,
+not a demonstrated operating point. The paired independent 20-image COCO evaluation
+measured 70.1% precision, 69.1% recall and 59.0% mAP@50:95 for mapped closed
+classes; broader categories and partially occluded instances are not represented
+by those figures. The web benchmark dashboard exposes the measured split,
+raw counts, small-object metrics, limitations and archive hashes.
 See the [current broad-vocabulary evaluation](docs/EXTENDED_RECOGNITION_REPORT.md) for actual same-input comparison, qualitative failures and measured limits. The [historical revision evaluation](docs/REVISION_REPORT.md) retains paired closed-set results, actual
 coverage, runtime cost, limitations, and reproducible commands.
 
@@ -161,7 +167,9 @@ The web service publishes only to loopback; the backend stays internal. Use a
 restricted HTTPS reverse proxy for remote access. The backend-only
 `docker-compose.yml` remains supported. CPU is first-class. Native macOS
 is required for MPS; Docker Desktop Linux containers cannot directly use Apple
-Metal. Release-triggered GHCR builds configure tags, image scanning, SBOM and
+Metal. An optional experimental CUDA 13.2 image and Compose override are available
+for compatible NVIDIA hosts; GPU inference/build is not yet validated.
+Release-triggered GHCR builds configure tags, image scanning, SBOM and
 provenance; no image publication is claimed until CI confirms it. See
 [installation and hardware](docs/INSTALLATION.md).
 
@@ -178,6 +186,13 @@ curl -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
   -d '{"text":"Ein Hund im Schnee","limit":10}' \
   http://127.0.0.1:8080/api/v1/search
 ```
+
+The image-analysis frontend accepts multiple files through bounded batch
+submission and displays per-item admission outcomes. Download JSON/CSV
+metadata and annotated retained-frame JPEGs directly from the authenticated
+media detail, with selectable original/annotated preview and zoom. The
+versioned API also supports `GET /api/v1/media/{id}/export?format=csv`.
+See [batch and export API](docs/API.md#batch-analysis-and-portable-exports).
 
 Analysis returns a durable job ID; poll or sync changes. Individual source
 uploads are staged temporarily and removed after terminal job state. Metadata,
@@ -196,6 +211,7 @@ CLI / integration  ────────────────────�
 ```
 
 - [Web application and deployment](docs/WEB.md)
+- [Product integration validation](docs/PRODUCT_INTEGRATION.md)
 - [Revision audit](docs/REVISION_AUDIT.md) and [implementation report](docs/REVISION_REPORT.md)
 - [Architecture and Face comparison](docs/ARCHITECTURE.md)
 - [API](docs/API.md), [Face/Nextcloud integration](docs/INTEGRATION.md)

@@ -1,6 +1,6 @@
 # HTTP and library API
 
-Swagger UI at /docs; OpenAPI at /openapi.json. Health endpoints are public and
+Swagger UI at /docs; OpenAPI at /openapi.json. Its Authorize dialog documents the tenant bearer scheme and the additional model-admin header. Health endpoints are public and
 contain no user or media data. All /api/v1 and /metrics endpoints use
 `Authorization: Bearer <tenant-secret>`; fixed server-side tenant identity.
 Never accept a token supplied by an untrusted frontend as proof of Nextcloud ACL.
@@ -12,6 +12,7 @@ Never accept a token supplied by an untrusted frontend as proof of Nextcloud ACL
 | POST /api/v1/analyze | multipart file, media_id, optional configuration JSON, priority, captured |
 | POST /api/v1/analyze/batch | multipart files, JSON ids array, configuration |
 | GET /api/v1/media/{id} | recognition, OCR, processing state, corrections, ETag |
+| GET /api/v1/media/{id}/export?format=json or csv | private result attachment (stored metadata, never originals) |
 | GET /api/v1/media/{id}/objects, /scenes, /attributes, /activities, /events, /ocr | filtered output |
 | POST /api/v1/media/batch | metadata for up to 1000 IDs (missing/unauthorized -> null) |
 | GET /api/v1/media?category=... | category member page, after cursor, limit, minimum |
@@ -29,6 +30,42 @@ Never accept a token supplied by an untrusted frontend as proof of Nextcloud ACL
 | GET /api/v1/media/{id}/object-intelligence | generation, localized object regions, geometry relations, generated hypotheses |
 | POST /api/v1/media/{id}/segments/{seq} | selected SAM 2.1 mask on retained preview, requires generation |
 | POST /api/v1/search/objects | region similarity; media_id, seq, generation, limit 1–12, category_only |
+
+## Batch analysis and portable exports
+
+Submit multiple files (bounded by `max_batch` and per-file
+`max_upload_bytes` from capabilities) with corresponding stable unique IDs
+in order. All entries use one recognition configuration.
+
+```bash
+curl -H "Authorization: Bearer $TOKEN" \
+  -F 'files=@first.jpg' -F 'files=@second.png' \
+  -F 'ids=["photo-1","photo-2"]' \
+  -F 'configuration={"retain_preview":true,"ocr":true}' \
+  http://127.0.0.1:8080/api/v1/analyze/batch
+curl -H "Authorization: Bearer $TOKEN" \
+  'http://127.0.0.1:8080/api/v1/media/photo-1/export?format=csv' \
+  -o visual-result.csv
+```
+
+A batch request may return mixed results: each accepted entry reports a job ID
+or reused result, and rejected entries report their media ID and a redacted
+error. Retry rejected entries explicitly; do not assume that a 202 means the
+entire batch succeeded. Duplicate IDs in one request are rejected before
+admission. Poll accepted job IDs separately.
+
+The JSON export is identical to the existing media metadata representation.
+CSV has a documented header and one row per indexed prediction or OCR word:
+`media_id,row_type,kind,category,label,timestamp_seconds,raw_model_score,score_type,evidence_level,uncertain,x_min_normalized,y_min_normalized,x_max_normalized,y_max_normalized,model,revision,ocr_text,ocr_raw_confidence`.
+Absent values and unlocalized concepts have empty box fields. Uncalibrated
+scores are explicitly labeled raw; CSV textual fields beginning with formula
+syntax are escaped as literal spreadsheet text. Full nested metadata (including any unconfirmed OCR hypotheses) remains
+in JSON; masks, geometric relationships and caption proposals remain available
+through object-intelligence, and dimension-matched masks are generated
+explicitly via the segment route. Exports are tenant-scoped attachments,
+`private, no-store`, and never include original photograph bytes. The browser
+draws annotated JPEG previews from a retained preview and chosen frame overlays,
+not from fabricated full-resolution originals.
 
 ## Options
 `configuration={"objects":true,"scenes":true,"attributes":true,

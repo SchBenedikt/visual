@@ -1,0 +1,18 @@
+# Optional NVIDIA CUDA 13.2 override for either base Compose file.
+# Requires a compatible host driver, NVIDIA Container Toolkit, Compose >= 2.30.
+services:
+  model-setup:
+    build:
+      context: .
+      dockerfile: Dockerfile.cuda
+    image: ${VISUAL_CUDA_IMAGE:-visual:cuda-local}
+    environment:
+      VISUAL_DEVICE: cpu
+  visual:
+    build:
+      context: .
+      dockerfile: Dockerfile.cuda
+    image: ${VISUAL_CUDA_IMAGE:-visual:cuda-local}
+    environment:
+      VISUAL_DEVICE: cuda
+    gpus: all

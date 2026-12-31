@@ -408,3 +408,66 @@ def test_correction_rejects_nonfinite_box(service):
         )
         assert response.status_code == 422
         assert c.get("/api/v1/media/a/correction-history", headers=headers).json()["results"] == []
+
+
+def test_batch_upload_export_and_openapi_security(service):
+    import csv
+    import json
+    import time
+
+    app = create_app(service.settings, service)
+    a = {"Authorization": "Bearer " + "A" * 32}
+    b = {"Authorization": "Bearer " + "B" * 32}
+    with TestClient(app) as c:
+        paths = c.get("/openapi.json").json()["paths"]
+        assert paths["/api/v1/media/{id}/export"]["get"]["security"] == [{"TenantBearer": []}]
+        assert paths["/api/v1/admin/models/operation"]["post"]["security"] == [
+            {"TenantBearer": [], "ModelAdmin": []}
+        ]
+        assert "security" not in paths["/health"]["get"]
+        data = {"ids": json.dumps(["first", "second"]), "configuration": json.dumps({"ocr": True})}
+        files = [
+            ("files", ("1.png", png(), "image/png")),
+            ("files", ("2.png", png("blue"), "image/png")),
+        ]
+        assert c.post("/api/v1/analyze/batch", data=data, files=files).status_code == 401
+        r = c.post("/api/v1/analyze/batch", data=data, files=files, headers=a)
+        assert r.status_code == 202
+        results = r.json()["results"]
+        assert [x["media_id"] for x in results] == ["first", "second"]
+        for _ in range(200):
+            if all(
+                c.get(f"/api/v1/media/{name}", headers=a).json()["state"] == "done"
+                for name in ("first", "second")
+            ):
+                break
+            time.sleep(0.01)
+        assert c.get("/api/v1/media/first", headers=a).json()["state"] == "done"
+        for fmt in ("json", "csv"):
+            url = f"/api/v1/media/first/export?format={fmt}"
+            assert c.get(url).status_code == 401
+            assert c.get(url, headers=b).status_code == 404
+            response = c.get(url, headers=a)
+            assert response.status_code == 200
+            assert response.headers["cache-control"] == "private, no-store"
+            assert (
+                response.headers["content-disposition"]
+                == f'attachment; filename="visual-result.{fmt}"'
+            )
+            assert response.headers["x-content-type-options"] == "nosniff"
+            if fmt == "json":
+                assert response.json() == c.get("/api/v1/media/first", headers=a).json()
+            else:
+                rows = list(csv.DictReader(io.StringIO(response.text)))
+                assert rows[0]["category"] == "object.animal.dog"
+                assert rows[1]["ocr_text"] == "private text"
+        assert c.get("/api/v1/media/first/export?format=zip", headers=a).status_code == 422
+        assert (
+            c.post(
+                "/api/v1/analyze/batch",
+                headers=a,
+                files=files,
+                data={"ids": json.dumps(["same", "same"])},
+            ).status_code
+            == 422
+        )
