@@ -29,6 +29,8 @@ visual_web = ["reports/*.json"]
 line-length = 100
 target-version = "py311"
 [tool.pytest.ini_options]
+# Benchmark entry points live in the source checkout, not the installed package.
+pythonpath = ["."]
 testpaths = ["tests"]
 markers = ["inference: tests requiring locally installed weights"]
 [tool.ruff.lint]
