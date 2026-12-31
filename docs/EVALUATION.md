@@ -185,3 +185,20 @@ PyTorch is not recognized in the PyPI advisory database; checking upstream
 PyPI version 2.16.0 separately returned no known vulnerabilities, not a
 guarantee that the wheel is vulnerability-free. No production deployment or
 formal release approval follows from this audit.
+
+### Final-runtime re-evaluation (PyTorch 2.16.0 / Transformers 5.27.1)
+
+Both the 48-image COCO diagnostic and the 37-image disjoint scene holdout
+were rerun after remediation. At every tested COCO threshold the TP/FP/FN
+counts were **identical** to the earlier runtime, including .75 precision
+91.38% and recall 40.36%. Scene top-1/top-5, margin acceptance (25/25, 67.57%
+coverage), and exact bilingual alias retrieval also matched. See
+[coco-final-runtime.json](coco-final-runtime.json) and
+[scenes-final-runtime.json](scenes-final-runtime.json).
+Updated measured timings: detector median 1.846 s, p95 3.540 s; balanced
+median 1.950 s, p95 3.196 s (11 warm images); first balanced inference
+including model load 20.152 s; peak RSS 2,717,912 KiB (~2.59 GiB).
+These uncontrolled shared-host measurements do not establish that the package
+upgrade alone caused the latency change. Latest lightweight suite (after
+durability/read-snapshot and CLI tests) 18/18; two actual inference tests
+also passed on the upgraded runtime.

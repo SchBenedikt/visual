@@ -81,6 +81,13 @@ class VisualService:
                         raise ValueError("Upload exceeds limit")
                     digest.update(chunk)
                     f.write(chunk)
+                f.flush()
+                os.fsync(f.fileno())
+            fd = os.open(self.spool, os.O_RDONLY | os.O_DIRECTORY)
+            try:
+                os.fsync(fd)
+            finally:
+                os.close(fd)
             if not size:
                 raise ValueError("Empty file")
             suffix = Path(filename or "").suffix.lower()

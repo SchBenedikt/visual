@@ -86,6 +86,7 @@ are included; a local Docker daemon was not available during this implementation
 
 ## Documentation
 
+- [Implementation report](docs/IMPLEMENTATION_REPORT.md)
 - [Architecture and Face comparison](docs/ARCHITECTURE.md)
 - [API and integration](docs/API.md), [Face/Nextcloud integration](docs/INTEGRATION.md)
 - [Model provenance, licenses and evaluation](docs/MODELS.md)

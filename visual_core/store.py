@@ -420,7 +420,7 @@ class Store:
             return [
                 (r["id"], r["path"])
                 for r in c.execute(
-                    "SELECT id,path FROM jobs WHERE state='cancelled' AND path IS NOT NULL"
+                    "SELECT id,path FROM jobs WHERE state='cancelled' AND path IS NOT NULL LIMIT 128"
                 )
             ]
 
@@ -548,6 +548,7 @@ class Store:
 
     def get(self, tenant, id):
         with self.connect() as c:
+            c.execute("BEGIN")
             row = c.execute(
                 """SELECT id,hash,pipeline,state,updated,captured,frames,ocr,embedding_version
               FROM media WHERE tenant=? AND id=?""",
@@ -579,6 +580,7 @@ class Store:
     def batch(self, tenant, ids):
         out = {}
         with self.connect() as c:
+            c.execute("BEGIN")
             for i in range(0, len(ids), 500):
                 batch = ids[i : i + 500]
                 params = ",".join("?" * len(batch))
@@ -710,6 +712,7 @@ class Store:
 
     def stats(self, tenant):
         with self.connect() as c:
+            c.execute("BEGIN")
             return {
                 "media": dict(
                     c.execute(
