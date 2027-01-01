@@ -1,0 +1,10 @@
+{
+  "selection_sha256": "5203a653fede31966e647e5aa854776bf0c597cd0b96b10943e58877217b2af1",
+  "software_sha256": "7fd44bc76a4e2a61497bacf41c60dbf8a3f1611a896be0abfbd67958a713a4eb",
+  "floor": 0.3,
+  "operating": 0.5,
+  "planning": 0.45,
+  "max_pairs": 2,
+  "agreement_iou": 0.5,
+  "scope": "Fixed before validation and held-out inference; no threshold tuning"
+}

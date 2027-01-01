@@ -1,0 +1,15 @@
+{
+  "schema": "visual-adaptive-detail-archive-v1",
+  "source_annotations_sha256": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+  "public_shard_sha256": "fa7fcf60b688c5555b92778ca9654da9400c72d1612b09f3a094a18266e8d859",
+  "sha256": {
+    "selection.json": "5203a653fede31966e647e5aa854776bf0c597cd0b96b10943e58877217b2af1",
+    "frozen-rule.json": "e92526493031977a3d9c9cefd8bdeb1dc54217dc249458ad28e30d60b8cf44d8",
+    "annotations.json": "b376b9588243f1edd3cbc91428352875d00bab86b6b2c713576d48047017d951",
+    "validation-rows.json": "c324ade907a3c3500b7080990d1100c9a75b3c8acc890dc8b3b0885eb348d0eb",
+    "validation-timings.json": "a8f99956fa18a3d5f83e9a44ff878347b8b4abd1b199d9540a11aa8a73bbde98",
+    "test-rows.json": "4a13e42f701ef4f4a3046970527d70d5484aef56cd7c8a9d258776d831e29978",
+    "test-timings.json": "c5f5543fb8f98031bfac0ee14daad799ce988efc41da88884ceeaa90453fc884",
+    "report.json": "0dfb4ff34fb14834c680f204b7fc190df07df8c88c7c22a11720597548232d87"
+  }
+}
