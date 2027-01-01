@@ -1,0 +1,102 @@
+[
+  {
+    "image_id": 325114,
+    "reason": "largest F1 change",
+    "file": "325114-largest-F1-change.jpg",
+    "counts": {
+      "baseline": [
+        1,
+        2,
+        0
+      ],
+      "candidate": [
+        1,
+        2,
+        0
+      ]
+    },
+    "mode": "fixed_score_operational",
+    "photo_pixels_rendered": true,
+    "photo_source": "http://farm9.staticflickr.com/8486/8175779785_5f987c1562_z.jpg",
+    "license": {
+      "url": "http://creativecommons.org/licenses/by/2.0/",
+      "id": 4,
+      "name": "Attribution License"
+    }
+  },
+  {
+    "image_id": 426836,
+    "reason": "smallest F1 change",
+    "file": "426836-smallest-F1-change.jpg",
+    "counts": {
+      "baseline": [
+        2,
+        3,
+        0
+      ],
+      "candidate": [
+        2,
+        4,
+        0
+      ]
+    },
+    "mode": "fixed_score_operational",
+    "photo_pixels_rendered": true,
+    "photo_source": "http://farm9.staticflickr.com/8034/7928260964_a7a5ea38c7_z.jpg",
+    "license": {
+      "url": "http://creativecommons.org/licenses/by-sa/2.0/",
+      "id": 5,
+      "name": "Attribution-ShareAlike License"
+    }
+  },
+  {
+    "image_id": 384666,
+    "reason": "dense example",
+    "file": "384666-dense-example.jpg",
+    "counts": {
+      "baseline": [
+        9,
+        3,
+        5
+      ],
+      "candidate": [
+        9,
+        3,
+        5
+      ]
+    },
+    "mode": "fixed_score_operational",
+    "photo_pixels_rendered": true,
+    "photo_source": "http://farm5.staticflickr.com/4036/4417921536_1d4f823e8f_z.jpg",
+    "license": {
+      "url": "http://creativecommons.org/licenses/by/2.0/",
+      "id": 4,
+      "name": "Attribution License"
+    }
+  },
+  {
+    "image_id": 474452,
+    "reason": "largest raw geometry change",
+    "file": "474452-largest-raw-geometry-change.jpg",
+    "counts": {
+      "baseline_raw": {
+        "gt": 14,
+        "geometric": 10,
+        "class_aware": 9
+      },
+      "candidate_raw": {
+        "gt": 14,
+        "geometric": 11,
+        "class_aware": 11
+      }
+    },
+    "mode": "raw_geometry_diagnostic",
+    "photo_pixels_rendered": false,
+    "photo_source": "http://farm4.staticflickr.com/3041/2739269285_8823f6b5a5_z.jpg",
+    "license": {
+      "url": "http://creativecommons.org/licenses/by-nc-sa/2.0/",
+      "id": 1,
+      "name": "Attribution-NonCommercial-ShareAlike License"
+    }
+  }
+]
