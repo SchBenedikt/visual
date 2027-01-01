@@ -1,0 +1,322 @@
+[
+  {
+    "image_id": 318080,
+    "baseline_seconds": 1.1185708419998264,
+    "candidate_seconds": 29.74439081599985,
+    "baseline_passes": 1,
+    "candidate_passes": 3,
+    "raw_detail_count": 4,
+    "corroborated_count": 2,
+    "added_count": 0
+  },
+  {
+    "image_id": 567886,
+    "baseline_seconds": 3.3645415900000444,
+    "candidate_seconds": 34.39440382299972,
+    "baseline_passes": 3,
+    "candidate_passes": 5,
+    "raw_detail_count": 5,
+    "corroborated_count": 2,
+    "added_count": 0
+  },
+  {
+    "image_id": 488075,
+    "baseline_seconds": 6.012318270999913,
+    "candidate_seconds": 32.954978413999925,
+    "baseline_passes": 5,
+    "candidate_passes": 7,
+    "raw_detail_count": 41,
+    "corroborated_count": 16,
+    "added_count": 2
+  },
+  {
+    "image_id": 479953,
+    "baseline_seconds": 5.709503887999745,
+    "candidate_seconds": 38.441085148999264,
+    "baseline_passes": 5,
+    "candidate_passes": 7,
+    "raw_detail_count": 2,
+    "corroborated_count": 1,
+    "added_count": 0
+  },
+  {
+    "image_id": 440475,
+    "baseline_seconds": 6.203053779999664,
+    "candidate_seconds": 36.64326135799956,
+    "baseline_passes": 5,
+    "candidate_passes": 7,
+    "raw_detail_count": 59,
+    "corroborated_count": 24,
+    "added_count": 4
+  },
+  {
+    "image_id": 327601,
+    "baseline_seconds": 1.1471763389999978,
+    "candidate_seconds": 30.783086526999796,
+    "baseline_passes": 1,
+    "candidate_passes": 3,
+    "raw_detail_count": 5,
+    "corroborated_count": 2,
+    "added_count": 0
+  },
+  {
+    "image_id": 479448,
+    "baseline_seconds": 3.6031196470003124,
+    "candidate_seconds": 32.159354934000476,
+    "baseline_passes": 3,
+    "candidate_passes": 5,
+    "raw_detail_count": 51,
+    "corroborated_count": 24,
+    "added_count": 3
+  },
+  {
+    "image_id": 361506,
+    "baseline_seconds": 6.051857015999758,
+    "candidate_seconds": 35.81865315599907,
+    "baseline_passes": 5,
+    "candidate_passes": 7,
+    "raw_detail_count": 12,
+    "corroborated_count": 4,
+    "added_count": 0
+  },
+  {
+    "image_id": 423617,
+    "baseline_seconds": 5.846663135999734,
+    "candidate_seconds": 35.28370517499934,
+    "baseline_passes": 5,
+    "candidate_passes": 7,
+    "raw_detail_count": 30,
+    "corroborated_count": 12,
+    "added_count": 1
+  },
+  {
+    "image_id": 407650,
+    "baseline_seconds": 5.125014399000065,
+    "candidate_seconds": 37.93221178800013,
+    "baseline_passes": 5,
+    "candidate_passes": 7,
+    "raw_detail_count": 2,
+    "corroborated_count": 1,
+    "added_count": 0
+  },
+  {
+    "image_id": 334977,
+    "baseline_seconds": 3.285729403000005,
+    "candidate_seconds": 33.35821414699967,
+    "baseline_passes": 3,
+    "candidate_passes": 5,
+    "raw_detail_count": 27,
+    "corroborated_count": 12,
+    "added_count": 2
+  },
+  {
+    "image_id": 341921,
+    "baseline_seconds": 5.439598361000208,
+    "candidate_seconds": 33.59231468899998,
+    "baseline_passes": 5,
+    "candidate_passes": 7,
+    "raw_detail_count": 18,
+    "corroborated_count": 7,
+    "added_count": 0
+  },
+  {
+    "image_id": 537241,
+    "baseline_seconds": 5.468578673999673,
+    "candidate_seconds": 37.19328037599962,
+    "baseline_passes": 5,
+    "candidate_passes": 7,
+    "raw_detail_count": 2,
+    "corroborated_count": 1,
+    "added_count": 0
+  },
+  {
+    "image_id": 322352,
+    "baseline_seconds": 3.478945898999882,
+    "candidate_seconds": 33.17344091300038,
+    "baseline_passes": 3,
+    "candidate_passes": 5,
+    "raw_detail_count": 28,
+    "corroborated_count": 10,
+    "added_count": 2
+  },
+  {
+    "image_id": 437351,
+    "baseline_seconds": 1.1614939569999478,
+    "candidate_seconds": 30.49193304399978,
+    "baseline_passes": 1,
+    "candidate_passes": 3,
+    "raw_detail_count": 8,
+    "corroborated_count": 4,
+    "added_count": 0
+  },
+  {
+    "image_id": 396863,
+    "baseline_seconds": 1.0996319330001825,
+    "candidate_seconds": 33.21543097800031,
+    "baseline_passes": 1,
+    "candidate_passes": 3,
+    "raw_detail_count": 11,
+    "corroborated_count": 4,
+    "added_count": 1
+  },
+  {
+    "image_id": 308476,
+    "baseline_seconds": 1.0680415159999939,
+    "candidate_seconds": 29.394681652999225,
+    "baseline_passes": 1,
+    "candidate_passes": 3,
+    "raw_detail_count": 6,
+    "corroborated_count": 2,
+    "added_count": 1
+  },
+  {
+    "image_id": 396200,
+    "baseline_seconds": 5.577478002000134,
+    "candidate_seconds": 37.478037463000874,
+    "baseline_passes": 5,
+    "candidate_passes": 7,
+    "raw_detail_count": 29,
+    "corroborated_count": 13,
+    "added_count": 0
+  },
+  {
+    "image_id": 491090,
+    "baseline_seconds": 5.565062368999861,
+    "candidate_seconds": 37.058062043000064,
+    "baseline_passes": 5,
+    "candidate_passes": 7,
+    "raw_detail_count": 18,
+    "corroborated_count": 9,
+    "added_count": 2
+  },
+  {
+    "image_id": 351609,
+    "baseline_seconds": 3.238477657999738,
+    "candidate_seconds": 37.38283914899921,
+    "baseline_passes": 3,
+    "candidate_passes": 5,
+    "raw_detail_count": 25,
+    "corroborated_count": 10,
+    "added_count": 1
+  },
+  {
+    "image_id": 474095,
+    "baseline_seconds": 3.298325888999898,
+    "candidate_seconds": 35.24963779399968,
+    "baseline_passes": 3,
+    "candidate_passes": 5,
+    "raw_detail_count": 7,
+    "corroborated_count": 2,
+    "added_count": 0
+  },
+  {
+    "image_id": 526751,
+    "baseline_seconds": 5.1139408510002795,
+    "candidate_seconds": 35.69312733700053,
+    "baseline_passes": 5,
+    "candidate_passes": 7,
+    "raw_detail_count": 15,
+    "corroborated_count": 6,
+    "added_count": 0
+  },
+  {
+    "image_id": 372718,
+    "baseline_seconds": 5.699027970000316,
+    "candidate_seconds": 28.571413236000808,
+    "baseline_passes": 5,
+    "candidate_passes": 7,
+    "raw_detail_count": 4,
+    "corroborated_count": 1,
+    "added_count": 0
+  },
+  {
+    "image_id": 520531,
+    "baseline_seconds": 6.386068547999912,
+    "candidate_seconds": 34.67863876599995,
+    "baseline_passes": 5,
+    "candidate_passes": 7,
+    "raw_detail_count": 26,
+    "corroborated_count": 11,
+    "added_count": 3
+  },
+  {
+    "image_id": 336265,
+    "baseline_seconds": 5.7596779259997675,
+    "candidate_seconds": 33.08545068699959,
+    "baseline_passes": 5,
+    "candidate_passes": 7,
+    "raw_detail_count": 4,
+    "corroborated_count": 2,
+    "added_count": 0
+  },
+  {
+    "image_id": 405972,
+    "baseline_seconds": 5.580232288999923,
+    "candidate_seconds": 36.7540700909999,
+    "baseline_passes": 5,
+    "candidate_passes": 7,
+    "raw_detail_count": 7,
+    "corroborated_count": 3,
+    "added_count": 0
+  },
+  {
+    "image_id": 565853,
+    "baseline_seconds": 3.507017729999916,
+    "candidate_seconds": 30.31178238700022,
+    "baseline_passes": 3,
+    "candidate_passes": 5,
+    "raw_detail_count": 24,
+    "corroborated_count": 10,
+    "added_count": 3
+  },
+  {
+    "image_id": 559707,
+    "baseline_seconds": 5.6647765160000745,
+    "candidate_seconds": 32.90630329500027,
+    "baseline_passes": 5,
+    "candidate_passes": 7,
+    "raw_detail_count": 18,
+    "corroborated_count": 8,
+    "added_count": 1
+  },
+  {
+    "image_id": 332845,
+    "baseline_seconds": 1.0876157550001153,
+    "candidate_seconds": 28.825639951000085,
+    "baseline_passes": 1,
+    "candidate_passes": 3,
+    "raw_detail_count": 10,
+    "corroborated_count": 5,
+    "added_count": 2
+  },
+  {
+    "image_id": 508370,
+    "baseline_seconds": 5.771302001000095,
+    "candidate_seconds": 35.176210175000506,
+    "baseline_passes": 5,
+    "candidate_passes": 7,
+    "raw_detail_count": 20,
+    "corroborated_count": 7,
+    "added_count": 2
+  },
+  {
+    "image_id": 530061,
+    "baseline_seconds": 5.782530872999814,
+    "candidate_seconds": 35.46729645799951,
+    "baseline_passes": 5,
+    "candidate_passes": 7,
+    "raw_detail_count": 12,
+    "corroborated_count": 5,
+    "added_count": 0
+  },
+  {
+    "image_id": 383386,
+    "baseline_seconds": 6.05985096600034,
+    "candidate_seconds": 34.1082993960008,
+    "baseline_passes": 5,
+    "candidate_passes": 7,
+    "raw_detail_count": 9,
+    "corroborated_count": 4,
+    "added_count": 1
+  }
+]

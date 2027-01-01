@@ -36,6 +36,7 @@ jobs:
       - run: pytest -q tests/test_official_eval.py tests/test_quality_archive.py tests/test_quality_evaluation.py tests/test_proposal_verifier.py
       - run: python -m scripts.replay_proposal_verifier --archive docs/benchmarks
       - run: python -m scripts.replay_adaptive_proposals --archive docs/benchmarks/adaptive-proposals
+      - run: python -m scripts.replay_complementary_dino docs/benchmarks/complementary-dino
       - run: |
           python -m scripts.replay_quality_archive \
             --coco-annotations docs/benchmarks/source-specialization-independent-coco-annotations.json \

@@ -1,0 +1,127 @@
+[
+  {
+    "image_id": 332845,
+    "split": "test",
+    "reason": "largest F1 change",
+    "file": "test-332845-largest-F1-change.jpg",
+    "counts": {
+      "baseline": [
+        3,
+        0,
+        1
+      ],
+      "candidate": [
+        4,
+        0,
+        0
+      ]
+    },
+    "photo_source": "http://farm6.staticflickr.com/5070/5687759830_5eb0305fa2_z.jpg",
+    "license": {
+      "url": "http://creativecommons.org/licenses/by-nc-sa/2.0/",
+      "id": 1,
+      "name": "Attribution-NonCommercial-ShareAlike License"
+    },
+    "photo_pixels_rendered": false
+  },
+  {
+    "image_id": 559707,
+    "split": "test",
+    "reason": "smallest F1 change",
+    "file": "test-559707-smallest-F1-change.jpg",
+    "counts": {
+      "baseline": [
+        5,
+        0,
+        0
+      ],
+      "candidate": [
+        5,
+        2,
+        0
+      ]
+    },
+    "photo_source": "http://farm6.staticflickr.com/5292/5493024293_ceced0e4b7_z.jpg",
+    "license": {
+      "url": "http://creativecommons.org/licenses/by-nc/2.0/",
+      "id": 2,
+      "name": "Attribution-NonCommercial License"
+    },
+    "photo_pixels_rendered": false
+  },
+  {
+    "image_id": 416170,
+    "split": "validation",
+    "reason": "largest F1 change",
+    "file": "validation-416170-largest-F1-change.jpg",
+    "counts": {
+      "baseline": [
+        1,
+        0,
+        1
+      ],
+      "candidate": [
+        2,
+        0,
+        0
+      ]
+    },
+    "photo_source": "http://farm5.staticflickr.com/4084/5431709496_86fbc8af7c_z.jpg",
+    "license": {
+      "url": "http://creativecommons.org/licenses/by-sa/2.0/",
+      "id": 5,
+      "name": "Attribution-ShareAlike License"
+    },
+    "photo_pixels_rendered": true
+  },
+  {
+    "image_id": 342367,
+    "split": "validation",
+    "reason": "smallest F1 change",
+    "file": "validation-342367-smallest-F1-change.jpg",
+    "counts": {
+      "baseline": [
+        5,
+        1,
+        1
+      ],
+      "candidate": [
+        5,
+        2,
+        1
+      ]
+    },
+    "photo_source": "http://farm8.staticflickr.com/7029/6602321969_c79b3d4ac9_z.jpg",
+    "license": {
+      "url": "http://creativecommons.org/licenses/by/2.0/",
+      "id": 4,
+      "name": "Attribution License"
+    },
+    "photo_pixels_rendered": true
+  },
+  {
+    "image_id": 520531,
+    "split": "test",
+    "reason": "dense example",
+    "file": "test-520531-dense-example.jpg",
+    "counts": {
+      "baseline": [
+        8,
+        1,
+        10
+      ],
+      "candidate": [
+        8,
+        1,
+        10
+      ]
+    },
+    "photo_source": "http://farm5.staticflickr.com/4062/4340091694_248849448e_z.jpg",
+    "license": {
+      "url": "http://creativecommons.org/licenses/by/2.0/",
+      "id": 4,
+      "name": "Attribution License"
+    },
+    "photo_pixels_rendered": true
+  }
+]
