@@ -47,7 +47,7 @@ jobs:
           for i in $(seq 1 60); do curl -fsS "http://127.0.0.1:$PORT$HEALTH" && exit 0; sleep 2; done
           exit 1
       - name: Scan native image
-        uses: aquasecurity/trivy-action@0.35.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: visual:smoke
           exit-code: '1'
