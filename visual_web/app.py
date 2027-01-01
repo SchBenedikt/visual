@@ -8,7 +8,7 @@ from urllib.parse import quote
 import streamlit as st
 
 from visual_core.export import recognition_csv
-from visual_web.benchmark_ui import measured_benchmark_cards
+from visual_web.benchmark_ui import measured_benchmark_cards, proposal_research_card
 from visual_web.client import APIError, Client
 from visual_web.object_ui import object_intelligence
 from visual_web.settings_ui import (
@@ -1373,6 +1373,7 @@ def reports(performance=False):
         "Published measured diagnostics, not live or universal accuracy.",
     )
     root = Path(__file__).resolve().parent / "reports"
+    proposal_research_card(root / "proposal-verifier.json", performance=performance)
     measured_benchmark_cards(root / "product-benchmarks.json", performance=performance)
     current = root / "real-event-summary.json"
     if current.is_file():

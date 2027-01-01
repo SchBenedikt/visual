@@ -213,6 +213,7 @@ CLI / integration  ────────────────────�
 - [Web application and deployment](docs/WEB.md)
 - [Fundamental high-accuracy recognition review](docs/HIGH_ACCURACY_REVIEW.md)
 - [Supervised region classifier pilot](docs/REGION_CLASSIFIER_PILOT.md)
+- [Supervised real-proposal verifier pilot](docs/PROPOSAL_VERIFIER.md) ([actual benchmark screenshot](docs/assets/screenshots/proposal-verifier.jpg))
 - [Reproducible quality protocol](docs/QUALITY_PROTOCOL.md)
 - [High-resolution OCR and measured results](docs/OCR.md)
 - [Product integration validation](docs/PRODUCT_INTEGRATION.md)

@@ -1,0 +1,1309 @@
+{
+  "baseline": {
+    "metrics": {
+      "AP": 0.5377930247418398,
+      "AP50": 0.6911110438539254,
+      "AP75": 0.5597033181973051,
+      "AP_small": 0.2300820677237907,
+      "AP_medium": 0.6087570592185017,
+      "AP_large": 0.7691006433201314,
+      "AR1": 0.4426497787171891,
+      "AR10": 0.5665472980785305,
+      "AR100": 0.5719065431736455,
+      "AR_small": 0.249528496926802,
+      "AR_medium": 0.6493020699270701,
+      "AR_large": 0.7806607744107743
+    },
+    "fixed_score": {
+      "iou": 0.5,
+      "score_threshold": 0.5,
+      "max_detections": 100,
+      "by_area": {
+        "all": {
+          "tp": 224,
+          "fp": 37,
+          "fn": 148,
+          "gt": 372,
+          "ignored_detections": 9,
+          "precision": 0.8582375478927203,
+          "recall": 0.6021505376344086,
+          "f1": 0.707740916271722,
+          "fdr": 0.1417624521072797
+        },
+        "small": {
+          "tp": 61,
+          "fp": 12,
+          "fn": 103,
+          "gt": 164,
+          "ignored_detections": 197,
+          "precision": 0.8356164383561644,
+          "recall": 0.3719512195121951
+        },
+        "medium": {
+          "tp": 91,
+          "fp": 14,
+          "fn": 35,
+          "gt": 126,
+          "ignored_detections": 165,
+          "precision": 0.8666666666666667,
+          "recall": 0.7222222222222222
+        },
+        "large": {
+          "tp": 72,
+          "fp": 11,
+          "fn": 10,
+          "gt": 82,
+          "ignored_detections": 187,
+          "precision": 0.8674698795180723,
+          "recall": 0.8780487804878049
+        }
+      }
+    },
+    "occlusion": "Not measured: COCO instance labels do not encode occlusion severity."
+  },
+  "candidates": [
+    {
+      "features": 0,
+      "weight": 0.25,
+      "threshold": 0.4,
+      "metrics": {
+        "metrics": {
+          "AP": 0.5401817065986746,
+          "AP50": 0.6949549791657048,
+          "AP75": 0.5615283109677456,
+          "AP_small": 0.23165986669807978,
+          "AP_medium": 0.6068505817674046,
+          "AP_large": 0.771545646002661,
+          "AR1": 0.44253879092584614,
+          "AR10": 0.5664972062434996,
+          "AR100": 0.5719065431736455,
+          "AR_small": 0.249528496926802,
+          "AR_medium": 0.6493020699270701,
+          "AR_large": 0.7806607744107743
+        },
+        "fixed_score": {
+          "iou": 0.5,
+          "score_threshold": 0.4,
+          "max_detections": 100,
+          "by_area": {
+            "all": {
+              "tp": 238,
+              "fp": 54,
+              "fn": 134,
+              "gt": 372,
+              "ignored_detections": 15,
+              "precision": 0.815068493150685,
+              "recall": 0.6397849462365591,
+              "f1": 0.7168674698795181,
+              "fdr": 0.18493150684931506
+            },
+            "small": {
+              "tp": 71,
+              "fp": 18,
+              "fn": 93,
+              "gt": 164,
+              "ignored_detections": 218,
+              "precision": 0.797752808988764,
+              "recall": 0.4329268292682927
+            },
+            "medium": {
+              "tp": 95,
+              "fp": 25,
+              "fn": 31,
+              "gt": 126,
+              "ignored_detections": 187,
+              "precision": 0.7916666666666666,
+              "recall": 0.753968253968254
+            },
+            "large": {
+              "tp": 72,
+              "fp": 11,
+              "fn": 10,
+              "gt": 82,
+              "ignored_detections": 224,
+              "precision": 0.8674698795180723,
+              "recall": 0.8780487804878049
+            }
+          }
+        },
+        "occlusion": "Not measured: COCO instance labels do not encode occlusion severity."
+      },
+      "passes": false
+    },
+    {
+      "features": 0,
+      "weight": 0.25,
+      "threshold": 0.5,
+      "metrics": {
+        "metrics": {
+          "AP": 0.5401817065986746,
+          "AP50": 0.6949549791657048,
+          "AP75": 0.5615283109677456,
+          "AP_small": 0.23165986669807978,
+          "AP_medium": 0.6068505817674046,
+          "AP_large": 0.771545646002661,
+          "AR1": 0.44253879092584614,
+          "AR10": 0.5664972062434996,
+          "AR100": 0.5719065431736455,
+          "AR_small": 0.249528496926802,
+          "AR_medium": 0.6493020699270701,
+          "AR_large": 0.7806607744107743
+        },
+        "fixed_score": {
+          "iou": 0.5,
+          "score_threshold": 0.5,
+          "max_detections": 100,
+          "by_area": {
+            "all": {
+              "tp": 222,
+              "fp": 34,
+              "fn": 150,
+              "gt": 372,
+              "ignored_detections": 11,
+              "precision": 0.8671875,
+              "recall": 0.5967741935483871,
+              "f1": 0.7070063694267515,
+              "fdr": 0.1328125
+            },
+            "small": {
+              "tp": 60,
+              "fp": 11,
+              "fn": 104,
+              "gt": 164,
+              "ignored_detections": 196,
+              "precision": 0.8450704225352113,
+              "recall": 0.36585365853658536
+            },
+            "medium": {
+              "tp": 90,
+              "fp": 13,
+              "fn": 36,
+              "gt": 126,
+              "ignored_detections": 164,
+              "precision": 0.8737864077669902,
+              "recall": 0.7142857142857143
+            },
+            "large": {
+              "tp": 72,
+              "fp": 10,
+              "fn": 10,
+              "gt": 82,
+              "ignored_detections": 185,
+              "precision": 0.8780487804878049,
+              "recall": 0.8780487804878049
+            }
+          }
+        },
+        "occlusion": "Not measured: COCO instance labels do not encode occlusion severity."
+      },
+      "passes": false
+    },
+    {
+      "features": 0,
+      "weight": 0.25,
+      "threshold": 0.6,
+      "metrics": {
+        "metrics": {
+          "AP": 0.5401817065986746,
+          "AP50": 0.6949549791657048,
+          "AP75": 0.5615283109677456,
+          "AP_small": 0.23165986669807978,
+          "AP_medium": 0.6068505817674046,
+          "AP_large": 0.771545646002661,
+          "AR1": 0.44253879092584614,
+          "AR10": 0.5664972062434996,
+          "AR100": 0.5719065431736455,
+          "AR_small": 0.249528496926802,
+          "AR_medium": 0.6493020699270701,
+          "AR_large": 0.7806607744107743
+        },
+        "fixed_score": {
+          "iou": 0.5,
+          "score_threshold": 0.6,
+          "max_detections": 100,
+          "by_area": {
+            "all": {
+              "tp": 192,
+              "fp": 23,
+              "fn": 180,
+              "gt": 372,
+              "ignored_detections": 6,
+              "precision": 0.8930232558139535,
+              "recall": 0.5161290322580645,
+              "f1": 0.6541737649063032,
+              "fdr": 0.10697674418604651
+            },
+            "small": {
+              "tp": 41,
+              "fp": 6,
+              "fn": 123,
+              "gt": 164,
+              "ignored_detections": 174,
+              "precision": 0.8723404255319149,
+              "recall": 0.25
+            },
+            "medium": {
+              "tp": 81,
+              "fp": 9,
+              "fn": 45,
+              "gt": 126,
+              "ignored_detections": 131,
+              "precision": 0.9,
+              "recall": 0.6428571428571429
+            },
+            "large": {
+              "tp": 70,
+              "fp": 8,
+              "fn": 12,
+              "gt": 82,
+              "ignored_detections": 143,
+              "precision": 0.8974358974358975,
+              "recall": 0.8536585365853658
+            }
+          }
+        },
+        "occlusion": "Not measured: COCO instance labels do not encode occlusion severity."
+      },
+      "passes": false
+    },
+    {
+      "features": 0,
+      "weight": 0.5,
+      "threshold": 0.4,
+      "metrics": {
+        "metrics": {
+          "AP": 0.5367765558646086,
+          "AP50": 0.6887427014352046,
+          "AP75": 0.5587305226070404,
+          "AP_small": 0.23287387773132218,
+          "AP_medium": 0.6074384403550314,
+          "AP_large": 0.7723732939383073,
+          "AR1": 0.443087018231462,
+          "AR10": 0.5667920175642543,
+          "AR100": 0.5719065431736455,
+          "AR_small": 0.249528496926802,
+          "AR_medium": 0.6493020699270701,
+          "AR_large": 0.7806607744107743
+        },
+        "fixed_score": {
+          "iou": 0.5,
+          "score_threshold": 0.4,
+          "max_detections": 100,
+          "by_area": {
+            "all": {
+              "tp": 236,
+              "fp": 49,
+              "fn": 136,
+              "gt": 372,
+              "ignored_detections": 15,
+              "precision": 0.8280701754385965,
+              "recall": 0.6344086021505376,
+              "f1": 0.7184170471841704,
+              "fdr": 0.17192982456140352
+            },
+            "small": {
+              "tp": 69,
+              "fp": 18,
+              "fn": 95,
+              "gt": 164,
+              "ignored_detections": 213,
+              "precision": 0.7931034482758621,
+              "recall": 0.42073170731707316
+            },
+            "medium": {
+              "tp": 95,
+              "fp": 21,
+              "fn": 31,
+              "gt": 126,
+              "ignored_detections": 184,
+              "precision": 0.8189655172413793,
+              "recall": 0.753968253968254
+            },
+            "large": {
+              "tp": 72,
+              "fp": 10,
+              "fn": 10,
+              "gt": 82,
+              "ignored_detections": 218,
+              "precision": 0.8780487804878049,
+              "recall": 0.8780487804878049
+            }
+          }
+        },
+        "occlusion": "Not measured: COCO instance labels do not encode occlusion severity."
+      },
+      "passes": false
+    },
+    {
+      "features": 0,
+      "weight": 0.5,
+      "threshold": 0.5,
+      "metrics": {
+        "metrics": {
+          "AP": 0.5367765558646086,
+          "AP50": 0.6887427014352046,
+          "AP75": 0.5587305226070404,
+          "AP_small": 0.23287387773132218,
+          "AP_medium": 0.6074384403550314,
+          "AP_large": 0.7723732939383073,
+          "AR1": 0.443087018231462,
+          "AR10": 0.5667920175642543,
+          "AR100": 0.5719065431736455,
+          "AR_small": 0.249528496926802,
+          "AR_medium": 0.6493020699270701,
+          "AR_large": 0.7806607744107743
+        },
+        "fixed_score": {
+          "iou": 0.5,
+          "score_threshold": 0.5,
+          "max_detections": 100,
+          "by_area": {
+            "all": {
+              "tp": 218,
+              "fp": 31,
+              "fn": 154,
+              "gt": 372,
+              "ignored_detections": 11,
+              "precision": 0.8755020080321285,
+              "recall": 0.5860215053763441,
+              "f1": 0.7020933977455717,
+              "fdr": 0.12449799196787148
+            },
+            "small": {
+              "tp": 58,
+              "fp": 10,
+              "fn": 106,
+              "gt": 164,
+              "ignored_detections": 192,
+              "precision": 0.8529411764705882,
+              "recall": 0.35365853658536583
+            },
+            "medium": {
+              "tp": 89,
+              "fp": 12,
+              "fn": 37,
+              "gt": 126,
+              "ignored_detections": 159,
+              "precision": 0.8811881188118812,
+              "recall": 0.7063492063492064
+            },
+            "large": {
+              "tp": 71,
+              "fp": 9,
+              "fn": 11,
+              "gt": 82,
+              "ignored_detections": 180,
+              "precision": 0.8875,
+              "recall": 0.8658536585365854
+            }
+          }
+        },
+        "occlusion": "Not measured: COCO instance labels do not encode occlusion severity."
+      },
+      "passes": false
+    },
+    {
+      "features": 0,
+      "weight": 0.5,
+      "threshold": 0.6,
+      "metrics": {
+        "metrics": {
+          "AP": 0.5367765558646086,
+          "AP50": 0.6887427014352046,
+          "AP75": 0.5587305226070404,
+          "AP_small": 0.23287387773132218,
+          "AP_medium": 0.6074384403550314,
+          "AP_large": 0.7723732939383073,
+          "AR1": 0.443087018231462,
+          "AR10": 0.5667920175642543,
+          "AR100": 0.5719065431736455,
+          "AR_small": 0.249528496926802,
+          "AR_medium": 0.6493020699270701,
+          "AR_large": 0.7806607744107743
+        },
+        "fixed_score": {
+          "iou": 0.5,
+          "score_threshold": 0.6,
+          "max_detections": 100,
+          "by_area": {
+            "all": {
+              "tp": 196,
+              "fp": 24,
+              "fn": 176,
+              "gt": 372,
+              "ignored_detections": 5,
+              "precision": 0.8909090909090909,
+              "recall": 0.5268817204301075,
+              "f1": 0.6621621621621622,
+              "fdr": 0.10909090909090909
+            },
+            "small": {
+              "tp": 45,
+              "fp": 8,
+              "fn": 119,
+              "gt": 164,
+              "ignored_detections": 172,
+              "precision": 0.8490566037735849,
+              "recall": 0.27439024390243905
+            },
+            "medium": {
+              "tp": 82,
+              "fp": 9,
+              "fn": 44,
+              "gt": 126,
+              "ignored_detections": 134,
+              "precision": 0.9010989010989011,
+              "recall": 0.6507936507936508
+            },
+            "large": {
+              "tp": 69,
+              "fp": 7,
+              "fn": 13,
+              "gt": 82,
+              "ignored_detections": 149,
+              "precision": 0.9078947368421053,
+              "recall": 0.8414634146341463
+            }
+          }
+        },
+        "occlusion": "Not measured: COCO instance labels do not encode occlusion severity."
+      },
+      "passes": false
+    },
+    {
+      "features": 0,
+      "weight": 1.0,
+      "threshold": 0.4,
+      "metrics": {
+        "metrics": {
+          "AP": 0.5365749236974896,
+          "AP50": 0.6865056628471061,
+          "AP75": 0.5587546014591723,
+          "AP_small": 0.23003569270093618,
+          "AP_medium": 0.6089401261696771,
+          "AP_large": 0.7721694914090456,
+          "AR1": 0.43884173521259406,
+          "AR10": 0.5667920175642543,
+          "AR100": 0.5719065431736455,
+          "AR_small": 0.249528496926802,
+          "AR_medium": 0.6493020699270701,
+          "AR_large": 0.7806607744107743
+        },
+        "fixed_score": {
+          "iou": 0.5,
+          "score_threshold": 0.4,
+          "max_detections": 100,
+          "by_area": {
+            "all": {
+              "tp": 230,
+              "fp": 47,
+              "fn": 142,
+              "gt": 372,
+              "ignored_detections": 15,
+              "precision": 0.8303249097472925,
+              "recall": 0.6182795698924731,
+              "f1": 0.7087827426810478,
+              "fdr": 0.16967509025270758
+            },
+            "small": {
+              "tp": 64,
+              "fp": 18,
+              "fn": 100,
+              "gt": 164,
+              "ignored_detections": 210,
+              "precision": 0.7804878048780488,
+              "recall": 0.3902439024390244
+            },
+            "medium": {
+              "tp": 94,
+              "fp": 19,
+              "fn": 32,
+              "gt": 126,
+              "ignored_detections": 179,
+              "precision": 0.831858407079646,
+              "recall": 0.746031746031746
+            },
+            "large": {
+              "tp": 72,
+              "fp": 10,
+              "fn": 10,
+              "gt": 82,
+              "ignored_detections": 210,
+              "precision": 0.8780487804878049,
+              "recall": 0.8780487804878049
+            }
+          }
+        },
+        "occlusion": "Not measured: COCO instance labels do not encode occlusion severity."
+      },
+      "passes": false
+    },
+    {
+      "features": 0,
+      "weight": 1.0,
+      "threshold": 0.5,
+      "metrics": {
+        "metrics": {
+          "AP": 0.5365749236974896,
+          "AP50": 0.6865056628471061,
+          "AP75": 0.5587546014591723,
+          "AP_small": 0.23003569270093618,
+          "AP_medium": 0.6089401261696771,
+          "AP_large": 0.7721694914090456,
+          "AR1": 0.43884173521259406,
+          "AR10": 0.5667920175642543,
+          "AR100": 0.5719065431736455,
+          "AR_small": 0.249528496926802,
+          "AR_medium": 0.6493020699270701,
+          "AR_large": 0.7806607744107743
+        },
+        "fixed_score": {
+          "iou": 0.5,
+          "score_threshold": 0.5,
+          "max_detections": 100,
+          "by_area": {
+            "all": {
+              "tp": 212,
+              "fp": 30,
+              "fn": 160,
+              "gt": 372,
+              "ignored_detections": 11,
+              "precision": 0.8760330578512396,
+              "recall": 0.5698924731182796,
+              "f1": 0.6905537459283387,
+              "fdr": 0.12396694214876033
+            },
+            "small": {
+              "tp": 55,
+              "fp": 10,
+              "fn": 109,
+              "gt": 164,
+              "ignored_detections": 188,
+              "precision": 0.8461538461538461,
+              "recall": 0.3353658536585366
+            },
+            "medium": {
+              "tp": 87,
+              "fp": 13,
+              "fn": 39,
+              "gt": 126,
+              "ignored_detections": 153,
+              "precision": 0.87,
+              "recall": 0.6904761904761905
+            },
+            "large": {
+              "tp": 70,
+              "fp": 7,
+              "fn": 12,
+              "gt": 82,
+              "ignored_detections": 176,
+              "precision": 0.9090909090909091,
+              "recall": 0.8536585365853658
+            }
+          }
+        },
+        "occlusion": "Not measured: COCO instance labels do not encode occlusion severity."
+      },
+      "passes": false
+    },
+    {
+      "features": 0,
+      "weight": 1.0,
+      "threshold": 0.6,
+      "metrics": {
+        "metrics": {
+          "AP": 0.5365749236974896,
+          "AP50": 0.6865056628471061,
+          "AP75": 0.5587546014591723,
+          "AP_small": 0.23003569270093618,
+          "AP_medium": 0.6089401261696771,
+          "AP_large": 0.7721694914090456,
+          "AR1": 0.43884173521259406,
+          "AR10": 0.5667920175642543,
+          "AR100": 0.5719065431736455,
+          "AR_small": 0.249528496926802,
+          "AR_medium": 0.6493020699270701,
+          "AR_large": 0.7806607744107743
+        },
+        "fixed_score": {
+          "iou": 0.5,
+          "score_threshold": 0.6,
+          "max_detections": 100,
+          "by_area": {
+            "all": {
+              "tp": 195,
+              "fp": 24,
+              "fn": 177,
+              "gt": 372,
+              "ignored_detections": 7,
+              "precision": 0.8904109589041096,
+              "recall": 0.5241935483870968,
+              "f1": 0.6598984771573604,
+              "fdr": 0.1095890410958904
+            },
+            "small": {
+              "tp": 47,
+              "fp": 9,
+              "fn": 117,
+              "gt": 164,
+              "ignored_detections": 170,
+              "precision": 0.8392857142857143,
+              "recall": 0.2865853658536585
+            },
+            "medium": {
+              "tp": 81,
+              "fp": 8,
+              "fn": 45,
+              "gt": 126,
+              "ignored_detections": 137,
+              "precision": 0.9101123595505618,
+              "recall": 0.6428571428571429
+            },
+            "large": {
+              "tp": 67,
+              "fp": 7,
+              "fn": 15,
+              "gt": 82,
+              "ignored_detections": 152,
+              "precision": 0.9054054054054054,
+              "recall": 0.8170731707317073
+            }
+          }
+        },
+        "occlusion": "Not measured: COCO instance labels do not encode occlusion severity."
+      },
+      "passes": false
+    },
+    {
+      "features": 1,
+      "weight": 0.25,
+      "threshold": 0.4,
+      "metrics": {
+        "metrics": {
+          "AP": 0.540261202891342,
+          "AP50": 0.6962517059878041,
+          "AP75": 0.5604691553364104,
+          "AP_small": 0.2320647945473265,
+          "AP_medium": 0.6083052332542053,
+          "AP_large": 0.7701131740815017,
+          "AR1": 0.44277255282265693,
+          "AR10": 0.5665639953568742,
+          "AR100": 0.5719065431736455,
+          "AR_small": 0.249528496926802,
+          "AR_medium": 0.6493020699270701,
+          "AR_large": 0.7806607744107743
+        },
+        "fixed_score": {
+          "iou": 0.5,
+          "score_threshold": 0.4,
+          "max_detections": 100,
+          "by_area": {
+            "all": {
+              "tp": 238,
+              "fp": 57,
+              "fn": 134,
+              "gt": 372,
+              "ignored_detections": 14,
+              "precision": 0.8067796610169492,
+              "recall": 0.6397849462365591,
+              "f1": 0.7136431784107946,
+              "fdr": 0.19322033898305085
+            },
+            "small": {
+              "tp": 71,
+              "fp": 17,
+              "fn": 93,
+              "gt": 164,
+              "ignored_detections": 221,
+              "precision": 0.8068181818181818,
+              "recall": 0.4329268292682927
+            },
+            "medium": {
+              "tp": 95,
+              "fp": 27,
+              "fn": 31,
+              "gt": 126,
+              "ignored_detections": 187,
+              "precision": 0.7786885245901639,
+              "recall": 0.753968253968254
+            },
+            "large": {
+              "tp": 72,
+              "fp": 13,
+              "fn": 10,
+              "gt": 82,
+              "ignored_detections": 224,
+              "precision": 0.8470588235294118,
+              "recall": 0.8780487804878049
+            }
+          }
+        },
+        "occlusion": "Not measured: COCO instance labels do not encode occlusion severity."
+      },
+      "passes": false
+    },
+    {
+      "features": 1,
+      "weight": 0.25,
+      "threshold": 0.5,
+      "metrics": {
+        "metrics": {
+          "AP": 0.540261202891342,
+          "AP50": 0.6962517059878041,
+          "AP75": 0.5604691553364104,
+          "AP_small": 0.2320647945473265,
+          "AP_medium": 0.6083052332542053,
+          "AP_large": 0.7701131740815017,
+          "AR1": 0.44277255282265693,
+          "AR10": 0.5665639953568742,
+          "AR100": 0.5719065431736455,
+          "AR_small": 0.249528496926802,
+          "AR_medium": 0.6493020699270701,
+          "AR_large": 0.7806607744107743
+        },
+        "fixed_score": {
+          "iou": 0.5,
+          "score_threshold": 0.5,
+          "max_detections": 100,
+          "by_area": {
+            "all": {
+              "tp": 218,
+              "fp": 31,
+              "fn": 154,
+              "gt": 372,
+              "ignored_detections": 11,
+              "precision": 0.8755020080321285,
+              "recall": 0.5860215053763441,
+              "f1": 0.7020933977455717,
+              "fdr": 0.12449799196787148
+            },
+            "small": {
+              "tp": 56,
+              "fp": 9,
+              "fn": 108,
+              "gt": 164,
+              "ignored_detections": 195,
+              "precision": 0.8615384615384616,
+              "recall": 0.34146341463414637
+            },
+            "medium": {
+              "tp": 90,
+              "fp": 12,
+              "fn": 36,
+              "gt": 126,
+              "ignored_detections": 158,
+              "precision": 0.8823529411764706,
+              "recall": 0.7142857142857143
+            },
+            "large": {
+              "tp": 72,
+              "fp": 10,
+              "fn": 10,
+              "gt": 82,
+              "ignored_detections": 178,
+              "precision": 0.8780487804878049,
+              "recall": 0.8780487804878049
+            }
+          }
+        },
+        "occlusion": "Not measured: COCO instance labels do not encode occlusion severity."
+      },
+      "passes": false
+    },
+    {
+      "features": 1,
+      "weight": 0.25,
+      "threshold": 0.6,
+      "metrics": {
+        "metrics": {
+          "AP": 0.540261202891342,
+          "AP50": 0.6962517059878041,
+          "AP75": 0.5604691553364104,
+          "AP_small": 0.2320647945473265,
+          "AP_medium": 0.6083052332542053,
+          "AP_large": 0.7701131740815017,
+          "AR1": 0.44277255282265693,
+          "AR10": 0.5665639953568742,
+          "AR100": 0.5719065431736455,
+          "AR_small": 0.249528496926802,
+          "AR_medium": 0.6493020699270701,
+          "AR_large": 0.7806607744107743
+        },
+        "fixed_score": {
+          "iou": 0.5,
+          "score_threshold": 0.6,
+          "max_detections": 100,
+          "by_area": {
+            "all": {
+              "tp": 190,
+              "fp": 22,
+              "fn": 182,
+              "gt": 372,
+              "ignored_detections": 5,
+              "precision": 0.8962264150943396,
+              "recall": 0.510752688172043,
+              "f1": 0.6506849315068494,
+              "fdr": 0.10377358490566038
+            },
+            "small": {
+              "tp": 39,
+              "fp": 6,
+              "fn": 125,
+              "gt": 164,
+              "ignored_detections": 172,
+              "precision": 0.8666666666666667,
+              "recall": 0.23780487804878048
+            },
+            "medium": {
+              "tp": 81,
+              "fp": 9,
+              "fn": 45,
+              "gt": 126,
+              "ignored_detections": 127,
+              "precision": 0.9,
+              "recall": 0.6428571428571429
+            },
+            "large": {
+              "tp": 70,
+              "fp": 7,
+              "fn": 12,
+              "gt": 82,
+              "ignored_detections": 140,
+              "precision": 0.9090909090909091,
+              "recall": 0.8536585365853658
+            }
+          }
+        },
+        "occlusion": "Not measured: COCO instance labels do not encode occlusion severity."
+      },
+      "passes": false
+    },
+    {
+      "features": 1,
+      "weight": 0.5,
+      "threshold": 0.4,
+      "metrics": {
+        "metrics": {
+          "AP": 0.5370806391353462,
+          "AP50": 0.6876064238478905,
+          "AP75": 0.5563920003116539,
+          "AP_small": 0.23119524174404307,
+          "AP_medium": 0.6107909671212193,
+          "AP_large": 0.7729810255875449,
+          "AR1": 0.4426890664309388,
+          "AR10": 0.5669856016350509,
+          "AR100": 0.5719065431736455,
+          "AR_small": 0.249528496926802,
+          "AR_medium": 0.6493020699270701,
+          "AR_large": 0.7806607744107743
+        },
+        "fixed_score": {
+          "iou": 0.5,
+          "score_threshold": 0.4,
+          "max_detections": 100,
+          "by_area": {
+            "all": {
+              "tp": 233,
+              "fp": 48,
+              "fn": 139,
+              "gt": 372,
+              "ignored_detections": 13,
+              "precision": 0.8291814946619217,
+              "recall": 0.6263440860215054,
+              "f1": 0.7136294027565084,
+              "fdr": 0.1708185053380783
+            },
+            "small": {
+              "tp": 67,
+              "fp": 15,
+              "fn": 97,
+              "gt": 164,
+              "ignored_detections": 212,
+              "precision": 0.8170731707317073,
+              "recall": 0.40853658536585363
+            },
+            "medium": {
+              "tp": 94,
+              "fp": 21,
+              "fn": 32,
+              "gt": 126,
+              "ignored_detections": 179,
+              "precision": 0.8173913043478261,
+              "recall": 0.746031746031746
+            },
+            "large": {
+              "tp": 72,
+              "fp": 12,
+              "fn": 10,
+              "gt": 82,
+              "ignored_detections": 210,
+              "precision": 0.8571428571428571,
+              "recall": 0.8780487804878049
+            }
+          }
+        },
+        "occlusion": "Not measured: COCO instance labels do not encode occlusion severity."
+      },
+      "passes": false
+    },
+    {
+      "features": 1,
+      "weight": 0.5,
+      "threshold": 0.5,
+      "metrics": {
+        "metrics": {
+          "AP": 0.5370806391353462,
+          "AP50": 0.6876064238478905,
+          "AP75": 0.5563920003116539,
+          "AP_small": 0.23119524174404307,
+          "AP_medium": 0.6107909671212193,
+          "AP_large": 0.7729810255875449,
+          "AR1": 0.4426890664309388,
+          "AR10": 0.5669856016350509,
+          "AR100": 0.5719065431736455,
+          "AR_small": 0.249528496926802,
+          "AR_medium": 0.6493020699270701,
+          "AR_large": 0.7806607744107743
+        },
+        "fixed_score": {
+          "iou": 0.5,
+          "score_threshold": 0.5,
+          "max_detections": 100,
+          "by_area": {
+            "all": {
+              "tp": 215,
+              "fp": 31,
+              "fn": 157,
+              "gt": 372,
+              "ignored_detections": 10,
+              "precision": 0.8739837398373984,
+              "recall": 0.5779569892473119,
+              "f1": 0.6957928802588996,
+              "fdr": 0.12601626016260162
+            },
+            "small": {
+              "tp": 53,
+              "fp": 9,
+              "fn": 111,
+              "gt": 164,
+              "ignored_detections": 194,
+              "precision": 0.8548387096774194,
+              "recall": 0.3231707317073171
+            },
+            "medium": {
+              "tp": 90,
+              "fp": 13,
+              "fn": 36,
+              "gt": 126,
+              "ignored_detections": 153,
+              "precision": 0.8737864077669902,
+              "recall": 0.7142857142857143
+            },
+            "large": {
+              "tp": 72,
+              "fp": 9,
+              "fn": 10,
+              "gt": 82,
+              "ignored_detections": 175,
+              "precision": 0.8888888888888888,
+              "recall": 0.8780487804878049
+            }
+          }
+        },
+        "occlusion": "Not measured: COCO instance labels do not encode occlusion severity."
+      },
+      "passes": false
+    },
+    {
+      "features": 1,
+      "weight": 0.5,
+      "threshold": 0.6,
+      "metrics": {
+        "metrics": {
+          "AP": 0.5370806391353462,
+          "AP50": 0.6876064238478905,
+          "AP75": 0.5563920003116539,
+          "AP_small": 0.23119524174404307,
+          "AP_medium": 0.6107909671212193,
+          "AP_large": 0.7729810255875449,
+          "AR1": 0.4426890664309388,
+          "AR10": 0.5669856016350509,
+          "AR100": 0.5719065431736455,
+          "AR_small": 0.249528496926802,
+          "AR_medium": 0.6493020699270701,
+          "AR_large": 0.7806607744107743
+        },
+        "fixed_score": {
+          "iou": 0.5,
+          "score_threshold": 0.6,
+          "max_detections": 100,
+          "by_area": {
+            "all": {
+              "tp": 188,
+              "fp": 25,
+              "fn": 184,
+              "gt": 372,
+              "ignored_detections": 6,
+              "precision": 0.8826291079812206,
+              "recall": 0.5053763440860215,
+              "f1": 0.6427350427350428,
+              "fdr": 0.11737089201877934
+            },
+            "small": {
+              "tp": 37,
+              "fp": 7,
+              "fn": 127,
+              "gt": 164,
+              "ignored_detections": 175,
+              "precision": 0.8409090909090909,
+              "recall": 0.22560975609756098
+            },
+            "medium": {
+              "tp": 81,
+              "fp": 10,
+              "fn": 45,
+              "gt": 126,
+              "ignored_detections": 128,
+              "precision": 0.8901098901098901,
+              "recall": 0.6428571428571429
+            },
+            "large": {
+              "tp": 70,
+              "fp": 8,
+              "fn": 12,
+              "gt": 82,
+              "ignored_detections": 141,
+              "precision": 0.8974358974358975,
+              "recall": 0.8536585365853658
+            }
+          }
+        },
+        "occlusion": "Not measured: COCO instance labels do not encode occlusion severity."
+      },
+      "passes": false
+    },
+    {
+      "features": 1,
+      "weight": 1.0,
+      "threshold": 0.4,
+      "metrics": {
+        "metrics": {
+          "AP": 0.5357149602180362,
+          "AP50": 0.6880845167428604,
+          "AP75": 0.5573507287071137,
+          "AP_small": 0.22826955894842565,
+          "AP_medium": 0.6102856203489418,
+          "AP_large": 0.7727248238891987,
+          "AR1": 0.44307683090390115,
+          "AR10": 0.5668458392311375,
+          "AR100": 0.5719065431736455,
+          "AR_small": 0.249528496926802,
+          "AR_medium": 0.6493020699270701,
+          "AR_large": 0.7806607744107743
+        },
+        "fixed_score": {
+          "iou": 0.5,
+          "score_threshold": 0.4,
+          "max_detections": 100,
+          "by_area": {
+            "all": {
+              "tp": 224,
+              "fp": 43,
+              "fn": 148,
+              "gt": 372,
+              "ignored_detections": 13,
+              "precision": 0.8389513108614233,
+              "recall": 0.6021505376344086,
+              "f1": 0.701095461658842,
+              "fdr": 0.16104868913857678
+            },
+            "small": {
+              "tp": 59,
+              "fp": 14,
+              "fn": 105,
+              "gt": 164,
+              "ignored_detections": 207,
+              "precision": 0.8082191780821918,
+              "recall": 0.3597560975609756
+            },
+            "medium": {
+              "tp": 92,
+              "fp": 18,
+              "fn": 34,
+              "gt": 126,
+              "ignored_detections": 170,
+              "precision": 0.8363636363636363,
+              "recall": 0.7301587301587301
+            },
+            "large": {
+              "tp": 73,
+              "fp": 11,
+              "fn": 9,
+              "gt": 82,
+              "ignored_detections": 196,
+              "precision": 0.8690476190476191,
+              "recall": 0.8902439024390244
+            }
+          }
+        },
+        "occlusion": "Not measured: COCO instance labels do not encode occlusion severity."
+      },
+      "passes": false
+    },
+    {
+      "features": 1,
+      "weight": 1.0,
+      "threshold": 0.5,
+      "metrics": {
+        "metrics": {
+          "AP": 0.5357149602180362,
+          "AP50": 0.6880845167428604,
+          "AP75": 0.5573507287071137,
+          "AP_small": 0.22826955894842565,
+          "AP_medium": 0.6102856203489418,
+          "AP_large": 0.7727248238891987,
+          "AR1": 0.44307683090390115,
+          "AR10": 0.5668458392311375,
+          "AR100": 0.5719065431736455,
+          "AR_small": 0.249528496926802,
+          "AR_medium": 0.6493020699270701,
+          "AR_large": 0.7806607744107743
+        },
+        "fixed_score": {
+          "iou": 0.5,
+          "score_threshold": 0.5,
+          "max_detections": 100,
+          "by_area": {
+            "all": {
+              "tp": 207,
+              "fp": 31,
+              "fn": 165,
+              "gt": 372,
+              "ignored_detections": 9,
+              "precision": 0.8697478991596639,
+              "recall": 0.5564516129032258,
+              "f1": 0.6786885245901639,
+              "fdr": 0.13025210084033614
+            },
+            "small": {
+              "tp": 49,
+              "fp": 9,
+              "fn": 115,
+              "gt": 164,
+              "ignored_detections": 189,
+              "precision": 0.8448275862068966,
+              "recall": 0.29878048780487804
+            },
+            "medium": {
+              "tp": 86,
+              "fp": 13,
+              "fn": 40,
+              "gt": 126,
+              "ignored_detections": 148,
+              "precision": 0.8686868686868687,
+              "recall": 0.6825396825396826
+            },
+            "large": {
+              "tp": 72,
+              "fp": 9,
+              "fn": 10,
+              "gt": 82,
+              "ignored_detections": 166,
+              "precision": 0.8888888888888888,
+              "recall": 0.8780487804878049
+            }
+          }
+        },
+        "occlusion": "Not measured: COCO instance labels do not encode occlusion severity."
+      },
+      "passes": false
+    },
+    {
+      "features": 1,
+      "weight": 1.0,
+      "threshold": 0.6,
+      "metrics": {
+        "metrics": {
+          "AP": 0.5357149602180362,
+          "AP50": 0.6880845167428604,
+          "AP75": 0.5573507287071137,
+          "AP_small": 0.22826955894842565,
+          "AP_medium": 0.6102856203489418,
+          "AP_large": 0.7727248238891987,
+          "AR1": 0.44307683090390115,
+          "AR10": 0.5668458392311375,
+          "AR100": 0.5719065431736455,
+          "AR_small": 0.249528496926802,
+          "AR_medium": 0.6493020699270701,
+          "AR_large": 0.7806607744107743
+        },
+        "fixed_score": {
+          "iou": 0.5,
+          "score_threshold": 0.6,
+          "max_detections": 100,
+          "by_area": {
+            "all": {
+              "tp": 185,
+              "fp": 24,
+              "fn": 187,
+              "gt": 372,
+              "ignored_detections": 9,
+              "precision": 0.8851674641148325,
+              "recall": 0.49731182795698925,
+              "f1": 0.6368330464716007,
+              "fdr": 0.11483253588516747
+            },
+            "small": {
+              "tp": 35,
+              "fp": 7,
+              "fn": 129,
+              "gt": 164,
+              "ignored_detections": 176,
+              "precision": 0.8333333333333334,
+              "recall": 0.21341463414634146
+            },
+            "medium": {
+              "tp": 81,
+              "fp": 9,
+              "fn": 45,
+              "gt": 126,
+              "ignored_detections": 128,
+              "precision": 0.9,
+              "recall": 0.6428571428571429
+            },
+            "large": {
+              "tp": 69,
+              "fp": 8,
+              "fn": 13,
+              "gt": 82,
+              "ignored_detections": 141,
+              "precision": 0.8961038961038961,
+              "recall": 0.8414634146341463
+            }
+          }
+        },
+        "occlusion": "Not measured: COCO instance labels do not encode occlusion severity."
+      },
+      "passes": false
+    }
+  ],
+  "frozen": {
+    "validation_gate_passed": false,
+    "rule": {
+      "features": 0,
+      "weight": 0.5,
+      "threshold": 0.4
+    },
+    "selection_sha256": "537e4db489bc659290ba4653822f12128c97a860e082d0b071071face8a02b0f",
+    "head_sha256": "b56912bae1799df364177b9a7db597dc6559d1e96de6d33cf0df165ce62169f1"
+  },
+  "train_targets": {
+    "true_positive": 799,
+    "background_or_unannotated": 278,
+    "wrong_class_overlap": 63,
+    "localization_or_partial_overlap": 246,
+    "same_class_duplicate": 64,
+    "officially_ignored_or_capped": 59
+  },
+  "full_local_report_sha256": "80b1114a19f3270a67bf74d4e34ecfbc18b4fd333f1c44f9335586d01e63ebd9"
+}

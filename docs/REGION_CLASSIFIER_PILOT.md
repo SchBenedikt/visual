@@ -226,3 +226,5 @@ train on real detector proposals and hard negative regions, not only ideal
 annotation boxes, with a much larger long-tail training bank and truly
 separate representative evaluation captures. These results do not authorize
 a production replacement.
+
+Subsequent research: [supervised verification of actual detector proposals](PROPOSAL_VERIFIER.md).

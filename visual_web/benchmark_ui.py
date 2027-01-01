@@ -182,3 +182,116 @@ def measured_benchmark_cards(path: Path, *, performance=False):
         st.text("SHA-256 of each checked-in source archive:")
         st.json(report["sources_sha256"])
     st.divider()
+
+
+def proposal_research_card(path: Path, *, performance=False):
+    """Display an experimental archived result separately from production metrics."""
+    if not path.is_file():
+        return
+    report = json.loads(path.read_text(encoding="utf-8"))
+    if report.get("schema") != "visual-proposal-research-card-v1":
+        st.warning("Unsupported proposal research report schema.")
+        return
+    with st.container(border=True):
+        st.subheader("Supervised real-proposal verification — research")
+        sizes = report["images"]
+        st.caption(
+            f"{sizes['train']} training · {sizes['validation']} validation · {sizes['test']} held-out images · global RT-DETR only"
+        )
+        st.caption(report["scope"])
+        if report["validation_gate_passed"] and report["test_gate_passed"]:
+            st.info(
+                "The experimental validation and test gates passed. Production recognition is unchanged; full-hybrid validation is still required."
+            )
+        else:
+            st.warning("The experimental quality gate failed. Production recognition is unchanged.")
+        if performance:
+            runtime = report["performance"]
+            _table(
+                [
+                    {"Split": name.title(), "Feature extraction": f"{seconds:.1f} s"}
+                    for name, seconds in runtime["seconds"].items()
+                ]
+            )
+            st.metric("Peak process RSS", f"{runtime['peak_rss_bytes'] / 1024**3:.2f} GiB")
+            st.caption(
+                f"{runtime['device'].upper()} · {runtime['threads']} threads. Split inference times exclude model loading, training and official evaluation overhead."
+            )
+        else:
+            _table(
+                [
+                    {
+                        "Report": r["label"],
+                        "Precision": _percent(r["precision"]),
+                        "Recall": _percent(r["recall"]),
+                        "F1": _percent(r["f1"]),
+                        "FDR": _percent(r["fdr"]),
+                        "Small recall": _percent(r["small_recall"]),
+                        "mAP@50:95": _percent(r["ap"]),
+                    }
+                    for r in report["rows"]
+                ]
+            )
+            _table(
+                [
+                    {
+                        "Report": r["label"],
+                        "Rank threshold": f"{r['threshold']:.2f}",
+                        "TP": r["tp"],
+                        "FP": r["fp"],
+                        "FN": r["fn"],
+                    }
+                    for r in report["rows"]
+                ]
+            )
+            ceiling = report["ceiling"]
+            cols = st.columns(2)
+            cols[0].metric(
+                "Geometry-only oracle ceiling", _percent(ceiling["geometric_recall_ceiling"])
+            )
+            cols[1].metric(
+                "Same-class oracle ceiling", _percent(ceiling["class_aware_recall_ceiling"])
+            )
+            st.caption(
+                "Ground-truth-assisted maximum one-to-one matches of the existing proposal pool, not achieved inference accuracy."
+            )
+            if "by_size" in ceiling:
+                small = ceiling["by_size"]["small"]
+                st.caption(
+                    f"Small-object oracle bounds: geometry {_percent(small['geometric_recall_ceiling'])}; same class {_percent(small['class_aware_recall_ceiling'])}. Independently matched size stratum, not actual recall."
+                )
+
+            def interval(row):
+                ci = row["percentile_95"]
+                return (
+                    "Not measured" if ci is None else f"{100 * ci[0]:+.2f} to {100 * ci[1]:+.2f} pp"
+                )
+
+            _table(
+                [
+                    {
+                        "Paired image-group delta": key.title(),
+                        "Change": f"{100 * r['delta']:+.2f} pp"
+                        if r["delta"] is not None
+                        else "Not measured",
+                        "95% interval": interval(r),
+                    }
+                    for key, r in report["paired_intervals"].items()
+                ]
+            )
+            _table(
+                [
+                    {
+                        "Score/match diagnostic": name.title(),
+                        "ECE": _percent(r["ece"]),
+                        "Brier": f"{r['brier']:.4f}" if r["brier"] is not None else "Not measured",
+                        "Proposals": r["n"],
+                    }
+                    for name, r in report["score_match"].items()
+                ]
+            )
+            st.caption(
+                "Scores are not calibrated probabilities; these are empirical score/match agreement diagnostics. The 96% development goals are not demonstrated."
+            )
+        with st.expander("Proposal research provenance"):
+            st.json(report["sources_sha256"])
