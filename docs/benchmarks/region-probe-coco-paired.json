@@ -1,0 +1,20 @@
+{
+  "bootstrap_seed": 20270101,
+  "bootstrap_replicates": 10000,
+  "group_count": 100,
+  "paired_delta_95_percentile_ci": [
+    0.08343302658486708,
+    0.17647058823529413
+  ],
+  "wrong_to_right": 123,
+  "right_to_wrong": 30,
+  "without_person": {
+    "n": 504,
+    "baseline_correct": 291,
+    "candidate_correct": 320,
+    "baseline": 0.5773809523809523,
+    "candidate": 0.6349206349206349
+  },
+  "selection_sha256": "55ad9de7be893b1c59c05239abbfb8c9e482fed3bc5776e02f09a1f43fef55c9",
+  "head_sha256": "7e8201604bf0903f3e95be4d1477f38061dd62128047c2b1f355337b51e30aa6"
+}

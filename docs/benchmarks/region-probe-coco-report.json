@@ -1,0 +1,799 @@
+{
+  "scope": "Oracle COCO region classification only; NOT detection, open vocabulary, precision/recall, mAP, or representative independent real-world assessment.",
+  "selection_sha256": "55ad9de7be893b1c59c05239abbfb8c9e482fed3bc5776e02f09a1f43fef55c9",
+  "model": [
+    "google/siglip2-base-patch16-224",
+    "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2"
+  ],
+  "model_manifest_sha256": "0e80798603a242dd278c38cab7d4935bcdc24b2d46e5120b37c630df96c62f83",
+  "software_sha256": "20b7e41ecab2a93d05a1157a9e3135a6e7b981ac8ef12c0766be3b2704d5edad",
+  "images": {
+    "train": 240,
+    "validation": 60,
+    "test": 100
+  },
+  "train_class_support": {
+    "person": 514,
+    "bicycle": 10,
+    "car": 114,
+    "motorcycle": 12,
+    "airplane": 15,
+    "bus": 9,
+    "train": 22,
+    "truck": 21,
+    "boat": 15,
+    "traffic light": 27,
+    "fire hydrant": 0,
+    "stop sign": 3,
+    "parking meter": 0,
+    "bench": 32,
+    "bird": 58,
+    "cat": 11,
+    "dog": 3,
+    "horse": 3,
+    "sheep": 38,
+    "cow": 10,
+    "elephant": 21,
+    "bear": 0,
+    "zebra": 17,
+    "giraffe": 8,
+    "backpack": 11,
+    "umbrella": 25,
+    "handbag": 25,
+    "tie": 5,
+    "suitcase": 6,
+    "frisbee": 9,
+    "skis": 23,
+    "snowboard": 5,
+    "sports ball": 9,
+    "kite": 6,
+    "baseball bat": 3,
+    "baseball glove": 4,
+    "skateboard": 11,
+    "surfboard": 9,
+    "tennis racket": 17,
+    "bottle": 40,
+    "wine glass": 22,
+    "cup": 34,
+    "fork": 13,
+    "knife": 24,
+    "spoon": 24,
+    "bowl": 31,
+    "banana": 4,
+    "apple": 8,
+    "sandwich": 0,
+    "orange": 17,
+    "broccoli": 26,
+    "carrot": 14,
+    "hot dog": 4,
+    "pizza": 9,
+    "donut": 10,
+    "cake": 2,
+    "chair": 66,
+    "couch": 8,
+    "potted plant": 10,
+    "bed": 11,
+    "dining table": 27,
+    "toilet": 6,
+    "tv": 12,
+    "laptop": 13,
+    "mouse": 7,
+    "remote": 11,
+    "keyboard": 13,
+    "cell phone": 23,
+    "microwave": 4,
+    "oven": 5,
+    "toaster": 1,
+    "sink": 19,
+    "refrigerator": 1,
+    "book": 44,
+    "clock": 13,
+    "vase": 6,
+    "scissors": 3,
+    "teddy bear": 3,
+    "hair drier": 0,
+    "toothbrush": 8
+  },
+  "trained_classes": [
+    "person",
+    "bicycle",
+    "car",
+    "motorcycle",
+    "airplane",
+    "bus",
+    "train",
+    "truck",
+    "boat",
+    "traffic light",
+    "bench",
+    "bird",
+    "cat",
+    "sheep",
+    "cow",
+    "elephant",
+    "zebra",
+    "giraffe",
+    "backpack",
+    "umbrella",
+    "handbag",
+    "tie",
+    "suitcase",
+    "frisbee",
+    "skis",
+    "snowboard",
+    "sports ball",
+    "kite",
+    "skateboard",
+    "surfboard",
+    "tennis racket",
+    "bottle",
+    "wine glass",
+    "cup",
+    "fork",
+    "knife",
+    "spoon",
+    "bowl",
+    "apple",
+    "orange",
+    "broccoli",
+    "carrot",
+    "pizza",
+    "donut",
+    "chair",
+    "couch",
+    "potted plant",
+    "bed",
+    "dining table",
+    "toilet",
+    "tv",
+    "laptop",
+    "mouse",
+    "remote",
+    "keyboard",
+    "cell phone",
+    "oven",
+    "sink",
+    "book",
+    "clock",
+    "vase",
+    "toothbrush"
+  ],
+  "validation": [
+    {
+      "weight": 0.0,
+      "top1": 0.5754923413566739,
+      "macro_top1": 0.6803993217803701
+    },
+    {
+      "weight": 0.25,
+      "top1": 0.6477024070021882,
+      "macro_top1": 0.6935817262934199
+    },
+    {
+      "weight": 0.5,
+      "top1": 0.6827133479212254,
+      "macro_top1": 0.6867936498984886
+    },
+    {
+      "weight": 0.75,
+      "top1": 0.6936542669584245,
+      "macro_top1": 0.6844718901170515
+    },
+    {
+      "weight": 1.0,
+      "top1": 0.6936542669584245,
+      "macro_top1": 0.6641802529907369
+    }
+  ],
+  "selected_weight": 0.75,
+  "baseline": {
+    "n": 717,
+    "correct": 420,
+    "top1": 0.5857740585774058,
+    "macro_top1": 0.6454289905137055,
+    "size": {
+      "small": {
+        "n": 315,
+        "correct": 141,
+        "accuracy": 0.44761904761904764
+      },
+      "medium": {
+        "n": 236,
+        "correct": 168,
+        "accuracy": 0.711864406779661
+      },
+      "large": {
+        "n": 166,
+        "correct": 111,
+        "accuracy": 0.6686746987951807
+      }
+    },
+    "classes": {
+      "person": {
+        "n": 213,
+        "correct": 129
+      },
+      "bicycle": {
+        "n": 10,
+        "correct": 6
+      },
+      "car": {
+        "n": 45,
+        "correct": 26
+      },
+      "motorcycle": {
+        "n": 2,
+        "correct": 1
+      },
+      "airplane": {
+        "n": 2,
+        "correct": 2
+      },
+      "bus": {
+        "n": 4,
+        "correct": 4
+      },
+      "train": {
+        "n": 1,
+        "correct": 1
+      },
+      "truck": {
+        "n": 7,
+        "correct": 3
+      },
+      "boat": {
+        "n": 3,
+        "correct": 3
+      },
+      "traffic light": {
+        "n": 31,
+        "correct": 11
+      },
+      "fire hydrant": {
+        "n": 1,
+        "correct": 0
+      },
+      "stop sign": {
+        "n": 3,
+        "correct": 2
+      },
+      "bench": {
+        "n": 5,
+        "correct": 4
+      },
+      "bird": {
+        "n": 17,
+        "correct": 3
+      },
+      "cat": {
+        "n": 4,
+        "correct": 4
+      },
+      "horse": {
+        "n": 8,
+        "correct": 6
+      },
+      "sheep": {
+        "n": 2,
+        "correct": 2
+      },
+      "cow": {
+        "n": 1,
+        "correct": 1
+      },
+      "zebra": {
+        "n": 14,
+        "correct": 12
+      },
+      "giraffe": {
+        "n": 5,
+        "correct": 4
+      },
+      "backpack": {
+        "n": 3,
+        "correct": 1
+      },
+      "umbrella": {
+        "n": 11,
+        "correct": 6
+      },
+      "handbag": {
+        "n": 12,
+        "correct": 3
+      },
+      "tie": {
+        "n": 2,
+        "correct": 2
+      },
+      "suitcase": {
+        "n": 18,
+        "correct": 10
+      },
+      "frisbee": {
+        "n": 2,
+        "correct": 2
+      },
+      "skis": {
+        "n": 3,
+        "correct": 2
+      },
+      "snowboard": {
+        "n": 4,
+        "correct": 1
+      },
+      "sports ball": {
+        "n": 2,
+        "correct": 0
+      },
+      "kite": {
+        "n": 3,
+        "correct": 2
+      },
+      "baseball bat": {
+        "n": 3,
+        "correct": 2
+      },
+      "skateboard": {
+        "n": 5,
+        "correct": 4
+      },
+      "surfboard": {
+        "n": 7,
+        "correct": 5
+      },
+      "tennis racket": {
+        "n": 4,
+        "correct": 3
+      },
+      "bottle": {
+        "n": 8,
+        "correct": 6
+      },
+      "wine glass": {
+        "n": 2,
+        "correct": 1
+      },
+      "cup": {
+        "n": 15,
+        "correct": 8
+      },
+      "fork": {
+        "n": 3,
+        "correct": 3
+      },
+      "knife": {
+        "n": 7,
+        "correct": 4
+      },
+      "spoon": {
+        "n": 2,
+        "correct": 1
+      },
+      "bowl": {
+        "n": 24,
+        "correct": 8
+      },
+      "banana": {
+        "n": 22,
+        "correct": 18
+      },
+      "apple": {
+        "n": 5,
+        "correct": 1
+      },
+      "sandwich": {
+        "n": 1,
+        "correct": 1
+      },
+      "orange": {
+        "n": 2,
+        "correct": 2
+      },
+      "broccoli": {
+        "n": 15,
+        "correct": 9
+      },
+      "pizza": {
+        "n": 5,
+        "correct": 5
+      },
+      "donut": {
+        "n": 11,
+        "correct": 8
+      },
+      "cake": {
+        "n": 5,
+        "correct": 5
+      },
+      "chair": {
+        "n": 33,
+        "correct": 11
+      },
+      "potted plant": {
+        "n": 17,
+        "correct": 12
+      },
+      "bed": {
+        "n": 1,
+        "correct": 0
+      },
+      "dining table": {
+        "n": 11,
+        "correct": 2
+      },
+      "toilet": {
+        "n": 4,
+        "correct": 4
+      },
+      "tv": {
+        "n": 3,
+        "correct": 0
+      },
+      "laptop": {
+        "n": 3,
+        "correct": 3
+      },
+      "mouse": {
+        "n": 3,
+        "correct": 3
+      },
+      "remote": {
+        "n": 4,
+        "correct": 0
+      },
+      "keyboard": {
+        "n": 4,
+        "correct": 3
+      },
+      "cell phone": {
+        "n": 8,
+        "correct": 7
+      },
+      "microwave": {
+        "n": 2,
+        "correct": 1
+      },
+      "oven": {
+        "n": 3,
+        "correct": 1
+      },
+      "sink": {
+        "n": 2,
+        "correct": 0
+      },
+      "refrigerator": {
+        "n": 1,
+        "correct": 1
+      },
+      "book": {
+        "n": 7,
+        "correct": 5
+      },
+      "clock": {
+        "n": 5,
+        "correct": 5
+      },
+      "vase": {
+        "n": 16,
+        "correct": 10
+      },
+      "teddy bear": {
+        "n": 3,
+        "correct": 3
+      },
+      "toothbrush": {
+        "n": 3,
+        "correct": 2
+      }
+    }
+  },
+  "candidate": {
+    "n": 717,
+    "correct": 513,
+    "top1": 0.7154811715481172,
+    "macro_top1": 0.69002269989423,
+    "size": {
+      "small": {
+        "n": 315,
+        "correct": 176,
+        "accuracy": 0.5587301587301587
+      },
+      "medium": {
+        "n": 236,
+        "correct": 202,
+        "accuracy": 0.8559322033898306
+      },
+      "large": {
+        "n": 166,
+        "correct": 135,
+        "accuracy": 0.8132530120481928
+      }
+    },
+    "classes": {
+      "person": {
+        "n": 213,
+        "correct": 193
+      },
+      "bicycle": {
+        "n": 10,
+        "correct": 6
+      },
+      "car": {
+        "n": 45,
+        "correct": 40
+      },
+      "motorcycle": {
+        "n": 2,
+        "correct": 2
+      },
+      "airplane": {
+        "n": 2,
+        "correct": 2
+      },
+      "bus": {
+        "n": 4,
+        "correct": 3
+      },
+      "train": {
+        "n": 1,
+        "correct": 1
+      },
+      "truck": {
+        "n": 7,
+        "correct": 2
+      },
+      "boat": {
+        "n": 3,
+        "correct": 2
+      },
+      "traffic light": {
+        "n": 31,
+        "correct": 22
+      },
+      "fire hydrant": {
+        "n": 1,
+        "correct": 0
+      },
+      "stop sign": {
+        "n": 3,
+        "correct": 2
+      },
+      "bench": {
+        "n": 5,
+        "correct": 2
+      },
+      "bird": {
+        "n": 17,
+        "correct": 5
+      },
+      "cat": {
+        "n": 4,
+        "correct": 4
+      },
+      "horse": {
+        "n": 8,
+        "correct": 4
+      },
+      "sheep": {
+        "n": 2,
+        "correct": 2
+      },
+      "cow": {
+        "n": 1,
+        "correct": 1
+      },
+      "zebra": {
+        "n": 14,
+        "correct": 13
+      },
+      "giraffe": {
+        "n": 5,
+        "correct": 4
+      },
+      "backpack": {
+        "n": 3,
+        "correct": 0
+      },
+      "umbrella": {
+        "n": 11,
+        "correct": 8
+      },
+      "handbag": {
+        "n": 12,
+        "correct": 4
+      },
+      "tie": {
+        "n": 2,
+        "correct": 1
+      },
+      "suitcase": {
+        "n": 18,
+        "correct": 8
+      },
+      "frisbee": {
+        "n": 2,
+        "correct": 2
+      },
+      "skis": {
+        "n": 3,
+        "correct": 2
+      },
+      "snowboard": {
+        "n": 4,
+        "correct": 1
+      },
+      "sports ball": {
+        "n": 2,
+        "correct": 1
+      },
+      "kite": {
+        "n": 3,
+        "correct": 1
+      },
+      "baseball bat": {
+        "n": 3,
+        "correct": 2
+      },
+      "skateboard": {
+        "n": 5,
+        "correct": 4
+      },
+      "surfboard": {
+        "n": 7,
+        "correct": 5
+      },
+      "tennis racket": {
+        "n": 4,
+        "correct": 4
+      },
+      "bottle": {
+        "n": 8,
+        "correct": 7
+      },
+      "wine glass": {
+        "n": 2,
+        "correct": 2
+      },
+      "cup": {
+        "n": 15,
+        "correct": 10
+      },
+      "fork": {
+        "n": 3,
+        "correct": 3
+      },
+      "knife": {
+        "n": 7,
+        "correct": 6
+      },
+      "spoon": {
+        "n": 2,
+        "correct": 1
+      },
+      "bowl": {
+        "n": 24,
+        "correct": 8
+      },
+      "banana": {
+        "n": 22,
+        "correct": 17
+      },
+      "apple": {
+        "n": 5,
+        "correct": 1
+      },
+      "sandwich": {
+        "n": 1,
+        "correct": 1
+      },
+      "orange": {
+        "n": 2,
+        "correct": 2
+      },
+      "broccoli": {
+        "n": 15,
+        "correct": 12
+      },
+      "pizza": {
+        "n": 5,
+        "correct": 5
+      },
+      "donut": {
+        "n": 11,
+        "correct": 5
+      },
+      "cake": {
+        "n": 5,
+        "correct": 5
+      },
+      "chair": {
+        "n": 33,
+        "correct": 12
+      },
+      "potted plant": {
+        "n": 17,
+        "correct": 14
+      },
+      "bed": {
+        "n": 1,
+        "correct": 1
+      },
+      "dining table": {
+        "n": 11,
+        "correct": 1
+      },
+      "toilet": {
+        "n": 4,
+        "correct": 4
+      },
+      "tv": {
+        "n": 3,
+        "correct": 3
+      },
+      "laptop": {
+        "n": 3,
+        "correct": 3
+      },
+      "mouse": {
+        "n": 3,
+        "correct": 3
+      },
+      "remote": {
+        "n": 4,
+        "correct": 0
+      },
+      "keyboard": {
+        "n": 4,
+        "correct": 3
+      },
+      "cell phone": {
+        "n": 8,
+        "correct": 7
+      },
+      "microwave": {
+        "n": 2,
+        "correct": 1
+      },
+      "oven": {
+        "n": 3,
+        "correct": 1
+      },
+      "sink": {
+        "n": 2,
+        "correct": 1
+      },
+      "refrigerator": {
+        "n": 1,
+        "correct": 1
+      },
+      "book": {
+        "n": 7,
+        "correct": 7
+      },
+      "clock": {
+        "n": 5,
+        "correct": 5
+      },
+      "vase": {
+        "n": 16,
+        "correct": 4
+      },
+      "teddy bear": {
+        "n": 3,
+        "correct": 3
+      },
+      "toothbrush": {
+        "n": 3,
+        "correct": 1
+      }
+    }
+  },
+  "split_feature_seconds": {
+    "train": 229.84055527400002,
+    "validation": 61.47656264,
+    "test": 101.58256220799996
+  },
+  "peak_rss_bytes": 3878985728,
+  "device": "CPU",
+  "threads": 6
+}

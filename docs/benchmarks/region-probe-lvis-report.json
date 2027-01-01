@@ -1,0 +1,1396 @@
+{
+  "scope": "LVIS v1 oracle annotated region classification across all categories, not localization, federated detection AP or general recognition accuracy.",
+  "selection_sha256": "ead7f119593f83fb537c684258f84a356531e38df879549abd26c88a686c3fc9",
+  "model": [
+    "google/siglip2-base-patch16-224",
+    "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2"
+  ],
+  "model_manifest_sha256": "0e80798603a242dd278c38cab7d4935bcdc24b2d46e5120b37c630df96c62f83",
+  "software_sha256": "d3dd225f0dc186a378de9cffa065bd1a9946e9fb1b9af2eadecd3086f34b47c4",
+  "images": {
+    "train": 200,
+    "validation": 50,
+    "test": 80
+  },
+  "classes": 1203,
+  "trained_classes": 165,
+  "train_regions": 2548,
+  "validation": [
+    {
+      "weight": 0.0,
+      "top1": 0.23766816143497757,
+      "macro_top1": 0.3347549343312055
+    },
+    {
+      "weight": 0.25,
+      "top1": 0.23766816143497757,
+      "macro_top1": 0.3430992736077482
+    },
+    {
+      "weight": 0.5,
+      "top1": 0.23094170403587444,
+      "macro_top1": 0.3065670205500714
+    },
+    {
+      "weight": 0.75,
+      "top1": 0.21524663677130046,
+      "macro_top1": 0.27367681753274975
+    },
+    {
+      "weight": 1.0,
+      "top1": 0.20179372197309417,
+      "macro_top1": 0.2408083441981747
+    }
+  ],
+  "selected_weight": 0.25,
+  "baseline": {
+    "support": 929,
+    "correct": 170,
+    "top1": 0.18299246501614638,
+    "macro_top1": 0.36558589009873566,
+    "categories_present": 158,
+    "trained": {
+      "support": 677,
+      "correct": 95,
+      "top1": 0.14032496307237813
+    },
+    "untrained": {
+      "support": 252,
+      "correct": 75,
+      "top1": 0.2976190476190476
+    },
+    "rare": {
+      "support": 2,
+      "correct": 1,
+      "top1": 0.5
+    },
+    "common": {
+      "support": 43,
+      "correct": 10,
+      "top1": 0.23255813953488372
+    },
+    "frequent": {
+      "support": 884,
+      "correct": 159,
+      "top1": 0.17986425339366516
+    },
+    "small": {
+      "support": 640,
+      "correct": 50,
+      "top1": 0.078125
+    },
+    "categories": {
+      "airplane": {
+        "support": 2,
+        "correct": 2
+      },
+      "apron": {
+        "support": 1,
+        "correct": 1
+      },
+      "trash_can": {
+        "support": 3,
+        "correct": 1
+      },
+      "awning": {
+        "support": 1,
+        "correct": 0
+      },
+      "backpack": {
+        "support": 16,
+        "correct": 1
+      },
+      "handbag": {
+        "support": 3,
+        "correct": 1
+      },
+      "suitcase": {
+        "support": 48,
+        "correct": 0
+      },
+      "banner": {
+        "support": 3,
+        "correct": 1
+      },
+      "baseball_base": {
+        "support": 1,
+        "correct": 0
+      },
+      "baseball_bat": {
+        "support": 5,
+        "correct": 3
+      },
+      "baseball_glove": {
+        "support": 6,
+        "correct": 3
+      },
+      "bath_mat": {
+        "support": 1,
+        "correct": 0
+      },
+      "bed": {
+        "support": 1,
+        "correct": 0
+      },
+      "cow": {
+        "support": 41,
+        "correct": 4
+      },
+      "belt": {
+        "support": 9,
+        "correct": 1
+      },
+      "bicycle": {
+        "support": 3,
+        "correct": 1
+      },
+      "bird": {
+        "support": 9,
+        "correct": 0
+      },
+      "blanket": {
+        "support": 2,
+        "correct": 0
+      },
+      "blender": {
+        "support": 2,
+        "correct": 1
+      },
+      "boat": {
+        "support": 1,
+        "correct": 0
+      },
+      "book": {
+        "support": 25,
+        "correct": 0
+      },
+      "bottle": {
+        "support": 6,
+        "correct": 0
+      },
+      "bowl": {
+        "support": 2,
+        "correct": 0
+      },
+      "bracelet": {
+        "support": 2,
+        "correct": 0
+      },
+      "briefcase": {
+        "support": 1,
+        "correct": 0
+      },
+      "bus_(vehicle)": {
+        "support": 1,
+        "correct": 1
+      },
+      "cap_(headwear)": {
+        "support": 3,
+        "correct": 1
+      },
+      "car_(automobile)": {
+        "support": 9,
+        "correct": 0
+      },
+      "cargo_ship": {
+        "support": 1,
+        "correct": 1
+      },
+      "carrot": {
+        "support": 161,
+        "correct": 8
+      },
+      "cart": {
+        "support": 8,
+        "correct": 1
+      },
+      "cat": {
+        "support": 3,
+        "correct": 1
+      },
+      "cellular_telephone": {
+        "support": 3,
+        "correct": 3
+      },
+      "chair": {
+        "support": 24,
+        "correct": 8
+      },
+      "cigarette": {
+        "support": 2,
+        "correct": 0
+      },
+      "clock": {
+        "support": 1,
+        "correct": 1
+      },
+      "clock_tower": {
+        "support": 1,
+        "correct": 1
+      },
+      "coatrack": {
+        "support": 1,
+        "correct": 1
+      },
+      "coffee_maker": {
+        "support": 1,
+        "correct": 0
+      },
+      "computer_keyboard": {
+        "support": 5,
+        "correct": 5
+      },
+      "cooler_(for_food)": {
+        "support": 1,
+        "correct": 0
+      },
+      "cup": {
+        "support": 10,
+        "correct": 0
+      },
+      "curtain": {
+        "support": 3,
+        "correct": 2
+      },
+      "desk": {
+        "support": 3,
+        "correct": 1
+      },
+      "dog": {
+        "support": 1,
+        "correct": 0
+      },
+      "doorknob": {
+        "support": 3,
+        "correct": 0
+      },
+      "dress": {
+        "support": 1,
+        "correct": 1
+      },
+      "earphone": {
+        "support": 1,
+        "correct": 0
+      },
+      "earring": {
+        "support": 1,
+        "correct": 0
+      },
+      "elephant": {
+        "support": 2,
+        "correct": 2
+      },
+      "fan": {
+        "support": 4,
+        "correct": 1
+      },
+      "faucet": {
+        "support": 1,
+        "correct": 1
+      },
+      "Ferris_wheel": {
+        "support": 1,
+        "correct": 1
+      },
+      "fireplug": {
+        "support": 2,
+        "correct": 1
+      },
+      "flower_arrangement": {
+        "support": 11,
+        "correct": 0
+      },
+      "fork": {
+        "support": 6,
+        "correct": 1
+      },
+      "frisbee": {
+        "support": 1,
+        "correct": 0
+      },
+      "giraffe": {
+        "support": 2,
+        "correct": 2
+      },
+      "glass_(drink_container)": {
+        "support": 15,
+        "correct": 1
+      },
+      "glove": {
+        "support": 3,
+        "correct": 2
+      },
+      "gull": {
+        "support": 9,
+        "correct": 0
+      },
+      "handle": {
+        "support": 1,
+        "correct": 1
+      },
+      "hat": {
+        "support": 3,
+        "correct": 0
+      },
+      "headlight": {
+        "support": 11,
+        "correct": 0
+      },
+      "helmet": {
+        "support": 9,
+        "correct": 4
+      },
+      "hockey_stick": {
+        "support": 1,
+        "correct": 0
+      },
+      "horse": {
+        "support": 4,
+        "correct": 1
+      },
+      "jacket": {
+        "support": 4,
+        "correct": 1
+      },
+      "jean": {
+        "support": 1,
+        "correct": 0
+      },
+      "jersey": {
+        "support": 9,
+        "correct": 0
+      },
+      "knee_pad": {
+        "support": 7,
+        "correct": 0
+      },
+      "knife": {
+        "support": 5,
+        "correct": 1
+      },
+      "lamp": {
+        "support": 5,
+        "correct": 1
+      },
+      "laptop_computer": {
+        "support": 1,
+        "correct": 1
+      },
+      "lettuce": {
+        "support": 8,
+        "correct": 2
+      },
+      "license_plate": {
+        "support": 1,
+        "correct": 0
+      },
+      "life_jacket": {
+        "support": 2,
+        "correct": 0
+      },
+      "lightbulb": {
+        "support": 30,
+        "correct": 0
+      },
+      "speaker_(stero_equipment)": {
+        "support": 4,
+        "correct": 0
+      },
+      "magazine": {
+        "support": 1,
+        "correct": 1
+      },
+      "mailbox_(at_home)": {
+        "support": 2,
+        "correct": 0
+      },
+      "manhole": {
+        "support": 1,
+        "correct": 1
+      },
+      "mask": {
+        "support": 5,
+        "correct": 0
+      },
+      "microwave_oven": {
+        "support": 1,
+        "correct": 1
+      },
+      "money": {
+        "support": 2,
+        "correct": 0
+      },
+      "monitor_(computer_equipment) computer_monitor": {
+        "support": 22,
+        "correct": 5
+      },
+      "monkey": {
+        "support": 1,
+        "correct": 1
+      },
+      "motor_scooter": {
+        "support": 4,
+        "correct": 4
+      },
+      "motorcycle": {
+        "support": 6,
+        "correct": 4
+      },
+      "mouse_(computer_equipment)": {
+        "support": 3,
+        "correct": 2
+      },
+      "mousepad": {
+        "support": 1,
+        "correct": 1
+      },
+      "mug": {
+        "support": 6,
+        "correct": 4
+      },
+      "necklace": {
+        "support": 1,
+        "correct": 0
+      },
+      "necktie": {
+        "support": 17,
+        "correct": 2
+      },
+      "notebook": {
+        "support": 1,
+        "correct": 0
+      },
+      "paper_plate": {
+        "support": 2,
+        "correct": 1
+      },
+      "parking_meter": {
+        "support": 2,
+        "correct": 2
+      },
+      "pencil": {
+        "support": 1,
+        "correct": 0
+      },
+      "person": {
+        "support": 3,
+        "correct": 0
+      },
+      "pickup_truck": {
+        "support": 1,
+        "correct": 0
+      },
+      "pillow": {
+        "support": 1,
+        "correct": 0
+      },
+      "pitcher_(vessel_for_liquid)": {
+        "support": 1,
+        "correct": 0
+      },
+      "pizza": {
+        "support": 2,
+        "correct": 1
+      },
+      "plate": {
+        "support": 6,
+        "correct": 2
+      },
+      "platter": {
+        "support": 6,
+        "correct": 0
+      },
+      "pole": {
+        "support": 8,
+        "correct": 1
+      },
+      "polo_shirt": {
+        "support": 2,
+        "correct": 1
+      },
+      "postbox_(public)": {
+        "support": 2,
+        "correct": 1
+      },
+      "poster": {
+        "support": 7,
+        "correct": 3
+      },
+      "flowerpot": {
+        "support": 3,
+        "correct": 0
+      },
+      "reamer_(juicer)": {
+        "support": 1,
+        "correct": 0
+      },
+      "rocking_chair": {
+        "support": 1,
+        "correct": 1
+      },
+      "saddle_(on_an_animal)": {
+        "support": 3,
+        "correct": 2
+      },
+      "saddle_blanket": {
+        "support": 1,
+        "correct": 1
+      },
+      "sandwich": {
+        "support": 6,
+        "correct": 0
+      },
+      "scoreboard": {
+        "support": 1,
+        "correct": 1
+      },
+      "seashell": {
+        "support": 3,
+        "correct": 3
+      },
+      "sheep": {
+        "support": 22,
+        "correct": 9
+      },
+      "shirt": {
+        "support": 1,
+        "correct": 0
+      },
+      "shoe": {
+        "support": 2,
+        "correct": 1
+      },
+      "short_pants": {
+        "support": 8,
+        "correct": 3
+      },
+      "signboard": {
+        "support": 21,
+        "correct": 2
+      },
+      "sink": {
+        "support": 1,
+        "correct": 1
+      },
+      "skateboard": {
+        "support": 2,
+        "correct": 1
+      },
+      "ski_boot": {
+        "support": 2,
+        "correct": 0
+      },
+      "ski_pole": {
+        "support": 2,
+        "correct": 2
+      },
+      "sock": {
+        "support": 2,
+        "correct": 0
+      },
+      "soupspoon": {
+        "support": 1,
+        "correct": 1
+      },
+      "spectacles": {
+        "support": 1,
+        "correct": 1
+      },
+      "spoon": {
+        "support": 2,
+        "correct": 0
+      },
+      "sunglasses": {
+        "support": 1,
+        "correct": 0
+      },
+      "surfboard": {
+        "support": 1,
+        "correct": 1
+      },
+      "sweater": {
+        "support": 1,
+        "correct": 0
+      },
+      "table": {
+        "support": 3,
+        "correct": 0
+      },
+      "taillight": {
+        "support": 2,
+        "correct": 0
+      },
+      "tarp": {
+        "support": 1,
+        "correct": 0
+      },
+      "telephone_pole": {
+        "support": 2,
+        "correct": 0
+      },
+      "television_set": {
+        "support": 1,
+        "correct": 1
+      },
+      "tennis_ball": {
+        "support": 1,
+        "correct": 1
+      },
+      "tennis_racket": {
+        "support": 1,
+        "correct": 1
+      },
+      "toilet": {
+        "support": 1,
+        "correct": 1
+      },
+      "toilet_tissue": {
+        "support": 2,
+        "correct": 1
+      },
+      "tomato": {
+        "support": 4,
+        "correct": 0
+      },
+      "toothbrush": {
+        "support": 3,
+        "correct": 1
+      },
+      "toothpaste": {
+        "support": 2,
+        "correct": 1
+      },
+      "toy": {
+        "support": 1,
+        "correct": 0
+      },
+      "traffic_light": {
+        "support": 12,
+        "correct": 5
+      },
+      "train_(railroad_vehicle)": {
+        "support": 1,
+        "correct": 1
+      },
+      "trousers": {
+        "support": 9,
+        "correct": 1
+      },
+      "truck": {
+        "support": 4,
+        "correct": 2
+      },
+      "umbrella": {
+        "support": 45,
+        "correct": 0
+      },
+      "vase": {
+        "support": 2,
+        "correct": 2
+      },
+      "watch": {
+        "support": 3,
+        "correct": 0
+      },
+      "window_box_(for_plants)": {
+        "support": 4,
+        "correct": 0
+      },
+      "windshield_wiper": {
+        "support": 2,
+        "correct": 0
+      },
+      "wineglass": {
+        "support": 6,
+        "correct": 2
+      },
+      "yogurt": {
+        "support": 2,
+        "correct": 0
+      },
+      "zebra": {
+        "support": 3,
+        "correct": 2
+      }
+    }
+  },
+  "candidate": {
+    "support": 929,
+    "correct": 203,
+    "top1": 0.2185145317545748,
+    "macro_top1": 0.3757994672451443,
+    "categories_present": 158,
+    "trained": {
+      "support": 677,
+      "correct": 131,
+      "top1": 0.1935007385524372
+    },
+    "untrained": {
+      "support": 252,
+      "correct": 72,
+      "top1": 0.2857142857142857
+    },
+    "rare": {
+      "support": 2,
+      "correct": 0,
+      "top1": 0.0
+    },
+    "common": {
+      "support": 43,
+      "correct": 10,
+      "top1": 0.23255813953488372
+    },
+    "frequent": {
+      "support": 884,
+      "correct": 193,
+      "top1": 0.21832579185520362
+    },
+    "small": {
+      "support": 640,
+      "correct": 70,
+      "top1": 0.109375
+    },
+    "categories": {
+      "airplane": {
+        "support": 2,
+        "correct": 2
+      },
+      "apron": {
+        "support": 1,
+        "correct": 1
+      },
+      "trash_can": {
+        "support": 3,
+        "correct": 1
+      },
+      "awning": {
+        "support": 1,
+        "correct": 0
+      },
+      "backpack": {
+        "support": 16,
+        "correct": 1
+      },
+      "handbag": {
+        "support": 3,
+        "correct": 2
+      },
+      "suitcase": {
+        "support": 48,
+        "correct": 2
+      },
+      "banner": {
+        "support": 3,
+        "correct": 1
+      },
+      "baseball_base": {
+        "support": 1,
+        "correct": 0
+      },
+      "baseball_bat": {
+        "support": 5,
+        "correct": 3
+      },
+      "baseball_glove": {
+        "support": 6,
+        "correct": 3
+      },
+      "bath_mat": {
+        "support": 1,
+        "correct": 0
+      },
+      "bed": {
+        "support": 1,
+        "correct": 0
+      },
+      "cow": {
+        "support": 41,
+        "correct": 2
+      },
+      "belt": {
+        "support": 9,
+        "correct": 1
+      },
+      "bicycle": {
+        "support": 3,
+        "correct": 2
+      },
+      "bird": {
+        "support": 9,
+        "correct": 1
+      },
+      "blanket": {
+        "support": 2,
+        "correct": 0
+      },
+      "blender": {
+        "support": 2,
+        "correct": 1
+      },
+      "boat": {
+        "support": 1,
+        "correct": 0
+      },
+      "book": {
+        "support": 25,
+        "correct": 1
+      },
+      "bottle": {
+        "support": 6,
+        "correct": 0
+      },
+      "bowl": {
+        "support": 2,
+        "correct": 0
+      },
+      "bracelet": {
+        "support": 2,
+        "correct": 0
+      },
+      "briefcase": {
+        "support": 1,
+        "correct": 0
+      },
+      "bus_(vehicle)": {
+        "support": 1,
+        "correct": 1
+      },
+      "cap_(headwear)": {
+        "support": 3,
+        "correct": 0
+      },
+      "car_(automobile)": {
+        "support": 9,
+        "correct": 3
+      },
+      "cargo_ship": {
+        "support": 1,
+        "correct": 0
+      },
+      "carrot": {
+        "support": 161,
+        "correct": 8
+      },
+      "cart": {
+        "support": 8,
+        "correct": 1
+      },
+      "cat": {
+        "support": 3,
+        "correct": 3
+      },
+      "cellular_telephone": {
+        "support": 3,
+        "correct": 3
+      },
+      "chair": {
+        "support": 24,
+        "correct": 2
+      },
+      "cigarette": {
+        "support": 2,
+        "correct": 0
+      },
+      "clock": {
+        "support": 1,
+        "correct": 1
+      },
+      "clock_tower": {
+        "support": 1,
+        "correct": 1
+      },
+      "coatrack": {
+        "support": 1,
+        "correct": 1
+      },
+      "coffee_maker": {
+        "support": 1,
+        "correct": 0
+      },
+      "computer_keyboard": {
+        "support": 5,
+        "correct": 5
+      },
+      "cooler_(for_food)": {
+        "support": 1,
+        "correct": 0
+      },
+      "cup": {
+        "support": 10,
+        "correct": 0
+      },
+      "curtain": {
+        "support": 3,
+        "correct": 3
+      },
+      "desk": {
+        "support": 3,
+        "correct": 1
+      },
+      "dog": {
+        "support": 1,
+        "correct": 0
+      },
+      "doorknob": {
+        "support": 3,
+        "correct": 0
+      },
+      "dress": {
+        "support": 1,
+        "correct": 0
+      },
+      "earphone": {
+        "support": 1,
+        "correct": 0
+      },
+      "earring": {
+        "support": 1,
+        "correct": 0
+      },
+      "elephant": {
+        "support": 2,
+        "correct": 2
+      },
+      "fan": {
+        "support": 4,
+        "correct": 1
+      },
+      "faucet": {
+        "support": 1,
+        "correct": 1
+      },
+      "Ferris_wheel": {
+        "support": 1,
+        "correct": 1
+      },
+      "fireplug": {
+        "support": 2,
+        "correct": 1
+      },
+      "flower_arrangement": {
+        "support": 11,
+        "correct": 2
+      },
+      "fork": {
+        "support": 6,
+        "correct": 1
+      },
+      "frisbee": {
+        "support": 1,
+        "correct": 0
+      },
+      "giraffe": {
+        "support": 2,
+        "correct": 2
+      },
+      "glass_(drink_container)": {
+        "support": 15,
+        "correct": 1
+      },
+      "glove": {
+        "support": 3,
+        "correct": 2
+      },
+      "gull": {
+        "support": 9,
+        "correct": 0
+      },
+      "handle": {
+        "support": 1,
+        "correct": 1
+      },
+      "hat": {
+        "support": 3,
+        "correct": 0
+      },
+      "headlight": {
+        "support": 11,
+        "correct": 0
+      },
+      "helmet": {
+        "support": 9,
+        "correct": 6
+      },
+      "hockey_stick": {
+        "support": 1,
+        "correct": 0
+      },
+      "horse": {
+        "support": 4,
+        "correct": 1
+      },
+      "jacket": {
+        "support": 4,
+        "correct": 1
+      },
+      "jean": {
+        "support": 1,
+        "correct": 0
+      },
+      "jersey": {
+        "support": 9,
+        "correct": 0
+      },
+      "knee_pad": {
+        "support": 7,
+        "correct": 0
+      },
+      "knife": {
+        "support": 5,
+        "correct": 1
+      },
+      "lamp": {
+        "support": 5,
+        "correct": 2
+      },
+      "laptop_computer": {
+        "support": 1,
+        "correct": 1
+      },
+      "lettuce": {
+        "support": 8,
+        "correct": 0
+      },
+      "license_plate": {
+        "support": 1,
+        "correct": 0
+      },
+      "life_jacket": {
+        "support": 2,
+        "correct": 0
+      },
+      "lightbulb": {
+        "support": 30,
+        "correct": 8
+      },
+      "speaker_(stero_equipment)": {
+        "support": 4,
+        "correct": 0
+      },
+      "magazine": {
+        "support": 1,
+        "correct": 1
+      },
+      "mailbox_(at_home)": {
+        "support": 2,
+        "correct": 0
+      },
+      "manhole": {
+        "support": 1,
+        "correct": 1
+      },
+      "mask": {
+        "support": 5,
+        "correct": 0
+      },
+      "microwave_oven": {
+        "support": 1,
+        "correct": 1
+      },
+      "money": {
+        "support": 2,
+        "correct": 0
+      },
+      "monitor_(computer_equipment) computer_monitor": {
+        "support": 22,
+        "correct": 5
+      },
+      "monkey": {
+        "support": 1,
+        "correct": 1
+      },
+      "motor_scooter": {
+        "support": 4,
+        "correct": 4
+      },
+      "motorcycle": {
+        "support": 6,
+        "correct": 4
+      },
+      "mouse_(computer_equipment)": {
+        "support": 3,
+        "correct": 2
+      },
+      "mousepad": {
+        "support": 1,
+        "correct": 1
+      },
+      "mug": {
+        "support": 6,
+        "correct": 5
+      },
+      "necklace": {
+        "support": 1,
+        "correct": 0
+      },
+      "necktie": {
+        "support": 17,
+        "correct": 1
+      },
+      "notebook": {
+        "support": 1,
+        "correct": 0
+      },
+      "paper_plate": {
+        "support": 2,
+        "correct": 1
+      },
+      "parking_meter": {
+        "support": 2,
+        "correct": 2
+      },
+      "pencil": {
+        "support": 1,
+        "correct": 0
+      },
+      "person": {
+        "support": 3,
+        "correct": 0
+      },
+      "pickup_truck": {
+        "support": 1,
+        "correct": 0
+      },
+      "pillow": {
+        "support": 1,
+        "correct": 0
+      },
+      "pitcher_(vessel_for_liquid)": {
+        "support": 1,
+        "correct": 0
+      },
+      "pizza": {
+        "support": 2,
+        "correct": 1
+      },
+      "plate": {
+        "support": 6,
+        "correct": 1
+      },
+      "platter": {
+        "support": 6,
+        "correct": 0
+      },
+      "pole": {
+        "support": 8,
+        "correct": 3
+      },
+      "polo_shirt": {
+        "support": 2,
+        "correct": 1
+      },
+      "postbox_(public)": {
+        "support": 2,
+        "correct": 1
+      },
+      "poster": {
+        "support": 7,
+        "correct": 3
+      },
+      "flowerpot": {
+        "support": 3,
+        "correct": 0
+      },
+      "reamer_(juicer)": {
+        "support": 1,
+        "correct": 0
+      },
+      "rocking_chair": {
+        "support": 1,
+        "correct": 1
+      },
+      "saddle_(on_an_animal)": {
+        "support": 3,
+        "correct": 2
+      },
+      "saddle_blanket": {
+        "support": 1,
+        "correct": 1
+      },
+      "sandwich": {
+        "support": 6,
+        "correct": 0
+      },
+      "scoreboard": {
+        "support": 1,
+        "correct": 1
+      },
+      "seashell": {
+        "support": 3,
+        "correct": 3
+      },
+      "sheep": {
+        "support": 22,
+        "correct": 16
+      },
+      "shirt": {
+        "support": 1,
+        "correct": 0
+      },
+      "shoe": {
+        "support": 2,
+        "correct": 2
+      },
+      "short_pants": {
+        "support": 8,
+        "correct": 3
+      },
+      "signboard": {
+        "support": 21,
+        "correct": 11
+      },
+      "sink": {
+        "support": 1,
+        "correct": 1
+      },
+      "skateboard": {
+        "support": 2,
+        "correct": 1
+      },
+      "ski_boot": {
+        "support": 2,
+        "correct": 0
+      },
+      "ski_pole": {
+        "support": 2,
+        "correct": 2
+      },
+      "sock": {
+        "support": 2,
+        "correct": 0
+      },
+      "soupspoon": {
+        "support": 1,
+        "correct": 1
+      },
+      "spectacles": {
+        "support": 1,
+        "correct": 1
+      },
+      "spoon": {
+        "support": 2,
+        "correct": 0
+      },
+      "sunglasses": {
+        "support": 1,
+        "correct": 0
+      },
+      "surfboard": {
+        "support": 1,
+        "correct": 1
+      },
+      "sweater": {
+        "support": 1,
+        "correct": 0
+      },
+      "table": {
+        "support": 3,
+        "correct": 0
+      },
+      "taillight": {
+        "support": 2,
+        "correct": 0
+      },
+      "tarp": {
+        "support": 1,
+        "correct": 0
+      },
+      "telephone_pole": {
+        "support": 2,
+        "correct": 0
+      },
+      "television_set": {
+        "support": 1,
+        "correct": 1
+      },
+      "tennis_ball": {
+        "support": 1,
+        "correct": 1
+      },
+      "tennis_racket": {
+        "support": 1,
+        "correct": 1
+      },
+      "toilet": {
+        "support": 1,
+        "correct": 1
+      },
+      "toilet_tissue": {
+        "support": 2,
+        "correct": 0
+      },
+      "tomato": {
+        "support": 4,
+        "correct": 0
+      },
+      "toothbrush": {
+        "support": 3,
+        "correct": 1
+      },
+      "toothpaste": {
+        "support": 2,
+        "correct": 1
+      },
+      "toy": {
+        "support": 1,
+        "correct": 0
+      },
+      "traffic_light": {
+        "support": 12,
+        "correct": 5
+      },
+      "train_(railroad_vehicle)": {
+        "support": 1,
+        "correct": 1
+      },
+      "trousers": {
+        "support": 9,
+        "correct": 3
+      },
+      "truck": {
+        "support": 4,
+        "correct": 3
+      },
+      "umbrella": {
+        "support": 45,
+        "correct": 1
+      },
+      "vase": {
+        "support": 2,
+        "correct": 2
+      },
+      "watch": {
+        "support": 3,
+        "correct": 0
+      },
+      "window_box_(for_plants)": {
+        "support": 4,
+        "correct": 0
+      },
+      "windshield_wiper": {
+        "support": 2,
+        "correct": 0
+      },
+      "wineglass": {
+        "support": 6,
+        "correct": 2
+      },
+      "yogurt": {
+        "support": 2,
+        "correct": 0
+      },
+      "zebra": {
+        "support": 3,
+        "correct": 2
+      }
+    }
+  },
+  "split_feature_seconds": {
+    "train": 332.52670119000004,
+    "validation": 65.279195974,
+    "test": 131.73200053200003
+  },
+  "peak_rss_bytes": 4318633984,
+  "device": "CPU",
+  "threads": 6
+}

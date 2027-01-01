@@ -1,0 +1,2000 @@
+{
+  "scope": "Global RT-DETR only; same boxes, scores, and inputs; learned label re-ranking. Not the whole Visual hybrid pipeline or a general accuracy claim.",
+  "selection_sha256": "55ad9de7be893b1c59c05239abbfb8c9e482fed3bc5776e02f09a1f43fef55c9",
+  "head_sha256": "7e8201604bf0903f3e95be4d1477f38061dd62128047c2b1f355337b51e30aa6",
+  "annotation_sha256": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+  "models": {
+    "detector": {
+      "reference": [
+        "PekingU/rtdetr_r50vd",
+        "df939e661d8c52e80608d1ec566561aabd25a4e7"
+      ],
+      "manifest_sha256": "fb17d539ed8784f1dc4257ebd7fef8e965142059b179f8cf02a1726a31f88f34"
+    },
+    "semantic": {
+      "reference": [
+        "google/siglip2-base-patch16-224",
+        "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2"
+      ],
+      "manifest_sha256": "0e80798603a242dd278c38cab7d4935bcdc24b2d46e5120b37c630df96c62f83"
+    }
+  },
+  "software_sha256": "9c02ec1d03d0111d1c683441b41b97e8411e22d29c7873766c838c6a5d57d4b2",
+  "validation_ids": [
+    334719,
+    296231,
+    373382,
+    431693,
+    428280,
+    356531,
+    448365,
+    430048,
+    536038,
+    563603,
+    386912,
+    527215,
+    526706,
+    307172,
+    295231,
+    485972,
+    409424,
+    306136,
+    523229,
+    488270,
+    501005,
+    442306,
+    323895,
+    368752,
+    370818,
+    570664,
+    310862,
+    343934,
+    300913,
+    493905
+  ],
+  "test_ids": [
+    528314,
+    402519,
+    497599,
+    382111,
+    377239,
+    496854,
+    581062,
+    361103,
+    422998,
+    357748,
+    349480,
+    507042,
+    508586,
+    561335,
+    573258,
+    295809,
+    451043,
+    358525,
+    378099,
+    557258,
+    308328,
+    296284,
+    417911,
+    575372,
+    428111,
+    315187,
+    378515,
+    491867,
+    410735,
+    443303,
+    462643,
+    530099,
+    431568,
+    539962,
+    477955,
+    369323,
+    492077,
+    410612,
+    343149,
+    400573,
+    290768,
+    511647,
+    355257,
+    366225,
+    496571,
+    390902,
+    568690,
+    531707,
+    350003,
+    312263,
+    434230,
+    518770,
+    351331,
+    577182,
+    438017,
+    347163,
+    393469,
+    513524,
+    486573,
+    575970
+  ],
+  "validation_seconds": 55.79298595399996,
+  "validation": {
+    "baseline": {
+      "metrics": {
+        "AP": 0.6247726210327937,
+        "AP50": 0.7671708783786239,
+        "AP75": 0.6935950549074985,
+        "AP_small": 0.4265539137947407,
+        "AP_medium": 0.6601917258033261,
+        "AP_large": 0.6282966679020843,
+        "AR1": 0.5333498677248677,
+        "AR10": 0.6394743803954331,
+        "AR100": 0.6423453599275968,
+        "AR_small": 0.42988795518207285,
+        "AR_medium": 0.6679778554778555,
+        "AR_large": 0.6558008658008658
+      },
+      "fixed_score": {
+        "iou": 0.5,
+        "score_threshold": 0.5,
+        "max_detections": 100,
+        "by_area": {
+          "all": {
+            "tp": 140,
+            "fp": 17,
+            "fn": 59,
+            "gt": 199,
+            "ignored_detections": 7,
+            "precision": 0.89171974522293,
+            "recall": 0.7035175879396985,
+            "f1": 0.7865168539325843
+          },
+          "small": {
+            "tp": 33,
+            "fp": 3,
+            "fn": 34,
+            "gt": 67,
+            "ignored_detections": 128,
+            "precision": 0.9166666666666666,
+            "recall": 0.4925373134328358
+          },
+          "medium": {
+            "tp": 64,
+            "fp": 7,
+            "fn": 16,
+            "gt": 80,
+            "ignored_detections": 93,
+            "precision": 0.9014084507042254,
+            "recall": 0.8
+          },
+          "large": {
+            "tp": 43,
+            "fp": 7,
+            "fn": 9,
+            "gt": 52,
+            "ignored_detections": 114,
+            "precision": 0.86,
+            "recall": 0.8269230769230769
+          }
+        }
+      },
+      "occlusion": "Not measured: COCO instance labels do not encode occlusion severity.",
+      "changes": 0
+    },
+    "candidates": [
+      {
+        "rule": {
+          "weight": 0.25,
+          "score_ceiling": 0.55,
+          "margin": 0.5
+        },
+        "result": {
+          "metrics": {
+            "AP": 0.6228943847283506,
+            "AP50": 0.7629344250077662,
+            "AP75": 0.6924684019375426,
+            "AP_small": 0.41566822438546375,
+            "AP_medium": 0.6600444799055624,
+            "AP_large": 0.6282966679020843,
+            "AR1": 0.5333498677248677,
+            "AR10": 0.6377053745474799,
+            "AR100": 0.6394067634363687,
+            "AR_small": 0.41677871148459383,
+            "AR_medium": 0.6679778554778555,
+            "AR_large": 0.6558008658008658
+          },
+          "fixed_score": {
+            "iou": 0.5,
+            "score_threshold": 0.5,
+            "max_detections": 100,
+            "by_area": {
+              "all": {
+                "tp": 138,
+                "fp": 19,
+                "fn": 61,
+                "gt": 199,
+                "ignored_detections": 7,
+                "precision": 0.8789808917197452,
+                "recall": 0.6934673366834171,
+                "f1": 0.7752808988764045
+              },
+              "small": {
+                "tp": 31,
+                "fp": 4,
+                "fn": 36,
+                "gt": 67,
+                "ignored_detections": 129,
+                "precision": 0.8857142857142857,
+                "recall": 0.4626865671641791
+              },
+              "medium": {
+                "tp": 64,
+                "fp": 8,
+                "fn": 16,
+                "gt": 80,
+                "ignored_detections": 92,
+                "precision": 0.8888888888888888,
+                "recall": 0.8
+              },
+              "large": {
+                "tp": 43,
+                "fp": 7,
+                "fn": 9,
+                "gt": 52,
+                "ignored_detections": 114,
+                "precision": 0.86,
+                "recall": 0.8269230769230769
+              }
+            }
+          },
+          "occlusion": "Not measured: COCO instance labels do not encode occlusion severity.",
+          "changes": 9
+        }
+      },
+      {
+        "rule": {
+          "weight": 0.25,
+          "score_ceiling": 0.55,
+          "margin": 1.0
+        },
+        "result": {
+          "metrics": {
+            "AP": 0.6231943679012709,
+            "AP50": 0.7637764536550754,
+            "AP75": 0.6923664234857291,
+            "AP_small": 0.41638260254596887,
+            "AP_medium": 0.6600444799055624,
+            "AP_large": 0.6282966679020843,
+            "AR1": 0.5333498677248677,
+            "AR10": 0.6380757449178501,
+            "AR100": 0.6397771338067391,
+            "AR_small": 0.41789915966386554,
+            "AR_medium": 0.6679778554778555,
+            "AR_large": 0.6558008658008658
+          },
+          "fixed_score": {
+            "iou": 0.5,
+            "score_threshold": 0.5,
+            "max_detections": 100,
+            "by_area": {
+              "all": {
+                "tp": 139,
+                "fp": 18,
+                "fn": 60,
+                "gt": 199,
+                "ignored_detections": 7,
+                "precision": 0.8853503184713376,
+                "recall": 0.6984924623115578,
+                "f1": 0.7808988764044944
+              },
+              "small": {
+                "tp": 32,
+                "fp": 3,
+                "fn": 35,
+                "gt": 67,
+                "ignored_detections": 129,
+                "precision": 0.9142857142857143,
+                "recall": 0.47761194029850745
+              },
+              "medium": {
+                "tp": 64,
+                "fp": 8,
+                "fn": 16,
+                "gt": 80,
+                "ignored_detections": 92,
+                "precision": 0.8888888888888888,
+                "recall": 0.8
+              },
+              "large": {
+                "tp": 43,
+                "fp": 7,
+                "fn": 9,
+                "gt": 52,
+                "ignored_detections": 114,
+                "precision": 0.86,
+                "recall": 0.8269230769230769
+              }
+            }
+          },
+          "occlusion": "Not measured: COCO instance labels do not encode occlusion severity.",
+          "changes": 7
+        }
+      },
+      {
+        "rule": {
+          "weight": 0.25,
+          "score_ceiling": 0.75,
+          "margin": 0.5
+        },
+        "result": {
+          "metrics": {
+            "AP": 0.6270148737752846,
+            "AP50": 0.7648218713320385,
+            "AP75": 0.6965896469770465,
+            "AP_small": 0.411255419659613,
+            "AP_medium": 0.6546573301185383,
+            "AP_large": 0.651023940629357,
+            "AR1": 0.5322972361459204,
+            "AR10": 0.6355946289334446,
+            "AR100": 0.6372960178223336,
+            "AR_small": 0.41182072829131655,
+            "AR_medium": 0.661756993006993,
+            "AR_large": 0.6558008658008658
+          },
+          "fixed_score": {
+            "iou": 0.5,
+            "score_threshold": 0.5,
+            "max_detections": 100,
+            "by_area": {
+              "all": {
+                "tp": 133,
+                "fp": 22,
+                "fn": 66,
+                "gt": 199,
+                "ignored_detections": 9,
+                "precision": 0.8580645161290322,
+                "recall": 0.6683417085427136,
+                "f1": 0.751412429378531
+              },
+              "small": {
+                "tp": 29,
+                "fp": 4,
+                "fn": 38,
+                "gt": 67,
+                "ignored_detections": 131,
+                "precision": 0.8787878787878788,
+                "recall": 0.43283582089552236
+              },
+              "medium": {
+                "tp": 61,
+                "fp": 11,
+                "fn": 19,
+                "gt": 80,
+                "ignored_detections": 92,
+                "precision": 0.8472222222222222,
+                "recall": 0.7625
+              },
+              "large": {
+                "tp": 43,
+                "fp": 7,
+                "fn": 9,
+                "gt": 52,
+                "ignored_detections": 114,
+                "precision": 0.86,
+                "recall": 0.8269230769230769
+              }
+            }
+          },
+          "occlusion": "Not measured: COCO instance labels do not encode occlusion severity.",
+          "changes": 16
+        }
+      },
+      {
+        "rule": {
+          "weight": 0.25,
+          "score_ceiling": 0.75,
+          "margin": 1.0
+        },
+        "result": {
+          "metrics": {
+            "AP": 0.6220450050640439,
+            "AP50": 0.7606306740480799,
+            "AP75": 0.6915260246905234,
+            "AP_small": 0.41521778018137945,
+            "AP_medium": 0.6557862483576324,
+            "AP_large": 0.6282966679020843,
+            "AR1": 0.5322972361459204,
+            "AR10": 0.6365552770815929,
+            "AR100": 0.6382566659704817,
+            "AR_small": 0.41672268907563026,
+            "AR_medium": 0.662689393939394,
+            "AR_large": 0.6558008658008658
+          },
+          "fixed_score": {
+            "iou": 0.5,
+            "score_threshold": 0.5,
+            "max_detections": 100,
+            "by_area": {
+              "all": {
+                "tp": 136,
+                "fp": 19,
+                "fn": 63,
+                "gt": 199,
+                "ignored_detections": 9,
+                "precision": 0.8774193548387097,
+                "recall": 0.6834170854271356,
+                "f1": 0.768361581920904
+              },
+              "small": {
+                "tp": 31,
+                "fp": 3,
+                "fn": 36,
+                "gt": 67,
+                "ignored_detections": 130,
+                "precision": 0.9117647058823529,
+                "recall": 0.4626865671641791
+              },
+              "medium": {
+                "tp": 62,
+                "fp": 9,
+                "fn": 18,
+                "gt": 80,
+                "ignored_detections": 93,
+                "precision": 0.8732394366197183,
+                "recall": 0.775
+              },
+              "large": {
+                "tp": 43,
+                "fp": 7,
+                "fn": 9,
+                "gt": 52,
+                "ignored_detections": 114,
+                "precision": 0.86,
+                "recall": 0.8269230769230769
+              }
+            }
+          },
+          "occlusion": "Not measured: COCO instance labels do not encode occlusion severity.",
+          "changes": 10
+        }
+      },
+      {
+        "rule": {
+          "weight": 0.5,
+          "score_ceiling": 0.55,
+          "margin": 0.5
+        },
+        "result": {
+          "metrics": {
+            "AP": 0.6226270413273437,
+            "AP50": 0.7621049849209005,
+            "AP75": 0.6924684019375426,
+            "AP_small": 0.41566822438546375,
+            "AP_medium": 0.6551891866839326,
+            "AP_large": 0.6282966679020843,
+            "AR1": 0.5333498677248677,
+            "AR10": 0.6373350041771094,
+            "AR100": 0.6390363930659984,
+            "AR_small": 0.41677871148459383,
+            "AR_medium": 0.6602855477855478,
+            "AR_large": 0.6558008658008658
+          },
+          "fixed_score": {
+            "iou": 0.5,
+            "score_threshold": 0.5,
+            "max_detections": 100,
+            "by_area": {
+              "all": {
+                "tp": 138,
+                "fp": 19,
+                "fn": 61,
+                "gt": 199,
+                "ignored_detections": 7,
+                "precision": 0.8789808917197452,
+                "recall": 0.6934673366834171,
+                "f1": 0.7752808988764045
+              },
+              "small": {
+                "tp": 31,
+                "fp": 4,
+                "fn": 36,
+                "gt": 67,
+                "ignored_detections": 129,
+                "precision": 0.8857142857142857,
+                "recall": 0.4626865671641791
+              },
+              "medium": {
+                "tp": 64,
+                "fp": 8,
+                "fn": 16,
+                "gt": 80,
+                "ignored_detections": 92,
+                "precision": 0.8888888888888888,
+                "recall": 0.8
+              },
+              "large": {
+                "tp": 43,
+                "fp": 7,
+                "fn": 9,
+                "gt": 52,
+                "ignored_detections": 114,
+                "precision": 0.86,
+                "recall": 0.8269230769230769
+              }
+            }
+          },
+          "occlusion": "Not measured: COCO instance labels do not encode occlusion severity.",
+          "changes": 10
+        }
+      },
+      {
+        "rule": {
+          "weight": 0.5,
+          "score_ceiling": 0.55,
+          "margin": 1.0
+        },
+        "result": {
+          "metrics": {
+            "AP": 0.6228943847283506,
+            "AP50": 0.7629344250077662,
+            "AP75": 0.6924684019375426,
+            "AP_small": 0.41566822438546375,
+            "AP_medium": 0.6600444799055624,
+            "AP_large": 0.6282966679020843,
+            "AR1": 0.5333498677248677,
+            "AR10": 0.6377053745474799,
+            "AR100": 0.6394067634363687,
+            "AR_small": 0.41677871148459383,
+            "AR_medium": 0.6679778554778555,
+            "AR_large": 0.6558008658008658
+          },
+          "fixed_score": {
+            "iou": 0.5,
+            "score_threshold": 0.5,
+            "max_detections": 100,
+            "by_area": {
+              "all": {
+                "tp": 138,
+                "fp": 19,
+                "fn": 61,
+                "gt": 199,
+                "ignored_detections": 7,
+                "precision": 0.8789808917197452,
+                "recall": 0.6934673366834171,
+                "f1": 0.7752808988764045
+              },
+              "small": {
+                "tp": 31,
+                "fp": 4,
+                "fn": 36,
+                "gt": 67,
+                "ignored_detections": 129,
+                "precision": 0.8857142857142857,
+                "recall": 0.4626865671641791
+              },
+              "medium": {
+                "tp": 64,
+                "fp": 8,
+                "fn": 16,
+                "gt": 80,
+                "ignored_detections": 92,
+                "precision": 0.8888888888888888,
+                "recall": 0.8
+              },
+              "large": {
+                "tp": 43,
+                "fp": 7,
+                "fn": 9,
+                "gt": 52,
+                "ignored_detections": 114,
+                "precision": 0.86,
+                "recall": 0.8269230769230769
+              }
+            }
+          },
+          "occlusion": "Not measured: COCO instance labels do not encode occlusion severity.",
+          "changes": 8
+        }
+      },
+      {
+        "rule": {
+          "weight": 0.5,
+          "score_ceiling": 0.75,
+          "margin": 0.5
+        },
+        "result": {
+          "metrics": {
+            "AP": 0.6092665633644379,
+            "AP50": 0.7426694535257763,
+            "AP75": 0.674743052760515,
+            "AP_small": 0.3641965961302013,
+            "AP_medium": 0.6507024707491024,
+            "AP_large": 0.651023940629357,
+            "AR1": 0.5145194583681426,
+            "AR10": 0.6177242585630743,
+            "AR100": 0.6194256474519633,
+            "AR_small": 0.3647619047619048,
+            "AR_medium": 0.6549970862470863,
+            "AR_large": 0.6558008658008658
+          },
+          "fixed_score": {
+            "iou": 0.5,
+            "score_threshold": 0.5,
+            "max_detections": 100,
+            "by_area": {
+              "all": {
+                "tp": 133,
+                "fp": 22,
+                "fn": 66,
+                "gt": 199,
+                "ignored_detections": 9,
+                "precision": 0.8580645161290322,
+                "recall": 0.6683417085427136,
+                "f1": 0.751412429378531
+              },
+              "small": {
+                "tp": 28,
+                "fp": 5,
+                "fn": 39,
+                "gt": 67,
+                "ignored_detections": 131,
+                "precision": 0.8484848484848485,
+                "recall": 0.417910447761194
+              },
+              "medium": {
+                "tp": 62,
+                "fp": 10,
+                "fn": 18,
+                "gt": 80,
+                "ignored_detections": 92,
+                "precision": 0.8611111111111112,
+                "recall": 0.775
+              },
+              "large": {
+                "tp": 43,
+                "fp": 7,
+                "fn": 9,
+                "gt": 52,
+                "ignored_detections": 114,
+                "precision": 0.86,
+                "recall": 0.8269230769230769
+              }
+            }
+          },
+          "occlusion": "Not measured: COCO instance labels do not encode occlusion severity.",
+          "changes": 18
+        }
+      },
+      {
+        "rule": {
+          "weight": 0.5,
+          "score_ceiling": 0.75,
+          "margin": 1.0
+        },
+        "result": {
+          "metrics": {
+            "AP": 0.6273474232099698,
+            "AP50": 0.7657729452539964,
+            "AP75": 0.697006672150523,
+            "AP_small": 0.411255419659613,
+            "AP_medium": 0.6555577639707322,
+            "AP_large": 0.651023940629357,
+            "AR1": 0.5322972361459204,
+            "AR10": 0.6358724067112225,
+            "AR100": 0.6375737956001113,
+            "AR_small": 0.41182072829131655,
+            "AR_medium": 0.662689393939394,
+            "AR_large": 0.6558008658008658
+          },
+          "fixed_score": {
+            "iou": 0.5,
+            "score_threshold": 0.5,
+            "max_detections": 100,
+            "by_area": {
+              "all": {
+                "tp": 134,
+                "fp": 21,
+                "fn": 65,
+                "gt": 199,
+                "ignored_detections": 9,
+                "precision": 0.864516129032258,
+                "recall": 0.6733668341708543,
+                "f1": 0.7570621468926554
+              },
+              "small": {
+                "tp": 29,
+                "fp": 4,
+                "fn": 38,
+                "gt": 67,
+                "ignored_detections": 131,
+                "precision": 0.8787878787878788,
+                "recall": 0.43283582089552236
+              },
+              "medium": {
+                "tp": 62,
+                "fp": 10,
+                "fn": 18,
+                "gt": 80,
+                "ignored_detections": 92,
+                "precision": 0.8611111111111112,
+                "recall": 0.775
+              },
+              "large": {
+                "tp": 43,
+                "fp": 7,
+                "fn": 9,
+                "gt": 52,
+                "ignored_detections": 114,
+                "precision": 0.86,
+                "recall": 0.8269230769230769
+              }
+            }
+          },
+          "occlusion": "Not measured: COCO instance labels do not encode occlusion severity.",
+          "changes": 14
+        }
+      },
+      {
+        "rule": {
+          "weight": 0.75,
+          "score_ceiling": 0.55,
+          "margin": 0.5
+        },
+        "result": {
+          "metrics": {
+            "AP": 0.6226270413273437,
+            "AP50": 0.7621049849209005,
+            "AP75": 0.6924684019375426,
+            "AP_small": 0.41566822438546375,
+            "AP_medium": 0.6551891866839326,
+            "AP_large": 0.6282966679020843,
+            "AR1": 0.5333498677248677,
+            "AR10": 0.6373350041771094,
+            "AR100": 0.6390363930659984,
+            "AR_small": 0.41677871148459383,
+            "AR_medium": 0.6602855477855478,
+            "AR_large": 0.6558008658008658
+          },
+          "fixed_score": {
+            "iou": 0.5,
+            "score_threshold": 0.5,
+            "max_detections": 100,
+            "by_area": {
+              "all": {
+                "tp": 138,
+                "fp": 19,
+                "fn": 61,
+                "gt": 199,
+                "ignored_detections": 7,
+                "precision": 0.8789808917197452,
+                "recall": 0.6934673366834171,
+                "f1": 0.7752808988764045
+              },
+              "small": {
+                "tp": 31,
+                "fp": 4,
+                "fn": 36,
+                "gt": 67,
+                "ignored_detections": 129,
+                "precision": 0.8857142857142857,
+                "recall": 0.4626865671641791
+              },
+              "medium": {
+                "tp": 64,
+                "fp": 8,
+                "fn": 16,
+                "gt": 80,
+                "ignored_detections": 92,
+                "precision": 0.8888888888888888,
+                "recall": 0.8
+              },
+              "large": {
+                "tp": 43,
+                "fp": 7,
+                "fn": 9,
+                "gt": 52,
+                "ignored_detections": 114,
+                "precision": 0.86,
+                "recall": 0.8269230769230769
+              }
+            }
+          },
+          "occlusion": "Not measured: COCO instance labels do not encode occlusion severity.",
+          "changes": 10
+        }
+      },
+      {
+        "rule": {
+          "weight": 0.75,
+          "score_ceiling": 0.55,
+          "margin": 1.0
+        },
+        "result": {
+          "metrics": {
+            "AP": 0.6232097613965412,
+            "AP50": 0.7636234493633508,
+            "AP75": 0.692471467817901,
+            "AP_small": 0.41658159303325293,
+            "AP_medium": 0.6600820035492292,
+            "AP_large": 0.6282966679020843,
+            "AR1": 0.5333498677248677,
+            "AR10": 0.6381683375104428,
+            "AR100": 0.6398697263993317,
+            "AR_small": 0.4181792717086834,
+            "AR_medium": 0.6679778554778555,
+            "AR_large": 0.6558008658008658
+          },
+          "fixed_score": {
+            "iou": 0.5,
+            "score_threshold": 0.5,
+            "max_detections": 100,
+            "by_area": {
+              "all": {
+                "tp": 138,
+                "fp": 19,
+                "fn": 61,
+                "gt": 199,
+                "ignored_detections": 7,
+                "precision": 0.8789808917197452,
+                "recall": 0.6934673366834171,
+                "f1": 0.7752808988764045
+              },
+              "small": {
+                "tp": 31,
+                "fp": 4,
+                "fn": 36,
+                "gt": 67,
+                "ignored_detections": 129,
+                "precision": 0.8857142857142857,
+                "recall": 0.4626865671641791
+              },
+              "medium": {
+                "tp": 64,
+                "fp": 8,
+                "fn": 16,
+                "gt": 80,
+                "ignored_detections": 92,
+                "precision": 0.8888888888888888,
+                "recall": 0.8
+              },
+              "large": {
+                "tp": 43,
+                "fp": 7,
+                "fn": 9,
+                "gt": 52,
+                "ignored_detections": 114,
+                "precision": 0.86,
+                "recall": 0.8269230769230769
+              }
+            }
+          },
+          "occlusion": "Not measured: COCO instance labels do not encode occlusion severity.",
+          "changes": 7
+        }
+      },
+      {
+        "rule": {
+          "weight": 0.75,
+          "score_ceiling": 0.75,
+          "margin": 0.5
+        },
+        "result": {
+          "metrics": {
+            "AP": 0.582599896697771,
+            "AP50": 0.7155334065877491,
+            "AP75": 0.6476070058224878,
+            "AP_small": 0.3641965961302013,
+            "AP_medium": 0.6507024707491024,
+            "AP_large": 0.6055693951748116,
+            "AR1": 0.49229723614592036,
+            "AR10": 0.5955020363408522,
+            "AR100": 0.597203425229741,
+            "AR_small": 0.3647619047619048,
+            "AR_medium": 0.6549970862470863,
+            "AR_large": 0.6103463203463204
+          },
+          "fixed_score": {
+            "iou": 0.5,
+            "score_threshold": 0.5,
+            "max_detections": 100,
+            "by_area": {
+              "all": {
+                "tp": 132,
+                "fp": 23,
+                "fn": 67,
+                "gt": 199,
+                "ignored_detections": 9,
+                "precision": 0.8516129032258064,
+                "recall": 0.6633165829145728,
+                "f1": 0.7457627118644068
+              },
+              "small": {
+                "tp": 28,
+                "fp": 5,
+                "fn": 39,
+                "gt": 67,
+                "ignored_detections": 131,
+                "precision": 0.8484848484848485,
+                "recall": 0.417910447761194
+              },
+              "medium": {
+                "tp": 62,
+                "fp": 10,
+                "fn": 18,
+                "gt": 80,
+                "ignored_detections": 92,
+                "precision": 0.8611111111111112,
+                "recall": 0.775
+              },
+              "large": {
+                "tp": 42,
+                "fp": 8,
+                "fn": 10,
+                "gt": 52,
+                "ignored_detections": 114,
+                "precision": 0.84,
+                "recall": 0.8076923076923077
+              }
+            }
+          },
+          "occlusion": "Not measured: COCO instance labels do not encode occlusion severity.",
+          "changes": 19
+        }
+      },
+      {
+        "rule": {
+          "weight": 0.75,
+          "score_ceiling": 0.75,
+          "margin": 1.0
+        },
+        "result": {
+          "metrics": {
+            "AP": 0.6276621579829645,
+            "AP50": 0.7664618006218681,
+            "AP75": 0.6970126836806378,
+            "AP_small": 0.41216878830740217,
+            "AP_medium": 0.6555931313195837,
+            "AP_large": 0.651023940629357,
+            "AR1": 0.5322972361459204,
+            "AR10": 0.6363353696741855,
+            "AR100": 0.6380367585630744,
+            "AR_small": 0.4132212885154062,
+            "AR_medium": 0.662689393939394,
+            "AR_large": 0.6558008658008658
+          },
+          "fixed_score": {
+            "iou": 0.5,
+            "score_threshold": 0.5,
+            "max_detections": 100,
+            "by_area": {
+              "all": {
+                "tp": 134,
+                "fp": 21,
+                "fn": 65,
+                "gt": 199,
+                "ignored_detections": 9,
+                "precision": 0.864516129032258,
+                "recall": 0.6733668341708543,
+                "f1": 0.7570621468926554
+              },
+              "small": {
+                "tp": 29,
+                "fp": 4,
+                "fn": 38,
+                "gt": 67,
+                "ignored_detections": 131,
+                "precision": 0.8787878787878788,
+                "recall": 0.43283582089552236
+              },
+              "medium": {
+                "tp": 62,
+                "fp": 10,
+                "fn": 18,
+                "gt": 80,
+                "ignored_detections": 92,
+                "precision": 0.8611111111111112,
+                "recall": 0.775
+              },
+              "large": {
+                "tp": 43,
+                "fp": 7,
+                "fn": 9,
+                "gt": 52,
+                "ignored_detections": 114,
+                "precision": 0.86,
+                "recall": 0.8269230769230769
+              }
+            }
+          },
+          "occlusion": "Not measured: COCO instance labels do not encode occlusion severity.",
+          "changes": 14
+        }
+      }
+    ],
+    "selected": null
+  },
+  "test_seconds": 96.74071144899995,
+  "test": {
+    "baseline": {
+      "metrics": {
+        "AP": 0.5272122675973518,
+        "AP50": 0.6969992984057477,
+        "AP75": 0.593779233138102,
+        "AP_small": 0.31941527309052775,
+        "AP_medium": 0.6014860042266594,
+        "AP_large": 0.7141166698389962,
+        "AR1": 0.43601344609372994,
+        "AR10": 0.5535810982740133,
+        "AR100": 0.5557660373659291,
+        "AR_small": 0.33728219978219975,
+        "AR_medium": 0.6179568981742896,
+        "AR_large": 0.732678955453149
+      },
+      "fixed_score": {
+        "iou": 0.5,
+        "score_threshold": 0.5,
+        "max_detections": 100,
+        "by_area": {
+          "all": {
+            "tp": 304,
+            "fp": 80,
+            "fn": 161,
+            "gt": 465,
+            "ignored_detections": 1,
+            "precision": 0.7916666666666666,
+            "recall": 0.6537634408602151,
+            "f1": 0.7161366313309776
+          },
+          "small": {
+            "tp": 103,
+            "fp": 28,
+            "fn": 120,
+            "gt": 223,
+            "ignored_detections": 254,
+            "precision": 0.7862595419847328,
+            "recall": 0.4618834080717489
+          },
+          "medium": {
+            "tp": 114,
+            "fp": 32,
+            "fn": 30,
+            "gt": 144,
+            "ignored_detections": 239,
+            "precision": 0.7808219178082192,
+            "recall": 0.7916666666666666
+          },
+          "large": {
+            "tp": 87,
+            "fp": 20,
+            "fn": 11,
+            "gt": 98,
+            "ignored_detections": 278,
+            "precision": 0.8130841121495327,
+            "recall": 0.8877551020408163
+          }
+        }
+      },
+      "error_examples": {
+        "false_positives": [
+          {
+            "image_id": 355257,
+            "category": "tv",
+            "score": 0.9487996101379395,
+            "bbox_xywh": [
+              0.9291267395019531,
+              201.72596740722656,
+              283.46577072143555,
+              223.6584014892578
+            ]
+          },
+          {
+            "image_id": 349480,
+            "category": "teddy bear",
+            "score": 0.9441658854484558,
+            "bbox_xywh": [
+              160.56411743164062,
+              0.7947251200675964,
+              216.08016967773438,
+              248.19720298051834
+            ]
+          },
+          {
+            "image_id": 393469,
+            "category": "person",
+            "score": 0.9409123659133911,
+            "bbox_xywh": [
+              218.37478637695312,
+              372.8861999511719,
+              134.07601928710938,
+              170.1821594238281
+            ]
+          },
+          {
+            "image_id": 355257,
+            "category": "tv",
+            "score": 0.8800608515739441,
+            "bbox_xywh": [
+              2.0728492736816406,
+              86.09445190429688,
+              169.2377586364746,
+              153.6870574951172
+            ]
+          },
+          {
+            "image_id": 518770,
+            "category": "remote",
+            "score": 0.8440099954605103,
+            "bbox_xywh": [
+              188.351806640625,
+              205.22872924804688,
+              17.864410400390607,
+              11.553131103515607
+            ]
+          },
+          {
+            "image_id": 434230,
+            "category": "vase",
+            "score": 0.8137234449386597,
+            "bbox_xywh": [
+              284.9234619140625,
+              168.53115844726562,
+              50.72290039062499,
+              83.72071838378906
+            ]
+          },
+          {
+            "image_id": 443303,
+            "category": "bed",
+            "score": 0.8091243505477905,
+            "bbox_xywh": [
+              0.1462697982788086,
+              24.06277847290039,
+              499.8537302017212,
+              350.72500228881836
+            ]
+          },
+          {
+            "image_id": 438017,
+            "category": "truck",
+            "score": 0.7962633967399597,
+            "bbox_xywh": [
+              356.0400695800781,
+              398.4619140625,
+              31.92718505859375,
+              31.646789550781236
+            ]
+          },
+          {
+            "image_id": 349480,
+            "category": "bowl",
+            "score": 0.7833502292633057,
+            "bbox_xywh": [
+              271.850830078125,
+              242.86305236816406,
+              38.556365966796875,
+              29.243545532226573
+            ]
+          },
+          {
+            "image_id": 290768,
+            "category": "oven",
+            "score": 0.7618826031684875,
+            "bbox_xywh": [
+              282.9541320800781,
+              245.99020385742188,
+              93.76354980468751,
+              212.4832763671875
+            ]
+          },
+          {
+            "image_id": 434230,
+            "category": "vase",
+            "score": 0.7417393326759338,
+            "bbox_xywh": [
+              221.41770935058594,
+              180.24742126464844,
+              54.1473846435547,
+              117.98255920410156
+            ]
+          },
+          {
+            "image_id": 410735,
+            "category": "carrot",
+            "score": 0.7291555404663086,
+            "bbox_xywh": [
+              444.8210144042969,
+              364.4272155761719,
+              88.50527954101565,
+              49.824462890625
+            ]
+          },
+          {
+            "image_id": 434230,
+            "category": "vase",
+            "score": 0.7269610166549683,
+            "bbox_xywh": [
+              235.0582275390625,
+              245.20750427246094,
+              45.50015258789061,
+              67.75205993652347
+            ]
+          },
+          {
+            "image_id": 528314,
+            "category": "skis",
+            "score": 0.7216179370880127,
+            "bbox_xywh": [
+              220.6505889892578,
+              453.6152648925781,
+              140.1102142333984,
+              123.96469116210938
+            ]
+          },
+          {
+            "image_id": 434230,
+            "category": "person",
+            "score": 0.7207995653152466,
+            "bbox_xywh": [
+              247.1125946044922,
+              73.16059875488281,
+              32.11015319824217,
+              53.42740631103515
+            ]
+          },
+          {
+            "image_id": 518770,
+            "category": "person",
+            "score": 0.7189253568649292,
+            "bbox_xywh": [
+              79.08618927001953,
+              113.60254669189453,
+              25.645240783691403,
+              23.223793029785146
+            ]
+          },
+          {
+            "image_id": 308328,
+            "category": "truck",
+            "score": 0.6997595429420471,
+            "bbox_xywh": [
+              61.102848052978516,
+              40.663734436035156,
+              554.2062950134277,
+              311.45882415771484
+            ]
+          },
+          {
+            "image_id": 361103,
+            "category": "potted plant",
+            "score": 0.6984374523162842,
+            "bbox_xywh": [
+              472.9858093261719,
+              220.31762695312497,
+              23.41583251953125,
+              47.31289672851567
+            ]
+          },
+          {
+            "image_id": 575970,
+            "category": "cup",
+            "score": 0.6871680617332458,
+            "bbox_xywh": [
+              276.1159973144531,
+              165.29541015625,
+              10.507171630859382,
+              13.254745483398445
+            ]
+          },
+          {
+            "image_id": 575970,
+            "category": "bowl",
+            "score": 0.6848357915878296,
+            "bbox_xywh": [
+              453.03399658203125,
+              114.42890167236328,
+              21.05938720703122,
+              10.168434143066403
+            ]
+          }
+        ],
+        "false_negatives": [
+          {
+            "image_id": 295809,
+            "category": "person",
+            "bbox_xywh": [
+              292.29,
+              117.04,
+              5.49,
+              16.75
+            ]
+          },
+          {
+            "image_id": 315187,
+            "category": "person",
+            "bbox_xywh": [
+              58.17,
+              345.58,
+              7.05,
+              19.27
+            ]
+          },
+          {
+            "image_id": 315187,
+            "category": "person",
+            "bbox_xywh": [
+              67.6,
+              345.94,
+              6.99,
+              18.18
+            ]
+          },
+          {
+            "image_id": 315187,
+            "category": "person",
+            "bbox_xywh": [
+              329.86,
+              322.97,
+              18.25,
+              15.75
+            ]
+          },
+          {
+            "image_id": 315187,
+            "category": "person",
+            "bbox_xywh": [
+              417.39,
+              324.77,
+              9.96,
+              11.38
+            ]
+          },
+          {
+            "image_id": 315187,
+            "category": "person",
+            "bbox_xywh": [
+              427.75,
+              325.34,
+              8.9,
+              9.72
+            ]
+          },
+          {
+            "image_id": 357748,
+            "category": "person",
+            "bbox_xywh": [
+              47.98,
+              193.64,
+              4.18,
+              34.28
+            ]
+          },
+          {
+            "image_id": 361103,
+            "category": "person",
+            "bbox_xywh": [
+              545.41,
+              223.77,
+              18.31,
+              49.85
+            ]
+          },
+          {
+            "image_id": 361103,
+            "category": "person",
+            "bbox_xywh": [
+              364.55,
+              212.59,
+              16.29,
+              46.12
+            ]
+          },
+          {
+            "image_id": 361103,
+            "category": "person",
+            "bbox_xywh": [
+              496.09,
+              289.47,
+              40.77,
+              62.11
+            ]
+          },
+          {
+            "image_id": 361103,
+            "category": "person",
+            "bbox_xywh": [
+              561.72,
+              220.9,
+              8.32,
+              31.19
+            ]
+          },
+          {
+            "image_id": 378515,
+            "category": "person",
+            "bbox_xywh": [
+              286.03,
+              20.14,
+              31.1,
+              93.57
+            ]
+          },
+          {
+            "image_id": 393469,
+            "category": "person",
+            "bbox_xywh": [
+              218.12,
+              371.66,
+              71.75,
+              159.28
+            ]
+          },
+          {
+            "image_id": 393469,
+            "category": "person",
+            "bbox_xywh": [
+              126.88,
+              191.19,
+              27.34,
+              29.56
+            ]
+          },
+          {
+            "image_id": 400573,
+            "category": "person",
+            "bbox_xywh": [
+              343.08,
+              308.12,
+              8.68,
+              20.85
+            ]
+          },
+          {
+            "image_id": 400573,
+            "category": "person",
+            "bbox_xywh": [
+              317.84,
+              306.74,
+              11.16,
+              24.08
+            ]
+          },
+          {
+            "image_id": 400573,
+            "category": "person",
+            "bbox_xywh": [
+              330.93,
+              308.69,
+              5.9,
+              16.19
+            ]
+          },
+          {
+            "image_id": 428111,
+            "category": "person",
+            "bbox_xywh": [
+              333.76,
+              291.24,
+              20.84,
+              23.87
+            ]
+          },
+          {
+            "image_id": 434230,
+            "category": "person",
+            "bbox_xywh": [
+              237.63,
+              75.53,
+              29.74,
+              42.65
+            ]
+          },
+          {
+            "image_id": 434230,
+            "category": "person",
+            "bbox_xywh": [
+              281.83,
+              126.61,
+              16.36,
+              22.98
+            ]
+          }
+        ],
+        "limit": 20
+      },
+      "occlusion": "Not measured: COCO instance labels do not encode occlusion severity.",
+      "changes": 0
+    },
+    "candidate_rule": {
+      "weight": 0.25,
+      "score_ceiling": 0.55,
+      "margin": 1.0
+    },
+    "candidate": {
+      "metrics": {
+        "AP": 0.5222241151668667,
+        "AP50": 0.6850556109977465,
+        "AP75": 0.5878082483717377,
+        "AP_small": 0.30396981152390884,
+        "AP_medium": 0.6014962440227194,
+        "AP_large": 0.7141044790040664,
+        "AR1": 0.43434677942706323,
+        "AR10": 0.5467676984954971,
+        "AR100": 0.5489009580008497,
+        "AR_small": 0.3173336798336798,
+        "AR_medium": 0.6179568981742896,
+        "AR_large": 0.732678955453149
+      },
+      "fixed_score": {
+        "iou": 0.5,
+        "score_threshold": 0.5,
+        "max_detections": 100,
+        "by_area": {
+          "all": {
+            "tp": 302,
+            "fp": 82,
+            "fn": 163,
+            "gt": 465,
+            "ignored_detections": 1,
+            "precision": 0.7864583333333334,
+            "recall": 0.6494623655913978,
+            "f1": 0.7114252061248527
+          },
+          "small": {
+            "tp": 101,
+            "fp": 30,
+            "fn": 122,
+            "gt": 223,
+            "ignored_detections": 254,
+            "precision": 0.7709923664122137,
+            "recall": 0.452914798206278
+          },
+          "medium": {
+            "tp": 114,
+            "fp": 32,
+            "fn": 30,
+            "gt": 144,
+            "ignored_detections": 239,
+            "precision": 0.7808219178082192,
+            "recall": 0.7916666666666666
+          },
+          "large": {
+            "tp": 87,
+            "fp": 20,
+            "fn": 11,
+            "gt": 98,
+            "ignored_detections": 278,
+            "precision": 0.8130841121495327,
+            "recall": 0.8877551020408163
+          }
+        }
+      },
+      "error_examples": {
+        "false_positives": [
+          {
+            "image_id": 355257,
+            "category": "tv",
+            "score": 0.9487996101379395,
+            "bbox_xywh": [
+              0.9291267395019531,
+              201.72596740722656,
+              283.46577072143555,
+              223.6584014892578
+            ]
+          },
+          {
+            "image_id": 349480,
+            "category": "teddy bear",
+            "score": 0.9441658854484558,
+            "bbox_xywh": [
+              160.56411743164062,
+              0.7947251200675964,
+              216.08016967773438,
+              248.19720298051834
+            ]
+          },
+          {
+            "image_id": 393469,
+            "category": "person",
+            "score": 0.9409123659133911,
+            "bbox_xywh": [
+              218.37478637695312,
+              372.8861999511719,
+              134.07601928710938,
+              170.1821594238281
+            ]
+          },
+          {
+            "image_id": 355257,
+            "category": "tv",
+            "score": 0.8800608515739441,
+            "bbox_xywh": [
+              2.0728492736816406,
+              86.09445190429688,
+              169.2377586364746,
+              153.6870574951172
+            ]
+          },
+          {
+            "image_id": 518770,
+            "category": "remote",
+            "score": 0.8440099954605103,
+            "bbox_xywh": [
+              188.351806640625,
+              205.22872924804688,
+              17.864410400390607,
+              11.553131103515607
+            ]
+          },
+          {
+            "image_id": 434230,
+            "category": "vase",
+            "score": 0.8137234449386597,
+            "bbox_xywh": [
+              284.9234619140625,
+              168.53115844726562,
+              50.72290039062499,
+              83.72071838378906
+            ]
+          },
+          {
+            "image_id": 443303,
+            "category": "bed",
+            "score": 0.8091243505477905,
+            "bbox_xywh": [
+              0.1462697982788086,
+              24.06277847290039,
+              499.8537302017212,
+              350.72500228881836
+            ]
+          },
+          {
+            "image_id": 438017,
+            "category": "truck",
+            "score": 0.7962633967399597,
+            "bbox_xywh": [
+              356.0400695800781,
+              398.4619140625,
+              31.92718505859375,
+              31.646789550781236
+            ]
+          },
+          {
+            "image_id": 349480,
+            "category": "bowl",
+            "score": 0.7833502292633057,
+            "bbox_xywh": [
+              271.850830078125,
+              242.86305236816406,
+              38.556365966796875,
+              29.243545532226573
+            ]
+          },
+          {
+            "image_id": 290768,
+            "category": "oven",
+            "score": 0.7618826031684875,
+            "bbox_xywh": [
+              282.9541320800781,
+              245.99020385742188,
+              93.76354980468751,
+              212.4832763671875
+            ]
+          },
+          {
+            "image_id": 434230,
+            "category": "vase",
+            "score": 0.7417393326759338,
+            "bbox_xywh": [
+              221.41770935058594,
+              180.24742126464844,
+              54.1473846435547,
+              117.98255920410156
+            ]
+          },
+          {
+            "image_id": 410735,
+            "category": "carrot",
+            "score": 0.7291555404663086,
+            "bbox_xywh": [
+              444.8210144042969,
+              364.4272155761719,
+              88.50527954101565,
+              49.824462890625
+            ]
+          },
+          {
+            "image_id": 434230,
+            "category": "vase",
+            "score": 0.7269610166549683,
+            "bbox_xywh": [
+              235.0582275390625,
+              245.20750427246094,
+              45.50015258789061,
+              67.75205993652347
+            ]
+          },
+          {
+            "image_id": 528314,
+            "category": "skis",
+            "score": 0.7216179370880127,
+            "bbox_xywh": [
+              220.6505889892578,
+              453.6152648925781,
+              140.1102142333984,
+              123.96469116210938
+            ]
+          },
+          {
+            "image_id": 434230,
+            "category": "person",
+            "score": 0.7207995653152466,
+            "bbox_xywh": [
+              247.1125946044922,
+              73.16059875488281,
+              32.11015319824217,
+              53.42740631103515
+            ]
+          },
+          {
+            "image_id": 518770,
+            "category": "person",
+            "score": 0.7189253568649292,
+            "bbox_xywh": [
+              79.08618927001953,
+              113.60254669189453,
+              25.645240783691403,
+              23.223793029785146
+            ]
+          },
+          {
+            "image_id": 308328,
+            "category": "truck",
+            "score": 0.6997595429420471,
+            "bbox_xywh": [
+              61.102848052978516,
+              40.663734436035156,
+              554.2062950134277,
+              311.45882415771484
+            ]
+          },
+          {
+            "image_id": 361103,
+            "category": "potted plant",
+            "score": 0.6984374523162842,
+            "bbox_xywh": [
+              472.9858093261719,
+              220.31762695312497,
+              23.41583251953125,
+              47.31289672851567
+            ]
+          },
+          {
+            "image_id": 575970,
+            "category": "cup",
+            "score": 0.6871680617332458,
+            "bbox_xywh": [
+              276.1159973144531,
+              165.29541015625,
+              10.507171630859382,
+              13.254745483398445
+            ]
+          },
+          {
+            "image_id": 575970,
+            "category": "bowl",
+            "score": 0.6848357915878296,
+            "bbox_xywh": [
+              453.03399658203125,
+              114.42890167236328,
+              21.05938720703122,
+              10.168434143066403
+            ]
+          }
+        ],
+        "false_negatives": [
+          {
+            "image_id": 295809,
+            "category": "person",
+            "bbox_xywh": [
+              292.29,
+              117.04,
+              5.49,
+              16.75
+            ]
+          },
+          {
+            "image_id": 315187,
+            "category": "person",
+            "bbox_xywh": [
+              58.17,
+              345.58,
+              7.05,
+              19.27
+            ]
+          },
+          {
+            "image_id": 315187,
+            "category": "person",
+            "bbox_xywh": [
+              67.6,
+              345.94,
+              6.99,
+              18.18
+            ]
+          },
+          {
+            "image_id": 315187,
+            "category": "person",
+            "bbox_xywh": [
+              329.86,
+              322.97,
+              18.25,
+              15.75
+            ]
+          },
+          {
+            "image_id": 315187,
+            "category": "person",
+            "bbox_xywh": [
+              417.39,
+              324.77,
+              9.96,
+              11.38
+            ]
+          },
+          {
+            "image_id": 315187,
+            "category": "person",
+            "bbox_xywh": [
+              427.75,
+              325.34,
+              8.9,
+              9.72
+            ]
+          },
+          {
+            "image_id": 357748,
+            "category": "person",
+            "bbox_xywh": [
+              47.98,
+              193.64,
+              4.18,
+              34.28
+            ]
+          },
+          {
+            "image_id": 361103,
+            "category": "person",
+            "bbox_xywh": [
+              545.41,
+              223.77,
+              18.31,
+              49.85
+            ]
+          },
+          {
+            "image_id": 361103,
+            "category": "person",
+            "bbox_xywh": [
+              364.55,
+              212.59,
+              16.29,
+              46.12
+            ]
+          },
+          {
+            "image_id": 361103,
+            "category": "person",
+            "bbox_xywh": [
+              496.09,
+              289.47,
+              40.77,
+              62.11
+            ]
+          },
+          {
+            "image_id": 361103,
+            "category": "person",
+            "bbox_xywh": [
+              561.72,
+              220.9,
+              8.32,
+              31.19
+            ]
+          },
+          {
+            "image_id": 378515,
+            "category": "person",
+            "bbox_xywh": [
+              286.03,
+              20.14,
+              31.1,
+              93.57
+            ]
+          },
+          {
+            "image_id": 393469,
+            "category": "person",
+            "bbox_xywh": [
+              218.12,
+              371.66,
+              71.75,
+              159.28
+            ]
+          },
+          {
+            "image_id": 393469,
+            "category": "person",
+            "bbox_xywh": [
+              126.88,
+              191.19,
+              27.34,
+              29.56
+            ]
+          },
+          {
+            "image_id": 400573,
+            "category": "person",
+            "bbox_xywh": [
+              343.08,
+              308.12,
+              8.68,
+              20.85
+            ]
+          },
+          {
+            "image_id": 400573,
+            "category": "person",
+            "bbox_xywh": [
+              317.84,
+              306.74,
+              11.16,
+              24.08
+            ]
+          },
+          {
+            "image_id": 400573,
+            "category": "person",
+            "bbox_xywh": [
+              330.93,
+              308.69,
+              5.9,
+              16.19
+            ]
+          },
+          {
+            "image_id": 428111,
+            "category": "person",
+            "bbox_xywh": [
+              333.76,
+              291.24,
+              20.84,
+              23.87
+            ]
+          },
+          {
+            "image_id": 434230,
+            "category": "person",
+            "bbox_xywh": [
+              237.63,
+              75.53,
+              29.74,
+              42.65
+            ]
+          },
+          {
+            "image_id": 434230,
+            "category": "person",
+            "bbox_xywh": [
+              281.83,
+              126.61,
+              16.36,
+              22.98
+            ]
+          }
+        ],
+        "limit": 20
+      },
+      "occlusion": "Not measured: COCO instance labels do not encode occlusion severity.",
+      "changes": 12
+    },
+    "gate_passed": false
+  }
+}
