@@ -1,0 +1,188 @@
+{
+  "scope": "Previously observed images, provided annotation boxes only; not independent test or automatic localization. No image identities inferred. All selected targets shown.",
+  "head_sha256": "c95d4e6c701254a9d438f2f17467ac91ed463bd8318c7ef3e8676d7e2ef48cd8",
+  "weight": 0.25,
+  "images": [
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:Afrojack_at_Hangout_Music_Festival_2013.jpg",
+      "author": "Mark Runyon / ConcertTour.net",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "photo_sha256": "5dfacef50beee1b065183d88c08a7e488ddbf2054346b6867ba3dfbc690c392c",
+      "rows": [
+        {
+          "annotation": "sunglasses",
+          "box": [
+            0.31777777777777777,
+            0.08333333333333333,
+            0.4811111111111111,
+            0.22166666666666668
+          ],
+          "baseline": "sunglasses",
+          "candidate": "sunglasses"
+        },
+        {
+          "annotation": "headphones around neck",
+          "box": [
+            0.3488888888888889,
+            0.275,
+            0.54,
+            0.5033333333333333
+          ],
+          "baseline": "headset",
+          "candidate": "headset"
+        },
+        {
+          "annotation": "wristwatch",
+          "box": [
+            0.7111111111111111,
+            0.7933333333333333,
+            0.7777777777777778,
+            0.8933333333333333
+          ],
+          "baseline": "watch",
+          "candidate": "watch"
+        }
+      ],
+      "rendered": "dj-holdout-region-probe.jpg"
+    },
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:Street_Art_photograph.jpg",
+      "author": "Fquasie",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "photo_sha256": "b7be7cbf15f02fc174bd2559acc276dd4bd0ab82645bf6f1bd63b24a4b0f6c59",
+      "rows": [
+        {
+          "annotation": "Painted background mural, continuous visible extent reaching image edges (heavily occluded)",
+          "box": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "baseline": "cast",
+          "candidate": "cast"
+        },
+        {
+          "annotation": "Red tinted sunglasses at lower left",
+          "box": [
+            0.21416666666666667,
+            0.5975,
+            0.26916666666666667,
+            0.63625
+          ],
+          "baseline": "sunglasses",
+          "candidate": "sunglasses"
+        },
+        {
+          "annotation": "Black framed eyeglasses near center",
+          "box": [
+            0.49333333333333335,
+            0.42125,
+            0.5458333333333333,
+            0.47
+          ],
+          "baseline": "spectacles",
+          "candidate": "spectacles"
+        },
+        {
+          "annotation": "Large dangling hoop earring at right",
+          "box": [
+            0.7708333333333334,
+            0.42,
+            0.8041666666666667,
+            0.4975
+          ],
+          "baseline": "earring",
+          "candidate": "earring"
+        },
+        {
+          "annotation": "Cluster of bracelets at right wrist",
+          "box": [
+            0.815,
+            0.73375,
+            0.8433333333333334,
+            0.8075
+          ],
+          "baseline": "bracelet",
+          "candidate": "bead"
+        }
+      ],
+      "rendered": "street-art-region-probe.jpg"
+    },
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:DSCF0971_Busy_outdoor_market_scene_with_vendors_and_shoppers_under_colorful_tarps_-_a_blue_motorbike_and_a_standing_fan_sit_in_the_foreground_as_people_browse_stalls.jpg",
+      "author": "PattayaPatrol",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "photo_sha256": "a2b2143346d465bae3e493ec220c376cc93ee59e5ff2b84c70ff242907c4e9eb",
+      "rows": [
+        {
+          "annotation": "standing fan",
+          "box": [
+            0.14166666666666666,
+            0.5015625,
+            0.29583333333333334,
+            0.9984375
+          ],
+          "baseline": "fan",
+          "candidate": "fan"
+        },
+        {
+          "annotation": "visible motorbike/scooter",
+          "box": [
+            0.425,
+            0.346875,
+            0.9989583333333333,
+            0.9984375
+          ],
+          "baseline": "motor scooter",
+          "candidate": "motor scooter"
+        },
+        {
+          "annotation": "gray plastic chair",
+          "box": [
+            0.29791666666666666,
+            0.515625,
+            0.44166666666666665,
+            0.828125
+          ],
+          "baseline": "chair",
+          "candidate": "chair"
+        },
+        {
+          "annotation": "blue canopy",
+          "box": [
+            0.0,
+            0.0,
+            0.58125,
+            0.2875
+          ],
+          "baseline": "umbrella",
+          "candidate": "umbrella"
+        },
+        {
+          "annotation": "green canopy",
+          "box": [
+            0.578125,
+            0.121875,
+            0.8208333333333333,
+            0.321875
+          ],
+          "baseline": "awning",
+          "candidate": "awning"
+        },
+        {
+          "annotation": "metal bowl",
+          "box": [
+            0.026041666666666668,
+            0.5140625,
+            0.134375,
+            0.584375
+          ],
+          "baseline": "bowl",
+          "candidate": "bowl"
+        }
+      ],
+      "rendered": "market-region-probe.jpg"
+    }
+  ]
+}

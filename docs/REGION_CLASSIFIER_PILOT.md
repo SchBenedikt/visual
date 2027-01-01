@@ -145,3 +145,84 @@ The next supervised experiment should learn directly from predicted boxes,
 including difficult overlapping false-positive candidates, class-aware
 duplicate and background negatives, and retain the original detector as the
 paired comparator on new independent images.
+
+## Second actual held-out long-tail result
+
+The LVIS pilot trained on 2,548 annotated regions across 200 training images
+(300 categories present, 165 meeting minimum support), selected a 0.25 blend
+on 446 validation regions from 50 images, then used 929 annotated regions
+from 80 previously unexamined test images. The 1,203 LVIS text concepts all
+competed at inference, including classes without trained classifier weights.
+The 330 selected images are disjoint from the 400 COCO-pilot groups by ID,
+exact hash and the same near-duplicate screen. The full selection reference
+contains hashes and IDs; the annotation manifest is reproducible from the
+official archive hashes using the prepare command.
+
+| LVIS oracle-region classification metric | Zero-shot | Supervised hybrid |
+|---|---:|---:|
+| Top-1, all annotated crops | 18.30% (170/929) | 21.85% (203/929) |
+| Macro top-1 across 158 present categories | 36.56% | 37.58% |
+| Small mask-area crops | 7.81% (50/640) | 10.94% (70/640) |
+| Classes with supervised support | 14.03% (95/677) | 19.35% (131/677) |
+| Classes without supervised support | 29.76% (75/252) | 28.57% (72/252) |
+| Rare-frequency targets (only two) | 1/2 | 0/2 |
+
+50 wrong predictions became correct and 17 correct predictions became wrong.
+Paired image-level bootstrap (10,000 resamples) gives a percentile 95% delta
+interval of +0.20 to +7.48 percentage points, on this restricted sample.
+The high number of small targets, many visually overlapping synonymous or
+fine-grained categories, and limited class training support remain major
+constraints. The rare sample is far too small for a general conclusion.
+No candidate is promoted to the default recognition engine.
+
+CPU feature extraction took 332.53 s train, 65.28 s validation and 131.73 s
+test; peak process RSS 4.02 GiB. Model/text-feature loading is not included
+in the per-split feature times. Full actual results and category counts:
+[COCO report](benchmarks/region-probe-coco-report.json),
+[COCO paired intervals](benchmarks/region-probe-coco-paired.json),
+[detector report](benchmarks/region-probe-detector-report.json),
+[paired detector rows](benchmarks/region-probe-detector-rows.json),
+[LVIS report](benchmarks/region-probe-lvis-report.json),
+[LVIS paired intervals](benchmarks/region-probe-lvis-paired.json),
+[LVIS selection reference](benchmarks/region-probe-lvis-selection-reference.json).
+Reproduce the LVIS paired analysis using
+`python -m scripts.analyze_region_probe --val val.parquet --pilot work/lvis`.
+
+### Actual illustrative image regions
+
+The following three public photos were used in previous development
+diagnostics and are **not a new independent test**. The outlines come from
+the pre-existing manual annotation manifest, not from automatic localization.
+The two displayed labels are actual inference from the frozen 1,203-category
+LVIS zero-shot and supervised heads, respectively. All selected regions in
+these three photos are shown, including incorrect predictions; the new head
+does not fix the mural, and the bracelet label even regresses. The illustrations
+are not proof of end-to-end accuracy. See the [complete actual labels and
+source attribution](benchmarks/region-probe-illustrations.json).
+
+![Actual oracle-region labels for a DJ photograph](assets/region-probe/dj-holdout-region-probe.jpg)
+
+Photo: [Mark Runyon / ConcertTour.net, Afrojack at Hangout Music Festival 2013](https://commons.wikimedia.org/wiki/File:Afrojack_at_Hangout_Music_Festival_2013.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); annotated adaptation [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+![Actual oracle-region labels for a crowd against a mural](assets/region-probe/street-art-region-probe.jpg)
+
+Photo: [Fquasie, Street Art photograph](https://commons.wikimedia.org/wiki/File:Street_Art_photograph.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); annotated adaptation under the same license.
+
+![Actual oracle-region labels for a busy market](assets/region-probe/market-region-probe.jpg)
+
+Photo: [PattayaPatrol, outdoor market scene](https://commons.wikimedia.org/wiki/File:DSCF0971_Busy_outdoor_market_scene_with_vendors_and_shoppers_under_colorful_tarps_-_a_blue_motorbike_and_a_standing_fan_sit_in_the_foreground_as_people_browse_stalls.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); annotated adaptation under the same license.
+
+The originals can be retrieved from the existing event annotation manifests;
+checksums are validated by `scripts.illustrate_region_probe`. Run with
+`--pilot work/lvis --models models --photos /path/to/three/originals --out work/illustrations`
+and optional local font paths. No originals or model weights are committed.
+
+## Conclusion
+
+The new supervised research pipeline is a useful step away from repeated
+zero-shot threshold tuning, but the measured end-to-end detector gate failed
+and the 96% goals remain open. The next controlled supervised trial should
+train on real detector proposals and hard negative regions, not only ideal
+annotation boxes, with a much larger long-tail training bank and truly
+separate representative evaluation captures. These results do not authorize
+a production replacement.

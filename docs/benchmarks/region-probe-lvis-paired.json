@@ -1,0 +1,13 @@
+{
+  "bootstrap_seed": 20270102,
+  "bootstrap_replicates": 10000,
+  "group_count": 80,
+  "paired_delta_95_percentile_ci": [
+    0.0019779959812145143,
+    0.0747931859724499
+  ],
+  "wrong_to_right": 50,
+  "right_to_wrong": 17,
+  "selection_sha256": "ead7f119593f83fb537c684258f84a356531e38df879549abd26c88a686c3fc9",
+  "head_sha256": "c95d4e6c701254a9d438f2f17467ac91ed463bd8318c7ef3e8676d7e2ef48cd8"
+}
