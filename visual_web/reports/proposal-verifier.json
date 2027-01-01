@@ -1,0 +1,142 @@
+{
+  "schema": "visual-proposal-research-card-v1",
+  "sources_sha256": {
+    "proposal-verifier-report.json": "af1142aef9011c22377745b51d7e640277145450fd209f9250723bf5f3ace3c9",
+    "proposal-verifier-paired-analysis.json": "8c850589357252b876fc042274b8efa0963814ef97b692c2bfbb87905674d785",
+    "proposal-verifier-threshold-control.json": "70b8d5cb3feff5b2ef393bc898671b33ffae51830fe026d49c842ea8b0693fe3"
+  },
+  "scope": "Global RT-DETR proposal reranking only; not full hybrid recognition or calibration.",
+  "images": {
+    "train": 140,
+    "validation": 50,
+    "test": 90
+  },
+  "proposal_floor": 0.3,
+  "validation_gate_passed": false,
+  "test_gate_passed": false,
+  "rows": [
+    {
+      "label": "Raw RT-DETR baseline",
+      "threshold": 0.5,
+      "precision": 0.8667953667953668,
+      "recall": 0.6201657458563536,
+      "f1": 0.7230273752012882,
+      "fdr": 0.13320463320463322,
+      "tp": 449,
+      "fp": 69,
+      "fn": 275,
+      "gt": 724,
+      "small_recall": 0.37942122186495175,
+      "ap50": 0.6975288091982882,
+      "ap": 0.56652652153974
+    },
+    {
+      "label": "Learned proposal verifier",
+      "threshold": 0.4,
+      "precision": 0.8278260869565217,
+      "recall": 0.6574585635359116,
+      "f1": 0.7328714395688991,
+      "fdr": 0.17217391304347826,
+      "tp": 476,
+      "fp": 99,
+      "fn": 248,
+      "gt": 724,
+      "small_recall": 0.4340836012861736,
+      "ap50": 0.695297068261498,
+      "ap": 0.5637240959738951
+    },
+    {
+      "label": "Raw threshold control",
+      "threshold": 0.45,
+      "precision": 0.831858407079646,
+      "recall": 0.649171270718232,
+      "f1": 0.7292474786656322,
+      "fdr": 0.168141592920354,
+      "tp": 470,
+      "fp": 95,
+      "fn": 254,
+      "gt": 724,
+      "small_recall": 0.42443729903536975,
+      "ap50": 0.6975288091982882,
+      "ap": 0.56652652153974
+    }
+  ],
+  "paired_intervals": {
+    "precision": {
+      "delta": -0.03896927983884513,
+      "percentile_95": [
+        -0.06398297855731898,
+        -0.017035937322731832
+      ],
+      "valid_resamples": 10000
+    },
+    "recall": {
+      "delta": 0.037292817679557944,
+      "percentile_95": [
+        0.02058776991809375,
+        0.053050668543279444
+      ],
+      "valid_resamples": 10000
+    },
+    "f1": {
+      "delta": 0.009844064367610872,
+      "percentile_95": [
+        -0.0038301418609557295,
+        0.022728801965214204
+      ],
+      "valid_resamples": 10000
+    }
+  },
+  "ceiling": {
+    "gt": 724,
+    "geometric_matches": 546,
+    "class_aware_matches": 533,
+    "geometric_recall_ceiling": 0.7541436464088398,
+    "class_aware_recall_ceiling": 0.7361878453038674,
+    "by_size": {
+      "small": {
+        "gt": 311,
+        "geometric_matches": 171,
+        "class_aware_matches": 168,
+        "geometric_recall_ceiling": 0.5498392282958199,
+        "class_aware_recall_ceiling": 0.5401929260450161
+      },
+      "medium": {
+        "gt": 250,
+        "geometric_matches": 220,
+        "class_aware_matches": 215,
+        "geometric_recall_ceiling": 0.88,
+        "class_aware_recall_ceiling": 0.86
+      },
+      "large": {
+        "gt": 163,
+        "geometric_matches": 156,
+        "class_aware_matches": 150,
+        "geometric_recall_ceiling": 0.9570552147239264,
+        "class_aware_recall_ceiling": 0.9202453987730062
+      }
+    }
+  },
+  "score_match": {
+    "baseline": {
+      "n": 862,
+      "ece": 0.0950944006028142,
+      "brier": 0.13774521271044984
+    },
+    "candidate": {
+      "n": 862,
+      "ece": 0.06340545705712305,
+      "brier": 0.1263504222540167
+    }
+  },
+  "performance": {
+    "seconds": {
+      "train": 528.285146834,
+      "validation": 124.83917732700002,
+      "test": 214.17890441299994
+    },
+    "peak_rss_bytes": 3644211200,
+    "threads": 6,
+    "device": "cpu"
+  }
+}

@@ -33,7 +33,8 @@ jobs:
       # Legacy PyPI LVIS 0.5.3 uses the removed np.float alias.
       # Pinned official upstream revision is compatible with NumPy 2.
       - run: pip install --no-build-isolation 'lvis @ git+https://github.com/lvis-dataset/lvis-api.git@7d7f07def11da91f8b2710ce352c62a78fd5a7ad'
-      - run: pytest -q tests/test_official_eval.py tests/test_quality_archive.py tests/test_quality_evaluation.py
+      - run: pytest -q tests/test_official_eval.py tests/test_quality_archive.py tests/test_quality_evaluation.py tests/test_proposal_verifier.py
+      - run: python -m scripts.replay_proposal_verifier --archive docs/benchmarks
       - run: |
           python -m scripts.replay_quality_archive \
             --coco-annotations docs/benchmarks/source-specialization-independent-coco-annotations.json \

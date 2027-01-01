@@ -1,0 +1,71 @@
+[
+  {
+    "image_id": 447314,
+    "reason": "largest F1 change",
+    "file": "447314-largest-F1-change.jpg",
+    "counts": {
+      "baseline": [
+        5,
+        0,
+        6
+      ],
+      "candidate": [
+        6,
+        0,
+        5
+      ]
+    },
+    "photo_source": "http://farm1.staticflickr.com/42/263967623_cc4ad0bbbb_z.jpg",
+    "license": {
+      "url": "http://creativecommons.org/licenses/by-sa/2.0/",
+      "id": 5,
+      "name": "Attribution-ShareAlike License"
+    }
+  },
+  {
+    "image_id": 395633,
+    "reason": "smallest F1 change",
+    "file": "395633-smallest-F1-change.jpg",
+    "counts": {
+      "baseline": [
+        1,
+        0,
+        2
+      ],
+      "candidate": [
+        1,
+        1,
+        2
+      ]
+    },
+    "photo_source": "http://farm7.staticflickr.com/6117/6227458541_7df2d92981_z.jpg",
+    "license": {
+      "url": "http://creativecommons.org/licenses/by-sa/2.0/",
+      "id": 5,
+      "name": "Attribution-ShareAlike License"
+    }
+  },
+  {
+    "image_id": 343218,
+    "reason": "dense example",
+    "file": "343218-dense-example.jpg",
+    "counts": {
+      "baseline": [
+        12,
+        0,
+        10
+      ],
+      "candidate": [
+        12,
+        0,
+        10
+      ]
+    },
+    "photo_source": "http://farm4.staticflickr.com/3169/2653643649_665418b9df_z.jpg",
+    "license": {
+      "url": "http://creativecommons.org/licenses/by/2.0/",
+      "id": 4,
+      "name": "Attribution License"
+    }
+  }
+]

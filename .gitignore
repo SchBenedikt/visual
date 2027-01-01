@@ -16,3 +16,6 @@ build/
 
 .uv-cache/
 .visual-*.log
+
+# Local reproducible benchmark artifacts (data, fitted heads, and illustrations).
+/work/

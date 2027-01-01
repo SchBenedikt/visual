@@ -1,0 +1,2797 @@
+{
+  "scope": "Paired percentile intervals on the fixed held-out image sample; not foundation-model independence or population-wide bounds.",
+  "report_sha256": "af1142aef9011c22377745b51d7e640277145450fd209f9250723bf5f3ace3c9",
+  "resamples": 10000,
+  "seed": 20270103,
+  "count_order": [
+    "tp",
+    "fp",
+    "fn"
+  ],
+  "paired_intervals": {
+    "precision": {
+      "delta": -0.03896927983884513,
+      "percentile_95": [
+        -0.06398297855731898,
+        -0.017035937322731832
+      ],
+      "valid_resamples": 10000
+    },
+    "recall": {
+      "delta": 0.037292817679557944,
+      "percentile_95": [
+        0.02058776991809375,
+        0.053050668543279444
+      ],
+      "valid_resamples": 10000
+    },
+    "f1": {
+      "delta": 0.009844064367610872,
+      "percentile_95": [
+        -0.0038301418609557295,
+        0.022728801965214204
+      ],
+      "valid_resamples": 10000
+    }
+  },
+  "images": {
+    "296969": {
+      "baseline": [
+        5,
+        0,
+        2
+      ],
+      "candidate": [
+        5,
+        0,
+        2
+      ]
+    },
+    "297595": {
+      "baseline": [
+        2,
+        0,
+        0
+      ],
+      "candidate": [
+        2,
+        0,
+        0
+      ]
+    },
+    "301421": {
+      "baseline": [
+        8,
+        0,
+        2
+      ],
+      "candidate": [
+        8,
+        0,
+        2
+      ]
+    },
+    "301563": {
+      "baseline": [
+        5,
+        1,
+        2
+      ],
+      "candidate": [
+        4,
+        1,
+        3
+      ]
+    },
+    "302760": {
+      "baseline": [
+        3,
+        0,
+        0
+      ],
+      "candidate": [
+        3,
+        0,
+        0
+      ]
+    },
+    "304404": {
+      "baseline": [
+        12,
+        2,
+        5
+      ],
+      "candidate": [
+        12,
+        1,
+        5
+      ]
+    },
+    "306582": {
+      "baseline": [
+        4,
+        2,
+        3
+      ],
+      "candidate": [
+        4,
+        2,
+        3
+      ]
+    },
+    "311081": {
+      "baseline": [
+        1,
+        0,
+        0
+      ],
+      "candidate": [
+        1,
+        0,
+        0
+      ]
+    },
+    "311180": {
+      "baseline": [
+        2,
+        0,
+        0
+      ],
+      "candidate": [
+        2,
+        0,
+        0
+      ]
+    },
+    "312192": {
+      "baseline": [
+        7,
+        1,
+        4
+      ],
+      "candidate": [
+        7,
+        2,
+        4
+      ]
+    },
+    "312552": {
+      "baseline": [
+        2,
+        0,
+        0
+      ],
+      "candidate": [
+        2,
+        0,
+        0
+      ]
+    },
+    "318455": {
+      "baseline": [
+        11,
+        0,
+        4
+      ],
+      "candidate": [
+        11,
+        1,
+        4
+      ]
+    },
+    "323571": {
+      "baseline": [
+        4,
+        2,
+        1
+      ],
+      "candidate": [
+        5,
+        2,
+        0
+      ]
+    },
+    "324158": {
+      "baseline": [
+        9,
+        1,
+        6
+      ],
+      "candidate": [
+        9,
+        2,
+        6
+      ]
+    },
+    "325838": {
+      "baseline": [
+        11,
+        1,
+        7
+      ],
+      "candidate": [
+        11,
+        1,
+        7
+      ]
+    },
+    "325991": {
+      "baseline": [
+        2,
+        0,
+        0
+      ],
+      "candidate": [
+        2,
+        0,
+        0
+      ]
+    },
+    "327605": {
+      "baseline": [
+        2,
+        0,
+        1
+      ],
+      "candidate": [
+        3,
+        1,
+        0
+      ]
+    },
+    "331604": {
+      "baseline": [
+        2,
+        0,
+        0
+      ],
+      "candidate": [
+        2,
+        0,
+        0
+      ]
+    },
+    "331817": {
+      "baseline": [
+        8,
+        5,
+        9
+      ],
+      "candidate": [
+        9,
+        5,
+        8
+      ]
+    },
+    "340451": {
+      "baseline": [
+        2,
+        0,
+        0
+      ],
+      "candidate": [
+        2,
+        0,
+        0
+      ]
+    },
+    "341681": {
+      "baseline": [
+        3,
+        0,
+        0
+      ],
+      "candidate": [
+        3,
+        0,
+        0
+      ]
+    },
+    "343218": {
+      "baseline": [
+        12,
+        0,
+        10
+      ],
+      "candidate": [
+        12,
+        0,
+        10
+      ]
+    },
+    "343803": {
+      "baseline": [
+        2,
+        0,
+        0
+      ],
+      "candidate": [
+        2,
+        0,
+        0
+      ]
+    },
+    "344059": {
+      "baseline": [
+        2,
+        0,
+        0
+      ],
+      "candidate": [
+        2,
+        0,
+        0
+      ]
+    },
+    "348708": {
+      "baseline": [
+        2,
+        0,
+        1
+      ],
+      "candidate": [
+        2,
+        0,
+        1
+      ]
+    },
+    "350405": {
+      "baseline": [
+        3,
+        0,
+        0
+      ],
+      "candidate": [
+        3,
+        0,
+        0
+      ]
+    },
+    "354547": {
+      "baseline": [
+        1,
+        1,
+        2
+      ],
+      "candidate": [
+        1,
+        1,
+        2
+      ]
+    },
+    "357430": {
+      "baseline": [
+        1,
+        0,
+        0
+      ],
+      "candidate": [
+        1,
+        0,
+        0
+      ]
+    },
+    "357941": {
+      "baseline": [
+        3,
+        0,
+        0
+      ],
+      "candidate": [
+        3,
+        0,
+        0
+      ]
+    },
+    "368456": {
+      "baseline": [
+        1,
+        0,
+        0
+      ],
+      "candidate": [
+        1,
+        0,
+        0
+      ]
+    },
+    "370813": {
+      "baseline": [
+        2,
+        0,
+        0
+      ],
+      "candidate": [
+        2,
+        0,
+        0
+      ]
+    },
+    "371042": {
+      "baseline": [
+        7,
+        0,
+        2
+      ],
+      "candidate": [
+        7,
+        0,
+        2
+      ]
+    },
+    "372819": {
+      "baseline": [
+        7,
+        0,
+        1
+      ],
+      "candidate": [
+        7,
+        0,
+        1
+      ]
+    },
+    "376365": {
+      "baseline": [
+        2,
+        0,
+        5
+      ],
+      "candidate": [
+        3,
+        0,
+        4
+      ]
+    },
+    "378139": {
+      "baseline": [
+        9,
+        3,
+        8
+      ],
+      "candidate": [
+        9,
+        5,
+        8
+      ]
+    },
+    "390826": {
+      "baseline": [
+        2,
+        0,
+        1
+      ],
+      "candidate": [
+        2,
+        0,
+        1
+      ]
+    },
+    "395633": {
+      "baseline": [
+        1,
+        0,
+        2
+      ],
+      "candidate": [
+        1,
+        1,
+        2
+      ]
+    },
+    "403817": {
+      "baseline": [
+        2,
+        0,
+        1
+      ],
+      "candidate": [
+        2,
+        0,
+        1
+      ]
+    },
+    "404249": {
+      "baseline": [
+        2,
+        0,
+        0
+      ],
+      "candidate": [
+        2,
+        0,
+        0
+      ]
+    },
+    "406129": {
+      "baseline": [
+        3,
+        0,
+        0
+      ],
+      "candidate": [
+        3,
+        0,
+        0
+      ]
+    },
+    "406997": {
+      "baseline": [
+        6,
+        2,
+        1
+      ],
+      "candidate": [
+        5,
+        3,
+        2
+      ]
+    },
+    "423229": {
+      "baseline": [
+        1,
+        0,
+        11
+      ],
+      "candidate": [
+        2,
+        2,
+        10
+      ]
+    },
+    "439715": {
+      "baseline": [
+        14,
+        1,
+        5
+      ],
+      "candidate": [
+        16,
+        3,
+        3
+      ]
+    },
+    "440171": {
+      "baseline": [
+        3,
+        0,
+        0
+      ],
+      "candidate": [
+        3,
+        0,
+        0
+      ]
+    },
+    "447313": {
+      "baseline": [
+        3,
+        0,
+        0
+      ],
+      "candidate": [
+        3,
+        0,
+        0
+      ]
+    },
+    "447314": {
+      "baseline": [
+        5,
+        0,
+        6
+      ],
+      "candidate": [
+        6,
+        0,
+        5
+      ]
+    },
+    "450399": {
+      "baseline": [
+        20,
+        1,
+        10
+      ],
+      "candidate": [
+        23,
+        2,
+        7
+      ]
+    },
+    "451150": {
+      "baseline": [
+        6,
+        0,
+        0
+      ],
+      "candidate": [
+        6,
+        0,
+        0
+      ]
+    },
+    "451308": {
+      "baseline": [
+        12,
+        1,
+        10
+      ],
+      "candidate": [
+        12,
+        1,
+        10
+      ]
+    },
+    "455267": {
+      "baseline": [
+        3,
+        5,
+        12
+      ],
+      "candidate": [
+        4,
+        7,
+        11
+      ]
+    },
+    "460682": {
+      "baseline": [
+        1,
+        0,
+        0
+      ],
+      "candidate": [
+        1,
+        0,
+        0
+      ]
+    },
+    "463730": {
+      "baseline": [
+        13,
+        1,
+        8
+      ],
+      "candidate": [
+        14,
+        3,
+        7
+      ]
+    },
+    "465129": {
+      "baseline": [
+        9,
+        2,
+        6
+      ],
+      "candidate": [
+        11,
+        4,
+        4
+      ]
+    },
+    "466125": {
+      "baseline": [
+        4,
+        1,
+        5
+      ],
+      "candidate": [
+        4,
+        1,
+        5
+      ]
+    },
+    "466416": {
+      "baseline": [
+        3,
+        0,
+        11
+      ],
+      "candidate": [
+        4,
+        0,
+        10
+      ]
+    },
+    "473821": {
+      "baseline": [
+        4,
+        1,
+        0
+      ],
+      "candidate": [
+        4,
+        1,
+        0
+      ]
+    },
+    "476770": {
+      "baseline": [
+        9,
+        0,
+        7
+      ],
+      "candidate": [
+        11,
+        6,
+        5
+      ]
+    },
+    "478721": {
+      "baseline": [
+        9,
+        4,
+        4
+      ],
+      "candidate": [
+        9,
+        4,
+        4
+      ]
+    },
+    "491216": {
+      "baseline": [
+        7,
+        5,
+        9
+      ],
+      "candidate": [
+        9,
+        7,
+        7
+      ]
+    },
+    "497867": {
+      "baseline": [
+        4,
+        1,
+        0
+      ],
+      "candidate": [
+        4,
+        1,
+        0
+      ]
+    },
+    "505169": {
+      "baseline": [
+        1,
+        0,
+        0
+      ],
+      "candidate": [
+        1,
+        0,
+        0
+      ]
+    },
+    "505789": {
+      "baseline": [
+        6,
+        0,
+        5
+      ],
+      "candidate": [
+        7,
+        1,
+        4
+      ]
+    },
+    "509699": {
+      "baseline": [
+        5,
+        2,
+        2
+      ],
+      "candidate": [
+        4,
+        2,
+        3
+      ]
+    },
+    "515077": {
+      "baseline": [
+        8,
+        2,
+        4
+      ],
+      "candidate": [
+        8,
+        2,
+        4
+      ]
+    },
+    "517687": {
+      "baseline": [
+        3,
+        0,
+        0
+      ],
+      "candidate": [
+        2,
+        0,
+        1
+      ]
+    },
+    "519491": {
+      "baseline": [
+        2,
+        0,
+        0
+      ],
+      "candidate": [
+        2,
+        0,
+        0
+      ]
+    },
+    "519522": {
+      "baseline": [
+        2,
+        0,
+        1
+      ],
+      "candidate": [
+        2,
+        0,
+        1
+      ]
+    },
+    "520707": {
+      "baseline": [
+        12,
+        2,
+        9
+      ],
+      "candidate": [
+        14,
+        2,
+        7
+      ]
+    },
+    "521259": {
+      "baseline": [
+        15,
+        2,
+        4
+      ],
+      "candidate": [
+        16,
+        1,
+        3
+      ]
+    },
+    "521601": {
+      "baseline": [
+        1,
+        1,
+        1
+      ],
+      "candidate": [
+        1,
+        1,
+        1
+      ]
+    },
+    "522751": {
+      "baseline": [
+        5,
+        0,
+        1
+      ],
+      "candidate": [
+        5,
+        0,
+        1
+      ]
+    },
+    "523194": {
+      "baseline": [
+        1,
+        0,
+        1
+      ],
+      "candidate": [
+        1,
+        0,
+        1
+      ]
+    },
+    "524280": {
+      "baseline": [
+        1,
+        0,
+        0
+      ],
+      "candidate": [
+        1,
+        0,
+        0
+      ]
+    },
+    "527029": {
+      "baseline": [
+        2,
+        1,
+        13
+      ],
+      "candidate": [
+        3,
+        1,
+        12
+      ]
+    },
+    "530820": {
+      "baseline": [
+        2,
+        0,
+        0
+      ],
+      "candidate": [
+        2,
+        0,
+        0
+      ]
+    },
+    "531036": {
+      "baseline": [
+        3,
+        0,
+        1
+      ],
+      "candidate": [
+        3,
+        0,
+        1
+      ]
+    },
+    "533958": {
+      "baseline": [
+        1,
+        1,
+        0
+      ],
+      "candidate": [
+        1,
+        1,
+        0
+      ]
+    },
+    "534605": {
+      "baseline": [
+        6,
+        1,
+        1
+      ],
+      "candidate": [
+        6,
+        1,
+        1
+      ]
+    },
+    "537355": {
+      "baseline": [
+        1,
+        0,
+        0
+      ],
+      "candidate": [
+        1,
+        0,
+        0
+      ]
+    },
+    "538236": {
+      "baseline": [
+        4,
+        4,
+        10
+      ],
+      "candidate": [
+        4,
+        8,
+        10
+      ]
+    },
+    "543043": {
+      "baseline": [
+        1,
+        1,
+        3
+      ],
+      "candidate": [
+        2,
+        1,
+        2
+      ]
+    },
+    "546219": {
+      "baseline": [
+        23,
+        3,
+        18
+      ],
+      "candidate": [
+        27,
+        3,
+        14
+      ]
+    },
+    "562843": {
+      "baseline": [
+        3,
+        0,
+        0
+      ],
+      "candidate": [
+        3,
+        0,
+        0
+      ]
+    },
+    "568213": {
+      "baseline": [
+        3,
+        0,
+        0
+      ],
+      "candidate": [
+        3,
+        0,
+        0
+      ]
+    },
+    "572462": {
+      "baseline": [
+        7,
+        3,
+        10
+      ],
+      "candidate": [
+        7,
+        3,
+        10
+      ]
+    },
+    "572900": {
+      "baseline": [
+        6,
+        0,
+        5
+      ],
+      "candidate": [
+        6,
+        0,
+        5
+      ]
+    },
+    "576052": {
+      "baseline": [
+        2,
+        0,
+        0
+      ],
+      "candidate": [
+        2,
+        0,
+        0
+      ]
+    },
+    "578489": {
+      "baseline": [
+        10,
+        1,
+        1
+      ],
+      "candidate": [
+        11,
+        1,
+        0
+      ]
+    },
+    "580197": {
+      "baseline": [
+        5,
+        0,
+        0
+      ],
+      "candidate": [
+        5,
+        0,
+        0
+      ]
+    },
+    "581100": {
+      "baseline": [
+        3,
+        1,
+        1
+      ],
+      "candidate": [
+        3,
+        1,
+        1
+      ]
+    }
+  },
+  "categories": {
+    "backpack": {
+      "baseline": [
+        3,
+        0,
+        5
+      ],
+      "candidate": [
+        2,
+        0,
+        6
+      ],
+      "delta_tp": -1,
+      "delta_fp": 0
+    },
+    "banana": {
+      "baseline": [
+        3,
+        0,
+        14
+      ],
+      "candidate": [
+        5,
+        0,
+        12
+      ],
+      "delta_tp": 2,
+      "delta_fp": 0
+    },
+    "baseball bat": {
+      "baseline": [
+        1,
+        1,
+        0
+      ],
+      "candidate": [
+        1,
+        0,
+        0
+      ],
+      "delta_tp": 0,
+      "delta_fp": -1
+    },
+    "baseball glove": {
+      "baseline": [
+        3,
+        0,
+        1
+      ],
+      "candidate": [
+        3,
+        0,
+        1
+      ],
+      "delta_tp": 0,
+      "delta_fp": 0
+    },
+    "bear": {
+      "baseline": [
+        1,
+        0,
+        0
+      ],
+      "candidate": [
+        1,
+        0,
+        0
+      ],
+      "delta_tp": 0,
+      "delta_fp": 0
+    },
+    "bench": {
+      "baseline": [
+        2,
+        1,
+        1
+      ],
+      "candidate": [
+        2,
+        1,
+        1
+      ],
+      "delta_tp": 0,
+      "delta_fp": 0
+    },
+    "bicycle": {
+      "baseline": [
+        0,
+        2,
+        6
+      ],
+      "candidate": [
+        0,
+        3,
+        6
+      ],
+      "delta_tp": 0,
+      "delta_fp": 1
+    },
+    "bird": {
+      "baseline": [
+        1,
+        0,
+        0
+      ],
+      "candidate": [
+        1,
+        0,
+        0
+      ],
+      "delta_tp": 0,
+      "delta_fp": 0
+    },
+    "boat": {
+      "baseline": [
+        3,
+        1,
+        2
+      ],
+      "candidate": [
+        3,
+        1,
+        2
+      ],
+      "delta_tp": 0,
+      "delta_fp": 0
+    },
+    "book": {
+      "baseline": [
+        3,
+        1,
+        12
+      ],
+      "candidate": [
+        2,
+        1,
+        13
+      ],
+      "delta_tp": -1,
+      "delta_fp": 0
+    },
+    "bottle": {
+      "baseline": [
+        14,
+        2,
+        4
+      ],
+      "candidate": [
+        14,
+        2,
+        4
+      ],
+      "delta_tp": 0,
+      "delta_fp": 0
+    },
+    "bowl": {
+      "baseline": [
+        7,
+        2,
+        7
+      ],
+      "candidate": [
+        10,
+        3,
+        4
+      ],
+      "delta_tp": 3,
+      "delta_fp": 1
+    },
+    "broccoli": {
+      "baseline": [
+        3,
+        5,
+        6
+      ],
+      "candidate": [
+        4,
+        7,
+        5
+      ],
+      "delta_tp": 1,
+      "delta_fp": 2
+    },
+    "bus": {
+      "baseline": [
+        5,
+        0,
+        1
+      ],
+      "candidate": [
+        6,
+        0,
+        0
+      ],
+      "delta_tp": 1,
+      "delta_fp": 0
+    },
+    "cake": {
+      "baseline": [
+        10,
+        0,
+        7
+      ],
+      "candidate": [
+        10,
+        1,
+        7
+      ],
+      "delta_tp": 0,
+      "delta_fp": 1
+    },
+    "car": {
+      "baseline": [
+        21,
+        6,
+        25
+      ],
+      "candidate": [
+        23,
+        7,
+        23
+      ],
+      "delta_tp": 2,
+      "delta_fp": 1
+    },
+    "carrot": {
+      "baseline": [
+        0,
+        0,
+        5
+      ],
+      "candidate": [
+        0,
+        0,
+        5
+      ],
+      "delta_tp": 0,
+      "delta_fp": 0
+    },
+    "cat": {
+      "baseline": [
+        4,
+        0,
+        0
+      ],
+      "candidate": [
+        4,
+        0,
+        0
+      ],
+      "delta_tp": 0,
+      "delta_fp": 0
+    },
+    "cell phone": {
+      "baseline": [
+        6,
+        0,
+        2
+      ],
+      "candidate": [
+        6,
+        0,
+        2
+      ],
+      "delta_tp": 0,
+      "delta_fp": 0
+    },
+    "chair": {
+      "baseline": [
+        16,
+        4,
+        10
+      ],
+      "candidate": [
+        16,
+        11,
+        10
+      ],
+      "delta_tp": 0,
+      "delta_fp": 7
+    },
+    "clock": {
+      "baseline": [
+        6,
+        1,
+        3
+      ],
+      "candidate": [
+        6,
+        1,
+        3
+      ],
+      "delta_tp": 0,
+      "delta_fp": 0
+    },
+    "couch": {
+      "baseline": [
+        3,
+        1,
+        1
+      ],
+      "candidate": [
+        3,
+        1,
+        1
+      ],
+      "delta_tp": 0,
+      "delta_fp": 0
+    },
+    "cow": {
+      "baseline": [
+        5,
+        2,
+        4
+      ],
+      "candidate": [
+        5,
+        2,
+        4
+      ],
+      "delta_tp": 0,
+      "delta_fp": 0
+    },
+    "cup": {
+      "baseline": [
+        11,
+        3,
+        11
+      ],
+      "candidate": [
+        14,
+        2,
+        8
+      ],
+      "delta_tp": 3,
+      "delta_fp": -1
+    },
+    "dining table": {
+      "baseline": [
+        7,
+        3,
+        2
+      ],
+      "candidate": [
+        6,
+        3,
+        3
+      ],
+      "delta_tp": -1,
+      "delta_fp": 0
+    },
+    "dog": {
+      "baseline": [
+        5,
+        0,
+        0
+      ],
+      "candidate": [
+        5,
+        0,
+        0
+      ],
+      "delta_tp": 0,
+      "delta_fp": 0
+    },
+    "donut": {
+      "baseline": [
+        17,
+        4,
+        3
+      ],
+      "candidate": [
+        17,
+        5,
+        3
+      ],
+      "delta_tp": 0,
+      "delta_fp": 1
+    },
+    "elephant": {
+      "baseline": [
+        1,
+        0,
+        0
+      ],
+      "candidate": [
+        1,
+        0,
+        0
+      ],
+      "delta_tp": 0,
+      "delta_fp": 0
+    },
+    "fire hydrant": {
+      "baseline": [
+        2,
+        0,
+        0
+      ],
+      "candidate": [
+        2,
+        0,
+        0
+      ],
+      "delta_tp": 0,
+      "delta_fp": 0
+    },
+    "fork": {
+      "baseline": [
+        2,
+        1,
+        3
+      ],
+      "candidate": [
+        2,
+        1,
+        3
+      ],
+      "delta_tp": 0,
+      "delta_fp": 0
+    },
+    "frisbee": {
+      "baseline": [
+        8,
+        0,
+        0
+      ],
+      "candidate": [
+        8,
+        0,
+        0
+      ],
+      "delta_tp": 0,
+      "delta_fp": 0
+    },
+    "giraffe": {
+      "baseline": [
+        9,
+        0,
+        2
+      ],
+      "candidate": [
+        9,
+        0,
+        2
+      ],
+      "delta_tp": 0,
+      "delta_fp": 0
+    },
+    "handbag": {
+      "baseline": [
+        1,
+        2,
+        7
+      ],
+      "candidate": [
+        1,
+        2,
+        7
+      ],
+      "delta_tp": 0,
+      "delta_fp": 0
+    },
+    "horse": {
+      "baseline": [
+        3,
+        0,
+        0
+      ],
+      "candidate": [
+        3,
+        0,
+        0
+      ],
+      "delta_tp": 0,
+      "delta_fp": 0
+    },
+    "hot dog": {
+      "baseline": [
+        0,
+        0,
+        8
+      ],
+      "candidate": [
+        0,
+        0,
+        8
+      ],
+      "delta_tp": 0,
+      "delta_fp": 0
+    },
+    "keyboard": {
+      "baseline": [
+        4,
+        0,
+        0
+      ],
+      "candidate": [
+        4,
+        0,
+        0
+      ],
+      "delta_tp": 0,
+      "delta_fp": 0
+    },
+    "kite": {
+      "baseline": [
+        2,
+        0,
+        0
+      ],
+      "candidate": [
+        2,
+        0,
+        0
+      ],
+      "delta_tp": 0,
+      "delta_fp": 0
+    },
+    "knife": {
+      "baseline": [
+        0,
+        0,
+        4
+      ],
+      "candidate": [
+        0,
+        1,
+        4
+      ],
+      "delta_tp": 0,
+      "delta_fp": 1
+    },
+    "laptop": {
+      "baseline": [
+        3,
+        0,
+        7
+      ],
+      "candidate": [
+        3,
+        0,
+        7
+      ],
+      "delta_tp": 0,
+      "delta_fp": 0
+    },
+    "microwave": {
+      "baseline": [
+        1,
+        1,
+        0
+      ],
+      "candidate": [
+        1,
+        1,
+        0
+      ],
+      "delta_tp": 0,
+      "delta_fp": 0
+    },
+    "motorcycle": {
+      "baseline": [
+        3,
+        1,
+        3
+      ],
+      "candidate": [
+        3,
+        2,
+        3
+      ],
+      "delta_tp": 0,
+      "delta_fp": 1
+    },
+    "mouse": {
+      "baseline": [
+        2,
+        0,
+        0
+      ],
+      "candidate": [
+        2,
+        0,
+        0
+      ],
+      "delta_tp": 0,
+      "delta_fp": 0
+    },
+    "oven": {
+      "baseline": [
+        0,
+        0,
+        4
+      ],
+      "candidate": [
+        1,
+        0,
+        3
+      ],
+      "delta_tp": 1,
+      "delta_fp": 0
+    },
+    "person": {
+      "baseline": [
+        163,
+        15,
+        62
+      ],
+      "candidate": [
+        179,
+        27,
+        46
+      ],
+      "delta_tp": 16,
+      "delta_fp": 12
+    },
+    "pizza": {
+      "baseline": [
+        3,
+        0,
+        0
+      ],
+      "candidate": [
+        3,
+        0,
+        0
+      ],
+      "delta_tp": 0,
+      "delta_fp": 0
+    },
+    "potted plant": {
+      "baseline": [
+        5,
+        1,
+        4
+      ],
+      "candidate": [
+        6,
+        2,
+        3
+      ],
+      "delta_tp": 1,
+      "delta_fp": 1
+    },
+    "refrigerator": {
+      "baseline": [
+        1,
+        0,
+        0
+      ],
+      "candidate": [
+        1,
+        0,
+        0
+      ],
+      "delta_tp": 0,
+      "delta_fp": 0
+    },
+    "remote": {
+      "baseline": [
+        1,
+        0,
+        2
+      ],
+      "candidate": [
+        1,
+        0,
+        2
+      ],
+      "delta_tp": 0,
+      "delta_fp": 0
+    },
+    "sandwich": {
+      "baseline": [
+        0,
+        0,
+        1
+      ],
+      "candidate": [
+        0,
+        0,
+        1
+      ],
+      "delta_tp": 0,
+      "delta_fp": 0
+    },
+    "scissors": {
+      "baseline": [
+        2,
+        0,
+        0
+      ],
+      "candidate": [
+        2,
+        0,
+        0
+      ],
+      "delta_tp": 0,
+      "delta_fp": 0
+    },
+    "sheep": {
+      "baseline": [
+        1,
+        0,
+        0
+      ],
+      "candidate": [
+        1,
+        0,
+        0
+      ],
+      "delta_tp": 0,
+      "delta_fp": 0
+    },
+    "sink": {
+      "baseline": [
+        2,
+        1,
+        1
+      ],
+      "candidate": [
+        2,
+        2,
+        1
+      ],
+      "delta_tp": 0,
+      "delta_fp": 1
+    },
+    "skateboard": {
+      "baseline": [
+        3,
+        0,
+        0
+      ],
+      "candidate": [
+        3,
+        0,
+        0
+      ],
+      "delta_tp": 0,
+      "delta_fp": 0
+    },
+    "skis": {
+      "baseline": [
+        2,
+        1,
+        2
+      ],
+      "candidate": [
+        2,
+        1,
+        2
+      ],
+      "delta_tp": 0,
+      "delta_fp": 0
+    },
+    "snowboard": {
+      "baseline": [
+        1,
+        0,
+        0
+      ],
+      "candidate": [
+        1,
+        0,
+        0
+      ],
+      "delta_tp": 0,
+      "delta_fp": 0
+    },
+    "spoon": {
+      "baseline": [
+        0,
+        2,
+        3
+      ],
+      "candidate": [
+        0,
+        3,
+        3
+      ],
+      "delta_tp": 0,
+      "delta_fp": 1
+    },
+    "sports ball": {
+      "baseline": [
+        7,
+        0,
+        9
+      ],
+      "candidate": [
+        7,
+        0,
+        9
+      ],
+      "delta_tp": 0,
+      "delta_fp": 0
+    },
+    "stop sign": {
+      "baseline": [
+        0,
+        0,
+        1
+      ],
+      "candidate": [
+        0,
+        0,
+        1
+      ],
+      "delta_tp": 0,
+      "delta_fp": 0
+    },
+    "suitcase": {
+      "baseline": [
+        13,
+        1,
+        1
+      ],
+      "candidate": [
+        13,
+        1,
+        1
+      ],
+      "delta_tp": 0,
+      "delta_fp": 0
+    },
+    "surfboard": {
+      "baseline": [
+        2,
+        0,
+        0
+      ],
+      "candidate": [
+        2,
+        0,
+        0
+      ],
+      "delta_tp": 0,
+      "delta_fp": 0
+    },
+    "tennis racket": {
+      "baseline": [
+        7,
+        0,
+        1
+      ],
+      "candidate": [
+        7,
+        0,
+        1
+      ],
+      "delta_tp": 0,
+      "delta_fp": 0
+    },
+    "tie": {
+      "baseline": [
+        2,
+        1,
+        2
+      ],
+      "candidate": [
+        2,
+        1,
+        2
+      ],
+      "delta_tp": 0,
+      "delta_fp": 0
+    },
+    "toilet": {
+      "baseline": [
+        2,
+        0,
+        0
+      ],
+      "candidate": [
+        2,
+        0,
+        0
+      ],
+      "delta_tp": 0,
+      "delta_fp": 0
+    },
+    "traffic light": {
+      "baseline": [
+        6,
+        0,
+        2
+      ],
+      "candidate": [
+        6,
+        0,
+        2
+      ],
+      "delta_tp": 0,
+      "delta_fp": 0
+    },
+    "train": {
+      "baseline": [
+        3,
+        0,
+        0
+      ],
+      "candidate": [
+        3,
+        0,
+        0
+      ],
+      "delta_tp": 0,
+      "delta_fp": 0
+    },
+    "truck": {
+      "baseline": [
+        4,
+        2,
+        3
+      ],
+      "candidate": [
+        4,
+        2,
+        3
+      ],
+      "delta_tp": 0,
+      "delta_fp": 0
+    },
+    "tv": {
+      "baseline": [
+        4,
+        0,
+        5
+      ],
+      "candidate": [
+        4,
+        0,
+        5
+      ],
+      "delta_tp": 0,
+      "delta_fp": 0
+    },
+    "umbrella": {
+      "baseline": [
+        6,
+        1,
+        3
+      ],
+      "candidate": [
+        6,
+        2,
+        3
+      ],
+      "delta_tp": 0,
+      "delta_fp": 1
+    },
+    "vase": {
+      "baseline": [
+        1,
+        0,
+        0
+      ],
+      "candidate": [
+        1,
+        0,
+        0
+      ],
+      "delta_tp": 0,
+      "delta_fp": 0
+    },
+    "wine glass": {
+      "baseline": [
+        4,
+        0,
+        3
+      ],
+      "candidate": [
+        4,
+        0,
+        3
+      ],
+      "delta_tp": 0,
+      "delta_fp": 0
+    },
+    "zebra": {
+      "baseline": [
+        3,
+        0,
+        0
+      ],
+      "candidate": [
+        3,
+        0,
+        0
+      ],
+      "delta_tp": 0,
+      "delta_fp": 0
+    }
+  },
+  "score_match_diagnostics": {
+    "baseline": {
+      "scope": "All nonignored same-pool candidates at official IoU .50; score/match diagnostics, not calibrated probabilities",
+      "n": 862,
+      "ece": 0.0950944006028142,
+      "brier": 0.13774521271044984,
+      "bins": [
+        {
+          "score_interval": [
+            0.0,
+            0.1
+          ],
+          "n": 0,
+          "mean_rank_score": null,
+          "matched_fraction": null
+        },
+        {
+          "score_interval": [
+            0.1,
+            0.2
+          ],
+          "n": 0,
+          "mean_rank_score": null,
+          "matched_fraction": null
+        },
+        {
+          "score_interval": [
+            0.2,
+            0.3
+          ],
+          "n": 0,
+          "mean_rank_score": null,
+          "matched_fraction": null
+        },
+        {
+          "score_interval": [
+            0.3,
+            0.4
+          ],
+          "n": 221,
+          "mean_rank_score": 0.34476181163507347,
+          "matched_fraction": 0.18099547511312217
+        },
+        {
+          "score_interval": [
+            0.4,
+            0.5
+          ],
+          "n": 123,
+          "mean_rank_score": 0.44233807194523694,
+          "matched_fraction": 0.35772357723577236
+        },
+        {
+          "score_interval": [
+            0.5,
+            0.6
+          ],
+          "n": 78,
+          "mean_rank_score": 0.554907561876835,
+          "matched_fraction": 0.5897435897435898
+        },
+        {
+          "score_interval": [
+            0.6,
+            0.7
+          ],
+          "n": 70,
+          "mean_rank_score": 0.644172808102199,
+          "matched_fraction": 0.7142857142857143
+        },
+        {
+          "score_interval": [
+            0.7,
+            0.8
+          ],
+          "n": 61,
+          "mean_rank_score": 0.7534623976613655,
+          "matched_fraction": 0.8524590163934426
+        },
+        {
+          "score_interval": [
+            0.8,
+            0.9
+          ],
+          "n": 127,
+          "mean_rank_score": 0.8546818917191873,
+          "matched_fraction": 0.952755905511811
+        },
+        {
+          "score_interval": [
+            0.9,
+            1.0
+          ],
+          "n": 182,
+          "mean_rank_score": 0.9381751483613319,
+          "matched_fraction": 0.989010989010989
+        }
+      ]
+    },
+    "candidate": {
+      "scope": "All nonignored same-pool candidates at official IoU .50; score/match diagnostics, not calibrated probabilities",
+      "n": 862,
+      "ece": 0.06340545705712305,
+      "brier": 0.1263504222540167,
+      "bins": [
+        {
+          "score_interval": [
+            0.0,
+            0.1
+          ],
+          "n": 2,
+          "mean_rank_score": 0.08937017684402264,
+          "matched_fraction": 0.0
+        },
+        {
+          "score_interval": [
+            0.1,
+            0.2
+          ],
+          "n": 46,
+          "mean_rank_score": 0.15802575970862823,
+          "matched_fraction": 0.15217391304347827
+        },
+        {
+          "score_interval": [
+            0.2,
+            0.3
+          ],
+          "n": 126,
+          "mean_rank_score": 0.25543264255839554,
+          "matched_fraction": 0.16666666666666666
+        },
+        {
+          "score_interval": [
+            0.3,
+            0.4
+          ],
+          "n": 113,
+          "mean_rank_score": 0.34273919143466114,
+          "matched_fraction": 0.25663716814159293
+        },
+        {
+          "score_interval": [
+            0.4,
+            0.5
+          ],
+          "n": 76,
+          "mean_rank_score": 0.4474894434531896,
+          "matched_fraction": 0.47368421052631576
+        },
+        {
+          "score_interval": [
+            0.5,
+            0.6
+          ],
+          "n": 66,
+          "mean_rank_score": 0.546390657507144,
+          "matched_fraction": 0.5606060606060606
+        },
+        {
+          "score_interval": [
+            0.6,
+            0.7
+          ],
+          "n": 51,
+          "mean_rank_score": 0.6399087315945905,
+          "matched_fraction": 0.7647058823529411
+        },
+        {
+          "score_interval": [
+            0.7,
+            0.8
+          ],
+          "n": 61,
+          "mean_rank_score": 0.7543986144590777,
+          "matched_fraction": 0.8524590163934426
+        },
+        {
+          "score_interval": [
+            0.8,
+            0.9
+          ],
+          "n": 105,
+          "mean_rank_score": 0.8588288952862487,
+          "matched_fraction": 0.9428571428571428
+        },
+        {
+          "score_interval": [
+            0.9,
+            1.0
+          ],
+          "n": 216,
+          "mean_rank_score": 0.9435406806260256,
+          "matched_fraction": 0.9861111111111112
+        }
+      ]
+    }
+  },
+  "proposal_pool_oracle": {
+    "scope": "Ground-truth-assisted maximum cardinality matching at IoU .50 over the fixed proposal pool; generous diagnostic upper bound, not achieved inference or an official COCO score.",
+    "gt": 724,
+    "geometric_matches": 546,
+    "class_aware_matches": 533,
+    "geometric_recall_ceiling": 0.7541436464088398,
+    "class_aware_recall_ceiling": 0.7361878453038674,
+    "images": {
+      "325838": {
+        "gt": 18,
+        "geometric": 13,
+        "class_aware": 13
+      },
+      "368456": {
+        "gt": 1,
+        "geometric": 1,
+        "class_aware": 1
+      },
+      "324158": {
+        "gt": 15,
+        "geometric": 13,
+        "class_aware": 13
+      },
+      "350405": {
+        "gt": 3,
+        "geometric": 3,
+        "class_aware": 3
+      },
+      "450399": {
+        "gt": 30,
+        "geometric": 24,
+        "class_aware": 24
+      },
+      "581100": {
+        "gt": 4,
+        "geometric": 3,
+        "class_aware": 3
+      },
+      "473821": {
+        "gt": 4,
+        "geometric": 4,
+        "class_aware": 4
+      },
+      "572462": {
+        "gt": 17,
+        "geometric": 10,
+        "class_aware": 9
+      },
+      "406997": {
+        "gt": 7,
+        "geometric": 7,
+        "class_aware": 7
+      },
+      "370813": {
+        "gt": 2,
+        "geometric": 2,
+        "class_aware": 2
+      },
+      "301563": {
+        "gt": 7,
+        "geometric": 6,
+        "class_aware": 6
+      },
+      "343803": {
+        "gt": 2,
+        "geometric": 2,
+        "class_aware": 2
+      },
+      "466125": {
+        "gt": 9,
+        "geometric": 5,
+        "class_aware": 5
+      },
+      "534605": {
+        "gt": 7,
+        "geometric": 6,
+        "class_aware": 6
+      },
+      "406129": {
+        "gt": 3,
+        "geometric": 3,
+        "class_aware": 3
+      },
+      "372819": {
+        "gt": 8,
+        "geometric": 7,
+        "class_aware": 7
+      },
+      "531036": {
+        "gt": 4,
+        "geometric": 3,
+        "class_aware": 3
+      },
+      "318455": {
+        "gt": 15,
+        "geometric": 13,
+        "class_aware": 13
+      },
+      "376365": {
+        "gt": 7,
+        "geometric": 3,
+        "class_aware": 3
+      },
+      "568213": {
+        "gt": 3,
+        "geometric": 3,
+        "class_aware": 3
+      },
+      "312192": {
+        "gt": 11,
+        "geometric": 8,
+        "class_aware": 7
+      },
+      "378139": {
+        "gt": 17,
+        "geometric": 10,
+        "class_aware": 10
+      },
+      "546219": {
+        "gt": 41,
+        "geometric": 31,
+        "class_aware": 30
+      },
+      "311081": {
+        "gt": 1,
+        "geometric": 1,
+        "class_aware": 1
+      },
+      "505169": {
+        "gt": 1,
+        "geometric": 1,
+        "class_aware": 1
+      },
+      "524280": {
+        "gt": 1,
+        "geometric": 1,
+        "class_aware": 1
+      },
+      "404249": {
+        "gt": 2,
+        "geometric": 2,
+        "class_aware": 2
+      },
+      "451308": {
+        "gt": 22,
+        "geometric": 13,
+        "class_aware": 13
+      },
+      "519491": {
+        "gt": 2,
+        "geometric": 2,
+        "class_aware": 2
+      },
+      "447313": {
+        "gt": 3,
+        "geometric": 3,
+        "class_aware": 3
+      },
+      "455267": {
+        "gt": 15,
+        "geometric": 7,
+        "class_aware": 7
+      },
+      "348708": {
+        "gt": 3,
+        "geometric": 2,
+        "class_aware": 2
+      },
+      "538236": {
+        "gt": 14,
+        "geometric": 10,
+        "class_aware": 4
+      },
+      "519522": {
+        "gt": 3,
+        "geometric": 2,
+        "class_aware": 2
+      },
+      "521259": {
+        "gt": 19,
+        "geometric": 18,
+        "class_aware": 18
+      },
+      "354547": {
+        "gt": 3,
+        "geometric": 1,
+        "class_aware": 1
+      },
+      "527029": {
+        "gt": 15,
+        "geometric": 3,
+        "class_aware": 3
+      },
+      "357941": {
+        "gt": 3,
+        "geometric": 3,
+        "class_aware": 3
+      },
+      "325991": {
+        "gt": 2,
+        "geometric": 2,
+        "class_aware": 2
+      },
+      "327605": {
+        "gt": 3,
+        "geometric": 3,
+        "class_aware": 3
+      },
+      "543043": {
+        "gt": 4,
+        "geometric": 4,
+        "class_aware": 3
+      },
+      "523194": {
+        "gt": 2,
+        "geometric": 1,
+        "class_aware": 1
+      },
+      "476770": {
+        "gt": 16,
+        "geometric": 12,
+        "class_aware": 12
+      },
+      "323571": {
+        "gt": 5,
+        "geometric": 5,
+        "class_aware": 5
+      },
+      "306582": {
+        "gt": 7,
+        "geometric": 5,
+        "class_aware": 5
+      },
+      "439715": {
+        "gt": 19,
+        "geometric": 16,
+        "class_aware": 16
+      },
+      "478721": {
+        "gt": 13,
+        "geometric": 12,
+        "class_aware": 12
+      },
+      "341681": {
+        "gt": 3,
+        "geometric": 3,
+        "class_aware": 3
+      },
+      "301421": {
+        "gt": 10,
+        "geometric": 8,
+        "class_aware": 8
+      },
+      "403817": {
+        "gt": 3,
+        "geometric": 2,
+        "class_aware": 2
+      },
+      "331604": {
+        "gt": 2,
+        "geometric": 2,
+        "class_aware": 2
+      },
+      "297595": {
+        "gt": 2,
+        "geometric": 2,
+        "class_aware": 2
+      },
+      "451150": {
+        "gt": 6,
+        "geometric": 6,
+        "class_aware": 6
+      },
+      "312552": {
+        "gt": 2,
+        "geometric": 2,
+        "class_aware": 2
+      },
+      "515077": {
+        "gt": 12,
+        "geometric": 9,
+        "class_aware": 9
+      },
+      "390826": {
+        "gt": 3,
+        "geometric": 2,
+        "class_aware": 2
+      },
+      "578489": {
+        "gt": 11,
+        "geometric": 11,
+        "class_aware": 11
+      },
+      "521601": {
+        "gt": 2,
+        "geometric": 2,
+        "class_aware": 2
+      },
+      "497867": {
+        "gt": 4,
+        "geometric": 4,
+        "class_aware": 4
+      },
+      "466416": {
+        "gt": 14,
+        "geometric": 7,
+        "class_aware": 7
+      },
+      "491216": {
+        "gt": 16,
+        "geometric": 12,
+        "class_aware": 12
+      },
+      "302760": {
+        "gt": 3,
+        "geometric": 3,
+        "class_aware": 3
+      },
+      "344059": {
+        "gt": 2,
+        "geometric": 2,
+        "class_aware": 2
+      },
+      "371042": {
+        "gt": 9,
+        "geometric": 7,
+        "class_aware": 7
+      },
+      "440171": {
+        "gt": 3,
+        "geometric": 3,
+        "class_aware": 3
+      },
+      "331817": {
+        "gt": 17,
+        "geometric": 13,
+        "class_aware": 11
+      },
+      "520707": {
+        "gt": 21,
+        "geometric": 17,
+        "class_aware": 16
+      },
+      "572900": {
+        "gt": 11,
+        "geometric": 6,
+        "class_aware": 6
+      },
+      "517687": {
+        "gt": 3,
+        "geometric": 3,
+        "class_aware": 3
+      },
+      "562843": {
+        "gt": 3,
+        "geometric": 3,
+        "class_aware": 3
+      },
+      "423229": {
+        "gt": 12,
+        "geometric": 2,
+        "class_aware": 2
+      },
+      "460682": {
+        "gt": 1,
+        "geometric": 1,
+        "class_aware": 1
+      },
+      "357430": {
+        "gt": 1,
+        "geometric": 1,
+        "class_aware": 1
+      },
+      "463730": {
+        "gt": 21,
+        "geometric": 15,
+        "class_aware": 15
+      },
+      "580197": {
+        "gt": 5,
+        "geometric": 5,
+        "class_aware": 5
+      },
+      "395633": {
+        "gt": 3,
+        "geometric": 2,
+        "class_aware": 2
+      },
+      "522751": {
+        "gt": 6,
+        "geometric": 6,
+        "class_aware": 6
+      },
+      "533958": {
+        "gt": 1,
+        "geometric": 1,
+        "class_aware": 1
+      },
+      "509699": {
+        "gt": 7,
+        "geometric": 6,
+        "class_aware": 6
+      },
+      "537355": {
+        "gt": 1,
+        "geometric": 1,
+        "class_aware": 1
+      },
+      "530820": {
+        "gt": 2,
+        "geometric": 2,
+        "class_aware": 2
+      },
+      "340451": {
+        "gt": 2,
+        "geometric": 2,
+        "class_aware": 2
+      },
+      "311180": {
+        "gt": 2,
+        "geometric": 2,
+        "class_aware": 2
+      },
+      "304404": {
+        "gt": 17,
+        "geometric": 14,
+        "class_aware": 14
+      },
+      "465129": {
+        "gt": 15,
+        "geometric": 13,
+        "class_aware": 13
+      },
+      "576052": {
+        "gt": 2,
+        "geometric": 2,
+        "class_aware": 2
+      },
+      "296969": {
+        "gt": 7,
+        "geometric": 7,
+        "class_aware": 7
+      },
+      "343218": {
+        "gt": 22,
+        "geometric": 13,
+        "class_aware": 13
+      },
+      "447314": {
+        "gt": 11,
+        "geometric": 6,
+        "class_aware": 6
+      },
+      "505789": {
+        "gt": 11,
+        "geometric": 7,
+        "class_aware": 7
+      }
+    },
+    "by_size": {
+      "small": {
+        "gt": 311,
+        "geometric_matches": 171,
+        "class_aware_matches": 168,
+        "geometric_recall_ceiling": 0.5498392282958199,
+        "class_aware_recall_ceiling": 0.5401929260450161
+      },
+      "medium": {
+        "gt": 250,
+        "geometric_matches": 220,
+        "class_aware_matches": 215,
+        "geometric_recall_ceiling": 0.88,
+        "class_aware_recall_ceiling": 0.86
+      },
+      "large": {
+        "gt": 163,
+        "geometric_matches": 156,
+        "class_aware_matches": 150,
+        "geometric_recall_ceiling": 0.9570552147239264,
+        "class_aware_recall_ceiling": 0.9202453987730062
+      }
+    },
+    "size_scope": "Mask-area strata <32\u00b2, 32\u00b2\u2013<96\u00b2, \u226596\u00b2; independent one-to-one oracle matching within each stratum, not additive across strata or official COCO AP."
+  }
+}
