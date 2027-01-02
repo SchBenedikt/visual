@@ -1,0 +1,19 @@
+{
+  "schema": "visual-integrated-multiview-archive-v1",
+  "files": {
+    "selection.json": "9f95fc5629693232d6cdbfba8489d05dd2b0253b9976d9fe467dbeec0194305e",
+    "annotations.json": "91ca005756271cddc4c2e77ac09c080b93fb6ddedc0caaf4354799dc5bc0f214",
+    "annotations.LICENSE.md": "9c574edcb611481c792603d46d1b42a46936b9f652073a996f554b842f7e4baa",
+    "frozen-protocol.json": "447537fa9a893701dc1d6625d761600eb79aec2cd34912e14d48a3cfa8f1265e",
+    "detector-model-manifest.json": "fb17d539ed8784f1dc4257ebd7fef8e965142059b179f8cf02a1726a31f88f34",
+    "semantic-model-manifest.json": "0e80798603a242dd278c38cab7d4935bcdc24b2d46e5120b37c630df96c62f83",
+    "report.json": "716619d781c7238b8228c2ac5628b2e3af607e75a0b7b346e3d033b12cfa6223",
+    "validation-rows.json": "60910f2189f854c725badacc1f1f48562adb623917343f5e017a4defd79fcb8c",
+    "validation-report.json": "503f9fafdaf2c2d4eee1bcff8ea1b6a4cfe98d958722d02f0c00a1d0e4c107fb",
+    "test-rows.json": "dc7f0f1fde7a5cdafdee938596727d3b5c27bca4104e742b1673e532230afe0c",
+    "test-report.json": "1aa625f695fd37acac626db3901e1c3f281dbda75324c7622f3f9fe148fb9407",
+    "visibility-attribution.json": "751b07d88f431b0a47ad5e4cd44ca6dcfb3a033ca7349fd77afcfc56927bad8f",
+    "photo-attribution.json": "2cfde6be251fba4944222ce780451eb8453ee3b49a0daae445f41ddd628a0b2c",
+    "illustrations-reference.json": "a9005908efdd2c8fe7aafa946658688a28ac52038eba20c913ebe72f8c3d9cb4"
+  }
+}

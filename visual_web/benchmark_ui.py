@@ -295,3 +295,298 @@ def proposal_research_card(path: Path, *, performance=False):
             )
         with st.expander("Proposal research provenance"):
             st.json(report["sources_sha256"])
+
+
+def multiview_research_card(path: Path, *, performance=False):
+    """Keep the new source-aware experiment explicitly apart from production recognition."""
+    if not path.is_file():
+        return
+    report = json.loads(path.read_text(encoding="utf-8"))
+    if report.get("schema") != "visual-multiview-research-v1":
+        st.warning("Unsupported multiview research report schema.")
+        return
+    with st.container(border=True):
+        st.subheader("Learned multiview proposal admission — research")
+        sizes = report["images"]
+        st.caption(
+            f"{sizes['train']} training · {sizes['validation']} validation · {sizes['test']} held-out images · closed COCO branch only"
+        )
+        st.caption(report["scope"])
+        if report["validation_gate_passed"] and report["test_gate_passed"]:
+            st.info(
+                "Both experimental gates passed. Production recognition is unchanged; independent full-hybrid validation remains necessary."
+            )
+        else:
+            st.warning("The experimental quality gate failed. Production recognition is unchanged.")
+        if performance:
+            runtime = report["runtime"]
+            _table(
+                [
+                    {
+                        "Report": name,
+                        "Median per image": f"{runtime[key + '_seconds']['median']:.2f} s",
+                        "P95": f"{runtime[key + '_seconds']['p95']:.2f} s",
+                        "Detector passes": f"{runtime[key + '_passes']['total']:.0f}",
+                    }
+                    for key, name in (
+                        ("baseline", "Existing uniform"),
+                        ("candidate", "Fine multiview"),
+                    )
+                ]
+            )
+            st.metric("Peak process RSS", f"{report['peak_rss_bytes'] / 1024**3:.2f} GiB")
+            st.caption(
+                f"CPU · {report['threads']} threads. Candidate wall time includes shared baseline work and additional inference; not whole-application performance."
+            )
+        else:
+            _table(
+                [
+                    {
+                        "Report": r["label"],
+                        "Precision": _percent(r["precision"]),
+                        "Recall": _percent(r["recall"]),
+                        "F1": _percent(r["f1"]),
+                        "Small recall": _percent(r["small_recall"]),
+                        "mAP@50:95": _percent(r["ap"]),
+                        "TP": r["tp"],
+                        "FP": r["fp"],
+                    }
+                    for r in report["rows"]
+                ]
+            )
+            names = {
+                "global": "Global only",
+                "baseline_raw": "Uniform raw pool",
+                "baseline": "Uniform fused pool",
+                "candidate_raw": "Additional fine raw pool",
+                "pool": "Fine fused pool",
+            }
+            _table(
+                [
+                    {
+                        "Proposal pool": names[k],
+                        "Geometry oracle": _percent(v["geometric_recall_ceiling"]),
+                        "Class-aware oracle": _percent(v["class_aware_recall_ceiling"]),
+                        "Small geometry oracle": _percent(v["small_geometric_ceiling"]),
+                    }
+                    for k, v in report["ceilings"].items()
+                ]
+            )
+            st.caption(
+                "Oracle ceilings are ground-truth-assisted maximum one-to-one matches, not achieved inference accuracy. Ranked scores are not calibrated probabilities. Universal 90–99% accuracy is not demonstrated."
+            )
+        native = report.get("rf_detr")
+        if native:
+            st.subheader("Native RF-DETR replacement — research")
+            st.caption(native["scope"])
+            if native["validation_gate_passed"] and native["test_gate_passed"]:
+                st.info(
+                    "RF-DETR experimental gates passed; full Visual integration remains unvalidated."
+                )
+            else:
+                st.warning(
+                    "RF-DETR experimental quality gate failed; production remains unchanged."
+                )
+            if performance:
+                _table(
+                    [
+                        {
+                            "View": label,
+                            "Median per image": f"{native['runtime'][key + '_seconds']['median']:.2f} s",
+                            "P95": f"{native['runtime'][key + '_seconds']['p95']:.2f} s",
+                        }
+                        for key, label in (
+                            ("global", "RF-DETR global"),
+                            ("uniform", "RF-DETR tiled"),
+                        )
+                    ]
+                )
+                st.metric(
+                    "RF-DETR peak process RSS", f"{native['peak_rss_bytes'] / 1024**3:.2f} GiB"
+                )
+            else:
+                _table(
+                    [
+                        {
+                            "Report": r["label"],
+                            "Precision": _percent(r["precision"]),
+                            "Recall": _percent(r["recall"]),
+                            "F1": _percent(r["f1"]),
+                            "Small recall": _percent(r["small_recall"]),
+                            "mAP@50:95": _percent(r["ap"]),
+                            "TP": r["tp"],
+                            "FP": r["fp"],
+                        }
+                        for r in native["rows"]
+                    ]
+                )
+                st.caption(
+                    "Same held-out captures as multiview; both protocols were frozen before outcomes. No test tuning."
+                )
+        with st.expander("Multiview research provenance"):
+            st.json(report["source_hashes"])
+
+
+def integrated_research_card(path: Path, *, performance=False):
+    """The real mandatory-model entrypoint evidence is not a full optional hybrid score."""
+    if not path.is_file():
+        return
+    report = json.loads(path.read_text(encoding="utf-8"))
+    if report.get("schema") != "visual-integrated-multiview-card-v1":
+        st.warning("Unsupported integrated research report schema.")
+        return
+    with st.container(border=True):
+        st.subheader("Actual Engine integration — research")
+        st.caption(
+            f"{report['images']['validation']} validation · {report['images']['test']} new held-out images · RT-DETR + SigLIP native media pipeline"
+        )
+        st.caption(
+            "Optional Grounding DINO, OWLv2, Florence-2 and SAM were not installed; full-hybrid recognition is not measured."
+        )
+        if report["validation_gate_passed"] and report["test_gate_passed"]:
+            st.info(
+                "Both partial-pipeline gates passed; production recognition is unchanged pending full-hybrid validation."
+            )
+        else:
+            st.warning(
+                "Integrated quality gate did not pass on both fresh splits; production recognition is unchanged."
+            )
+        if performance:
+            _table(
+                [
+                    {
+                        "Report": label,
+                        "Median": f"{r['median_seconds']:.2f} s",
+                        "P95": f"{r['p95_seconds']:.2f} s",
+                        "Detector passes": r["detector_passes"],
+                        "Region embeddings": r["region_embeddings"],
+                    }
+                    for key, label in (
+                        ("baseline", "Production primary"),
+                        ("candidate", "Learned primary"),
+                    )
+                    for r in [report["runtime"][key]]
+                ]
+            )
+            st.metric("Peak shared process RSS", f"{report['peak_rss_bytes'] / 1024**3:.2f} GiB")
+            st.caption(
+                "Wall time includes crop evidence, global semantics and region embeddings; two CPU threads, no GPU measurements."
+            )
+        else:
+            for key, name in (
+                ("emitted", "All emitted localized COCO rows"),
+                ("default_visible", "Current default overlay policy"),
+            ):
+                st.markdown(f"**{name}**")
+                _table(
+                    [
+                        {
+                            "Report": "Production primary"
+                            if r["name"] == "baseline"
+                            else "Learned primary",
+                            "Precision": _percent(r["precision"]),
+                            "Recall": _percent(r["recall"]),
+                            "F1": _percent(r["f1"]),
+                            "Small recall": _percent(r["small_recall"]),
+                            "AP50:95": _percent(r["ap"]),
+                            "TP": r["tp"],
+                            "FP": r["fp"],
+                        }
+                        for r in report["views"][key]["rows"]
+                    ]
+                )
+                failed = [
+                    k.replace("_", " ") for k, v in report["views"][key]["checks"].items() if not v
+                ]
+                st.caption(
+                    "Passed held-out point gate."
+                    if not failed
+                    else "Failed checks: " + ", ".join(failed) + "."
+                )
+            d = report["downstream_invariants"]
+            st.caption(
+                f"Identical nonlocalized semantics: {d['identical_nonlocalized_semantics']}/{d['images']} · Consistent global embeddings: {d['identical_global_embeddings']}/{d['images']}. Native uncalibrated detector scores are unchanged by rank admission."
+            )
+            st.caption(
+                "Universal 90–99% accuracy has not been demonstrated. AP is measured on emitted rows, not unseen rejected proposals."
+            )
+        with st.expander("Integrated trial provenance"):
+            st.json(report["source_hashes"])
+
+
+def rf_corroboration_card(path: Path, *, performance=False):
+    """Independent evidence-only experiment, never a deployment claim."""
+    if not path.is_file():
+        return
+    report = json.loads(path.read_text(encoding="utf-8"))
+    if report.get("schema") != "visual-rf-corroboration-ui-v1":
+        st.warning("Unsupported RF corroboration report schema.")
+        return
+    with st.container(border=True):
+        st.subheader("Independent RF corroboration — research")
+        sizes = report["images"]
+        st.caption(
+            f"{sizes['train']} training · {sizes['validation']} validation · {sizes['test']} new held-out images · actual native RT-DETR + SigLIP with RF-DETR evidence"
+        )
+        st.caption(
+            "Only supports existing hidden primary boxes. No new geometry, no identity embeddings, no score inflation. Optional full-hybrid stages not measured."
+        )
+        if report["validation_gate_passed"] and report["test_gate_passed"]:
+            st.info(
+                "Both partial-pipeline point gates passed. Production recognition is unchanged pending full-hybrid validation."
+            )
+        else:
+            st.warning(
+                "Corroboration quality gate failed on at least one split; production recognition is unchanged."
+            )
+        if performance:
+            _table(
+                [
+                    {
+                        "Stage": label,
+                        "Median": f"{r['median_seconds']:.2f} s",
+                        "P95": f"{r['p95_seconds']:.2f} s",
+                    }
+                    for k, label in (
+                        ("production", "Actual mandatory pipeline"),
+                        ("RF_extra", "Extra RF forward"),
+                        ("combined", "Combined native inference"),
+                    )
+                    for r in [report["runtime"][k]]
+                ]
+            )
+            st.metric("Peak shared process RSS", f"{report['peak_rss_bytes'] / 1024**3:.2f} GiB")
+            st.caption(
+                "Two CPU threads; actual native inference wall time, no GPU performance claim."
+            )
+        else:
+            labels = {
+                "baseline": "Existing default overlay",
+                "candidate": "Frozen selected candidate",
+                "direct": "Independent RF control",
+                "learned": "Learned corroboration",
+                "raw_control": "Raw threshold diagnostic",
+            }
+            _table(
+                [
+                    {
+                        "Report": labels[r["key"]],
+                        "Rule cutoff": f"{r['rule']['kind']} {r['rule']['threshold']:.2f}"
+                        if r["rule"]
+                        else "Current",
+                        "Precision": _percent(r["precision"]),
+                        "Recall": _percent(r["recall"]),
+                        "F1": _percent(r["f1"]),
+                        "Small recall": _percent(r["small_recall"]),
+                        "AP50:95": _percent(r["ap"]),
+                        "TP": r["tp"],
+                        "FP": r["fp"],
+                    }
+                    for r in report["rows"]
+                ]
+            )
+            st.caption(
+                "All preexisting visible rows and emitted geometry, scores and classes are invariant. Universal 90–99% accuracy has not been demonstrated."
+            )
+        with st.expander("RF corroboration provenance"):
+            st.json(report["source_hashes"])

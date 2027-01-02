@@ -1,0 +1,123 @@
+{
+  "scope": "Deterministically selected largest/smallest F1 change and dense case among individually licensed test photos. Actual predictions, no manually corrected detection boxes.",
+  "cases": [
+    {
+      "image_id": 469192,
+      "reason": "largest F1 change",
+      "file": "469192-largest-F1-change.jpg",
+      "source": "http://farm9.staticflickr.com/8016/7671708924_54b6fd2c48_z.jpg",
+      "license": {
+        "url": "http://creativecommons.org/licenses/by/2.0/",
+        "id": 4,
+        "name": "Attribution License"
+      },
+      "creator_attribution": {
+        "creator": "Nick Doty",
+        "title": "Kite drags car!",
+        "source": "https://www.flickr.com/photos/npdoty/7671708924/",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      },
+      "source_pixels_shown": true,
+      "attribution_note": "Original verified attribution included where available; otherwise neutral coordinate rendering without source pixels.",
+      "counts": {
+        "baseline": [
+          11,
+          0,
+          4
+        ],
+        "candidate": [
+          13,
+          0,
+          2
+        ]
+      },
+      "source_sha256": "9f495ad3d8a4c1cf7ee9406c9d05b6337a58b45fd99a4b4fbace131f222182b0"
+    },
+    {
+      "image_id": 331075,
+      "reason": "smallest F1 change",
+      "file": "331075-smallest-F1-change.jpg",
+      "source": "http://farm4.staticflickr.com/3790/9178299324_d12a3582e0_z.jpg",
+      "license": {
+        "url": "http://creativecommons.org/licenses/by/2.0/",
+        "id": 4,
+        "name": "Attribution License"
+      },
+      "creator_attribution": null,
+      "source_pixels_shown": false,
+      "attribution_note": "Original verified attribution included where available; otherwise neutral coordinate rendering without source pixels.",
+      "counts": {
+        "baseline": [
+          1,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          0,
+          0
+        ]
+      },
+      "source_sha256": "f9a0c8e0050fa38bb4fd0a7d3007e0ff5def7cea1c67a9a70ae80c6256d9a549"
+    },
+    {
+      "image_id": 577932,
+      "reason": "dense example",
+      "file": "577932-dense-example.jpg",
+      "source": "http://farm5.staticflickr.com/4019/5159956078_f820c56d6f_z.jpg",
+      "license": {
+        "url": "http://creativecommons.org/licenses/by/2.0/",
+        "id": 4,
+        "name": "Attribution License"
+      },
+      "creator_attribution": null,
+      "source_pixels_shown": false,
+      "attribution_note": "Original verified attribution included where available; otherwise neutral coordinate rendering without source pixels.",
+      "counts": {
+        "baseline": [
+          16,
+          7,
+          5
+        ],
+        "candidate": [
+          18,
+          7,
+          3
+        ]
+      },
+      "source_sha256": "593d4d8a69f21f4821e0bdd1d9f90e77084b31fb951090b549915a986b0633fe"
+    },
+    {
+      "image_id": 511076,
+      "reason": "verified source example",
+      "file": "511076-verified-source-example.jpg",
+      "source": "http://farm8.staticflickr.com/7350/10147993846_a41ff2f060_z.jpg",
+      "license": {
+        "url": "http://creativecommons.org/licenses/by/2.0/",
+        "id": 4,
+        "name": "Attribution License"
+      },
+      "creator_attribution": {
+        "creator": "Bryan Nguyen",
+        "title": "feeling happy with birds",
+        "source": "https://www.flickr.com/photos/kuno_gallery/10147993846/",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      },
+      "source_pixels_shown": true,
+      "attribution_note": "Original verified attribution included where available; otherwise neutral coordinate rendering without source pixels.",
+      "counts": {
+        "baseline": [
+          14,
+          3,
+          4
+        ],
+        "candidate": [
+          15,
+          3,
+          3
+        ]
+      },
+      "source_sha256": "9a159bde5fa9b68ab5f5ed7818091f0bbfc1402d328cf49ee845911cb85ad247"
+    }
+  ]
+}

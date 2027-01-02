@@ -97,6 +97,14 @@ when a degraded base-only result is unacceptable.
 
 ## Accuracy and performance
 
+See the [learned multiview proposal admission and native RF-DETR research](docs/MULTIVIEW_ADMISSION.md) for paired actual inference, independent frozen validation/test gates, proposal geometry ceilings, and reproducible local training. Experimental scores and oracle bounds are not deployed accuracy.
+
+See [actual primary-admission integration](docs/INTEGRATED_MULTIVIEW.md) for the corresponding real production media-entrypoint evaluation, including native SigLIP downstream processing and the default overlay policy. The complete optional hybrid remains unvalidated.
+
+See [independent RF corroboration](docs/RF_CORROBORATION.md) for a separate experiment that provides additional evidence only for existing hidden primary boxes, rather than adding RF-only proposals.
+
+See [bulk native multi-source research](docs/BULK_NATIVE_RESEARCH.md) for the 544-image frozen experiment, actual trained proposal rank, held-out gains and failed deployment gate. Its compressed raw replay is checked in and independently verified in CI; the complete optional hybrid was interrupted by a hardware storage guard. No production recognition defaults were changed.
+
 See [source-specialized quality evaluation](docs/SOURCE_SPECIALIZATION.md) for paired actual inference, closed-object invariant, broader event targets, blinded raw error review, and resource limitations.
 
 The historical paired 12-image COCO diagnostic uses an independent seed (2027), fixed

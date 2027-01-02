@@ -510,8 +510,8 @@ class Engine:
             )
         return rows
 
-    def detect_multiscale(self, image, options, dynamic=None, report_pass=None):
-        """Global pass and affordable full-coverage overlapping crops."""
+    def _primary_detections(self, image, options, report_pass=None):
+        """Localized primary evidence. The deployed detector and thresholds are unchanged."""
         profile = QUALITY
         threshold = (
             profile["object"] if options.object_threshold is None else options.object_threshold
@@ -549,6 +549,24 @@ class Engine:
             completed_passes += 1
             if report_pass:
                 report_pass(completed_passes)
+        return (
+            fuse(rows) if tiles else rows,
+            people_regions,
+            {
+                "global_detections": global_count,
+                "pre_merge": len(rows),
+                "tiles": [t.normalized(*image.size) for t in tiles],
+                "passes": completed_passes,
+            },
+        )
+
+    def detect_multiscale(self, image, options, dynamic=None, report_pass=None):
+        """Global and detail localization followed by the shared hybrid pipeline."""
+        threshold = (
+            QUALITY["object"] if options.object_threshold is None else options.object_threshold
+        )
+        merged, people_regions, primary = self._primary_detections(image, options, report_pass)
+        completed_passes = primary["passes"]
         custom = (
             self.detect_custom(image, options.custom_labels, threshold)
             if options.custom_labels
@@ -558,7 +576,6 @@ class Engine:
             completed_passes += 1
             if report_pass:
                 report_pass(completed_passes)
-        merged = fuse(rows) if tiles else rows
         # Preserve the identical primary branch (including nested provenance)
         # for independent OWLv2 fusion; never re-fuse selected closed output.
         alternative_primary = copy.deepcopy(merged) if options.source_specialization else None
@@ -602,13 +619,12 @@ class Engine:
             "_specialized_rows": alternative,
             "_owl_metadata": owl_meta,
             "_owl_extra_seconds": owl_extra_seconds,
-            "global_detections": global_count,
-            "pre_merge": len(rows),
+            "global_detections": primary["global_detections"],
+            "pre_merge": primary["pre_merge"],
             "post_merge": len(merged),
-            "tiles": [t.normalized(*image.size) for t in tiles],
-            "detector_passes": 1
-            + len(tiles)
-            + bool(options.custom_labels)
+            "tiles": primary["tiles"],
+            **({"admission": primary["admission"]} if "admission" in primary else {}),
+            "detector_passes": completed_passes
             + extended_metadata["passes"]
             + (owl_meta["passes"] if owl_meta else 0),
             "custom_detections": len(custom),

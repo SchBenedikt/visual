@@ -1,0 +1,1107 @@
+{
+  "validation": {
+    "candidate": {
+      "scope": "Descriptive actual promotion evidence; no new thresholds or fit",
+      "promotion_counts": {
+        "matched": 2
+      },
+      "category_counts": {
+        "object.other.person:matched": 2
+      },
+      "new_visible_matched_targets": 2,
+      "new_visible_targets_by_size": {
+        "small": 2
+      },
+      "lost_visible_targets_by_size": {},
+      "previous_visible_targets_no_longer_matched_due_to_matching_order": 0,
+      "promotions": [
+        {
+          "image_id": 496597,
+          "category": "object.other.person",
+          "native_score": 0.748746395111084,
+          "original_evidence": "not_assessed",
+          "uncertainty_unchanged": true,
+          "geometry_unchanged": true,
+          "score_unchanged": true,
+          "official_emitted_match_status": "matched",
+          "rf_witness": {
+            "model": "Roboflow/rf-detr-large",
+            "revision": "f62f7dd5252b61097cbace33886045816dadbde9",
+            "box": [
+              0.5843477725982666,
+              0.6048273722330729,
+              0.5947272300720214,
+              0.6216931025187175
+            ],
+            "native_score": 0.6770414710044861,
+            "iou": 0.8847468156929905
+          },
+          "learned_rank": 0.924856800570062
+        },
+        {
+          "image_id": 377393,
+          "category": "object.other.person",
+          "native_score": 0.630031168460846,
+          "original_evidence": "not_assessed",
+          "uncertainty_unchanged": true,
+          "geometry_unchanged": true,
+          "score_unchanged": true,
+          "official_emitted_match_status": "matched",
+          "rf_witness": {
+            "model": "Roboflow/rf-detr-large",
+            "revision": "f62f7dd5252b61097cbace33886045816dadbde9",
+            "box": [
+              0.9064500808715821,
+              0.035330450534820555,
+              0.912177562713623,
+              0.05682954788208008
+            ],
+            "native_score": 0.48993217945098877,
+            "iou": 0.8259914887406191
+          },
+          "learned_rank": 0.9014183097148498
+        }
+      ]
+    },
+    "direct": {
+      "scope": "Descriptive actual promotion evidence; no new thresholds or fit",
+      "promotion_counts": {
+        "matched": 9,
+        "unmatched": 4
+      },
+      "category_counts": {
+        "object.other.person:matched": 5,
+        "object.furniture.toilet:matched": 1,
+        "object.animal.horse:unmatched": 1,
+        "object.other.person:unmatched": 1,
+        "object.household.bowl:unmatched": 1,
+        "object.furniture.chair:unmatched": 1,
+        "object.household.vase:matched": 1,
+        "object.household.bottle:matched": 2
+      },
+      "new_visible_matched_targets": 9,
+      "new_visible_targets_by_size": {
+        "medium": 2,
+        "small": 6,
+        "large": 1
+      },
+      "lost_visible_targets_by_size": {},
+      "previous_visible_targets_no_longer_matched_due_to_matching_order": 0,
+      "promotions": [
+        {
+          "image_id": 496597,
+          "category": "object.other.person",
+          "native_score": 0.748746395111084,
+          "original_evidence": "not_assessed",
+          "uncertainty_unchanged": true,
+          "geometry_unchanged": true,
+          "score_unchanged": true,
+          "official_emitted_match_status": "matched",
+          "rf_witness": {
+            "model": "Roboflow/rf-detr-large",
+            "revision": "f62f7dd5252b61097cbace33886045816dadbde9",
+            "box": [
+              0.5843477725982666,
+              0.6048273722330729,
+              0.5947272300720214,
+              0.6216931025187175
+            ],
+            "native_score": 0.6770414710044861,
+            "iou": 0.8847468156929905
+          },
+          "learned_rank": null
+        },
+        {
+          "image_id": 327769,
+          "category": "object.furniture.toilet",
+          "native_score": 0.5343765020370483,
+          "original_evidence": "candidate",
+          "uncertainty_unchanged": true,
+          "geometry_unchanged": true,
+          "score_unchanged": true,
+          "official_emitted_match_status": "matched",
+          "rf_witness": {
+            "model": "Roboflow/rf-detr-large",
+            "revision": "f62f7dd5252b61097cbace33886045816dadbde9",
+            "box": [
+              4.452839493751526e-05,
+              0.5905145249276791,
+              0.051651006937026976,
+              0.9917954498866819
+            ],
+            "native_score": 0.5978282690048218,
+            "iou": 0.852743560032399
+          },
+          "learned_rank": null
+        },
+        {
+          "image_id": 348488,
+          "category": "object.animal.horse",
+          "native_score": 0.6022014617919922,
+          "original_evidence": "candidate",
+          "uncertainty_unchanged": true,
+          "geometry_unchanged": true,
+          "score_unchanged": true,
+          "official_emitted_match_status": "unmatched",
+          "rf_witness": {
+            "model": "Roboflow/rf-detr-large",
+            "revision": "f62f7dd5252b61097cbace33886045816dadbde9",
+            "box": [
+              0.530543851852417,
+              0.17841181755065919,
+              0.7466450214385987,
+              0.5709280014038086
+            ],
+            "native_score": 0.598000705242157,
+            "iou": 0.803613624246583
+          },
+          "learned_rank": null
+        },
+        {
+          "image_id": 377393,
+          "category": "object.other.person",
+          "native_score": 0.6481694579124451,
+          "original_evidence": "not_assessed",
+          "uncertainty_unchanged": true,
+          "geometry_unchanged": true,
+          "score_unchanged": true,
+          "official_emitted_match_status": "unmatched",
+          "rf_witness": {
+            "model": "Roboflow/rf-detr-large",
+            "revision": "f62f7dd5252b61097cbace33886045816dadbde9",
+            "box": [
+              0.8828671455383301,
+              0.03542972405751546,
+              0.8890310287475586,
+              0.055062925815582274
+            ],
+            "native_score": 0.475892573595047,
+            "iou": 0.7216286799429866
+          },
+          "learned_rank": null
+        },
+        {
+          "image_id": 377393,
+          "category": "object.other.person",
+          "native_score": 0.6414804458618164,
+          "original_evidence": "not_assessed",
+          "uncertainty_unchanged": true,
+          "geometry_unchanged": true,
+          "score_unchanged": true,
+          "official_emitted_match_status": "matched",
+          "rf_witness": {
+            "model": "Roboflow/rf-detr-large",
+            "revision": "f62f7dd5252b61097cbace33886045816dadbde9",
+            "box": [
+              0.8974884986877442,
+              0.03630789120992025,
+              0.9034025192260742,
+              0.057088526089986165
+            ],
+            "native_score": 0.4775211215019226,
+            "iou": 0.7182421041982443
+          },
+          "learned_rank": null
+        },
+        {
+          "image_id": 377393,
+          "category": "object.other.person",
+          "native_score": 0.6349188089370728,
+          "original_evidence": "not_assessed",
+          "uncertainty_unchanged": true,
+          "geometry_unchanged": true,
+          "score_unchanged": true,
+          "official_emitted_match_status": "matched",
+          "rf_witness": {
+            "model": "Roboflow/rf-detr-large",
+            "revision": "f62f7dd5252b61097cbace33886045816dadbde9",
+            "box": [
+              0.9340209007263184,
+              0.28149245580037435,
+              0.9429384231567383,
+              0.3091528256734212
+            ],
+            "native_score": 0.47805771231651306,
+            "iou": 0.8000126041395005
+          },
+          "learned_rank": null
+        },
+        {
+          "image_id": 377393,
+          "category": "object.other.person",
+          "native_score": 0.630031168460846,
+          "original_evidence": "not_assessed",
+          "uncertainty_unchanged": true,
+          "geometry_unchanged": true,
+          "score_unchanged": true,
+          "official_emitted_match_status": "matched",
+          "rf_witness": {
+            "model": "Roboflow/rf-detr-large",
+            "revision": "f62f7dd5252b61097cbace33886045816dadbde9",
+            "box": [
+              0.9064500808715821,
+              0.035330450534820555,
+              0.912177562713623,
+              0.05682954788208008
+            ],
+            "native_score": 0.48993217945098877,
+            "iou": 0.8259914887406191
+          },
+          "learned_rank": null
+        },
+        {
+          "image_id": 377393,
+          "category": "object.other.person",
+          "native_score": 0.4718784689903259,
+          "original_evidence": "not_assessed",
+          "uncertainty_unchanged": true,
+          "geometry_unchanged": true,
+          "score_unchanged": true,
+          "official_emitted_match_status": "matched",
+          "rf_witness": {
+            "model": "Roboflow/rf-detr-large",
+            "revision": "f62f7dd5252b61097cbace33886045816dadbde9",
+            "box": [
+              0.6120487213134765,
+              0.2079287846883138,
+              0.6210668087005615,
+              0.23432478904724122
+            ],
+            "native_score": 0.4649627208709717,
+            "iou": 0.6108440136024617
+          },
+          "learned_rank": null
+        },
+        {
+          "image_id": 397681,
+          "category": "object.household.bowl",
+          "native_score": 0.5239097476005554,
+          "original_evidence": "candidate",
+          "uncertainty_unchanged": true,
+          "geometry_unchanged": true,
+          "score_unchanged": true,
+          "official_emitted_match_status": "unmatched",
+          "rf_witness": {
+            "model": "Roboflow/rf-detr-large",
+            "revision": "f62f7dd5252b61097cbace33886045816dadbde9",
+            "box": [
+              0.45086326599121096,
+              0.06492842435836792,
+              0.5505208969116211,
+              0.14441895484924316
+            ],
+            "native_score": 0.4140068590641022,
+            "iou": 0.9099173670909941
+          },
+          "learned_rank": null
+        },
+        {
+          "image_id": 340175,
+          "category": "object.furniture.chair",
+          "native_score": 0.6162757873535156,
+          "original_evidence": "candidate",
+          "uncertainty_unchanged": true,
+          "geometry_unchanged": true,
+          "score_unchanged": true,
+          "official_emitted_match_status": "unmatched",
+          "rf_witness": {
+            "model": "Roboflow/rf-detr-large",
+            "revision": "f62f7dd5252b61097cbace33886045816dadbde9",
+            "box": [
+              0.0643787682056427,
+              0.5558960425672193,
+              0.11596550941467285,
+              0.7096813995826062
+            ],
+            "native_score": 0.456683486700058,
+            "iou": 0.9568938885769813
+          },
+          "learned_rank": null
+        },
+        {
+          "image_id": 340175,
+          "category": "object.household.vase",
+          "native_score": 0.5584307909011841,
+          "original_evidence": "candidate",
+          "uncertainty_unchanged": true,
+          "geometry_unchanged": true,
+          "score_unchanged": true,
+          "official_emitted_match_status": "matched",
+          "rf_witness": {
+            "model": "Roboflow/rf-detr-large",
+            "revision": "f62f7dd5252b61097cbace33886045816dadbde9",
+            "box": [
+              0.6296370029449463,
+              0.40705956783391495,
+              0.6452837944030761,
+              0.43941989646950347
+            ],
+            "native_score": 0.5400454998016357,
+            "iou": 0.7739017850497849
+          },
+          "learned_rank": null
+        },
+        {
+          "image_id": 513283,
+          "category": "object.household.bottle",
+          "native_score": 0.7334510087966919,
+          "original_evidence": "candidate",
+          "uncertainty_unchanged": true,
+          "geometry_unchanged": true,
+          "score_unchanged": true,
+          "official_emitted_match_status": "matched",
+          "rf_witness": {
+            "model": "Roboflow/rf-detr-large",
+            "revision": "f62f7dd5252b61097cbace33886045816dadbde9",
+            "box": [
+              0.8512384414672851,
+              0.18829244466928335,
+              0.9604338645935059,
+              0.6537079444298377
+            ],
+            "native_score": 0.5324198603630066,
+            "iou": 0.9330158817311124
+          },
+          "learned_rank": null
+        },
+        {
+          "image_id": 513283,
+          "category": "object.household.bottle",
+          "native_score": 0.6757729053497314,
+          "original_evidence": "candidate",
+          "uncertainty_unchanged": true,
+          "geometry_unchanged": true,
+          "score_unchanged": true,
+          "official_emitted_match_status": "matched",
+          "rf_witness": {
+            "model": "Roboflow/rf-detr-large",
+            "revision": "f62f7dd5252b61097cbace33886045816dadbde9",
+            "box": [
+              0.7494582176208496,
+              0.1817170656644381,
+              0.838921070098877,
+              0.528036851149339
+            ],
+            "native_score": 0.5583401322364807,
+            "iou": 0.9125369420366907
+          },
+          "learned_rank": null
+        }
+      ]
+    }
+  },
+  "test": {
+    "candidate": {
+      "scope": "Descriptive actual promotion evidence; no new thresholds or fit",
+      "promotion_counts": {},
+      "category_counts": {},
+      "new_visible_matched_targets": 0,
+      "new_visible_targets_by_size": {},
+      "lost_visible_targets_by_size": {},
+      "previous_visible_targets_no_longer_matched_due_to_matching_order": 0,
+      "promotions": []
+    },
+    "direct": {
+      "scope": "Descriptive actual promotion evidence; no new thresholds or fit",
+      "promotion_counts": {
+        "unmatched": 9,
+        "matched": 20
+      },
+      "category_counts": {
+        "object.household.bottle:unmatched": 1,
+        "object.other.person:matched": 7,
+        "object.furniture.dining_table:matched": 2,
+        "object.other.person:unmatched": 4,
+        "object.furniture.dining_table:unmatched": 1,
+        "object.household.cup:unmatched": 1,
+        "object.vehicle.car:matched": 4,
+        "object.electronics.cell_phone:matched": 1,
+        "object.vehicle.boat:matched": 1,
+        "object.animal.sheep:matched": 1,
+        "object.household.cup:matched": 1,
+        "object.accessory.umbrella:matched": 1,
+        "object.vehicle.car:unmatched": 1,
+        "object.other.traffic_light:unmatched": 1,
+        "object.other.traffic_light:matched": 1,
+        "object.household.sink:matched": 1
+      },
+      "new_visible_matched_targets": 20,
+      "new_visible_targets_by_size": {
+        "small": 10,
+        "large": 2,
+        "medium": 8
+      },
+      "lost_visible_targets_by_size": {},
+      "previous_visible_targets_no_longer_matched_due_to_matching_order": 0,
+      "promotions": [
+        {
+          "image_id": 416104,
+          "category": "object.household.bottle",
+          "native_score": 0.7343331575393677,
+          "original_evidence": "candidate",
+          "uncertainty_unchanged": true,
+          "geometry_unchanged": true,
+          "score_unchanged": true,
+          "official_emitted_match_status": "unmatched",
+          "rf_witness": {
+            "model": "Roboflow/rf-detr-large",
+            "revision": "f62f7dd5252b61097cbace33886045816dadbde9",
+            "box": [
+              0.9725491523742675,
+              0.600105094909668,
+              0.9972273826599121,
+              0.7029892603556315
+            ],
+            "native_score": 0.737052857875824,
+            "iou": 0.915384468124187
+          },
+          "learned_rank": null
+        },
+        {
+          "image_id": 416104,
+          "category": "object.other.person",
+          "native_score": 0.6970240473747253,
+          "original_evidence": "not_assessed",
+          "uncertainty_unchanged": true,
+          "geometry_unchanged": true,
+          "score_unchanged": true,
+          "official_emitted_match_status": "matched",
+          "rf_witness": {
+            "model": "Roboflow/rf-detr-large",
+            "revision": "f62f7dd5252b61097cbace33886045816dadbde9",
+            "box": [
+              0.15344090461730958,
+              0.4913868586222331,
+              0.2459105968475342,
+              0.7132535298665365
+            ],
+            "native_score": 0.4850704073905945,
+            "iou": 0.9755510158739503
+          },
+          "learned_rank": null
+        },
+        {
+          "image_id": 416104,
+          "category": "object.furniture.dining_table",
+          "native_score": 0.6804752945899963,
+          "original_evidence": "candidate",
+          "uncertainty_unchanged": true,
+          "geometry_unchanged": true,
+          "score_unchanged": true,
+          "official_emitted_match_status": "matched",
+          "rf_witness": {
+            "model": "Roboflow/rf-detr-large",
+            "revision": "f62f7dd5252b61097cbace33886045816dadbde9",
+            "box": [
+              0.8298958778381348,
+              0.6864626566569011,
+              0.9786169052124023,
+              0.8527620951334636
+            ],
+            "native_score": 0.5705865621566772,
+            "iou": 0.7474890329119868
+          },
+          "learned_rank": null
+        },
+        {
+          "image_id": 416104,
+          "category": "object.other.person",
+          "native_score": 0.6316803097724915,
+          "original_evidence": "not_assessed",
+          "uncertainty_unchanged": true,
+          "geometry_unchanged": true,
+          "score_unchanged": true,
+          "official_emitted_match_status": "unmatched",
+          "rf_witness": {
+            "model": "Roboflow/rf-detr-large",
+            "revision": "f62f7dd5252b61097cbace33886045816dadbde9",
+            "box": [
+              0.8234994888305665,
+              0.5018198013305664,
+              0.8503423690795898,
+              0.5539623896280924
+            ],
+            "native_score": 0.42463192343711853,
+            "iou": 0.8669443459690329
+          },
+          "learned_rank": null
+        },
+        {
+          "image_id": 416104,
+          "category": "object.other.person",
+          "native_score": 0.5902702212333679,
+          "original_evidence": "not_assessed",
+          "uncertainty_unchanged": true,
+          "geometry_unchanged": true,
+          "score_unchanged": true,
+          "official_emitted_match_status": "unmatched",
+          "rf_witness": {
+            "model": "Roboflow/rf-detr-large",
+            "revision": "f62f7dd5252b61097cbace33886045816dadbde9",
+            "box": [
+              0.7887672901153564,
+              0.5019279797871907,
+              0.8236221313476563,
+              0.5584790547688802
+            ],
+            "native_score": 0.4541897773742676,
+            "iou": 0.6015239298380741
+          },
+          "learned_rank": null
+        },
+        {
+          "image_id": 416104,
+          "category": "object.furniture.dining_table",
+          "native_score": 0.5844398140907288,
+          "original_evidence": "candidate",
+          "uncertainty_unchanged": true,
+          "geometry_unchanged": true,
+          "score_unchanged": true,
+          "official_emitted_match_status": "unmatched",
+          "rf_witness": {
+            "model": "Roboflow/rf-detr-large",
+            "revision": "f62f7dd5252b61097cbace33886045816dadbde9",
+            "box": [
+              0.7951355457305909,
+              0.5488988240559896,
+              0.85006742477417,
+              0.62735595703125
+            ],
+            "native_score": 0.45489639043807983,
+            "iou": 0.8722259798417569
+          },
+          "learned_rank": null
+        },
+        {
+          "image_id": 416104,
+          "category": "object.other.person",
+          "native_score": 0.5190327763557434,
+          "original_evidence": "not_assessed",
+          "uncertainty_unchanged": true,
+          "geometry_unchanged": true,
+          "score_unchanged": true,
+          "official_emitted_match_status": "unmatched",
+          "rf_witness": {
+            "model": "Roboflow/rf-detr-large",
+            "revision": "f62f7dd5252b61097cbace33886045816dadbde9",
+            "box": [
+              0.2040555715560913,
+              0.4974164326985677,
+              0.29091525077819824,
+              0.6964516321818034
+            ],
+            "native_score": 0.572670578956604,
+            "iou": 0.5053411347078551
+          },
+          "learned_rank": null
+        },
+        {
+          "image_id": 416104,
+          "category": "object.other.person",
+          "native_score": 0.5185394883155823,
+          "original_evidence": "not_assessed",
+          "uncertainty_unchanged": true,
+          "geometry_unchanged": true,
+          "score_unchanged": true,
+          "official_emitted_match_status": "matched",
+          "rf_witness": {
+            "model": "Roboflow/rf-detr-large",
+            "revision": "f62f7dd5252b61097cbace33886045816dadbde9",
+            "box": [
+              0.2040555715560913,
+              0.4974164326985677,
+              0.29091525077819824,
+              0.6964516321818034
+            ],
+            "native_score": 0.572670578956604,
+            "iou": 0.9189847839787861
+          },
+          "learned_rank": null
+        },
+        {
+          "image_id": 416104,
+          "category": "object.furniture.dining_table",
+          "native_score": 0.4905894696712494,
+          "original_evidence": "candidate",
+          "uncertainty_unchanged": true,
+          "geometry_unchanged": true,
+          "score_unchanged": true,
+          "official_emitted_match_status": "matched",
+          "rf_witness": {
+            "model": "Roboflow/rf-detr-large",
+            "revision": "f62f7dd5252b61097cbace33886045816dadbde9",
+            "box": [
+              0.7581732273101807,
+              0.6708958943684896,
+              0.8485899925231933,
+              0.7453033447265625
+            ],
+            "native_score": 0.4400211572647095,
+            "iou": 0.8929085263698816
+          },
+          "learned_rank": null
+        },
+        {
+          "image_id": 416104,
+          "category": "object.household.cup",
+          "native_score": 0.45635786652565,
+          "original_evidence": "candidate",
+          "uncertainty_unchanged": true,
+          "geometry_unchanged": true,
+          "score_unchanged": true,
+          "official_emitted_match_status": "unmatched",
+          "rf_witness": {
+            "model": "Roboflow/rf-detr-large",
+            "revision": "f62f7dd5252b61097cbace33886045816dadbde9",
+            "box": [
+              0.8433202743530274,
+              0.6611722946166992,
+              0.8753087043762207,
+              0.7417893727620443
+            ],
+            "native_score": 0.5045810341835022,
+            "iou": 0.8432488511312431
+          },
+          "learned_rank": null
+        },
+        {
+          "image_id": 414385,
+          "category": "object.vehicle.car",
+          "native_score": 0.6617492437362671,
+          "original_evidence": "candidate",
+          "uncertainty_unchanged": true,
+          "geometry_unchanged": true,
+          "score_unchanged": true,
+          "official_emitted_match_status": "matched",
+          "rf_witness": {
+            "model": "Roboflow/rf-detr-large",
+            "revision": "f62f7dd5252b61097cbace33886045816dadbde9",
+            "box": [
+              0.2265094518661499,
+              0.5858758926391602,
+              0.24857635498046876,
+              0.6183125813802083
+            ],
+            "native_score": 0.4409768283367157,
+            "iou": 0.824152184341131
+          },
+          "learned_rank": null
+        },
+        {
+          "image_id": 365521,
+          "category": "object.other.person",
+          "native_score": 0.7328159213066101,
+          "original_evidence": "not_assessed",
+          "uncertainty_unchanged": true,
+          "geometry_unchanged": true,
+          "score_unchanged": true,
+          "official_emitted_match_status": "matched",
+          "rf_witness": {
+            "model": "Roboflow/rf-detr-large",
+            "revision": "f62f7dd5252b61097cbace33886045816dadbde9",
+            "box": [
+              0.6381923639885733,
+              0.39987456798553467,
+              0.6975822092216706,
+              0.49997882843017577
+            ],
+            "native_score": 0.7405216097831726,
+            "iou": 0.823287048067382
+          },
+          "learned_rank": null
+        },
+        {
+          "image_id": 365521,
+          "category": "object.other.person",
+          "native_score": 0.673769474029541,
+          "original_evidence": "not_assessed",
+          "uncertainty_unchanged": true,
+          "geometry_unchanged": true,
+          "score_unchanged": true,
+          "official_emitted_match_status": "matched",
+          "rf_witness": {
+            "model": "Roboflow/rf-detr-large",
+            "revision": "f62f7dd5252b61097cbace33886045816dadbde9",
+            "box": [
+              0.9301549608462325,
+              0.4784231662750244,
+              0.9897697662638727,
+              0.5350662231445312
+            ],
+            "native_score": 0.727950930595398,
+            "iou": 0.9332462897430488
+          },
+          "learned_rank": null
+        },
+        {
+          "image_id": 365521,
+          "category": "object.other.person",
+          "native_score": 0.6612098217010498,
+          "original_evidence": "not_assessed",
+          "uncertainty_unchanged": true,
+          "geometry_unchanged": true,
+          "score_unchanged": true,
+          "official_emitted_match_status": "matched",
+          "rf_witness": {
+            "model": "Roboflow/rf-detr-large",
+            "revision": "f62f7dd5252b61097cbace33886045816dadbde9",
+            "box": [
+              0.6747550607841706,
+              0.44724464416503906,
+              0.7354577322986638,
+              0.5060548782348633
+            ],
+            "native_score": 0.6107847094535828,
+            "iou": 0.8669760299238317
+          },
+          "learned_rank": null
+        },
+        {
+          "image_id": 365521,
+          "category": "object.other.person",
+          "native_score": 0.6018835306167603,
+          "original_evidence": "not_assessed",
+          "uncertainty_unchanged": true,
+          "geometry_unchanged": true,
+          "score_unchanged": true,
+          "official_emitted_match_status": "matched",
+          "rf_witness": {
+            "model": "Roboflow/rf-detr-large",
+            "revision": "f62f7dd5252b61097cbace33886045816dadbde9",
+            "box": [
+              0.5723811354592582,
+              0.4230932712554932,
+              0.639414279260368,
+              0.4904326438903809
+            ],
+            "native_score": 0.6599863767623901,
+            "iou": 0.8686820536505632
+          },
+          "learned_rank": null
+        },
+        {
+          "image_id": 442456,
+          "category": "object.vehicle.car",
+          "native_score": 0.6054107546806335,
+          "original_evidence": "candidate",
+          "uncertainty_unchanged": true,
+          "geometry_unchanged": true,
+          "score_unchanged": true,
+          "official_emitted_match_status": "matched",
+          "rf_witness": {
+            "model": "Roboflow/rf-detr-large",
+            "revision": "f62f7dd5252b61097cbace33886045816dadbde9",
+            "box": [
+              0.0009984225034713745,
+              0.12908816605471493,
+              0.3179486274719238,
+              0.3018643239910683
+            ],
+            "native_score": 0.6457968354225159,
+            "iou": 0.9590964841939963
+          },
+          "learned_rank": null
+        },
+        {
+          "image_id": 442456,
+          "category": "object.electronics.cell_phone",
+          "native_score": 0.5770784616470337,
+          "original_evidence": "candidate",
+          "uncertainty_unchanged": true,
+          "geometry_unchanged": true,
+          "score_unchanged": true,
+          "official_emitted_match_status": "matched",
+          "rf_witness": {
+            "model": "Roboflow/rf-detr-large",
+            "revision": "f62f7dd5252b61097cbace33886045816dadbde9",
+            "box": [
+              0.24790170192718505,
+              0.3242168640822507,
+              0.26210405826568606,
+              0.33624634046233104
+            ],
+            "native_score": 0.5570923089981079,
+            "iou": 0.6608892138297779
+          },
+          "learned_rank": null
+        },
+        {
+          "image_id": 377882,
+          "category": "object.vehicle.boat",
+          "native_score": 0.6300511360168457,
+          "original_evidence": "candidate",
+          "uncertainty_unchanged": true,
+          "geometry_unchanged": true,
+          "score_unchanged": true,
+          "official_emitted_match_status": "matched",
+          "rf_witness": {
+            "model": "Roboflow/rf-detr-large",
+            "revision": "f62f7dd5252b61097cbace33886045816dadbde9",
+            "box": [
+              0.0039018094539642334,
+              0.45475565592447914,
+              0.6854058265686035,
+              0.6431480407714844
+            ],
+            "native_score": 0.4411555528640747,
+            "iou": 0.8059096173965117
+          },
+          "learned_rank": null
+        },
+        {
+          "image_id": 375763,
+          "category": "object.animal.sheep",
+          "native_score": 0.5665962100028992,
+          "original_evidence": "candidate",
+          "uncertainty_unchanged": true,
+          "geometry_unchanged": true,
+          "score_unchanged": true,
+          "official_emitted_match_status": "matched",
+          "rf_witness": {
+            "model": "Roboflow/rf-detr-large",
+            "revision": "f62f7dd5252b61097cbace33886045816dadbde9",
+            "box": [
+              0.25685696601867675,
+              0.37977883021036785,
+              0.3117431402206421,
+              0.43901856740315753
+            ],
+            "native_score": 0.4156162142753601,
+            "iou": 0.7275498554492064
+          },
+          "learned_rank": null
+        },
+        {
+          "image_id": 384468,
+          "category": "object.other.person",
+          "native_score": 0.6139180660247803,
+          "original_evidence": "not_assessed",
+          "uncertainty_unchanged": true,
+          "geometry_unchanged": true,
+          "score_unchanged": true,
+          "official_emitted_match_status": "matched",
+          "rf_witness": {
+            "model": "Roboflow/rf-detr-large",
+            "revision": "f62f7dd5252b61097cbace33886045816dadbde9",
+            "box": [
+              0.2899277448654175,
+              0.2049141565958659,
+              0.45915923118591306,
+              0.5340567270914713
+            ],
+            "native_score": 0.9139618873596191,
+            "iou": 0.5927440472106409
+          },
+          "learned_rank": null
+        },
+        {
+          "image_id": 384468,
+          "category": "object.other.person",
+          "native_score": 0.596785306930542,
+          "original_evidence": "not_assessed",
+          "uncertainty_unchanged": true,
+          "geometry_unchanged": true,
+          "score_unchanged": true,
+          "official_emitted_match_status": "unmatched",
+          "rf_witness": {
+            "model": "Roboflow/rf-detr-large",
+            "revision": "f62f7dd5252b61097cbace33886045816dadbde9",
+            "box": [
+              0.4381901264190674,
+              0.18117863337198895,
+              0.5449864864349365,
+              0.37003068923950194
+            ],
+            "native_score": 0.4013757109642029,
+            "iou": 0.8909024497698519
+          },
+          "learned_rank": null
+        },
+        {
+          "image_id": 395343,
+          "category": "object.household.cup",
+          "native_score": 0.4683910310268402,
+          "original_evidence": "candidate",
+          "uncertainty_unchanged": true,
+          "geometry_unchanged": true,
+          "score_unchanged": true,
+          "official_emitted_match_status": "matched",
+          "rf_witness": {
+            "model": "Roboflow/rf-detr-large",
+            "revision": "f62f7dd5252b61097cbace33886045816dadbde9",
+            "box": [
+              0.3623926877975464,
+              0.8071935653686524,
+              0.49390487670898436,
+              0.9977118174235026
+            ],
+            "native_score": 0.5798066854476929,
+            "iou": 0.9421817066298939
+          },
+          "learned_rank": null
+        },
+        {
+          "image_id": 309964,
+          "category": "object.accessory.umbrella",
+          "native_score": 0.7079614400863647,
+          "original_evidence": "candidate",
+          "uncertainty_unchanged": true,
+          "geometry_unchanged": true,
+          "score_unchanged": true,
+          "official_emitted_match_status": "matched",
+          "rf_witness": {
+            "model": "Roboflow/rf-detr-large",
+            "revision": "f62f7dd5252b61097cbace33886045816dadbde9",
+            "box": [
+              0.0,
+              0.01705348463750835,
+              0.9657800674438477,
+              0.822112250942257
+            ],
+            "native_score": 0.7834835648536682,
+            "iou": 0.9198723294166423
+          },
+          "learned_rank": null
+        },
+        {
+          "image_id": 433774,
+          "category": "object.vehicle.car",
+          "native_score": 0.5926308631896973,
+          "original_evidence": "candidate",
+          "uncertainty_unchanged": true,
+          "geometry_unchanged": true,
+          "score_unchanged": true,
+          "official_emitted_match_status": "matched",
+          "rf_witness": {
+            "model": "Roboflow/rf-detr-large",
+            "revision": "f62f7dd5252b61097cbace33886045816dadbde9",
+            "box": [
+              0.1996084213256836,
+              0.3028218896941781,
+              0.21531901359558106,
+              0.3212672999647797
+            ],
+            "native_score": 0.5138667821884155,
+            "iou": 0.9339638104360505
+          },
+          "learned_rank": null
+        },
+        {
+          "image_id": 433774,
+          "category": "object.vehicle.car",
+          "native_score": 0.585804283618927,
+          "original_evidence": "candidate",
+          "uncertainty_unchanged": true,
+          "geometry_unchanged": true,
+          "score_unchanged": true,
+          "official_emitted_match_status": "unmatched",
+          "rf_witness": {
+            "model": "Roboflow/rf-detr-large",
+            "revision": "f62f7dd5252b61097cbace33886045816dadbde9",
+            "box": [
+              0.10874347686767578,
+              0.30300470928397616,
+              0.12966063022613525,
+              0.32787360519659325
+            ],
+            "native_score": 0.417472243309021,
+            "iou": 0.6939915479786268
+          },
+          "learned_rank": null
+        },
+        {
+          "image_id": 433774,
+          "category": "object.other.traffic_light",
+          "native_score": 0.5635826587677002,
+          "original_evidence": "candidate",
+          "uncertainty_unchanged": true,
+          "geometry_unchanged": true,
+          "score_unchanged": true,
+          "official_emitted_match_status": "unmatched",
+          "rf_witness": {
+            "model": "Roboflow/rf-detr-large",
+            "revision": "f62f7dd5252b61097cbace33886045816dadbde9",
+            "box": [
+              0.09296164512634278,
+              0.1722136950883709,
+              0.10581431388854981,
+              0.2143795719191397
+            ],
+            "native_score": 0.41347578167915344,
+            "iou": 0.8853555490009543
+          },
+          "learned_rank": null
+        },
+        {
+          "image_id": 433774,
+          "category": "object.vehicle.car",
+          "native_score": 0.5565568208694458,
+          "original_evidence": "candidate",
+          "uncertainty_unchanged": true,
+          "geometry_unchanged": true,
+          "score_unchanged": true,
+          "official_emitted_match_status": "matched",
+          "rf_witness": {
+            "model": "Roboflow/rf-detr-large",
+            "revision": "f62f7dd5252b61097cbace33886045816dadbde9",
+            "box": [
+              0.2242039203643799,
+              0.3026308868193794,
+              0.24333107471466064,
+              0.32528114765533517
+            ],
+            "native_score": 0.5809111595153809,
+            "iou": 0.8961150899563457
+          },
+          "learned_rank": null
+        },
+        {
+          "image_id": 433774,
+          "category": "object.other.traffic_light",
+          "native_score": 0.4535134732723236,
+          "original_evidence": "candidate",
+          "uncertainty_unchanged": true,
+          "geometry_unchanged": true,
+          "score_unchanged": true,
+          "official_emitted_match_status": "matched",
+          "rf_witness": {
+            "model": "Roboflow/rf-detr-large",
+            "revision": "f62f7dd5252b61097cbace33886045816dadbde9",
+            "box": [
+              0.0922505259513855,
+              0.14511853470456126,
+              0.10419820547103882,
+              0.17832484010790214
+            ],
+            "native_score": 0.456321120262146,
+            "iou": 0.671919722891726
+          },
+          "learned_rank": null
+        },
+        {
+          "image_id": 382696,
+          "category": "object.household.sink",
+          "native_score": 0.6486499905586243,
+          "original_evidence": "candidate",
+          "uncertainty_unchanged": true,
+          "geometry_unchanged": true,
+          "score_unchanged": true,
+          "official_emitted_match_status": "matched",
+          "rf_witness": {
+            "model": "Roboflow/rf-detr-large",
+            "revision": "f62f7dd5252b61097cbace33886045816dadbde9",
+            "box": [
+              0.3609914302825928,
+              0.3942500750223796,
+              0.4408217430114746,
+              0.42799027760823566
+            ],
+            "native_score": 0.42468735575675964,
+            "iou": 0.8815392299217651
+          },
+          "learned_rank": null
+        }
+      ]
+    }
+  }
+}

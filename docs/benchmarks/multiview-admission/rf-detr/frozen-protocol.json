@@ -1,0 +1,26 @@
+{
+  "schema": "visual-rfdetr-comparison-v1",
+  "model": "Roboflow/rf-detr-large",
+  "revision": "f62f7dd5252b61097cbace33886045816dadbde9",
+  "safetensors_sha256": "1ec604598aea748627eb5755a9989f3c80839fc7fb977a91bfba107ee76fcd7d",
+  "software_sha256": "624b66a239747ed1387af3586a55fe0a9bc538721e73775313a54b006518d495",
+  "selection_sha256": "e174c2e3b744ad57076ee00c0703fcd9c2cdeea8f1ae84f363ae046f25bc9e1b",
+  "annotations_sha256": "0bd289a52dba1ea4418e9384c5a3b2971c300c229a55d0c1e8ea9836c36e9d36",
+  "views": [
+    "rf_global",
+    "rf_uniform"
+  ],
+  "thresholds": [
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65
+  ],
+  "floor": 0.3,
+  "baseline_threshold": 0.5,
+  "selection_rule": "validation gate then F1 then AP then global preference",
+  "gate": "additional two TP, nondecreasing precision, recall, small recall and AP; fail closed",
+  "scope": "same frozen 24 validation and 40 held-out groups as multiview trial; frozen before its validation or test results; no test-driven selection"
+}

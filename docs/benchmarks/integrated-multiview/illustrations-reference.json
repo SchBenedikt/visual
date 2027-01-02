@@ -1,0 +1,94 @@
+{
+  "scope": "Actual default-overlay boxes with licensed original pixels only when individual source attribution verified; remaining illustrations neutral diagrams",
+  "cases": [
+    {
+      "image_id": 451435,
+      "reason": "largest F1 gain",
+      "filename": "integrated-451435.jpg",
+      "source_pixels_shown": false,
+      "source_sha256": "2bde34357a8934f67db9e1c42a033718169233d2155acb8859a0d8d79028f40a",
+      "source_metadata": "http://farm1.staticflickr.com/22/31121028_3ad15d14cd_z.jpg",
+      "verified_credit": null,
+      "counts": {
+        "baseline": [
+          3,
+          0,
+          1
+        ],
+        "candidate": [
+          4,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "image_id": 297830,
+      "reason": "smallest F1 change",
+      "filename": "integrated-297830.jpg",
+      "source_pixels_shown": false,
+      "source_sha256": "9ffed0dd2b422514ab7482d95273cbe5b993e2c032538702b631267204627b9b",
+      "source_metadata": "http://farm8.staticflickr.com/7313/8728276717_165532d936_z.jpg",
+      "verified_credit": null,
+      "counts": {
+        "baseline": [
+          2,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "image_id": 472046,
+      "reason": "dense case",
+      "filename": "integrated-472046.jpg",
+      "source_pixels_shown": false,
+      "source_sha256": "e37c0770f277926de2a2e75185fcab54451e61934fc97f0d2911f45ad9deb6c7",
+      "source_metadata": "http://farm9.staticflickr.com/8316/7983019213_4cfe7eebde_z.jpg",
+      "verified_credit": null,
+      "counts": {
+        "baseline": [
+          6,
+          1,
+          13
+        ],
+        "candidate": [
+          6,
+          1,
+          13
+        ]
+      }
+    },
+    {
+      "image_id": 460841,
+      "reason": "verified-source example",
+      "filename": "integrated-460841.jpg",
+      "source_pixels_shown": true,
+      "source_sha256": "9bbf60c0ed50dde4a0b84c75b198496f321df872e28a7b999b3d43d777a988d1",
+      "source_metadata": "http://farm3.staticflickr.com/2369/1800134882_706bec9a8d_z.jpg",
+      "verified_credit": {
+        "creator": "Consumerist Dot Com",
+        "title": "Cat Considers Canada Dry",
+        "source": "https://www.flickr.com/photos/consumerist/1800134882/",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      },
+      "counts": {
+        "baseline": [
+          3,
+          0,
+          1
+        ],
+        "candidate": [
+          3,
+          0,
+          1
+        ]
+      }
+    }
+  ]
+}

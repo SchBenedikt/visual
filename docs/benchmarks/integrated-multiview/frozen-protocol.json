@@ -1,0 +1,30 @@
+{
+  "schema": "visual-integrated-multiview-actual-entrypoint-v1",
+  "selection_sha256": "9f95fc5629693232d6cdbfba8489d05dd2b0253b9976d9fe467dbeec0194305e",
+  "annotations_sha256": "91ca005756271cddc4c2e77ac09c080b93fb6ddedc0caaf4354799dc5bc0f214",
+  "software": {
+    "script": "f9691bf5a587a209a4c278d0aeb6cd849ab86d20b434b268f975344f4d86f1e5",
+    "engine": "63a66b587477b5f74ea0e27f8b170a5d148e5edb6e93b20ef9dbe605c8bddf7f",
+    "admission": "7a3682aae30627b57a2839cec8b50255fe28492fde82da7116c7c278ae825b22"
+  },
+  "frozen_head_sha256": "d792624800b0d135fdf89b4234142b08ac474decb41613312d936a3ee6fdeb14",
+  "prior_choice_sha256": "4c32fa653cd37ffc38145b4c27b1ef84de99fba08ac121de5c7ce8d7ae0ef906",
+  "rank_weight": 0.5,
+  "rank_cutoff": 0.45,
+  "native_score_preserved": true,
+  "model_manifests": {
+    "detector": "fb17d539ed8784f1dc4257ebd7fef8e965142059b179f8cf02a1726a31f88f34",
+    "semantic": "0e80798603a242dd278c38cab7d4935bcdc24b2d46e5120b37c630df96c62f83",
+    "open_vocabulary": null,
+    "open_vocabulary_owl": null,
+    "generative": null,
+    "segmentation": null
+  },
+  "threads": 2,
+  "entry_point": "Engine.analyze(path, '.jpg', Options())",
+  "quality_metrics": "all emitted mapped localized rows and exact default-visible subset, native scores, IoU .50, official AP on emitted rows",
+  "gate": "both emit-all and default-visible: 2+ extra TP and nondecreasing precision/recall/small recall/AP; default visible evidence must not regress; identical nonlocalized semantics/embedding expected with installed mandatory models",
+  "alternating_order": "baseline first for even index, candidate first for odd index; shared identical native model cache; first validation image includes cold startup",
+  "missing_optional_policy": "No full hybrid or rare-object claim. No automatic activation regardless of partial-scope findings.",
+  "no_new_tuning": true
+}

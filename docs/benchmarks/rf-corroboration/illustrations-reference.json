@@ -1,0 +1,281 @@
+{
+  "candidate": {
+    "rule": {
+      "kind": "learned",
+      "threshold": 0.9
+    },
+    "scope": "Actual default-overlay boxes and independent RF promotions with licensed original pixels only when individual source attribution verified; remaining illustrations neutral diagrams",
+    "cases": [
+      {
+        "image_id": 442836,
+        "reason": "largest F1 change",
+        "filename": "rf-candidate-442836.jpg",
+        "source_pixels_shown": false,
+        "source_sha256": "44b225eaff012bd016fcfe8a3dbeace93fd418164f40e4b5f5b9f0d76f39097b",
+        "source_metadata": "http://farm7.staticflickr.com/6189/6118261329_45f8828a68_z.jpg",
+        "verified_credit": null,
+        "counts": {
+          "baseline": [
+            4,
+            0,
+            0
+          ],
+          "candidate": [
+            4,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "image_id": 416104,
+        "reason": "dense case",
+        "filename": "rf-candidate-416104.jpg",
+        "source_pixels_shown": false,
+        "source_sha256": "8116786dbeb2ed2e14792ec602d44c2c1a65f41144f775bdca1eaac787f2d03e",
+        "source_metadata": "http://farm2.staticflickr.com/1271/758310279_7186356c8e_z.jpg",
+        "verified_credit": null,
+        "counts": {
+          "baseline": [
+            18,
+            0,
+            18
+          ],
+          "candidate": [
+            18,
+            0,
+            18
+          ]
+        }
+      },
+      {
+        "image_id": 377882,
+        "reason": "verified-source example",
+        "filename": "rf-candidate-377882.jpg",
+        "source_pixels_shown": true,
+        "source_sha256": "1456ca108e838538b13b880f129bebe3ad036a65a894952439f711e7f770fab7",
+        "source_metadata": "http://farm6.staticflickr.com/5226/5688458390_882206498d_z.jpg",
+        "verified_credit": {
+          "creator": "Elliott Brown",
+          "title": "Edgbaston Reservoir - boats - Midland Sailing Club",
+          "source": "https://www.flickr.com/photos/ell-r-brown/5688458390/",
+          "license": "https://creativecommons.org/licenses/by/2.0/"
+        },
+        "counts": {
+          "baseline": [
+            0,
+            0,
+            14
+          ],
+          "candidate": [
+            0,
+            0,
+            14
+          ]
+        }
+      },
+      {
+        "image_id": 571264,
+        "reason": "verified-source example",
+        "filename": "rf-candidate-571264.jpg",
+        "source_pixels_shown": true,
+        "source_sha256": "a310373f200737f37ab6e24eaca6f9cf54045e801eb112194506472901c97fe2",
+        "source_metadata": "http://farm9.staticflickr.com/8012/6988704388_144a769946_z.jpg",
+        "verified_credit": {
+          "creator": "Greta Ceresini",
+          "title": "Harley Life",
+          "source": "https://www.flickr.com/photos/greceres/6988704388/",
+          "license": "https://creativecommons.org/licenses/by/2.0/"
+        },
+        "counts": {
+          "baseline": [
+            2,
+            0,
+            0
+          ],
+          "candidate": [
+            2,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "image_id": 421757,
+        "reason": "verified-source example",
+        "filename": "rf-candidate-421757.jpg",
+        "source_pixels_shown": true,
+        "source_sha256": "63abbe798cbe8d8647ba305822ea2e068fe92e7d3234b12a976d96a23abb0a82",
+        "source_metadata": "http://farm3.staticflickr.com/2890/9687057660_72532be23b_z.jpg",
+        "verified_credit": {
+          "creator": "Benjamin Sandford, NOAA/NMFS/NWFSC/FED/PF (NOAA Photo Library)",
+          "title": "ship1244",
+          "source": "https://www.flickr.com/photos/noaaphotolib/9687057660/",
+          "license": "https://creativecommons.org/licenses/by/2.0/"
+        },
+        "counts": {
+          "baseline": [
+            2,
+            0,
+            1
+          ],
+          "candidate": [
+            2,
+            0,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  "direct": {
+    "rule": {
+      "kind": "direct",
+      "threshold": 0.4
+    },
+    "scope": "Actual default-overlay boxes and independent RF promotions with licensed original pixels only when individual source attribution verified; remaining illustrations neutral diagrams",
+    "cases": [
+      {
+        "image_id": 382696,
+        "reason": "largest F1 change",
+        "filename": "rf-direct-382696.jpg",
+        "source_pixels_shown": false,
+        "source_sha256": "0aeeae05461dcab07ed29721b9ec463f1f73a0edafaadc58794b02339b3a7bf9",
+        "source_metadata": "http://farm9.staticflickr.com/8334/8361957107_57b4380da8_z.jpg",
+        "verified_credit": null,
+        "counts": {
+          "baseline": [
+            1,
+            0,
+            2
+          ],
+          "candidate": [
+            2,
+            0,
+            1
+          ]
+        }
+      },
+      {
+        "image_id": 442836,
+        "reason": "smallest F1 change",
+        "filename": "rf-direct-442836.jpg",
+        "source_pixels_shown": false,
+        "source_sha256": "44b225eaff012bd016fcfe8a3dbeace93fd418164f40e4b5f5b9f0d76f39097b",
+        "source_metadata": "http://farm7.staticflickr.com/6189/6118261329_45f8828a68_z.jpg",
+        "verified_credit": null,
+        "counts": {
+          "baseline": [
+            4,
+            0,
+            0
+          ],
+          "candidate": [
+            4,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "image_id": 416104,
+        "reason": "dense case",
+        "filename": "rf-direct-416104.jpg",
+        "source_pixels_shown": false,
+        "source_sha256": "8116786dbeb2ed2e14792ec602d44c2c1a65f41144f775bdca1eaac787f2d03e",
+        "source_metadata": "http://farm2.staticflickr.com/1271/758310279_7186356c8e_z.jpg",
+        "verified_credit": null,
+        "counts": {
+          "baseline": [
+            18,
+            0,
+            18
+          ],
+          "candidate": [
+            22,
+            6,
+            14
+          ]
+        }
+      },
+      {
+        "image_id": 377882,
+        "reason": "verified-source example",
+        "filename": "rf-direct-377882.jpg",
+        "source_pixels_shown": true,
+        "source_sha256": "1456ca108e838538b13b880f129bebe3ad036a65a894952439f711e7f770fab7",
+        "source_metadata": "http://farm6.staticflickr.com/5226/5688458390_882206498d_z.jpg",
+        "verified_credit": {
+          "creator": "Elliott Brown",
+          "title": "Edgbaston Reservoir - boats - Midland Sailing Club",
+          "source": "https://www.flickr.com/photos/ell-r-brown/5688458390/",
+          "license": "https://creativecommons.org/licenses/by/2.0/"
+        },
+        "counts": {
+          "baseline": [
+            0,
+            0,
+            14
+          ],
+          "candidate": [
+            1,
+            0,
+            13
+          ]
+        }
+      },
+      {
+        "image_id": 571264,
+        "reason": "verified-source example",
+        "filename": "rf-direct-571264.jpg",
+        "source_pixels_shown": true,
+        "source_sha256": "a310373f200737f37ab6e24eaca6f9cf54045e801eb112194506472901c97fe2",
+        "source_metadata": "http://farm9.staticflickr.com/8012/6988704388_144a769946_z.jpg",
+        "verified_credit": {
+          "creator": "Greta Ceresini",
+          "title": "Harley Life",
+          "source": "https://www.flickr.com/photos/greceres/6988704388/",
+          "license": "https://creativecommons.org/licenses/by/2.0/"
+        },
+        "counts": {
+          "baseline": [
+            2,
+            0,
+            0
+          ],
+          "candidate": [
+            2,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "image_id": 421757,
+        "reason": "verified-source example",
+        "filename": "rf-direct-421757.jpg",
+        "source_pixels_shown": true,
+        "source_sha256": "63abbe798cbe8d8647ba305822ea2e068fe92e7d3234b12a976d96a23abb0a82",
+        "source_metadata": "http://farm3.staticflickr.com/2890/9687057660_72532be23b_z.jpg",
+        "verified_credit": {
+          "creator": "Benjamin Sandford, NOAA/NMFS/NWFSC/FED/PF (NOAA Photo Library)",
+          "title": "ship1244",
+          "source": "https://www.flickr.com/photos/noaaphotolib/9687057660/",
+          "license": "https://creativecommons.org/licenses/by/2.0/"
+        },
+        "counts": {
+          "baseline": [
+            2,
+            0,
+            1
+          ],
+          "candidate": [
+            2,
+            0,
+            1
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "selection_sha256": "e174c2e3b744ad57076ee00c0703fcd9c2cdeea8f1ae84f363ae046f25bc9e1b",
+  "software_sha256": "41550aa5b15d14ebab75b1a8e2878b739a383f38d0a3c4fc226aa17a014875ec",
+  "base_threshold": 0.5,
+  "floor": 0.3,
+  "fine_side": 224,
+  "fine_budget": 6,
+  "features": [
+    "raw_score_logit",
+    "log_area",
+    "log_aspect",
+    "truncated",
+    "global",
+    "fine",
+    "global_support",
+    "uniform_support",
+    "fine_support",
+    "log_distinct_support_views",
+    "larger_same_class_containment",
+    "higher_different_class_overlap",
+    "higher_same_class_overlap",
+    "margin_to_view_edge"
+  ],
+  "weights": [
+    0.5,
+    1.0
+  ],
+  "thresholds": [
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6
+  ],
+  "gate": "additional 2 TP and nondecreasing precision/recall/small recall/AP on validation and test",
+  "threads": 2
+}

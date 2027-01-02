@@ -1,0 +1,25 @@
+{
+  "schema": "visual-bulk-full-hybrid-v1",
+  "primary_protocol_sha256": "bb6348f2434ab163e45d1af71223db3ed4c8e2d61d87c287d22c53941db69cec",
+  "primary_choice_sha256": "828fa98f536fa27cfd3e17b9207e4516b7b847de8c5f6dda6eec549e24924350",
+  "selection_sha256": "9339faf339653379fc6874b15d0c9e6973a1b0344297ad25ac8207fda77cc247",
+  "software_sha256": "383c0eb225a5bf7a3a1ac1b0999232e70a68416a3230a77de4c8baaff67f5969",
+  "device": "mps",
+  "hybrid_scope": "full",
+  "smoke_result_sha256": "cddbc28acb6b629eacf025493e018f3b14992e192a9dd698874112faed010144",
+  "hybrid_split_sizes": {
+    "validation": 96,
+    "test": 128
+  },
+  "threads": 3,
+  "models": {
+    "detector": "fb17d539ed8784f1dc4257ebd7fef8e965142059b179f8cf02a1726a31f88f34",
+    "semantic": "0e80798603a242dd278c38cab7d4935bcdc24b2d46e5120b37c630df96c62f83",
+    "open_vocabulary": "c0afe73bc542d04bfd800d208890850b05af568f00be760123541153d9357544",
+    "open_vocabulary_owl": "313d480a92c47c2072df266c5ecf85a7ad5954f016ed3aaa16ce74ff04a5a5b1",
+    "generative": "1f1af0c8675da6ae6542567e6803f52f0d4b53f0734055dc383ab40ea8ff4682",
+    "segmentation": "9f97ded404a116d28a350d59f95ac316c859432ff824f201876fc16e919b641c"
+  },
+  "scope": "Actual full optional default downstream, precomputed native primary detections, SAM separate mask smoke; no universal open-vocabulary claim",
+  "gate": "both emitted and actual default-visible official gates on both splits, no production activation"
+}

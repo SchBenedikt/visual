@@ -37,6 +37,20 @@ jobs:
       - run: python -m scripts.replay_proposal_verifier --archive docs/benchmarks
       - run: python -m scripts.replay_adaptive_proposals --archive docs/benchmarks/adaptive-proposals
       - run: python -m scripts.replay_complementary_dino docs/benchmarks/complementary-dino
+      - run: OPENBLAS_NUM_THREADS=1 python -m scripts.replay_multiview_admission docs/benchmarks/multiview-admission
+      - run: OPENBLAS_NUM_THREADS=1 python -m scripts.replay_rf_detr docs/benchmarks/multiview-admission/rf-detr docs/benchmarks/multiview-admission
+      - run: OPENBLAS_NUM_THREADS=1 python -m scripts.replay_integrated_multiview docs/benchmarks/integrated-multiview
+      - run: OPENBLAS_NUM_THREADS=1 python -m scripts.replay_rf_corroboration docs/benchmarks/rf-corroboration
+      - name: Replay completed bulk native trial from verified archive
+        run: |
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          python -m scripts.verify_bulk_archive \
+            --archive docs/benchmarks/bulk-native/raw-replay.tar.gz \
+            --manifest docs/benchmarks/bulk-native/manifest.json --out "$work"
+          OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+            python -m scripts.replay_bulk_multisource \
+            --captures "$work/data/bulk-captures" --primary "$work/runs/bulk-primary"
       - run: |
           python -m scripts.replay_quality_archive \
             --coco-annotations docs/benchmarks/source-specialization-independent-coco-annotations.json \
