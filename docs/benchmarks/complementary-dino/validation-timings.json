@@ -1,0 +1,162 @@
+[
+  {
+    "image_id": 575187,
+    "baseline_seconds": 4.767825826000262,
+    "candidate_seconds": 34.1022982960003,
+    "baseline_passes": 1,
+    "candidate_passes": 3,
+    "raw_detail_count": 8,
+    "corroborated_count": 4,
+    "added_count": 2
+  },
+  {
+    "image_id": 342367,
+    "baseline_seconds": 5.158507510000163,
+    "candidate_seconds": 32.33057848600038,
+    "baseline_passes": 5,
+    "candidate_passes": 7,
+    "raw_detail_count": 12,
+    "corroborated_count": 6,
+    "added_count": 1
+  },
+  {
+    "image_id": 465806,
+    "baseline_seconds": 5.306456991000232,
+    "candidate_seconds": 34.17183068400027,
+    "baseline_passes": 5,
+    "candidate_passes": 7,
+    "raw_detail_count": 19,
+    "corroborated_count": 8,
+    "added_count": 1
+  },
+  {
+    "image_id": 480985,
+    "baseline_seconds": 3.4082523090000905,
+    "candidate_seconds": 31.03796929100008,
+    "baseline_passes": 3,
+    "candidate_passes": 5,
+    "raw_detail_count": 33,
+    "corroborated_count": 14,
+    "added_count": 1
+  },
+  {
+    "image_id": 448410,
+    "baseline_seconds": 6.146294562000094,
+    "candidate_seconds": 36.610161052999956,
+    "baseline_passes": 5,
+    "candidate_passes": 7,
+    "raw_detail_count": 96,
+    "corroborated_count": 40,
+    "added_count": 10
+  },
+  {
+    "image_id": 326542,
+    "baseline_seconds": 6.152931519000049,
+    "candidate_seconds": 33.29524930700018,
+    "baseline_passes": 5,
+    "candidate_passes": 7,
+    "raw_detail_count": 11,
+    "corroborated_count": 5,
+    "added_count": 0
+  },
+  {
+    "image_id": 382088,
+    "baseline_seconds": 1.0063161820003188,
+    "candidate_seconds": 32.28260661500008,
+    "baseline_passes": 1,
+    "candidate_passes": 3,
+    "raw_detail_count": 2,
+    "corroborated_count": 1,
+    "added_count": 0
+  },
+  {
+    "image_id": 419312,
+    "baseline_seconds": 3.7055514240000775,
+    "candidate_seconds": 31.21945371599986,
+    "baseline_passes": 3,
+    "candidate_passes": 5,
+    "raw_detail_count": 19,
+    "corroborated_count": 9,
+    "added_count": 2
+  },
+  {
+    "image_id": 554156,
+    "baseline_seconds": 1.1107084260002011,
+    "candidate_seconds": 31.768171403999986,
+    "baseline_passes": 1,
+    "candidate_passes": 3,
+    "raw_detail_count": 2,
+    "corroborated_count": 1,
+    "added_count": 0
+  },
+  {
+    "image_id": 416170,
+    "baseline_seconds": 1.1088040489999003,
+    "candidate_seconds": 32.638966811000046,
+    "baseline_passes": 1,
+    "candidate_passes": 3,
+    "raw_detail_count": 4,
+    "corroborated_count": 2,
+    "added_count": 1
+  },
+  {
+    "image_id": 503855,
+    "baseline_seconds": 4.224238891000368,
+    "candidate_seconds": 35.19971346900002,
+    "baseline_passes": 3,
+    "candidate_passes": 5,
+    "raw_detail_count": 49,
+    "corroborated_count": 20,
+    "added_count": 4
+  },
+  {
+    "image_id": 506178,
+    "baseline_seconds": 3.497818516999814,
+    "candidate_seconds": 31.90813731199978,
+    "baseline_passes": 3,
+    "candidate_passes": 5,
+    "raw_detail_count": 13,
+    "corroborated_count": 5,
+    "added_count": 2
+  },
+  {
+    "image_id": 415882,
+    "baseline_seconds": 5.641913730999931,
+    "candidate_seconds": 29.59115255400002,
+    "baseline_passes": 5,
+    "candidate_passes": 7,
+    "raw_detail_count": 4,
+    "corroborated_count": 1,
+    "added_count": 0
+  },
+  {
+    "image_id": 334767,
+    "baseline_seconds": 3.4636221660002775,
+    "candidate_seconds": 33.568265237000105,
+    "baseline_passes": 3,
+    "candidate_passes": 5,
+    "raw_detail_count": 46,
+    "corroborated_count": 21,
+    "added_count": 12
+  },
+  {
+    "image_id": 335177,
+    "baseline_seconds": 6.300713663999886,
+    "candidate_seconds": 35.1081998679997,
+    "baseline_passes": 5,
+    "candidate_passes": 7,
+    "raw_detail_count": 4,
+    "corroborated_count": 2,
+    "added_count": 0
+  },
+  {
+    "image_id": 330790,
+    "baseline_seconds": 5.968144738999854,
+    "candidate_seconds": 38.55828359599991,
+    "baseline_passes": 5,
+    "candidate_passes": 7,
+    "raw_detail_count": 9,
+    "corroborated_count": 2,
+    "added_count": 0
+  }
+]

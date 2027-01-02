@@ -1,0 +1,20 @@
+{
+  "schema": "visual-complementary-dino-v1",
+  "files": {
+    "annotations.LICENSE.md": "21af68204397d2fd377b639a8db2731e2f9f495305bae71d595cb20b327c8f96",
+    "annotations.json": "474777f47b2c0406b7b2979de3f331bbb89bf8261a05c1a0894cd8705ac092cc",
+    "dino-model-manifest.json": "c0afe73bc542d04bfd800d208890850b05af568f00be760123541153d9357544",
+    "frozen-rule.json": "21bef6c33ea620de763cf8b143ec7c83bf751aedc33c08aae92a868a1bd7603d",
+    "illustrations-reference.json": "ee806f5ab6698dacdeaa0b2cd7582cbf4c46bf172b1ec76d02e7603d6c94ec1a",
+    "report.json": "372d6c91c728ea1d380572eb1277868d653b48be967b1f5dac6e76d61a90a194",
+    "selection.json": "ec1d91e59209cf38619a48f3bc27a1045d790a643f6827ce6fb3c54d790fa938",
+    "test-baseline-timings.json": "9a6469a46ac095bc8e22bac8b9d6f6884422afab087a624466550aab7432ae75",
+    "test-dino-timings.json": "a1cffb2f5e0b2026ebf7cb30b551d353e7f60b89f739c8f2f4837528ed2921f9",
+    "test-rows.json": "61e420b07c0321f6ca370a04e50f408c3c92763f9814f497362eaf466fb0f27d",
+    "test-timings.json": "3e2a379df2ae80694405102f1f0119418796e5827c549d73efb49b150f7b80c5",
+    "validation-baseline-timings.json": "61457f35229544f116972be33ef4e066c56b9f63ef0de88a3d5f7966a53cefee",
+    "validation-dino-timings.json": "a60590d8eaeeef3315e1ce6182063faa4ca70f3a78dbb152da9daf6d4650a7a6",
+    "validation-rows.json": "8c5cde1dd7386ce9876d44b0d42a468ee7fe1cf94b128b230ea6d62bc92ed51f",
+    "validation-timings.json": "79be8173576ce38ff4caa37b5916c60608d0b46839d23a4b624076dd54ad53f9"
+  }
+}
