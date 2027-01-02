@@ -1,0 +1,252 @@
+{
+  "schema": "visual-multiview-research-v1",
+  "scope": "Closed COCO RT-DETR branch pilot, not complete Visual recognition",
+  "source_hashes": {
+    "report.json": "4047c2f0f245cbc1c0805bf20b6efafeae42d7a57c6c0dd6406fc013650eb14b",
+    "selection.json": "e174c2e3b744ad57076ee00c0703fcd9c2cdeea8f1ae84f363ae046f25bc9e1b",
+    "frozen-choice.json": "4c32fa653cd37ffc38145b4c27b1ef84de99fba08ac121de5c7ce8d7ae0ef906",
+    "frozen-protocol.json": "04a07b5ecf82e7591d219cab97b7082dc44f3fcdfc2ae11b4aea7e718874e4ae"
+  },
+  "images": {
+    "train": 64,
+    "validation": 24,
+    "test": 40
+  },
+  "validation_gate_passed": true,
+  "test_gate_passed": true,
+  "rows": [
+    {
+      "label": "Existing uniform RT-DETR",
+      "threshold": 0.5,
+      "precision": 0.7654320987654321,
+      "recall": 0.7717842323651453,
+      "f1": 0.768595041322314,
+      "fdr": 0.2345679012345679,
+      "tp": 186,
+      "fp": 57,
+      "fn": 55,
+      "gt": 241,
+      "small_recall": 0.6826923076923077,
+      "ap50": 0.8417403037683816,
+      "ap": 0.6743652486931815
+    },
+    {
+      "label": "Learned multiview",
+      "threshold": 0.45,
+      "precision": 0.7842323651452282,
+      "recall": 0.7842323651452282,
+      "f1": 0.7842323651452282,
+      "fdr": 0.2157676348547718,
+      "tp": 189,
+      "fp": 52,
+      "fn": 52,
+      "gt": 241,
+      "small_recall": 0.7307692307692307,
+      "ap50": 0.8492944295378161,
+      "ap": 0.6881395993239824
+    },
+    {
+      "label": "Raw threshold control",
+      "threshold": 0.55,
+      "precision": 0.7754237288135594,
+      "recall": 0.7593360995850622,
+      "f1": 0.7672955974842768,
+      "fdr": 0.2245762711864407,
+      "tp": 183,
+      "fp": 53,
+      "fn": 58,
+      "gt": 241,
+      "small_recall": 0.6634615384615384,
+      "ap50": 0.8344535118512477,
+      "ap": 0.6781849315306745
+    }
+  ],
+  "learned_weight": 0.5,
+  "ceilings": {
+    "global": {
+      "geometric_recall_ceiling": 0.8506224066390041,
+      "class_aware_recall_ceiling": 0.8340248962655602,
+      "small_geometric_ceiling": 0.7788461538461539
+    },
+    "baseline_raw": {
+      "geometric_recall_ceiling": 0.91701244813278,
+      "class_aware_recall_ceiling": 0.9004149377593361,
+      "small_geometric_ceiling": 0.875
+    },
+    "baseline": {
+      "geometric_recall_ceiling": 0.9004149377593361,
+      "class_aware_recall_ceiling": 0.8879668049792531,
+      "small_geometric_ceiling": 0.8653846153846154
+    },
+    "candidate_raw": {
+      "geometric_recall_ceiling": 0.9336099585062241,
+      "class_aware_recall_ceiling": 0.91701244813278,
+      "small_geometric_ceiling": 0.9038461538461539
+    },
+    "pool": {
+      "geometric_recall_ceiling": 0.9045643153526971,
+      "class_aware_recall_ceiling": 0.8921161825726142,
+      "small_geometric_ceiling": 0.8846153846153846
+    }
+  },
+  "runtime": {
+    "baseline_seconds": {
+      "total": 189.7828709849964,
+      "median": 6.29409987949839,
+      "p95": 8.275837673149544
+    },
+    "candidate_seconds": {
+      "total": 520.5703778029892,
+      "median": 14.138315194501047,
+      "p95": 17.200448200749992
+    },
+    "baseline_passes": {
+      "total": 132.0,
+      "median": 5.0,
+      "p95": 5.0
+    },
+    "candidate_passes": {
+      "total": 364.0,
+      "median": 11.0,
+      "p95": 11.0
+    }
+  },
+  "peak_rss_bytes": 837955584,
+  "threads": 2,
+  "paired_intervals": {
+    "precision": {
+      "delta": 0.01880026637979615,
+      "percentile_95": [
+        0.0,
+        0.03501218808603471
+      ],
+      "valid_resamples": 10000
+    },
+    "recall": {
+      "delta": 0.012448132780082943,
+      "percentile_95": [
+        -0.015873015873015817,
+        0.03941048742546024
+      ],
+      "valid_resamples": 10000
+    },
+    "f1": {
+      "delta": 0.015637323822914162,
+      "percentile_95": [
+        -0.002215937748876248,
+        0.031094988472968703
+      ],
+      "valid_resamples": 10000
+    }
+  },
+  "rf_detr": {
+    "scope": "Native closed COCO proposal source comparison. No full hybrid or open-vocabulary accuracy claim.",
+    "choice": {
+      "view": "rf_global",
+      "threshold": 0.4
+    },
+    "validation_gate_passed": false,
+    "test_gate_passed": false,
+    "rows": [
+      {
+        "label": "Existing uniform RT-DETR",
+        "threshold": 0.5,
+        "precision": 0.7654320987654321,
+        "recall": 0.7717842323651453,
+        "f1": 0.768595041322314,
+        "tp": 186,
+        "fp": 57,
+        "fn": 55,
+        "small_recall": 0.6826923076923077,
+        "ap": 0.6743652486931815
+      },
+      {
+        "label": "RF-DETR global (.50)",
+        "threshold": 0.5,
+        "precision": 0.8762886597938144,
+        "recall": 0.7053941908713693,
+        "f1": 0.7816091954022989,
+        "tp": 170,
+        "fp": 24,
+        "fn": 71,
+        "small_recall": 0.6057692307692307,
+        "ap": 0.6698980963291703
+      },
+      {
+        "label": "RF-DETR tiled (.50)",
+        "threshold": 0.5,
+        "precision": 0.8114035087719298,
+        "recall": 0.7676348547717843,
+        "f1": 0.7889125799573561,
+        "tp": 185,
+        "fp": 43,
+        "fn": 56,
+        "small_recall": 0.7019230769230769,
+        "ap": 0.6837411895834271
+      },
+      {
+        "label": "Frozen RF-DETR choice",
+        "threshold": 0.4,
+        "precision": 0.8197424892703863,
+        "recall": 0.7925311203319502,
+        "f1": 0.8059071729957806,
+        "tp": 191,
+        "fp": 42,
+        "fn": 50,
+        "small_recall": 0.7596153846153846,
+        "ap": 0.6698980963291703
+      }
+    ],
+    "ceilings": {
+      "baseline": {
+        "geometric": 0.9004149377593361,
+        "class_aware": 0.8879668049792531,
+        "small_geometric": 0.8653846153846154
+      },
+      "baseline_raw": {
+        "geometric": 0.91701244813278,
+        "class_aware": 0.9004149377593361,
+        "small_geometric": 0.875
+      },
+      "rf_global": {
+        "geometric": 0.8547717842323651,
+        "class_aware": 0.8423236514522822,
+        "small_geometric": 0.7980769230769231
+      },
+      "rf_uniform_raw": {
+        "geometric": 0.9087136929460581,
+        "class_aware": 0.8879668049792531,
+        "small_geometric": 0.875
+      },
+      "rf_uniform": {
+        "geometric": 0.8838174273858921,
+        "class_aware": 0.8713692946058091,
+        "small_geometric": 0.8557692307692307
+      }
+    },
+    "runtime": {
+      "global_seconds": {
+        "total": 43.56492507401708,
+        "median": 1.0590620365001087,
+        "p95": 1.377458871850649
+      },
+      "uniform_seconds": {
+        "total": 145.3803794059968,
+        "median": 4.669777970000723,
+        "p95": 6.240020618751441
+      },
+      "global_passes": {
+        "total": 40.0,
+        "median": 1.0,
+        "p95": 1.0
+      },
+      "uniform_passes": {
+        "total": 136.0,
+        "median": 5.0,
+        "p95": 5.0
+      }
+    },
+    "peak_rss_bytes": 692334592,
+    "report_sha256": "4e98958f3eddfc74226999ef3f5eb735e6560a3dc10b1048ec9db6ba9907cebb"
+  }
+}

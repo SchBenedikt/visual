@@ -1,0 +1,322 @@
+[
+  {
+    "image_id": 342971,
+    "global_seconds": 1.141692086999683,
+    "uniform_seconds": 3.0342151379991265,
+    "global_passes": 1,
+    "uniform_passes": 3,
+    "unmapped_placeholders": 0
+  },
+  {
+    "image_id": 377486,
+    "global_seconds": 1.0222625440001138,
+    "uniform_seconds": 4.724801161999494,
+    "global_passes": 1,
+    "uniform_passes": 5,
+    "unmapped_placeholders": 0
+  },
+  {
+    "image_id": 500270,
+    "global_seconds": 0.8762173590002931,
+    "uniform_seconds": 4.672716662000312,
+    "global_passes": 1,
+    "uniform_passes": 5,
+    "unmapped_placeholders": 0
+  },
+  {
+    "image_id": 348243,
+    "global_seconds": 1.0339596049998363,
+    "uniform_seconds": 1.0341191349980363,
+    "global_passes": 1,
+    "uniform_passes": 1,
+    "unmapped_placeholders": 0
+  },
+  {
+    "image_id": 561889,
+    "global_seconds": 1.3230286310026713,
+    "uniform_seconds": 5.977033287002996,
+    "global_passes": 1,
+    "uniform_passes": 5,
+    "unmapped_placeholders": 0
+  },
+  {
+    "image_id": 508312,
+    "global_seconds": 1.3750147280006786,
+    "uniform_seconds": 4.268529008000769,
+    "global_passes": 1,
+    "uniform_passes": 3,
+    "unmapped_placeholders": 0
+  },
+  {
+    "image_id": 460160,
+    "global_seconds": 1.3245364140020683,
+    "uniform_seconds": 6.725952815002529,
+    "global_passes": 1,
+    "uniform_passes": 5,
+    "unmapped_placeholders": 0
+  },
+  {
+    "image_id": 396903,
+    "global_seconds": 1.4238976050000929,
+    "uniform_seconds": 5.560780429997976,
+    "global_passes": 1,
+    "uniform_passes": 5,
+    "unmapped_placeholders": 0
+  },
+  {
+    "image_id": 407868,
+    "global_seconds": 1.1640726660007203,
+    "uniform_seconds": 5.294888470998558,
+    "global_passes": 1,
+    "uniform_passes": 5,
+    "unmapped_placeholders": 0
+  },
+  {
+    "image_id": 481413,
+    "global_seconds": 1.207850356000563,
+    "uniform_seconds": 1.2078985879998072,
+    "global_passes": 1,
+    "uniform_passes": 1,
+    "unmapped_placeholders": 0
+  },
+  {
+    "image_id": 430875,
+    "global_seconds": 1.2547255540011975,
+    "uniform_seconds": 1.2548393639990536,
+    "global_passes": 1,
+    "uniform_passes": 1,
+    "unmapped_placeholders": 0
+  },
+  {
+    "image_id": 347254,
+    "global_seconds": 1.1458713339998212,
+    "uniform_seconds": 3.1469968749988766,
+    "global_passes": 1,
+    "uniform_passes": 3,
+    "unmapped_placeholders": 0
+  },
+  {
+    "image_id": 331075,
+    "global_seconds": 1.2356840300017211,
+    "uniform_seconds": 1.235721116001514,
+    "global_passes": 1,
+    "uniform_passes": 1,
+    "unmapped_placeholders": 0
+  },
+  {
+    "image_id": 404805,
+    "global_seconds": 1.03427586700127,
+    "uniform_seconds": 1.0342994530001306,
+    "global_passes": 1,
+    "uniform_passes": 1,
+    "unmapped_placeholders": 0
+  },
+  {
+    "image_id": 510329,
+    "global_seconds": 1.2660634429994388,
+    "uniform_seconds": 5.8277147879998665,
+    "global_passes": 1,
+    "uniform_passes": 5,
+    "unmapped_placeholders": 0
+  },
+  {
+    "image_id": 577932,
+    "global_seconds": 0.9424118239985546,
+    "uniform_seconds": 4.907571091000136,
+    "global_passes": 1,
+    "uniform_passes": 5,
+    "unmapped_placeholders": 0
+  },
+  {
+    "image_id": 445439,
+    "global_seconds": 1.0169598760003282,
+    "uniform_seconds": 1.017165634999401,
+    "global_passes": 1,
+    "uniform_passes": 1,
+    "unmapped_placeholders": 0
+  },
+  {
+    "image_id": 397639,
+    "global_seconds": 1.0984973790000367,
+    "uniform_seconds": 1.098522085998411,
+    "global_passes": 1,
+    "uniform_passes": 1,
+    "unmapped_placeholders": 0
+  },
+  {
+    "image_id": 457559,
+    "global_seconds": 1.0541787149995798,
+    "uniform_seconds": 5.575992391000909,
+    "global_passes": 1,
+    "uniform_passes": 5,
+    "unmapped_placeholders": 0
+  },
+  {
+    "image_id": 329219,
+    "global_seconds": 0.9375390150016756,
+    "uniform_seconds": 5.6786179059999995,
+    "global_passes": 1,
+    "uniform_passes": 5,
+    "unmapped_placeholders": 0
+  },
+  {
+    "image_id": 562059,
+    "global_seconds": 1.0254479030008952,
+    "uniform_seconds": 1.0255007519990613,
+    "global_passes": 1,
+    "uniform_passes": 1,
+    "unmapped_placeholders": 0
+  },
+  {
+    "image_id": 519338,
+    "global_seconds": 1.1331094380002469,
+    "uniform_seconds": 1.1331338140007574,
+    "global_passes": 1,
+    "uniform_passes": 1,
+    "unmapped_placeholders": 0
+  },
+  {
+    "image_id": 305343,
+    "global_seconds": 1.0974136469994846,
+    "uniform_seconds": 1.0974395359990012,
+    "global_passes": 1,
+    "uniform_passes": 1,
+    "unmapped_placeholders": 0
+  },
+  {
+    "image_id": 472030,
+    "global_seconds": 1.2601140100014163,
+    "uniform_seconds": 1.2601403199987544,
+    "global_passes": 1,
+    "uniform_passes": 1,
+    "unmapped_placeholders": 0
+  },
+  {
+    "image_id": 418062,
+    "global_seconds": 1.4728271250023681,
+    "uniform_seconds": 6.453903139001341,
+    "global_passes": 1,
+    "uniform_passes": 5,
+    "unmapped_placeholders": 0
+  },
+  {
+    "image_id": 314182,
+    "global_seconds": 1.217654333999235,
+    "uniform_seconds": 3.536480668997683,
+    "global_passes": 1,
+    "uniform_passes": 3,
+    "unmapped_placeholders": 0
+  },
+  {
+    "image_id": 333402,
+    "global_seconds": 1.040938145997643,
+    "uniform_seconds": 5.237833403996774,
+    "global_passes": 1,
+    "uniform_passes": 5,
+    "unmapped_placeholders": 0
+  },
+  {
+    "image_id": 490171,
+    "global_seconds": 0.9013553869990574,
+    "uniform_seconds": 0.9013900789977924,
+    "global_passes": 1,
+    "uniform_passes": 1,
+    "unmapped_placeholders": 0
+  },
+  {
+    "image_id": 430961,
+    "global_seconds": 0.8914207540001371,
+    "uniform_seconds": 0.8914603230005014,
+    "global_passes": 1,
+    "uniform_passes": 1,
+    "unmapped_placeholders": 0
+  },
+  {
+    "image_id": 310980,
+    "global_seconds": 1.0003875160000462,
+    "uniform_seconds": 4.724407689001964,
+    "global_passes": 1,
+    "uniform_passes": 5,
+    "unmapped_placeholders": 0
+  },
+  {
+    "image_id": 388258,
+    "global_seconds": 0.8915292809979292,
+    "uniform_seconds": 4.741839248999895,
+    "global_passes": 1,
+    "uniform_passes": 5,
+    "unmapped_placeholders": 0
+  },
+  {
+    "image_id": 328430,
+    "global_seconds": 0.9744994370012137,
+    "uniform_seconds": 6.228763644001447,
+    "global_passes": 1,
+    "uniform_passes": 5,
+    "unmapped_placeholders": 0
+  },
+  {
+    "image_id": 419882,
+    "global_seconds": 1.0715661220019683,
+    "uniform_seconds": 4.89275298800203,
+    "global_passes": 1,
+    "uniform_passes": 5,
+    "unmapped_placeholders": 0
+  },
+  {
+    "image_id": 296317,
+    "global_seconds": 1.0957395490004274,
+    "uniform_seconds": 4.885289372999978,
+    "global_passes": 1,
+    "uniform_passes": 5,
+    "unmapped_placeholders": 0
+  },
+  {
+    "image_id": 311928,
+    "global_seconds": 0.9565354580008716,
+    "uniform_seconds": 4.6668392780011345,
+    "global_passes": 1,
+    "uniform_passes": 5,
+    "unmapped_placeholders": 0
+  },
+  {
+    "image_id": 365387,
+    "global_seconds": 0.9307321960004629,
+    "uniform_seconds": 4.986982964001072,
+    "global_passes": 1,
+    "uniform_passes": 5,
+    "unmapped_placeholders": 0
+  },
+  {
+    "image_id": 511076,
+    "global_seconds": 1.0639453580006375,
+    "uniform_seconds": 4.796226926999225,
+    "global_passes": 1,
+    "uniform_passes": 5,
+    "unmapped_placeholders": 0
+  },
+  {
+    "image_id": 469192,
+    "global_seconds": 0.9081074220011942,
+    "uniform_seconds": 5.100308630000654,
+    "global_passes": 1,
+    "uniform_passes": 5,
+    "unmapped_placeholders": 0
+  },
+  {
+    "image_id": 484296,
+    "global_seconds": 0.9252442079996399,
+    "uniform_seconds": 0.9252933919997304,
+    "global_passes": 1,
+    "uniform_passes": 1,
+    "unmapped_placeholders": 0
+  },
+  {
+    "image_id": 313454,
+    "global_seconds": 0.8276187510018644,
+    "uniform_seconds": 4.616017835000093,
+    "global_passes": 1,
+    "uniform_passes": 5,
+    "unmapped_placeholders": 0
+  }
+]

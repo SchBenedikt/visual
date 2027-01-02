@@ -295,3 +295,133 @@ def proposal_research_card(path: Path, *, performance=False):
             )
         with st.expander("Proposal research provenance"):
             st.json(report["sources_sha256"])
+
+
+def multiview_research_card(path: Path, *, performance=False):
+    """Keep the new source-aware experiment explicitly apart from production recognition."""
+    if not path.is_file():
+        return
+    report = json.loads(path.read_text(encoding="utf-8"))
+    if report.get("schema") != "visual-multiview-research-v1":
+        st.warning("Unsupported multiview research report schema.")
+        return
+    with st.container(border=True):
+        st.subheader("Learned multiview proposal admission — research")
+        sizes = report["images"]
+        st.caption(
+            f"{sizes['train']} training · {sizes['validation']} validation · {sizes['test']} held-out images · closed COCO branch only"
+        )
+        st.caption(report["scope"])
+        if report["validation_gate_passed"] and report["test_gate_passed"]:
+            st.info(
+                "Both experimental gates passed. Production recognition is unchanged; independent full-hybrid validation remains necessary."
+            )
+        else:
+            st.warning("The experimental quality gate failed. Production recognition is unchanged.")
+        if performance:
+            runtime = report["runtime"]
+            _table(
+                [
+                    {
+                        "Report": name,
+                        "Median per image": f"{runtime[key + '_seconds']['median']:.2f} s",
+                        "P95": f"{runtime[key + '_seconds']['p95']:.2f} s",
+                        "Detector passes": f"{runtime[key + '_passes']['total']:.0f}",
+                    }
+                    for key, name in (
+                        ("baseline", "Existing uniform"),
+                        ("candidate", "Fine multiview"),
+                    )
+                ]
+            )
+            st.metric("Peak process RSS", f"{report['peak_rss_bytes'] / 1024**3:.2f} GiB")
+            st.caption(
+                f"CPU · {report['threads']} threads. Candidate wall time includes shared baseline work and additional inference; not whole-application performance."
+            )
+        else:
+            _table(
+                [
+                    {
+                        "Report": r["label"],
+                        "Precision": _percent(r["precision"]),
+                        "Recall": _percent(r["recall"]),
+                        "F1": _percent(r["f1"]),
+                        "Small recall": _percent(r["small_recall"]),
+                        "mAP@50:95": _percent(r["ap"]),
+                        "TP": r["tp"],
+                        "FP": r["fp"],
+                    }
+                    for r in report["rows"]
+                ]
+            )
+            names = {
+                "global": "Global only",
+                "baseline_raw": "Uniform raw pool",
+                "baseline": "Uniform fused pool",
+                "candidate_raw": "Additional fine raw pool",
+                "pool": "Fine fused pool",
+            }
+            _table(
+                [
+                    {
+                        "Proposal pool": names[k],
+                        "Geometry oracle": _percent(v["geometric_recall_ceiling"]),
+                        "Class-aware oracle": _percent(v["class_aware_recall_ceiling"]),
+                        "Small geometry oracle": _percent(v["small_geometric_ceiling"]),
+                    }
+                    for k, v in report["ceilings"].items()
+                ]
+            )
+            st.caption(
+                "Oracle ceilings are ground-truth-assisted maximum one-to-one matches, not achieved inference accuracy. Ranked scores are not calibrated probabilities. Universal 90–99% accuracy is not demonstrated."
+            )
+        native = report.get("rf_detr")
+        if native:
+            st.subheader("Native RF-DETR replacement — research")
+            st.caption(native["scope"])
+            if native["validation_gate_passed"] and native["test_gate_passed"]:
+                st.info(
+                    "RF-DETR experimental gates passed; full Visual integration remains unvalidated."
+                )
+            else:
+                st.warning(
+                    "RF-DETR experimental quality gate failed; production remains unchanged."
+                )
+            if performance:
+                _table(
+                    [
+                        {
+                            "View": label,
+                            "Median per image": f"{native['runtime'][key + '_seconds']['median']:.2f} s",
+                            "P95": f"{native['runtime'][key + '_seconds']['p95']:.2f} s",
+                        }
+                        for key, label in (
+                            ("global", "RF-DETR global"),
+                            ("uniform", "RF-DETR tiled"),
+                        )
+                    ]
+                )
+                st.metric(
+                    "RF-DETR peak process RSS", f"{native['peak_rss_bytes'] / 1024**3:.2f} GiB"
+                )
+            else:
+                _table(
+                    [
+                        {
+                            "Report": r["label"],
+                            "Precision": _percent(r["precision"]),
+                            "Recall": _percent(r["recall"]),
+                            "F1": _percent(r["f1"]),
+                            "Small recall": _percent(r["small_recall"]),
+                            "mAP@50:95": _percent(r["ap"]),
+                            "TP": r["tp"],
+                            "FP": r["fp"],
+                        }
+                        for r in native["rows"]
+                    ]
+                )
+                st.caption(
+                    "Same held-out captures as multiview; both protocols were frozen before outcomes. No test tuning."
+                )
+        with st.expander("Multiview research provenance"):
+            st.json(report["source_hashes"])

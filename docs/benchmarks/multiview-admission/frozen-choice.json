@@ -1,0 +1,14 @@
+{
+  "head_sha256": "d792624800b0d135fdf89b4234142b08ac474decb41613312d936a3ee6fdeb14",
+  "protocol_sha256": "04a07b5ecf82e7591d219cab97b7082dc44f3fcdfc2ae11b4aea7e718874e4ae",
+  "selection": {
+    "candidate": {
+      "weight": 0.5,
+      "threshold": 0.45
+    },
+    "control": {
+      "weight": 0.0,
+      "threshold": 0.55
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "visual-multiview-admission-archive-v1",
+  "files": {
+    "selection.json": "e174c2e3b744ad57076ee00c0703fcd9c2cdeea8f1ae84f363ae046f25bc9e1b",
+    "annotations.json": "0bd289a52dba1ea4418e9384c5a3b2971c300c229a55d0c1e8ea9836c36e9d36",
+    "annotations.LICENSE.md": "9c574edcb611481c792603d46d1b42a46936b9f652073a996f554b842f7e4baa",
+    "frozen-protocol.json": "04a07b5ecf82e7591d219cab97b7082dc44f3fcdfc2ae11b4aea7e718874e4ae",
+    "head.json": "d792624800b0d135fdf89b4234142b08ac474decb41613312d936a3ee6fdeb14",
+    "frozen-choice.json": "4c32fa653cd37ffc38145b4c27b1ef84de99fba08ac121de5c7ce8d7ae0ef906",
+    "validation-candidates.json": "b4137eef6763e86016b642f3884c8ed9d7996459dbc4f57ed4363daff3e061a1",
+    "validation-report.json": "fa3e774739ff2a753a6d0e3cd5ca8c175e90ab7be9481a040a7b5cf723cf7cf1",
+    "report.json": "4047c2f0f245cbc1c0805bf20b6efafeae42d7a57c6c0dd6406fc013650eb14b",
+    "test-predictions.json": "c5463ed5d4c00f1289cec010f4c7e868c54da098198d3a35bfa855c47b6ccd97",
+    "illustrations-reference.json": "0e984f4dce14fa4a7e2343b8a56e1d8ca126ffa587f0961faa9e466847312fa7",
+    "photo-attribution.json": "6ba26269fd6c00fbd392abc2fa005183caf02e1cf99d73bedaf1a2933ff6923a",
+    "detector-model-manifest.json": "fb17d539ed8784f1dc4257ebd7fef8e965142059b179f8cf02a1726a31f88f34",
+    "train-rows.json": "a52e64c4f50cf0af496867a86e68919d24a26f7c68e0472be1379ce03292d4ad",
+    "train-timings.json": "8cff3a36c251f0c02221dd84ff8ad85d493f1c8e5b7393baa06708a4e6ca8e80",
+    "validation-rows.json": "2f950fd8dda600caee181287dfa20c3b859eee1293ecdcaddf0e1a62bf234275",
+    "validation-timings.json": "b50d67f8899dde0be17b4c94ca516c52b0296cb306358df76d92095fb5fb2650",
+    "test-rows.json": "8d906f6a24870eaf67062de8d5b85ffacf19cd042253b3cd7bdfa86608b4e82d",
+    "test-timings.json": "875a0638da766d733365b74bf97c94ec00d144c41ce4d3ec68428b3d55843fb6"
+  }
+}

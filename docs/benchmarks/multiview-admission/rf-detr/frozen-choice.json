@@ -1,0 +1,8 @@
+{
+  "choice": {
+    "view": "rf_global",
+    "threshold": 0.4
+  },
+  "protocol_sha256": "7d981ae5a02ea0b5f2634e772f9dbe67fb59af815d2fed45306d38ea6ef4a1f6",
+  "model_manifest_sha256": "2f830334c8ff355476b98f8b36f32ec265d9d9966f6312c7917dfe26e12d2ce5"
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "visual-rfdetr-archive-v1",
+  "files": {
+    "frozen-protocol.json": "7d981ae5a02ea0b5f2634e772f9dbe67fb59af815d2fed45306d38ea6ef4a1f6",
+    "model-manifest.json": "2f830334c8ff355476b98f8b36f32ec265d9d9966f6312c7917dfe26e12d2ce5",
+    "frozen-choice.json": "28e6d8c1af8839f8dfb9efbdb0d3d9449341438332ae4fce176db6d7e8456886",
+    "validation-candidates.json": "2b3cb35cefe7144c725176ef612a04dceb481411bdd88c3bf1da236117d734ae",
+    "report.json": "4e98958f3eddfc74226999ef3f5eb735e6560a3dc10b1048ec9db6ba9907cebb",
+    "validation-rows.json": "fc04ae3ceccba31a36a1eceeae34ec8c72bc36948e51f9acdc9d09323ec2e727",
+    "validation-timings.json": "a41311a2461e50b287c2eb42e981230bf9427f86088994b6c62a85a479124214",
+    "test-rows.json": "f1f8c9ba684a5f998840d6366469f00313b36c24e507281872ad079a9e32d68d",
+    "test-timings.json": "3710cf68a1fc151371b125a14ef0506ef8ad5263a637430f4c6f08af92efa7e2"
+  },
+  "baseline_files": {
+    "selection.json": "e174c2e3b744ad57076ee00c0703fcd9c2cdeea8f1ae84f363ae046f25bc9e1b",
+    "annotations.json": "0bd289a52dba1ea4418e9384c5a3b2971c300c229a55d0c1e8ea9836c36e9d36",
+    "validation-rows.json": "2f950fd8dda600caee181287dfa20c3b859eee1293ecdcaddf0e1a62bf234275",
+    "test-rows.json": "8d906f6a24870eaf67062de8d5b85ffacf19cd042253b3cd7bdfa86608b4e82d"
+  }
+}
