@@ -1,0 +1,944 @@
+{
+  "scope": "Previously used public training image; feasibility only, no accuracy measurement",
+  "prior_image_id": 561256,
+  "device": "mps",
+  "torch": "2.16.0",
+  "mps_available": true,
+  "mps_recommended_bytes": 19069665280,
+  "model_pins": {
+    "native": {
+      "detector": "fb17d539ed8784f1dc4257ebd7fef8e965142059b179f8cf02a1726a31f88f34",
+      "semantic": "0e80798603a242dd278c38cab7d4935bcdc24b2d46e5120b37c630df96c62f83"
+    },
+    "rf": {
+      "source": "Roboflow/rf-detr-large",
+      "revision": "f62f7dd5252b61097cbace33886045816dadbde9",
+      "license": "Apache-2.0 (official model card and upstream size-specific license table)",
+      "sha256": {
+        "config.json": "6630951d97cc8dd2f32da43df7c79af153b032f6df196bbe9bf9e47bd7be0c0c",
+        "preprocessor_config.json": "7bd6854cb9798f22bb0e1ec3c4e7ae4da9192623c4aee7c3a3991d5fbd9f28f7",
+        "model.safetensors": "1ec604598aea748627eb5755a9989f3c80839fc7fb977a91bfba107ee76fcd7d",
+        "README.md": "1e0d52a66f3b1132c673c29f2bc8b665e03a6b63e5f0bffc4ff4a6823741d1b3"
+      }
+    },
+    "planned_optional": {
+      "open_vocabulary": [
+        "IDEA-Research/grounding-dino-tiny",
+        "a2bb814dd30d776dcf7e30523b00659f4f141c71"
+      ],
+      "open_vocabulary_owl": [
+        "google/owlv2-base-patch16-ensemble",
+        "cfd3195ba4ea9592eec887ded089f4c08eff231d"
+      ],
+      "generative": [
+        "florence-community/Florence-2-base",
+        "00921df66db728a9ceb750f5eca43e5c203a2051"
+      ],
+      "segmentation": [
+        "facebook/sam2.1-hiera-tiny",
+        "de431c4043854a71d8101e17995dfe596bf101a5"
+      ]
+    }
+  },
+  "full_hybrid": {
+    "seconds": 23.577946541830897,
+    "predictions": 27,
+    "embedding_dimension": 768,
+    "regions": 21,
+    "stages": [
+      [
+        "discovery"
+      ],
+      [
+        "detection",
+        0
+      ],
+      [
+        "detection",
+        1
+      ],
+      [
+        "detection",
+        2
+      ],
+      [
+        "detection",
+        3
+      ],
+      [
+        "detection",
+        4
+      ],
+      [
+        "detection",
+        5
+      ],
+      [
+        "detection",
+        6
+      ],
+      [
+        "detection",
+        7
+      ],
+      [
+        "detection",
+        8
+      ],
+      [
+        "detection",
+        9
+      ],
+      [
+        "detection",
+        10
+      ],
+      [
+        "detection",
+        11
+      ],
+      [
+        "detection",
+        12
+      ],
+      [
+        "detection",
+        13
+      ],
+      [
+        "detection",
+        14
+      ],
+      [
+        "detection",
+        15
+      ],
+      [
+        "detection",
+        16
+      ],
+      [
+        "detection",
+        17
+      ],
+      [
+        "generative",
+        17
+      ],
+      [
+        "object_evidence",
+        19
+      ],
+      [
+        "semantics"
+      ]
+    ],
+    "analysis": {
+      "global_detections": 3,
+      "pre_merge": 9,
+      "post_merge": 35,
+      "tiles": [
+        [
+          0.0,
+          0.0,
+          0.55625,
+          0.55625
+        ],
+        [
+          0.44375,
+          0.0,
+          1.0,
+          0.55625
+        ],
+        [
+          0.0,
+          0.44375,
+          0.55625,
+          1.0
+        ],
+        [
+          0.44375,
+          0.44375,
+          1.0,
+          1.0
+        ]
+      ],
+      "detector_passes": 19,
+      "custom_detections": 0,
+      "suppressed_conflicts": [],
+      "extended_vocabulary": {
+        "mode": "auto",
+        "budget": 12,
+        "passes": 10,
+        "groups": [
+          "architecture_art",
+          "wearables_audio",
+          "nature",
+          "everyday",
+          "work_technology",
+          "outdoors_travel",
+          "public_space_infrastructure",
+          "image_conditioned",
+          "wearables_focus",
+          "eyewear_region"
+        ],
+        "status": "applied",
+        "warnings": [],
+        "threshold": 0.3,
+        "discovery_candidates": [
+          {
+            "category": "object.household.mirror",
+            "raw_score": 0.039105627685785294
+          },
+          {
+            "category": "object.clothing.dress",
+            "raw_score": 0.002481912961229682
+          },
+          {
+            "category": "object.household.towel",
+            "raw_score": 0.001372991013340652
+          },
+          {
+            "category": "object.clothing.shorts",
+            "raw_score": 0.0007691980572417378
+          },
+          {
+            "category": "object.household.curtain",
+            "raw_score": 0.00024064193712547421
+          },
+          {
+            "category": "object.structure.ceiling",
+            "raw_score": 0.00021464771998580545
+          },
+          {
+            "category": "object.clothing.button",
+            "raw_score": 0.00014697739970870316
+          },
+          {
+            "category": "object.clothing.coat",
+            "raw_score": 0.0001342805044259876
+          }
+        ],
+        "discovery_method": "SigLIP concept retrieval; grounding required",
+        "detections": 35
+      },
+      "discovery_seconds": 5.383983999956399,
+      "detector_seconds": 12.469207291956991,
+      "generative": {
+        "text": "bracelet, camera, fancy dress, glasses, mirror, necklace, sink, soap dispenser",
+        "proposals": [
+          {
+            "category": "object.accessory.bracelet",
+            "label": "bracelet",
+            "box": [
+              0.721875,
+              0.5375,
+              0.778125,
+              0.60625
+            ]
+          },
+          {
+            "category": "object.accessory.bracelet",
+            "label": "bracelet",
+            "box": [
+              0.503125,
+              0.8791666666666667,
+              0.540625,
+              0.91875
+            ]
+          },
+          {
+            "category": "object.accessory.bracelet",
+            "label": "bracelet",
+            "box": [
+              0.50625,
+              0.85625,
+              0.54375,
+              0.8854166666666666
+            ]
+          },
+          {
+            "category": "object.electronics.camera",
+            "label": "camera",
+            "box": [
+              0.6546875,
+              0.43125,
+              0.7375,
+              0.5166666666666667
+            ]
+          },
+          {
+            "category": "object.other.fancy_dress",
+            "label": "fancy dress",
+            "box": [
+              0.5203125,
+              0.58125,
+              0.840625,
+              0.9979166666666667
+            ]
+          },
+          {
+            "category": "object.other.glasses",
+            "label": "glasses",
+            "box": [
+              0.5921875,
+              0.35208333333333336,
+              0.7,
+              0.3875
+            ]
+          },
+          {
+            "category": "object.household.mirror",
+            "label": "mirror",
+            "box": [
+              0.159375,
+              0.0,
+              0.9984375,
+              0.9979166666666667
+            ]
+          },
+          {
+            "category": "object.accessory.necklace",
+            "label": "necklace",
+            "box": [
+              0.6078125,
+              0.46875,
+              0.65625,
+              0.5208333333333334
+            ]
+          },
+          {
+            "category": "object.household.sink",
+            "label": "sink",
+            "box": [
+              0.7984375,
+              0.6291666666666667,
+              0.9984375,
+              0.73125
+            ]
+          },
+          {
+            "category": "object.other.soap_dispenser",
+            "label": "soap dispenser",
+            "box": [
+              0.2203125,
+              0.42291666666666666,
+              0.2953125,
+              0.6666666666666666
+            ]
+          }
+        ],
+        "model": "florence-community/Florence-2-base",
+        "revision": "00921df66db728a9ceb750f5eca43e5c203a2051"
+      },
+      "generative_seconds": 3.6598762501962483,
+      "source_specialization": {
+        "status": "applied",
+        "closed_baseline_count": 4,
+        "broad_alternative_count": 18,
+        "novel_closed_enabled": false,
+        "alternate_proposal_count": 35,
+        "alternate_proposals_truncated": false,
+        "alternate_proposals": [
+          {
+            "category": "object.accessory.necklace",
+            "box": [
+              0.6070724487304687,
+              0.47108399073282875,
+              0.6571001052856446,
+              0.5226901690165202
+            ],
+            "score": 0.7804597616195679,
+            "score_type": "open_vocabulary_raw_score",
+            "model": "IDEA-Research/grounding-dino-tiny",
+            "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+            "evidence_level": "cross_detector",
+            "uncertain": true,
+            "reason": "alternate_broad_baseline"
+          },
+          {
+            "category": "object.electronics.camera",
+            "box": [
+              0.6539988994598389,
+              0.43145074844360354,
+              0.7390524864196777,
+              0.5187077522277832
+            ],
+            "score": 0.7746830582618713,
+            "score_type": "open_vocabulary_raw_score",
+            "model": "IDEA-Research/grounding-dino-tiny",
+            "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+            "evidence_level": "cross_detector",
+            "uncertain": true,
+            "reason": "alternate_broad_baseline"
+          },
+          {
+            "category": "object.accessory.hat",
+            "box": [
+              0.5756073474884034,
+              0.2504637877146403,
+              0.7380605220794678,
+              0.40945618947347007
+            ],
+            "score": 0.7666413187980652,
+            "score_type": "open_vocabulary_raw_score",
+            "model": "IDEA-Research/grounding-dino-tiny",
+            "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+            "evidence_level": "candidate",
+            "uncertain": true,
+            "reason": "alternate_broad_baseline"
+          },
+          {
+            "category": "object.accessory.sunglasses",
+            "box": [
+              0.6027162551879883,
+              0.35121542612711587,
+              0.6969363927841187,
+              0.3878605365753174
+            ],
+            "score": 0.7033349871635437,
+            "score_type": "open_vocabulary_raw_score",
+            "model": "IDEA-Research/grounding-dino-tiny",
+            "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+            "evidence_level": "candidate",
+            "uncertain": true,
+            "reason": "alternate_broad_baseline"
+          },
+          {
+            "category": "object.structure.ceiling",
+            "box": [
+              0.1614666223526001,
+              0.00036072731018066406,
+              0.9985484123229981,
+              0.2242524782816569
+            ],
+            "score": 0.6530489325523376,
+            "score_type": "open_vocabulary_raw_score",
+            "model": "IDEA-Research/grounding-dino-tiny",
+            "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+            "evidence_level": "crop_supported",
+            "uncertain": true,
+            "reason": "alternate_broad_baseline"
+          },
+          {
+            "category": "object.household.lamp",
+            "box": [
+              0.5158039093017578,
+              0.11374014218648275,
+              0.5948441028594971,
+              0.2617752234141032
+            ],
+            "score": 0.6409961581230164,
+            "score_type": "open_vocabulary_raw_score",
+            "model": "IDEA-Research/grounding-dino-tiny",
+            "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+            "evidence_level": "candidate",
+            "uncertain": true,
+            "reason": "alternate_broad_baseline"
+          },
+          {
+            "category": "object.household.lamp",
+            "box": [
+              0.16422529220581056,
+              0.031338610251744586,
+              0.25100436210632326,
+              0.2218327522277832
+            ],
+            "score": 0.6398249268531799,
+            "score_type": "open_vocabulary_raw_score",
+            "model": "IDEA-Research/grounding-dino-tiny",
+            "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+            "evidence_level": "candidate",
+            "uncertain": true,
+            "reason": "alternate_broad_baseline"
+          },
+          {
+            "category": "object.household.lamp",
+            "box": [
+              0.30054030418395994,
+              0.15695899327596027,
+              0.37571015357971194,
+              0.29208803176879883
+            ],
+            "score": 0.629707932472229,
+            "score_type": "open_vocabulary_raw_score",
+            "model": "IDEA-Research/grounding-dino-tiny",
+            "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+            "evidence_level": "candidate",
+            "uncertain": true,
+            "reason": "alternate_broad_baseline"
+          },
+          {
+            "category": "object.household.lamp",
+            "box": [
+              0.6792672157287598,
+              0.08982010682423909,
+              0.7624981880187989,
+              0.24143824577331544
+            ],
+            "score": 0.6293887495994568,
+            "score_type": "open_vocabulary_raw_score",
+            "model": "IDEA-Research/grounding-dino-tiny",
+            "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+            "evidence_level": "candidate",
+            "uncertain": true,
+            "reason": "alternate_broad_baseline"
+          },
+          {
+            "category": "object.household.lamp",
+            "box": [
+              0.8513909339904785,
+              0.06980036894480388,
+              0.9412160873413086,
+              0.22465583483378093
+            ],
+            "score": 0.6233649849891663,
+            "score_type": "open_vocabulary_raw_score",
+            "model": "IDEA-Research/grounding-dino-tiny",
+            "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+            "evidence_level": "candidate",
+            "uncertain": true,
+            "reason": "alternate_broad_baseline"
+          },
+          {
+            "category": "object.accessory.bracelet",
+            "box": [
+              0.507817554473877,
+              0.8542704264322917,
+              0.5440774440765381,
+              0.8767971674601237
+            ],
+            "score": 0.5024628043174744,
+            "score_type": "open_vocabulary_raw_score",
+            "model": "IDEA-Research/grounding-dino-tiny",
+            "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+            "evidence_level": "cross_detector",
+            "uncertain": true,
+            "reason": "alternate_broad_baseline"
+          },
+          {
+            "category": "object.structure.building",
+            "box": [
+              0.0069043636322021484,
+              0.0048284828662872314,
+              0.9948400497436524,
+              0.995212173461914
+            ],
+            "score": 0.4929092824459076,
+            "score_type": "open_vocabulary_raw_score",
+            "model": "IDEA-Research/grounding-dino-tiny",
+            "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+            "evidence_level": "candidate",
+            "uncertain": true,
+            "reason": "alternate_broad_baseline"
+          },
+          {
+            "category": "object.accessory.wristwatch",
+            "box": [
+              0.7205000877380371,
+              0.5380905151367188,
+              0.7792258262634277,
+              0.6077226003011068
+            ],
+            "score": 0.46985283493995667,
+            "score_type": "open_vocabulary_raw_score",
+            "model": "IDEA-Research/grounding-dino-tiny",
+            "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+            "evidence_level": "candidate",
+            "uncertain": true,
+            "reason": "alternate_broad_baseline"
+          },
+          {
+            "category": "object.structure.door",
+            "box": [
+              0.28807220458984373,
+              0.2852105458577474,
+              0.48568310737609866,
+              0.8937179565429687
+            ],
+            "score": 0.4508039057254791,
+            "score_type": "open_vocabulary_raw_score",
+            "model": "IDEA-Research/grounding-dino-tiny",
+            "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+            "evidence_level": "candidate",
+            "uncertain": true,
+            "reason": "alternate_broad_baseline"
+          },
+          {
+            "category": "object.clothing.dress",
+            "box": [
+              0.5166993618011475,
+              0.48281087875366213,
+              0.8394280433654785,
+              0.9992719650268554
+            ],
+            "score": 0.43753835558891296,
+            "score_type": "open_vocabulary_raw_score",
+            "model": "IDEA-Research/grounding-dino-tiny",
+            "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+            "evidence_level": "crop_supported",
+            "uncertain": true,
+            "reason": "alternate_broad_baseline"
+          },
+          {
+            "category": "object.accessory.helmet",
+            "box": [
+              0.5754234313964843,
+              0.2515942414601644,
+              0.7382123947143555,
+              0.40981645584106446
+            ],
+            "score": 0.4109300971031189,
+            "score_type": "open_vocabulary_raw_score",
+            "model": "IDEA-Research/grounding-dino-tiny",
+            "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+            "evidence_level": "candidate",
+            "uncertain": true,
+            "reason": "alternate_broad_baseline"
+          },
+          {
+            "category": "object.household.picture_frame",
+            "box": [
+              0.8125977516174316,
+              0.4031139055887858,
+              0.9512204170227051,
+              0.5846396764119466
+            ],
+            "score": 0.4084729552268982,
+            "score_type": "open_vocabulary_raw_score",
+            "model": "IDEA-Research/grounding-dino-tiny",
+            "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+            "evidence_level": "candidate",
+            "uncertain": true,
+            "reason": "alternate_broad_baseline"
+          },
+          {
+            "category": "object.accessory.bracelet",
+            "box": [
+              0.720557165145874,
+              0.5389249801635743,
+              0.7782926082611084,
+              0.6063037236531575
+            ],
+            "score": 0.38668492436408997,
+            "score_type": "open_vocabulary_raw_score",
+            "model": "IDEA-Research/grounding-dino-tiny",
+            "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+            "evidence_level": "cross_detector",
+            "uncertain": true,
+            "reason": "alternate_broad_baseline"
+          },
+          {
+            "category": "object.household.towel",
+            "box": [
+              0.21972236633300782,
+              0.42162965138753256,
+              0.29356505870819094,
+              0.667860730489095
+            ],
+            "score": 0.3683769702911377,
+            "score_type": "open_vocabulary_raw_score",
+            "model": "IDEA-Research/grounding-dino-tiny",
+            "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+            "evidence_level": "candidate",
+            "uncertain": true,
+            "reason": "alternate_broad_baseline"
+          },
+          {
+            "category": "object.structure.market_stall",
+            "box": [
+              0.15906381607055664,
+              0.01875758171081543,
+              0.9939178466796875,
+              0.9925167719523112
+            ],
+            "score": 0.3598119020462036,
+            "score_type": "open_vocabulary_raw_score",
+            "model": "IDEA-Research/grounding-dino-tiny",
+            "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+            "evidence_level": "contradicted",
+            "uncertain": true,
+            "reason": "alternate_broad_baseline"
+          },
+          {
+            "category": "object.structure.window",
+            "box": [
+              0.8111945152282715,
+              0.40337985356648765,
+              0.9520256042480468,
+              0.5854792277018229
+            ],
+            "score": 0.3566976487636566,
+            "score_type": "open_vocabulary_raw_score",
+            "model": "IDEA-Research/grounding-dino-tiny",
+            "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+            "evidence_level": "candidate",
+            "uncertain": true,
+            "reason": "alternate_broad_baseline"
+          },
+          {
+            "category": "object.accessory.bracelet",
+            "box": [
+              0.5042940139770508,
+              0.906691042582194,
+              0.5370763778686524,
+              0.9212257385253906
+            ],
+            "score": 0.3558993637561798,
+            "score_type": "open_vocabulary_raw_score",
+            "model": "IDEA-Research/grounding-dino-tiny",
+            "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+            "evidence_level": "candidate",
+            "uncertain": true,
+            "reason": "alternate_broad_baseline"
+          },
+          {
+            "category": "object.household.curtain",
+            "box": [
+              0.31932127475738525,
+              0.33210058212280275,
+              0.46610426902770996,
+              0.6623473485310872
+            ],
+            "score": 0.34630903601646423,
+            "score_type": "open_vocabulary_raw_score",
+            "model": "IDEA-Research/grounding-dino-tiny",
+            "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+            "evidence_level": "candidate",
+            "uncertain": true,
+            "reason": "alternate_broad_baseline"
+          },
+          {
+            "category": "object.accessory.bracelet",
+            "box": [
+              0.5015474319458008,
+              0.879275894165039,
+              0.5400132179260254,
+              0.9012889862060547
+            ],
+            "score": 0.3463035523891449,
+            "score_type": "open_vocabulary_raw_score",
+            "model": "IDEA-Research/grounding-dino-tiny",
+            "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+            "evidence_level": "cross_detector",
+            "uncertain": true,
+            "reason": "alternate_broad_baseline"
+          },
+          {
+            "category": "object.clothing.shorts",
+            "box": [
+              0.5213919639587402,
+              0.7678517659505208,
+              0.8387013435363769,
+              0.9989142735799154
+            ],
+            "score": 0.3436489403247833,
+            "score_type": "open_vocabulary_raw_score",
+            "model": "IDEA-Research/grounding-dino-tiny",
+            "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+            "evidence_level": "candidate",
+            "uncertain": true,
+            "reason": "alternate_broad_baseline"
+          },
+          {
+            "category": "object.household.mirror",
+            "box": [
+              0.15827665328979493,
+              0.0014127492904663086,
+              0.9980401039123535,
+              0.9975595474243164
+            ],
+            "score": 0.33937209844589233,
+            "score_type": "open_vocabulary_raw_score",
+            "model": "IDEA-Research/grounding-dino-tiny",
+            "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+            "evidence_level": "cross_detector",
+            "uncertain": true,
+            "reason": "alternate_broad_baseline"
+          },
+          {
+            "category": "object.household.curtain",
+            "box": [
+              0.9644269943237305,
+              0.27866284052530926,
+              0.999459171295166,
+              0.8570950190226237
+            ],
+            "score": 0.3238770067691803,
+            "score_type": "open_vocabulary_raw_score",
+            "model": "IDEA-Research/grounding-dino-tiny",
+            "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+            "evidence_level": "candidate",
+            "uncertain": true,
+            "reason": "alternate_broad_baseline"
+          },
+          {
+            "category": "object.structure.stairs",
+            "box": [
+              0.3365534543991089,
+              0.6795405705769857,
+              0.4650115013122559,
+              0.8443635304768881
+            ],
+            "score": 0.31638723611831665,
+            "score_type": "open_vocabulary_raw_score",
+            "model": "IDEA-Research/grounding-dino-tiny",
+            "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+            "evidence_level": "candidate",
+            "uncertain": true,
+            "reason": "alternate_broad_baseline"
+          },
+          {
+            "category": "object.art.painting",
+            "box": [
+              0.8088153839111328,
+              0.40152193705240885,
+              0.9549108505249023,
+              0.5879859288533529
+            ],
+            "score": 0.31416764855384827,
+            "score_type": "open_vocabulary_raw_score",
+            "model": "IDEA-Research/grounding-dino-tiny",
+            "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+            "evidence_level": "candidate",
+            "uncertain": true,
+            "reason": "alternate_broad_baseline"
+          },
+          {
+            "category": "object.accessory.bracelet",
+            "box": [
+              0.7305877208709717,
+              0.5782073338826498,
+              0.7823460102081299,
+              0.617225710550944
+            ],
+            "score": 0.3136085569858551,
+            "score_type": "open_vocabulary_raw_score",
+            "model": "IDEA-Research/grounding-dino-tiny",
+            "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+            "evidence_level": "not_assessed",
+            "uncertain": true,
+            "reason": "alternate_broad_baseline"
+          },
+          {
+            "category": "object.structure.stage",
+            "box": [
+              0.2060903549194336,
+              0.704661242167155,
+              0.5217803955078125,
+              0.997028096516927
+            ],
+            "score": 0.30935919284820557,
+            "score_type": "open_vocabulary_raw_score",
+            "model": "IDEA-Research/grounding-dino-tiny",
+            "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+            "evidence_level": "not_assessed",
+            "uncertain": true,
+            "reason": "alternate_broad_baseline"
+          },
+          {
+            "category": "object.accessory.eyeglasses",
+            "box": [
+              0.5982161045074463,
+              0.3423506736755371,
+              0.7004895687103272,
+              0.39287757873535156
+            ],
+            "score": 0.3062775433063507,
+            "score_type": "open_vocabulary_raw_score",
+            "model": "IDEA-Research/grounding-dino-tiny",
+            "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+            "evidence_level": "not_assessed",
+            "uncertain": true,
+            "reason": "alternate_broad_baseline"
+          },
+          {
+            "category": "object.household.refrigerator",
+            "box": [
+              0.21641533374786376,
+              0.4218192418416341,
+              0.29226078987121584,
+              0.6703403472900391
+            ],
+            "score": 0.35903385281562805,
+            "score_type": "owlv2_raw_score",
+            "model": "google/owlv2-base-patch16-ensemble",
+            "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+            "objectness_raw": 0.2867112159729004,
+            "evidence_level": "candidate",
+            "uncertain": true,
+            "reason": "closed_alternative_not_emitted"
+          },
+          {
+            "category": "object.household.microwave",
+            "box": [
+              0.9642723083496094,
+              0.2785724322001139,
+              0.9983707427978515,
+              0.42820870081583656
+            ],
+            "score": 0.2032756358385086,
+            "score_type": "owlv2_raw_score",
+            "model": "google/owlv2-base-patch16-ensemble",
+            "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+            "objectness_raw": 0.2304004579782486,
+            "evidence_level": "candidate",
+            "uncertain": true,
+            "reason": "closed_alternative_not_emitted"
+          },
+          {
+            "category": "object.household.refrigerator",
+            "box": [
+              0.17597007751464844,
+              0.4088668505350749,
+              0.22387404441833497,
+              0.6950000127156576
+            ],
+            "score": 0.15585607290267944,
+            "score_type": "owlv2_raw_score",
+            "model": "google/owlv2-base-patch16-ensemble",
+            "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+            "objectness_raw": 0.20742493867874146,
+            "evidence_level": "candidate",
+            "uncertain": true,
+            "reason": "closed_alternative_not_emitted"
+          }
+        ],
+        "indexed_crop_vectors": 21,
+        "owl": {
+          "model": "google/owlv2-base-patch16-ensemble",
+          "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+          "threshold": 0.15,
+          "objectness_threshold": 0.2,
+          "budget": 4,
+          "passes": 2,
+          "groups": [
+            "joint_closed_and_curated",
+            "accessories_focus"
+          ],
+          "status": "applied",
+          "query_count": 154,
+          "detections": 27
+        },
+        "extra_stage_seconds": 3.1721313330344856
+      },
+      "region_assessment_seconds": 1.8091917079873383,
+      "region_assessed": 55,
+      "semantic_seconds": 0.25554416608065367,
+      "ocr_seconds": 1.2526288628578186e-07,
+      "size": [
+        640,
+        480
+      ]
+    }
+  },
+  "sam_mask_smoke": {
+    "seconds": 1.5657089999876916,
+    "width": 640,
+    "height": 480,
+    "runs": 921,
+    "model": "facebook/sam2.1-hiera-tiny"
+  },
+  "mps_allocated_bytes": 193430528,
+  "mps_driver_allocated_bytes": 1329381376
+}
