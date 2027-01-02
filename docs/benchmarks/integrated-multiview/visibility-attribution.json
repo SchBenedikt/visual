@@ -1,0 +1,182 @@
+{
+  "scope": "Post-hoc descriptive hidden target matching; no threshold tuning",
+  "validation": {
+    "baseline": {
+      "all_matched_targets": 76,
+      "visible_matched_targets": 49,
+      "all_matched_but_not_visible_targets": 27,
+      "visible_only_matches_due_to_matching_order": 0,
+      "lost_target_with_hidden_matched_box": 27,
+      "lost_target_hidden_reasons_nonexclusive": {
+        "native_score_below_strong_primary_convention": 27,
+        "person_excluded_from_crop_embedding": 10
+      },
+      "all_hidden_matched_boxes": 27,
+      "all_hidden_matched_reasons_nonexclusive": {
+        "native_score_below_strong_primary_convention": 27,
+        "person_excluded_from_crop_embedding": 10
+      },
+      "hidden_unmatched_boxes": 19,
+      "hidden_unmatched_reasons_nonexclusive": {
+        "native_score_below_strong_primary_convention": 18,
+        "person_excluded_from_crop_embedding": 5,
+        "internal_crop_edge_truncated": 3
+      },
+      "lost_target_categories": {
+        "object.other.person": 10,
+        "object.other.traffic_light": 7,
+        "object.vehicle.car": 3,
+        "object.accessory.backpack": 2,
+        "object.vehicle.truck": 1,
+        "object.household.bottle": 1,
+        "object.household.cup": 1,
+        "object.furniture.chair": 1,
+        "object.household.clock": 1
+      },
+      "hidden_evidence_status_counts": {
+        "not_assessed": {
+          "lost_matched": 10,
+          "hidden_false_positive": 5
+        },
+        "candidate": {
+          "lost_matched": 17,
+          "hidden_false_positive": 14
+        }
+      },
+      "conservative_note": "Reasons are nonexclusive and descriptive; a target visible only due to different matching order is not a new inference. No operating rule selected from these observations."
+    },
+    "candidate": {
+      "all_matched_targets": 71,
+      "visible_matched_targets": 49,
+      "all_matched_but_not_visible_targets": 22,
+      "visible_only_matches_due_to_matching_order": 0,
+      "lost_target_with_hidden_matched_box": 22,
+      "lost_target_hidden_reasons_nonexclusive": {
+        "native_score_below_strong_primary_convention": 22,
+        "person_excluded_from_crop_embedding": 10
+      },
+      "all_hidden_matched_boxes": 22,
+      "all_hidden_matched_reasons_nonexclusive": {
+        "native_score_below_strong_primary_convention": 22,
+        "person_excluded_from_crop_embedding": 10
+      },
+      "hidden_unmatched_boxes": 16,
+      "hidden_unmatched_reasons_nonexclusive": {
+        "native_score_below_strong_primary_convention": 15,
+        "person_excluded_from_crop_embedding": 5,
+        "internal_crop_edge_truncated": 1
+      },
+      "lost_target_categories": {
+        "object.other.person": 10,
+        "object.other.traffic_light": 7,
+        "object.vehicle.car": 3,
+        "object.household.cup": 1,
+        "object.household.clock": 1
+      },
+      "hidden_evidence_status_counts": {
+        "not_assessed": {
+          "lost_matched": 10,
+          "hidden_false_positive": 5
+        },
+        "candidate": {
+          "lost_matched": 12,
+          "hidden_false_positive": 11
+        }
+      },
+      "conservative_note": "Reasons are nonexclusive and descriptive; a target visible only due to different matching order is not a new inference. No operating rule selected from these observations."
+    }
+  },
+  "test": {
+    "baseline": {
+      "all_matched_targets": 107,
+      "visible_matched_targets": 87,
+      "all_matched_but_not_visible_targets": 20,
+      "visible_only_matches_due_to_matching_order": 0,
+      "lost_target_with_hidden_matched_box": 20,
+      "lost_target_hidden_reasons_nonexclusive": {
+        "native_score_below_strong_primary_convention": 20,
+        "person_excluded_from_crop_embedding": 8,
+        "internal_crop_edge_truncated": 1
+      },
+      "all_hidden_matched_boxes": 20,
+      "all_hidden_matched_reasons_nonexclusive": {
+        "native_score_below_strong_primary_convention": 20,
+        "person_excluded_from_crop_embedding": 8,
+        "internal_crop_edge_truncated": 1
+      },
+      "hidden_unmatched_boxes": 59,
+      "hidden_unmatched_reasons_nonexclusive": {
+        "native_score_below_strong_primary_convention": 59,
+        "internal_crop_edge_truncated": 14,
+        "person_excluded_from_crop_embedding": 6
+      },
+      "lost_target_categories": {
+        "object.other.person": 8,
+        "object.accessory.handbag": 3,
+        "object.accessory.suitcase": 1,
+        "object.sports.tennis_racket": 1,
+        "object.household.knife": 1,
+        "object.household.bowl": 1,
+        "object.food.orange": 1,
+        "object.furniture.chair": 1,
+        "object.furniture.potted_plant": 1,
+        "object.furniture.dining_table": 1,
+        "object.household.vase": 1
+      },
+      "hidden_evidence_status_counts": {
+        "not_assessed": {
+          "lost_matched": 8,
+          "hidden_false_positive": 6
+        },
+        "candidate": {
+          "lost_matched": 12,
+          "hidden_false_positive": 53
+        }
+      },
+      "conservative_note": "Reasons are nonexclusive and descriptive; a target visible only due to different matching order is not a new inference. No operating rule selected from these observations."
+    },
+    "candidate": {
+      "all_matched_targets": 105,
+      "visible_matched_targets": 89,
+      "all_matched_but_not_visible_targets": 16,
+      "visible_only_matches_due_to_matching_order": 0,
+      "lost_target_with_hidden_matched_box": 16,
+      "lost_target_hidden_reasons_nonexclusive": {
+        "native_score_below_strong_primary_convention": 16,
+        "person_excluded_from_crop_embedding": 8
+      },
+      "all_hidden_matched_boxes": 16,
+      "all_hidden_matched_reasons_nonexclusive": {
+        "native_score_below_strong_primary_convention": 16,
+        "person_excluded_from_crop_embedding": 8
+      },
+      "hidden_unmatched_boxes": 22,
+      "hidden_unmatched_reasons_nonexclusive": {
+        "native_score_below_strong_primary_convention": 22,
+        "person_excluded_from_crop_embedding": 2,
+        "internal_crop_edge_truncated": 1
+      },
+      "lost_target_categories": {
+        "object.other.person": 8,
+        "object.furniture.chair": 2,
+        "object.accessory.handbag": 1,
+        "object.accessory.suitcase": 1,
+        "object.household.knife": 1,
+        "object.furniture.potted_plant": 1,
+        "object.furniture.dining_table": 1,
+        "object.household.vase": 1
+      },
+      "hidden_evidence_status_counts": {
+        "not_assessed": {
+          "lost_matched": 8,
+          "hidden_false_positive": 2
+        },
+        "candidate": {
+          "lost_matched": 8,
+          "hidden_false_positive": 20
+        }
+      },
+      "conservative_note": "Reasons are nonexclusive and descriptive; a target visible only due to different matching order is not a new inference. No operating rule selected from these observations."
+    }
+  }
+}

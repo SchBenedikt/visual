@@ -425,3 +425,90 @@ def multiview_research_card(path: Path, *, performance=False):
                 )
         with st.expander("Multiview research provenance"):
             st.json(report["source_hashes"])
+
+
+def integrated_research_card(path: Path, *, performance=False):
+    """The real mandatory-model entrypoint evidence is not a full optional hybrid score."""
+    if not path.is_file():
+        return
+    report = json.loads(path.read_text(encoding="utf-8"))
+    if report.get("schema") != "visual-integrated-multiview-card-v1":
+        st.warning("Unsupported integrated research report schema.")
+        return
+    with st.container(border=True):
+        st.subheader("Actual Engine integration — research")
+        st.caption(
+            f"{report['images']['validation']} validation · {report['images']['test']} new held-out images · RT-DETR + SigLIP native media pipeline"
+        )
+        st.caption(
+            "Optional Grounding DINO, OWLv2, Florence-2 and SAM were not installed; full-hybrid recognition is not measured."
+        )
+        if report["validation_gate_passed"] and report["test_gate_passed"]:
+            st.info(
+                "Both partial-pipeline gates passed; production recognition is unchanged pending full-hybrid validation."
+            )
+        else:
+            st.warning(
+                "Integrated quality gate did not pass on both fresh splits; production recognition is unchanged."
+            )
+        if performance:
+            _table(
+                [
+                    {
+                        "Report": label,
+                        "Median": f"{r['median_seconds']:.2f} s",
+                        "P95": f"{r['p95_seconds']:.2f} s",
+                        "Detector passes": r["detector_passes"],
+                        "Region embeddings": r["region_embeddings"],
+                    }
+                    for key, label in (
+                        ("baseline", "Production primary"),
+                        ("candidate", "Learned primary"),
+                    )
+                    for r in [report["runtime"][key]]
+                ]
+            )
+            st.metric("Peak shared process RSS", f"{report['peak_rss_bytes'] / 1024**3:.2f} GiB")
+            st.caption(
+                "Wall time includes crop evidence, global semantics and region embeddings; two CPU threads, no GPU measurements."
+            )
+        else:
+            for key, name in (
+                ("emitted", "All emitted localized COCO rows"),
+                ("default_visible", "Current default overlay policy"),
+            ):
+                st.markdown(f"**{name}**")
+                _table(
+                    [
+                        {
+                            "Report": "Production primary"
+                            if r["name"] == "baseline"
+                            else "Learned primary",
+                            "Precision": _percent(r["precision"]),
+                            "Recall": _percent(r["recall"]),
+                            "F1": _percent(r["f1"]),
+                            "Small recall": _percent(r["small_recall"]),
+                            "AP50:95": _percent(r["ap"]),
+                            "TP": r["tp"],
+                            "FP": r["fp"],
+                        }
+                        for r in report["views"][key]["rows"]
+                    ]
+                )
+                failed = [
+                    k.replace("_", " ") for k, v in report["views"][key]["checks"].items() if not v
+                ]
+                st.caption(
+                    "Passed held-out point gate."
+                    if not failed
+                    else "Failed checks: " + ", ".join(failed) + "."
+                )
+            d = report["downstream_invariants"]
+            st.caption(
+                f"Identical nonlocalized semantics: {d['identical_nonlocalized_semantics']}/{d['images']} · Consistent global embeddings: {d['identical_global_embeddings']}/{d['images']}. Native uncalibrated detector scores are unchanged by rank admission."
+            )
+            st.caption(
+                "Universal 90–99% accuracy has not been demonstrated. AP is measured on emitted rows, not unseen rejected proposals."
+            )
+        with st.expander("Integrated trial provenance"):
+            st.json(report["source_hashes"])

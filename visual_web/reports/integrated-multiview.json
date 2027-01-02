@@ -1,0 +1,167 @@
+{
+  "schema": "visual-integrated-multiview-card-v1",
+  "scope": "Actual Engine.analyze mandatory RT-DETR + SigLIP path, no full optional hybrid",
+  "images": {
+    "validation": 16,
+    "test": 24
+  },
+  "validation_gate_passed": false,
+  "test_gate_passed": false,
+  "views": {
+    "emitted": {
+      "passed": false,
+      "checks": {
+        "two_additional_tp": false,
+        "precision_nondecreasing": true,
+        "recall_nondecreasing": false,
+        "small_recall_nondecreasing": false,
+        "ap_nondecreasing": false
+      },
+      "rows": [
+        {
+          "name": "baseline",
+          "precision": 0.5944444444444444,
+          "recall": 0.7482517482517482,
+          "f1": 0.6625386996904025,
+          "tp": 107,
+          "fp": 73,
+          "fn": 36,
+          "gt": 143,
+          "ap": 0.6580928300764582,
+          "ap50": 0.8259046787031644,
+          "small_recall": 0.5
+        },
+        {
+          "name": "candidate",
+          "precision": 0.7608695652173914,
+          "recall": 0.7342657342657343,
+          "f1": 0.7473309608540926,
+          "tp": 105,
+          "fp": 33,
+          "fn": 38,
+          "gt": 143,
+          "ap": 0.6521692491621098,
+          "ap50": 0.8165594691034229,
+          "small_recall": 0.4772727272727273
+        }
+      ],
+      "paired_intervals": {
+        "precision": {
+          "delta": 0.1664251207729469,
+          "percentile_95": [
+            0.10424849386807405,
+            0.22645534372350717
+          ],
+          "valid_resamples": 10000
+        },
+        "recall": {
+          "delta": -0.013986013986013957,
+          "percentile_95": [
+            -0.04137931034482756,
+            0.013986013986013957
+          ],
+          "valid_resamples": 10000
+        },
+        "f1": {
+          "delta": 0.0847922611636901,
+          "percentile_95": [
+            0.04928563518855774,
+            0.1200141184037546
+          ],
+          "valid_resamples": 10000
+        }
+      }
+    },
+    "default_visible": {
+      "passed": true,
+      "checks": {
+        "two_additional_tp": true,
+        "precision_nondecreasing": true,
+        "recall_nondecreasing": true,
+        "small_recall_nondecreasing": true,
+        "ap_nondecreasing": true
+      },
+      "rows": [
+        {
+          "name": "baseline",
+          "precision": 0.8613861386138614,
+          "recall": 0.6083916083916084,
+          "f1": 0.7131147540983607,
+          "tp": 87,
+          "fp": 14,
+          "fn": 56,
+          "gt": 143,
+          "ap": 0.6276473719491585,
+          "ap50": 0.7712871287128713,
+          "small_recall": 0.22727272727272727
+        },
+        {
+          "name": "candidate",
+          "precision": 0.89,
+          "recall": 0.6223776223776224,
+          "f1": 0.7325102880658436,
+          "tp": 89,
+          "fp": 11,
+          "fn": 54,
+          "gt": 143,
+          "ap": 0.6330640188042806,
+          "ap50": 0.7836633663366337,
+          "small_recall": 0.2727272727272727
+        }
+      ],
+      "paired_intervals": {
+        "precision": {
+          "delta": 0.02861386138613864,
+          "percentile_95": [
+            0.0012826525326525423,
+            0.05050246898870747
+          ],
+          "valid_resamples": 10000
+        },
+        "recall": {
+          "delta": 0.013986013986013957,
+          "percentile_95": [
+            0.0,
+            0.034482758620689724
+          ],
+          "valid_resamples": 10000
+        },
+        "f1": {
+          "delta": 0.019395533967482947,
+          "percentile_95": [
+            0.005495901238931389,
+            0.03524229074889873
+          ],
+          "valid_resamples": 10000
+        }
+      }
+    }
+  },
+  "downstream_invariants": {
+    "images": 24,
+    "identical_nonlocalized_semantics": 24,
+    "identical_global_embeddings": 24
+  },
+  "runtime": {
+    "baseline": {
+      "sum_seconds": 153.1925893550033,
+      "median_seconds": 7.319065748501089,
+      "p95_seconds": 11.969027379852012,
+      "detector_passes": 82,
+      "region_embeddings": 142
+    },
+    "candidate": {
+      "sum_seconds": 346.2240800499967,
+      "median_seconds": 16.368246894498952,
+      "p95_seconds": 18.568449942700315,
+      "detector_passes": 226,
+      "region_embeddings": 104
+    }
+  },
+  "peak_rss_bytes": 2086404096,
+  "source_hashes": {
+    "selection.json": "9f95fc5629693232d6cdbfba8489d05dd2b0253b9976d9fe467dbeec0194305e",
+    "frozen-protocol.json": "447537fa9a893701dc1d6625d761600eb79aec2cd34912e14d48a3cfa8f1265e",
+    "report.json": "716619d781c7238b8228c2ac5628b2e3af607e75a0b7b346e3d033b12cfa6223"
+  }
+}

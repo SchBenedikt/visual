@@ -9,6 +9,7 @@ import streamlit as st
 
 from visual_core.export import recognition_csv
 from visual_web.benchmark_ui import (
+    integrated_research_card,
     measured_benchmark_cards,
     multiview_research_card,
     proposal_research_card,
@@ -1377,6 +1378,7 @@ def reports(performance=False):
         "Published measured diagnostics, not live or universal accuracy.",
     )
     root = Path(__file__).resolve().parent / "reports"
+    integrated_research_card(root / "integrated-multiview.json", performance=performance)
     multiview_research_card(root / "multiview-admission.json", performance=performance)
     proposal_research_card(root / "proposal-verifier.json", performance=performance)
     measured_benchmark_cards(root / "product-benchmarks.json", performance=performance)
