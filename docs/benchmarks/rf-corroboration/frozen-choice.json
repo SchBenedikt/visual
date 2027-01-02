@@ -1,0 +1,22 @@
+{
+  "choice": {
+    "candidate": {
+      "kind": "learned",
+      "threshold": 0.9
+    },
+    "direct": {
+      "kind": "direct",
+      "threshold": 0.4
+    },
+    "learned": {
+      "kind": "learned",
+      "threshold": 0.9
+    },
+    "raw_control": {
+      "kind": "raw_control",
+      "threshold": 0.45
+    }
+  },
+  "head_sha256": "2ac51b4bfdf5ce3b13eba5b6dc07d13021820221429bb787c8f7be35a9801a51",
+  "protocol_sha256": "029f17c5e0d9699f496e32dab16e5f2725bdd9e6285e90d455a5f22f5ac4b42e"
+}

@@ -13,6 +13,7 @@ from visual_web.benchmark_ui import (
     measured_benchmark_cards,
     multiview_research_card,
     proposal_research_card,
+    rf_corroboration_card,
 )
 from visual_web.client import APIError, Client
 from visual_web.object_ui import object_intelligence
@@ -1378,6 +1379,7 @@ def reports(performance=False):
         "Published measured diagnostics, not live or universal accuracy.",
     )
     root = Path(__file__).resolve().parent / "reports"
+    rf_corroboration_card(root / "rf-corroboration.json", performance=performance)
     integrated_research_card(root / "integrated-multiview.json", performance=performance)
     multiview_research_card(root / "multiview-admission.json", performance=performance)
     proposal_research_card(root / "proposal-verifier.json", performance=performance)

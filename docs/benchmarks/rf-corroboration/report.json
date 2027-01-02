@@ -1,0 +1,7149 @@
+{
+  "enabled_in_production": false,
+  "protocol_sha256": "029f17c5e0d9699f496e32dab16e5f2725bdd9e6285e90d455a5f22f5ac4b42e",
+  "choice_sha256": "a03fcd8788fb6ef9ba779555f79a353fbe5ade703e7d2bcfd6d7bf9b7e97457c",
+  "training_targets": {
+    "eligible_hidden_rows": 100,
+    "matched": 39,
+    "unmatched": 61,
+    "image_groups": 32
+  },
+  "scope": "Native RF corroboration of existing hidden boxes through actual mandatory Visual pipeline; full optional hybrid unmeasured",
+  "validation": {
+    "metrics": {
+      "baseline": {
+        "metrics": {
+          "AP": 0.47605663792185665,
+          "AP50": 0.5754285105929947,
+          "AP75": 0.5174598104971787,
+          "AP_small": 0.2732673267326733,
+          "AP_medium": 0.5698412698412698,
+          "AP_large": 0.5047235973597359,
+          "AR1": 0.404309346567411,
+          "AR10": 0.4911136175652304,
+          "AR100": 0.49185803443867965,
+          "AR_small": 0.2805555555555556,
+          "AR_medium": 0.5972222222222222,
+          "AR_large": 0.5069444444444444
+        },
+        "fixed_score": {
+          "iou": 0.5,
+          "score_threshold": 0.0,
+          "max_detections": 100,
+          "by_area": {
+            "all": {
+              "tp": 51,
+              "fp": 7,
+              "fn": 66,
+              "gt": 117,
+              "ignored_detections": 17,
+              "precision": 0.8793103448275862,
+              "recall": 0.4358974358974359,
+              "f1": 0.5828571428571429,
+              "fdr": 0.1206896551724138
+            },
+            "small": {
+              "tp": 9,
+              "fp": 0,
+              "fn": 36,
+              "gt": 45,
+              "ignored_detections": 66,
+              "precision": 1.0,
+              "recall": 0.2
+            },
+            "medium": {
+              "tp": 23,
+              "fp": 2,
+              "fn": 19,
+              "gt": 42,
+              "ignored_detections": 50,
+              "precision": 0.92,
+              "recall": 0.5476190476190477
+            },
+            "large": {
+              "tp": 19,
+              "fp": 5,
+              "fn": 11,
+              "gt": 30,
+              "ignored_detections": 51,
+              "precision": 0.7916666666666666,
+              "recall": 0.6333333333333333
+            }
+          }
+        },
+        "error_examples": {
+          "false_positives": [
+            {
+              "image_id": 348488,
+              "category": "vase",
+              "score": 0.956935465335846,
+              "bbox_xywh": [
+                20.133953094482422,
+                213.0,
+                335.8660469055176,
+                266.5672912597656
+              ]
+            },
+            {
+              "image_id": 348488,
+              "category": "vase",
+              "score": 0.9462323188781738,
+              "bbox_xywh": [
+                18.569753646850586,
+                0.0,
+                337.34992408752447,
+                266.9130554199219
+              ]
+            },
+            {
+              "image_id": 458992,
+              "category": "fork",
+              "score": 0.827274739742279,
+              "bbox_xywh": [
+                272.83923721313477,
+                358.0943832397461,
+                87.88290023803711,
+                58.34998321533199
+              ]
+            },
+            {
+              "image_id": 348488,
+              "category": "person",
+              "score": 0.7701259255409241,
+              "bbox_xywh": [
+                42.46536636352539,
+                71.07693481445312,
+                98.40081405639648,
+                167.1379089355469
+              ]
+            },
+            {
+              "image_id": 340175,
+              "category": "chair",
+              "score": 0.7585312128067017,
+              "bbox_xywh": [
+                485.12713623046875,
+                246.3519744873047,
+                82.9967651367187,
+                63.13465881347655
+              ]
+            },
+            {
+              "image_id": 348488,
+              "category": "horse",
+              "score": 0.5949677228927612,
+              "bbox_xywh": [
+                265.3177795410156,
+                88.4436264038086,
+                118.50534057617189,
+                150.60894012451172
+              ]
+            },
+            {
+              "image_id": 327769,
+              "category": "sink",
+              "score": 0.46165788173675537,
+              "bbox_xywh": [
+                1.3874435424804688,
+                15.118499755859375,
+                601.7736892700195,
+                352.58526611328125
+              ]
+            }
+          ],
+          "false_negatives": [
+            {
+              "image_id": 377393,
+              "category": "person",
+              "bbox_xywh": [
+                565.48,
+                16.35,
+                5.32,
+                12.05
+              ]
+            },
+            {
+              "image_id": 377393,
+              "category": "person",
+              "bbox_xywh": [
+                573.58,
+                17.41,
+                4.0,
+                10.64
+              ]
+            },
+            {
+              "image_id": 377393,
+              "category": "person",
+              "bbox_xywh": [
+                391.67,
+                102.86,
+                5.16,
+                11.75
+              ]
+            },
+            {
+              "image_id": 377393,
+              "category": "person",
+              "bbox_xywh": [
+                326.92,
+                0.07,
+                2.86,
+                6.63
+              ]
+            },
+            {
+              "image_id": 377393,
+              "category": "person",
+              "bbox_xywh": [
+                523.72,
+                110.45,
+                3.36,
+                8.8
+              ]
+            },
+            {
+              "image_id": 377393,
+              "category": "person",
+              "bbox_xywh": [
+                579.65,
+                17.22,
+                3.64,
+                11.33
+              ]
+            },
+            {
+              "image_id": 377393,
+              "category": "person",
+              "bbox_xywh": [
+                396.01,
+                98.58,
+                4.31,
+                12.9
+              ]
+            },
+            {
+              "image_id": 377393,
+              "category": "person",
+              "bbox_xywh": [
+                598.09,
+                135.01,
+                4.92,
+                14.64
+              ]
+            },
+            {
+              "image_id": 377393,
+              "category": "person",
+              "bbox_xywh": [
+                100.9,
+                40.63,
+                3.27,
+                8.59
+              ]
+            },
+            {
+              "image_id": 397681,
+              "category": "person",
+              "bbox_xywh": [
+                405.48,
+                129.38,
+                106.42,
+                127.08
+              ]
+            },
+            {
+              "image_id": 496597,
+              "category": "person",
+              "bbox_xywh": [
+                373.62,
+                290.54,
+                7.16,
+                7.22
+              ]
+            },
+            {
+              "image_id": 513283,
+              "category": "person",
+              "bbox_xywh": [
+                0.0,
+                78.56,
+                222.21,
+                137.49
+              ]
+            },
+            {
+              "image_id": 511321,
+              "category": "boat",
+              "bbox_xywh": [
+                284.73,
+                278.29,
+                15.31,
+                4.57
+              ]
+            },
+            {
+              "image_id": 340175,
+              "category": "bench",
+              "bbox_xywh": [
+                175.3,
+                211.9,
+                113.65,
+                125.3
+              ]
+            },
+            {
+              "image_id": 348488,
+              "category": "horse",
+              "bbox_xywh": [
+                36.13,
+                104.09,
+                334.45,
+                280.77
+              ]
+            },
+            {
+              "image_id": 348488,
+              "category": "horse",
+              "bbox_xywh": [
+                263.79,
+                83.28,
+                156.21,
+                304.13
+              ]
+            },
+            {
+              "image_id": 348488,
+              "category": "horse",
+              "bbox_xywh": [
+                184.45,
+                88.45,
+                369.98,
+                373.21
+              ]
+            },
+            {
+              "image_id": 377393,
+              "category": "umbrella",
+              "bbox_xywh": [
+                572.6,
+                59.57,
+                14.27,
+                7.77
+              ]
+            },
+            {
+              "image_id": 377393,
+              "category": "umbrella",
+              "bbox_xywh": [
+                612.04,
+                66.16,
+                16.1,
+                7.81
+              ]
+            },
+            {
+              "image_id": 513283,
+              "category": "bottle",
+              "bbox_xywh": [
+                547.86,
+                94.22,
+                67.09,
+                247.02
+              ]
+            }
+          ],
+          "limit": 20
+        },
+        "occlusion": "Not measured: COCO instance labels do not encode occlusion severity."
+      },
+      "candidate": {
+        "metrics": {
+          "AP": 0.47787140996978106,
+          "AP50": 0.5780818776666748,
+          "AP75": 0.5187905887362929,
+          "AP_small": 0.28025302530253027,
+          "AP_medium": 0.5698412698412698,
+          "AP_large": 0.5047235973597359,
+          "AR1": 0.404309346567411,
+          "AR10": 0.49316640348898416,
+          "AR100": 0.4939108203624333,
+          "AR_small": 0.2902777777777778,
+          "AR_medium": 0.5972222222222222,
+          "AR_large": 0.5069444444444444
+        },
+        "fixed_score": {
+          "iou": 0.5,
+          "score_threshold": 0.0,
+          "max_detections": 100,
+          "by_area": {
+            "all": {
+              "tp": 53,
+              "fp": 7,
+              "fn": 64,
+              "gt": 117,
+              "ignored_detections": 17,
+              "precision": 0.8833333333333333,
+              "recall": 0.452991452991453,
+              "f1": 0.5988700564971752,
+              "fdr": 0.11666666666666667
+            },
+            "small": {
+              "tp": 11,
+              "fp": 0,
+              "fn": 34,
+              "gt": 45,
+              "ignored_detections": 66,
+              "precision": 1.0,
+              "recall": 0.24444444444444444
+            },
+            "medium": {
+              "tp": 23,
+              "fp": 2,
+              "fn": 19,
+              "gt": 42,
+              "ignored_detections": 52,
+              "precision": 0.92,
+              "recall": 0.5476190476190477
+            },
+            "large": {
+              "tp": 19,
+              "fp": 5,
+              "fn": 11,
+              "gt": 30,
+              "ignored_detections": 53,
+              "precision": 0.7916666666666666,
+              "recall": 0.6333333333333333
+            }
+          }
+        },
+        "error_examples": {
+          "false_positives": [
+            {
+              "image_id": 348488,
+              "category": "vase",
+              "score": 0.956935465335846,
+              "bbox_xywh": [
+                20.133953094482422,
+                213.0,
+                335.8660469055176,
+                266.5672912597656
+              ]
+            },
+            {
+              "image_id": 348488,
+              "category": "vase",
+              "score": 0.9462323188781738,
+              "bbox_xywh": [
+                18.569753646850586,
+                0.0,
+                337.34992408752447,
+                266.9130554199219
+              ]
+            },
+            {
+              "image_id": 458992,
+              "category": "fork",
+              "score": 0.827274739742279,
+              "bbox_xywh": [
+                272.83923721313477,
+                358.0943832397461,
+                87.88290023803711,
+                58.34998321533199
+              ]
+            },
+            {
+              "image_id": 348488,
+              "category": "person",
+              "score": 0.7701259255409241,
+              "bbox_xywh": [
+                42.46536636352539,
+                71.07693481445312,
+                98.40081405639648,
+                167.1379089355469
+              ]
+            },
+            {
+              "image_id": 340175,
+              "category": "chair",
+              "score": 0.7585312128067017,
+              "bbox_xywh": [
+                485.12713623046875,
+                246.3519744873047,
+                82.9967651367187,
+                63.13465881347655
+              ]
+            },
+            {
+              "image_id": 348488,
+              "category": "horse",
+              "score": 0.5949677228927612,
+              "bbox_xywh": [
+                265.3177795410156,
+                88.4436264038086,
+                118.50534057617189,
+                150.60894012451172
+              ]
+            },
+            {
+              "image_id": 327769,
+              "category": "sink",
+              "score": 0.46165788173675537,
+              "bbox_xywh": [
+                1.3874435424804688,
+                15.118499755859375,
+                601.7736892700195,
+                352.58526611328125
+              ]
+            }
+          ],
+          "false_negatives": [
+            {
+              "image_id": 377393,
+              "category": "person",
+              "bbox_xywh": [
+                565.48,
+                16.35,
+                5.32,
+                12.05
+              ]
+            },
+            {
+              "image_id": 377393,
+              "category": "person",
+              "bbox_xywh": [
+                573.58,
+                17.41,
+                4.0,
+                10.64
+              ]
+            },
+            {
+              "image_id": 377393,
+              "category": "person",
+              "bbox_xywh": [
+                391.67,
+                102.86,
+                5.16,
+                11.75
+              ]
+            },
+            {
+              "image_id": 377393,
+              "category": "person",
+              "bbox_xywh": [
+                326.92,
+                0.07,
+                2.86,
+                6.63
+              ]
+            },
+            {
+              "image_id": 377393,
+              "category": "person",
+              "bbox_xywh": [
+                523.72,
+                110.45,
+                3.36,
+                8.8
+              ]
+            },
+            {
+              "image_id": 377393,
+              "category": "person",
+              "bbox_xywh": [
+                396.01,
+                98.58,
+                4.31,
+                12.9
+              ]
+            },
+            {
+              "image_id": 377393,
+              "category": "person",
+              "bbox_xywh": [
+                598.09,
+                135.01,
+                4.92,
+                14.64
+              ]
+            },
+            {
+              "image_id": 377393,
+              "category": "person",
+              "bbox_xywh": [
+                100.9,
+                40.63,
+                3.27,
+                8.59
+              ]
+            },
+            {
+              "image_id": 397681,
+              "category": "person",
+              "bbox_xywh": [
+                405.48,
+                129.38,
+                106.42,
+                127.08
+              ]
+            },
+            {
+              "image_id": 513283,
+              "category": "person",
+              "bbox_xywh": [
+                0.0,
+                78.56,
+                222.21,
+                137.49
+              ]
+            },
+            {
+              "image_id": 511321,
+              "category": "boat",
+              "bbox_xywh": [
+                284.73,
+                278.29,
+                15.31,
+                4.57
+              ]
+            },
+            {
+              "image_id": 340175,
+              "category": "bench",
+              "bbox_xywh": [
+                175.3,
+                211.9,
+                113.65,
+                125.3
+              ]
+            },
+            {
+              "image_id": 348488,
+              "category": "horse",
+              "bbox_xywh": [
+                36.13,
+                104.09,
+                334.45,
+                280.77
+              ]
+            },
+            {
+              "image_id": 348488,
+              "category": "horse",
+              "bbox_xywh": [
+                263.79,
+                83.28,
+                156.21,
+                304.13
+              ]
+            },
+            {
+              "image_id": 348488,
+              "category": "horse",
+              "bbox_xywh": [
+                184.45,
+                88.45,
+                369.98,
+                373.21
+              ]
+            },
+            {
+              "image_id": 377393,
+              "category": "umbrella",
+              "bbox_xywh": [
+                572.6,
+                59.57,
+                14.27,
+                7.77
+              ]
+            },
+            {
+              "image_id": 377393,
+              "category": "umbrella",
+              "bbox_xywh": [
+                612.04,
+                66.16,
+                16.1,
+                7.81
+              ]
+            },
+            {
+              "image_id": 513283,
+              "category": "bottle",
+              "bbox_xywh": [
+                547.86,
+                94.22,
+                67.09,
+                247.02
+              ]
+            },
+            {
+              "image_id": 513283,
+              "category": "bottle",
+              "bbox_xywh": [
+                478.62,
+                98.41,
+                54.8,
+                178.92
+              ]
+            },
+            {
+              "image_id": 397681,
+              "category": "bowl",
+              "bbox_xywh": [
+                530.49,
+                6.77,
+                102.03,
+                118.29
+              ]
+            }
+          ],
+          "limit": 20
+        },
+        "occlusion": "Not measured: COCO instance labels do not encode occlusion severity."
+      },
+      "direct": {
+        "metrics": {
+          "AP": 0.5229980398419348,
+          "AP50": 0.6427016990124059,
+          "AP75": 0.5724475673373789,
+          "AP_small": 0.30656333490491905,
+          "AP_medium": 0.622033631934622,
+          "AP_large": 0.579723597359736,
+          "AR1": 0.43656741108354014,
+          "AR10": 0.5411624934205579,
+          "AR100": 0.5419069102940071,
+          "AR_small": 0.3194444444444444,
+          "AR_medium": 0.6496031746031747,
+          "AR_large": 0.5819444444444445
+        },
+        "fixed_score": {
+          "iou": 0.5,
+          "score_threshold": 0.0,
+          "max_detections": 100,
+          "by_area": {
+            "all": {
+              "tp": 60,
+              "fp": 11,
+              "fn": 57,
+              "gt": 117,
+              "ignored_detections": 17,
+              "precision": 0.8450704225352113,
+              "recall": 0.5128205128205128,
+              "f1": 0.6382978723404256,
+              "fdr": 0.15492957746478872
+            },
+            "small": {
+              "tp": 15,
+              "fp": 1,
+              "fn": 30,
+              "gt": 45,
+              "ignored_detections": 72,
+              "precision": 0.9375,
+              "recall": 0.3333333333333333
+            },
+            "medium": {
+              "tp": 25,
+              "fp": 4,
+              "fn": 17,
+              "gt": 42,
+              "ignored_detections": 59,
+              "precision": 0.8620689655172413,
+              "recall": 0.5952380952380952
+            },
+            "large": {
+              "tp": 20,
+              "fp": 6,
+              "fn": 10,
+              "gt": 30,
+              "ignored_detections": 62,
+              "precision": 0.7692307692307693,
+              "recall": 0.6666666666666666
+            }
+          }
+        },
+        "error_examples": {
+          "false_positives": [
+            {
+              "image_id": 348488,
+              "category": "vase",
+              "score": 0.956935465335846,
+              "bbox_xywh": [
+                20.133953094482422,
+                213.0,
+                335.8660469055176,
+                266.5672912597656
+              ]
+            },
+            {
+              "image_id": 348488,
+              "category": "vase",
+              "score": 0.9462323188781738,
+              "bbox_xywh": [
+                18.569753646850586,
+                0.0,
+                337.34992408752447,
+                266.9130554199219
+              ]
+            },
+            {
+              "image_id": 458992,
+              "category": "fork",
+              "score": 0.827274739742279,
+              "bbox_xywh": [
+                272.83923721313477,
+                358.0943832397461,
+                87.88290023803711,
+                58.34998321533199
+              ]
+            },
+            {
+              "image_id": 348488,
+              "category": "person",
+              "score": 0.7701259255409241,
+              "bbox_xywh": [
+                42.46536636352539,
+                71.07693481445312,
+                98.40081405639648,
+                167.1379089355469
+              ]
+            },
+            {
+              "image_id": 340175,
+              "category": "chair",
+              "score": 0.7585312128067017,
+              "bbox_xywh": [
+                485.12713623046875,
+                246.3519744873047,
+                82.9967651367187,
+                63.13465881347655
+              ]
+            },
+            {
+              "image_id": 377393,
+              "category": "person",
+              "score": 0.6481694579124451,
+              "bbox_xywh": [
+                565.8824157714844,
+                17.071578979492188,
+                3.286956787109361,
+                9.729799270629883
+              ]
+            },
+            {
+              "image_id": 340175,
+              "category": "chair",
+              "score": 0.6162757873535156,
+              "bbox_xywh": [
+                41.875423431396484,
+                219.41539001464844,
+                32.73579788208007,
+                59.882865905761705
+              ]
+            },
+            {
+              "image_id": 348488,
+              "category": "horse",
+              "score": 0.6022014617919922,
+              "bbox_xywh": [
+                341.29119873046875,
+                86.36959075927734,
+                132.54806518554688,
+                157.98279571533203
+              ]
+            },
+            {
+              "image_id": 348488,
+              "category": "horse",
+              "score": 0.5949677228927612,
+              "bbox_xywh": [
+                265.3177795410156,
+                88.4436264038086,
+                118.50534057617189,
+                150.60894012451172
+              ]
+            },
+            {
+              "image_id": 397681,
+              "category": "bowl",
+              "score": 0.5239097476005554,
+              "bbox_xywh": [
+                287.0971984863281,
+                39.05215835571289,
+                66.46423339843753,
+                53.102603912353516
+              ]
+            },
+            {
+              "image_id": 327769,
+              "category": "sink",
+              "score": 0.46165788173675537,
+              "bbox_xywh": [
+                1.3874435424804688,
+                15.118499755859375,
+                601.7736892700195,
+                352.58526611328125
+              ]
+            }
+          ],
+          "false_negatives": [
+            {
+              "image_id": 377393,
+              "category": "person",
+              "bbox_xywh": [
+                565.48,
+                16.35,
+                5.32,
+                12.05
+              ]
+            },
+            {
+              "image_id": 377393,
+              "category": "person",
+              "bbox_xywh": [
+                326.92,
+                0.07,
+                2.86,
+                6.63
+              ]
+            },
+            {
+              "image_id": 377393,
+              "category": "person",
+              "bbox_xywh": [
+                523.72,
+                110.45,
+                3.36,
+                8.8
+              ]
+            },
+            {
+              "image_id": 377393,
+              "category": "person",
+              "bbox_xywh": [
+                396.01,
+                98.58,
+                4.31,
+                12.9
+              ]
+            },
+            {
+              "image_id": 377393,
+              "category": "person",
+              "bbox_xywh": [
+                100.9,
+                40.63,
+                3.27,
+                8.59
+              ]
+            },
+            {
+              "image_id": 397681,
+              "category": "person",
+              "bbox_xywh": [
+                405.48,
+                129.38,
+                106.42,
+                127.08
+              ]
+            },
+            {
+              "image_id": 513283,
+              "category": "person",
+              "bbox_xywh": [
+                0.0,
+                78.56,
+                222.21,
+                137.49
+              ]
+            },
+            {
+              "image_id": 511321,
+              "category": "boat",
+              "bbox_xywh": [
+                284.73,
+                278.29,
+                15.31,
+                4.57
+              ]
+            },
+            {
+              "image_id": 340175,
+              "category": "bench",
+              "bbox_xywh": [
+                175.3,
+                211.9,
+                113.65,
+                125.3
+              ]
+            },
+            {
+              "image_id": 348488,
+              "category": "horse",
+              "bbox_xywh": [
+                36.13,
+                104.09,
+                334.45,
+                280.77
+              ]
+            },
+            {
+              "image_id": 348488,
+              "category": "horse",
+              "bbox_xywh": [
+                263.79,
+                83.28,
+                156.21,
+                304.13
+              ]
+            },
+            {
+              "image_id": 348488,
+              "category": "horse",
+              "bbox_xywh": [
+                184.45,
+                88.45,
+                369.98,
+                373.21
+              ]
+            },
+            {
+              "image_id": 377393,
+              "category": "umbrella",
+              "bbox_xywh": [
+                572.6,
+                59.57,
+                14.27,
+                7.77
+              ]
+            },
+            {
+              "image_id": 377393,
+              "category": "umbrella",
+              "bbox_xywh": [
+                612.04,
+                66.16,
+                16.1,
+                7.81
+              ]
+            },
+            {
+              "image_id": 397681,
+              "category": "bowl",
+              "bbox_xywh": [
+                530.49,
+                6.77,
+                102.03,
+                118.29
+              ]
+            },
+            {
+              "image_id": 340175,
+              "category": "apple",
+              "bbox_xywh": [
+                199.45,
+                192.27,
+                9.1,
+                8.68
+              ]
+            },
+            {
+              "image_id": 340175,
+              "category": "apple",
+              "bbox_xywh": [
+                191.36,
+                194.54,
+                8.15,
+                6.84
+              ]
+            },
+            {
+              "image_id": 340175,
+              "category": "apple",
+              "bbox_xywh": [
+                183.63,
+                192.64,
+                9.0,
+                8.4
+              ]
+            },
+            {
+              "image_id": 397681,
+              "category": "orange",
+              "bbox_xywh": [
+                512.57,
+                525.92,
+                42.95,
+                56.16
+              ]
+            },
+            {
+              "image_id": 397681,
+              "category": "orange",
+              "bbox_xywh": [
+                544.02,
+                512.34,
+                86.01,
+                53.57
+              ]
+            }
+          ],
+          "limit": 20
+        },
+        "occlusion": "Not measured: COCO instance labels do not encode occlusion severity."
+      },
+      "learned": {
+        "metrics": {
+          "AP": 0.47787140996978106,
+          "AP50": 0.5780818776666748,
+          "AP75": 0.5187905887362929,
+          "AP_small": 0.28025302530253027,
+          "AP_medium": 0.5698412698412698,
+          "AP_large": 0.5047235973597359,
+          "AR1": 0.404309346567411,
+          "AR10": 0.49316640348898416,
+          "AR100": 0.4939108203624333,
+          "AR_small": 0.2902777777777778,
+          "AR_medium": 0.5972222222222222,
+          "AR_large": 0.5069444444444444
+        },
+        "fixed_score": {
+          "iou": 0.5,
+          "score_threshold": 0.0,
+          "max_detections": 100,
+          "by_area": {
+            "all": {
+              "tp": 53,
+              "fp": 7,
+              "fn": 64,
+              "gt": 117,
+              "ignored_detections": 17,
+              "precision": 0.8833333333333333,
+              "recall": 0.452991452991453,
+              "f1": 0.5988700564971752,
+              "fdr": 0.11666666666666667
+            },
+            "small": {
+              "tp": 11,
+              "fp": 0,
+              "fn": 34,
+              "gt": 45,
+              "ignored_detections": 66,
+              "precision": 1.0,
+              "recall": 0.24444444444444444
+            },
+            "medium": {
+              "tp": 23,
+              "fp": 2,
+              "fn": 19,
+              "gt": 42,
+              "ignored_detections": 52,
+              "precision": 0.92,
+              "recall": 0.5476190476190477
+            },
+            "large": {
+              "tp": 19,
+              "fp": 5,
+              "fn": 11,
+              "gt": 30,
+              "ignored_detections": 53,
+              "precision": 0.7916666666666666,
+              "recall": 0.6333333333333333
+            }
+          }
+        },
+        "error_examples": {
+          "false_positives": [
+            {
+              "image_id": 348488,
+              "category": "vase",
+              "score": 0.956935465335846,
+              "bbox_xywh": [
+                20.133953094482422,
+                213.0,
+                335.8660469055176,
+                266.5672912597656
+              ]
+            },
+            {
+              "image_id": 348488,
+              "category": "vase",
+              "score": 0.9462323188781738,
+              "bbox_xywh": [
+                18.569753646850586,
+                0.0,
+                337.34992408752447,
+                266.9130554199219
+              ]
+            },
+            {
+              "image_id": 458992,
+              "category": "fork",
+              "score": 0.827274739742279,
+              "bbox_xywh": [
+                272.83923721313477,
+                358.0943832397461,
+                87.88290023803711,
+                58.34998321533199
+              ]
+            },
+            {
+              "image_id": 348488,
+              "category": "person",
+              "score": 0.7701259255409241,
+              "bbox_xywh": [
+                42.46536636352539,
+                71.07693481445312,
+                98.40081405639648,
+                167.1379089355469
+              ]
+            },
+            {
+              "image_id": 340175,
+              "category": "chair",
+              "score": 0.7585312128067017,
+              "bbox_xywh": [
+                485.12713623046875,
+                246.3519744873047,
+                82.9967651367187,
+                63.13465881347655
+              ]
+            },
+            {
+              "image_id": 348488,
+              "category": "horse",
+              "score": 0.5949677228927612,
+              "bbox_xywh": [
+                265.3177795410156,
+                88.4436264038086,
+                118.50534057617189,
+                150.60894012451172
+              ]
+            },
+            {
+              "image_id": 327769,
+              "category": "sink",
+              "score": 0.46165788173675537,
+              "bbox_xywh": [
+                1.3874435424804688,
+                15.118499755859375,
+                601.7736892700195,
+                352.58526611328125
+              ]
+            }
+          ],
+          "false_negatives": [
+            {
+              "image_id": 377393,
+              "category": "person",
+              "bbox_xywh": [
+                565.48,
+                16.35,
+                5.32,
+                12.05
+              ]
+            },
+            {
+              "image_id": 377393,
+              "category": "person",
+              "bbox_xywh": [
+                573.58,
+                17.41,
+                4.0,
+                10.64
+              ]
+            },
+            {
+              "image_id": 377393,
+              "category": "person",
+              "bbox_xywh": [
+                391.67,
+                102.86,
+                5.16,
+                11.75
+              ]
+            },
+            {
+              "image_id": 377393,
+              "category": "person",
+              "bbox_xywh": [
+                326.92,
+                0.07,
+                2.86,
+                6.63
+              ]
+            },
+            {
+              "image_id": 377393,
+              "category": "person",
+              "bbox_xywh": [
+                523.72,
+                110.45,
+                3.36,
+                8.8
+              ]
+            },
+            {
+              "image_id": 377393,
+              "category": "person",
+              "bbox_xywh": [
+                396.01,
+                98.58,
+                4.31,
+                12.9
+              ]
+            },
+            {
+              "image_id": 377393,
+              "category": "person",
+              "bbox_xywh": [
+                598.09,
+                135.01,
+                4.92,
+                14.64
+              ]
+            },
+            {
+              "image_id": 377393,
+              "category": "person",
+              "bbox_xywh": [
+                100.9,
+                40.63,
+                3.27,
+                8.59
+              ]
+            },
+            {
+              "image_id": 397681,
+              "category": "person",
+              "bbox_xywh": [
+                405.48,
+                129.38,
+                106.42,
+                127.08
+              ]
+            },
+            {
+              "image_id": 513283,
+              "category": "person",
+              "bbox_xywh": [
+                0.0,
+                78.56,
+                222.21,
+                137.49
+              ]
+            },
+            {
+              "image_id": 511321,
+              "category": "boat",
+              "bbox_xywh": [
+                284.73,
+                278.29,
+                15.31,
+                4.57
+              ]
+            },
+            {
+              "image_id": 340175,
+              "category": "bench",
+              "bbox_xywh": [
+                175.3,
+                211.9,
+                113.65,
+                125.3
+              ]
+            },
+            {
+              "image_id": 348488,
+              "category": "horse",
+              "bbox_xywh": [
+                36.13,
+                104.09,
+                334.45,
+                280.77
+              ]
+            },
+            {
+              "image_id": 348488,
+              "category": "horse",
+              "bbox_xywh": [
+                263.79,
+                83.28,
+                156.21,
+                304.13
+              ]
+            },
+            {
+              "image_id": 348488,
+              "category": "horse",
+              "bbox_xywh": [
+                184.45,
+                88.45,
+                369.98,
+                373.21
+              ]
+            },
+            {
+              "image_id": 377393,
+              "category": "umbrella",
+              "bbox_xywh": [
+                572.6,
+                59.57,
+                14.27,
+                7.77
+              ]
+            },
+            {
+              "image_id": 377393,
+              "category": "umbrella",
+              "bbox_xywh": [
+                612.04,
+                66.16,
+                16.1,
+                7.81
+              ]
+            },
+            {
+              "image_id": 513283,
+              "category": "bottle",
+              "bbox_xywh": [
+                547.86,
+                94.22,
+                67.09,
+                247.02
+              ]
+            },
+            {
+              "image_id": 513283,
+              "category": "bottle",
+              "bbox_xywh": [
+                478.62,
+                98.41,
+                54.8,
+                178.92
+              ]
+            },
+            {
+              "image_id": 397681,
+              "category": "bowl",
+              "bbox_xywh": [
+                530.49,
+                6.77,
+                102.03,
+                118.29
+              ]
+            }
+          ],
+          "limit": 20
+        },
+        "occlusion": "Not measured: COCO instance labels do not encode occlusion severity."
+      },
+      "raw_control": {
+        "metrics": {
+          "AP": 0.5395537561346267,
+          "AP50": 0.6680113863920956,
+          "AP75": 0.5938464814223358,
+          "AP_small": 0.3485061750222641,
+          "AP_medium": 0.622033631934622,
+          "AP_large": 0.5816487898789878,
+          "AR1": 0.4440942928039703,
+          "AR10": 0.5596668922475374,
+          "AR100": 0.5604113091209865,
+          "AR_small": 0.36319444444444443,
+          "AR_medium": 0.6496031746031747,
+          "AR_large": 0.5869444444444445
+        },
+        "fixed_score": {
+          "iou": 0.5,
+          "score_threshold": 0.0,
+          "max_detections": 100,
+          "by_area": {
+            "all": {
+              "tp": 64,
+              "fp": 29,
+              "fn": 53,
+              "gt": 117,
+              "ignored_detections": 23,
+              "precision": 0.6881720430107527,
+              "recall": 0.5470085470085471,
+              "f1": 0.6095238095238096,
+              "fdr": 0.3118279569892473
+            },
+            "small": {
+              "tp": 18,
+              "fp": 9,
+              "fn": 27,
+              "gt": 45,
+              "ignored_detections": 89,
+              "precision": 0.6666666666666666,
+              "recall": 0.4
+            },
+            "medium": {
+              "tp": 25,
+              "fp": 7,
+              "fn": 17,
+              "gt": 42,
+              "ignored_detections": 84,
+              "precision": 0.78125,
+              "recall": 0.5952380952380952
+            },
+            "large": {
+              "tp": 21,
+              "fp": 13,
+              "fn": 9,
+              "gt": 30,
+              "ignored_detections": 82,
+              "precision": 0.6176470588235294,
+              "recall": 0.7
+            }
+          }
+        },
+        "error_examples": {
+          "false_positives": [
+            {
+              "image_id": 348488,
+              "category": "vase",
+              "score": 0.956935465335846,
+              "bbox_xywh": [
+                20.133953094482422,
+                213.0,
+                335.8660469055176,
+                266.5672912597656
+              ]
+            },
+            {
+              "image_id": 348488,
+              "category": "vase",
+              "score": 0.9462323188781738,
+              "bbox_xywh": [
+                18.569753646850586,
+                0.0,
+                337.34992408752447,
+                266.9130554199219
+              ]
+            },
+            {
+              "image_id": 458992,
+              "category": "fork",
+              "score": 0.827274739742279,
+              "bbox_xywh": [
+                272.83923721313477,
+                358.0943832397461,
+                87.88290023803711,
+                58.34998321533199
+              ]
+            },
+            {
+              "image_id": 348488,
+              "category": "person",
+              "score": 0.7701259255409241,
+              "bbox_xywh": [
+                42.46536636352539,
+                71.07693481445312,
+                98.40081405639648,
+                167.1379089355469
+              ]
+            },
+            {
+              "image_id": 340175,
+              "category": "chair",
+              "score": 0.7585312128067017,
+              "bbox_xywh": [
+                485.12713623046875,
+                246.3519744873047,
+                82.9967651367187,
+                63.13465881347655
+              ]
+            },
+            {
+              "image_id": 511321,
+              "category": "clock",
+              "score": 0.7467467784881592,
+              "bbox_xywh": [
+                294.4080123901367,
+                221.44204711914062,
+                5.118606567382815,
+                5.610839843749993
+              ]
+            },
+            {
+              "image_id": 377393,
+              "category": "potted plant",
+              "score": 0.7406629920005798,
+              "bbox_xywh": [
+                483.92254638671875,
+                437.11058044433594,
+                21.249969482421918,
+                26.051055908203136
+              ]
+            },
+            {
+              "image_id": 340175,
+              "category": "chair",
+              "score": 0.7372030019760132,
+              "bbox_xywh": [
+                82.35538482666016,
+                240.99624633789062,
+                44.85306549072266,
+                12.29560089111326
+              ]
+            },
+            {
+              "image_id": 458992,
+              "category": "couch",
+              "score": 0.7356078028678894,
+              "bbox_xywh": [
+                0.043430328369140625,
+                70.88990783691406,
+                478.84801864624023,
+                377.6180877685547
+              ]
+            },
+            {
+              "image_id": 377393,
+              "category": "person",
+              "score": 0.6481694579124451,
+              "bbox_xywh": [
+                565.8824157714844,
+                17.071578979492188,
+                3.286956787109361,
+                9.729799270629883
+              ]
+            },
+            {
+              "image_id": 348488,
+              "category": "horse",
+              "score": 0.6283365488052368,
+              "bbox_xywh": [
+                206.27883911132812,
+                98.66038513183594,
+                85.15625,
+                58.95782470703126
+              ]
+            },
+            {
+              "image_id": 340175,
+              "category": "chair",
+              "score": 0.6162757873535156,
+              "bbox_xywh": [
+                41.875423431396484,
+                219.41539001464844,
+                32.73579788208007,
+                59.882865905761705
+              ]
+            },
+            {
+              "image_id": 348488,
+              "category": "boat",
+              "score": 0.6075491905212402,
+              "bbox_xywh": [
+                21.182880401611328,
+                0.11218070983886719,
+                585.8733940124512,
+                473.16687202453613
+              ]
+            },
+            {
+              "image_id": 348488,
+              "category": "horse",
+              "score": 0.6022014617919922,
+              "bbox_xywh": [
+                341.29119873046875,
+                86.36959075927734,
+                132.54806518554688,
+                157.98279571533203
+              ]
+            },
+            {
+              "image_id": 348488,
+              "category": "horse",
+              "score": 0.5949677228927612,
+              "bbox_xywh": [
+                265.3177795410156,
+                88.4436264038086,
+                118.50534057617189,
+                150.60894012451172
+              ]
+            },
+            {
+              "image_id": 496597,
+              "category": "bird",
+              "score": 0.5651776790618896,
+              "bbox_xywh": [
+                294.8056335449219,
+                422.88941955566406,
+                21.10870361328125,
+                9.154846191406243
+              ]
+            },
+            {
+              "image_id": 377393,
+              "category": "potted plant",
+              "score": 0.5479424595832825,
+              "bbox_xywh": [
+                459.86936950683594,
+                460.7167663574219,
+                20.09255981445314,
+                18.993164062500032
+              ]
+            },
+            {
+              "image_id": 397681,
+              "category": "bowl",
+              "score": 0.5239097476005554,
+              "bbox_xywh": [
+                287.0971984863281,
+                39.05215835571289,
+                66.46423339843753,
+                53.102603912353516
+              ]
+            },
+            {
+              "image_id": 348488,
+              "category": "horse",
+              "score": 0.5166606307029724,
+              "bbox_xywh": [
+                182.90316772460938,
+                98.67323303222656,
+                109.08172607421875,
+                135.6099090576172
+              ]
+            },
+            {
+              "image_id": 397681,
+              "category": "bowl",
+              "score": 0.5112113952636719,
+              "bbox_xywh": [
+                1.804098129272461,
+                2.6794347763061523,
+                126.07988929748535,
+                126.00797367095949
+              ]
+            }
+          ],
+          "false_negatives": [
+            {
+              "image_id": 377393,
+              "category": "person",
+              "bbox_xywh": [
+                565.48,
+                16.35,
+                5.32,
+                12.05
+              ]
+            },
+            {
+              "image_id": 377393,
+              "category": "person",
+              "bbox_xywh": [
+                326.92,
+                0.07,
+                2.86,
+                6.63
+              ]
+            },
+            {
+              "image_id": 377393,
+              "category": "person",
+              "bbox_xywh": [
+                396.01,
+                98.58,
+                4.31,
+                12.9
+              ]
+            },
+            {
+              "image_id": 377393,
+              "category": "person",
+              "bbox_xywh": [
+                100.9,
+                40.63,
+                3.27,
+                8.59
+              ]
+            },
+            {
+              "image_id": 397681,
+              "category": "person",
+              "bbox_xywh": [
+                405.48,
+                129.38,
+                106.42,
+                127.08
+              ]
+            },
+            {
+              "image_id": 513283,
+              "category": "person",
+              "bbox_xywh": [
+                0.0,
+                78.56,
+                222.21,
+                137.49
+              ]
+            },
+            {
+              "image_id": 511321,
+              "category": "boat",
+              "bbox_xywh": [
+                284.73,
+                278.29,
+                15.31,
+                4.57
+              ]
+            },
+            {
+              "image_id": 340175,
+              "category": "bench",
+              "bbox_xywh": [
+                175.3,
+                211.9,
+                113.65,
+                125.3
+              ]
+            },
+            {
+              "image_id": 348488,
+              "category": "horse",
+              "bbox_xywh": [
+                36.13,
+                104.09,
+                334.45,
+                280.77
+              ]
+            },
+            {
+              "image_id": 348488,
+              "category": "horse",
+              "bbox_xywh": [
+                184.45,
+                88.45,
+                369.98,
+                373.21
+              ]
+            },
+            {
+              "image_id": 377393,
+              "category": "umbrella",
+              "bbox_xywh": [
+                572.6,
+                59.57,
+                14.27,
+                7.77
+              ]
+            },
+            {
+              "image_id": 377393,
+              "category": "umbrella",
+              "bbox_xywh": [
+                612.04,
+                66.16,
+                16.1,
+                7.81
+              ]
+            },
+            {
+              "image_id": 397681,
+              "category": "bowl",
+              "bbox_xywh": [
+                530.49,
+                6.77,
+                102.03,
+                118.29
+              ]
+            },
+            {
+              "image_id": 340175,
+              "category": "apple",
+              "bbox_xywh": [
+                191.36,
+                194.54,
+                8.15,
+                6.84
+              ]
+            },
+            {
+              "image_id": 397681,
+              "category": "orange",
+              "bbox_xywh": [
+                512.57,
+                525.92,
+                42.95,
+                56.16
+              ]
+            },
+            {
+              "image_id": 397681,
+              "category": "orange",
+              "bbox_xywh": [
+                544.02,
+                512.34,
+                86.01,
+                53.57
+              ]
+            },
+            {
+              "image_id": 397681,
+              "category": "orange",
+              "bbox_xywh": [
+                174.62,
+                424.67,
+                63.14,
+                65.3
+              ]
+            },
+            {
+              "image_id": 397681,
+              "category": "orange",
+              "bbox_xywh": [
+                128.74,
+                394.12,
+                59.36,
+                68.72
+              ]
+            },
+            {
+              "image_id": 397681,
+              "category": "orange",
+              "bbox_xywh": [
+                157.56,
+                384.88,
+                42.9,
+                45.53
+              ]
+            },
+            {
+              "image_id": 397681,
+              "category": "orange",
+              "bbox_xywh": [
+                208.8,
+                472.43,
+                46.32,
+                38.42
+              ]
+            }
+          ],
+          "limit": 20
+        },
+        "occlusion": "Not measured: COCO instance labels do not encode occlusion severity."
+      }
+    },
+    "gate": {
+      "passed": true,
+      "checks": {
+        "two_additional_tp": true,
+        "precision_nondecreasing": true,
+        "recall_nondecreasing": true,
+        "small_recall_nondecreasing": true,
+        "ap_nondecreasing": true
+      }
+    },
+    "control_gates": {
+      "direct": {
+        "passed": false,
+        "checks": {
+          "two_additional_tp": true,
+          "precision_nondecreasing": false,
+          "recall_nondecreasing": true,
+          "small_recall_nondecreasing": true,
+          "ap_nondecreasing": true
+        }
+      },
+      "learned": {
+        "passed": true,
+        "checks": {
+          "two_additional_tp": true,
+          "precision_nondecreasing": true,
+          "recall_nondecreasing": true,
+          "small_recall_nondecreasing": true,
+          "ap_nondecreasing": true
+        }
+      },
+      "raw_control": {
+        "passed": false,
+        "checks": {
+          "two_additional_tp": true,
+          "precision_nondecreasing": false,
+          "recall_nondecreasing": true,
+          "small_recall_nondecreasing": true,
+          "ap_nondecreasing": true
+        }
+      }
+    },
+    "emitted_invariant_metrics": {
+      "metrics": {
+        "AP": 0.5459108204124831,
+        "AP50": 0.6831842861705525,
+        "AP75": 0.5938464814223358,
+        "AP_small": 0.3485061750222641,
+        "AP_medium": 0.6369322646550368,
+        "AP_large": 0.5772090601917335,
+        "AR1": 0.43764267990074446,
+        "AR10": 0.5705271073013009,
+        "AR100": 0.5712715241747499,
+        "AR_small": 0.36319444444444443,
+        "AR_medium": 0.6678571428571428,
+        "AR_large": 0.5886111111111111
+      },
+      "fixed_score": {
+        "iou": 0.5,
+        "score_threshold": 0.0,
+        "max_detections": 100,
+        "by_area": {
+          "all": {
+            "tp": 67,
+            "fp": 34,
+            "fn": 50,
+            "gt": 117,
+            "ignored_detections": 23,
+            "precision": 0.6633663366336634,
+            "recall": 0.5726495726495726,
+            "f1": 0.6146788990825688,
+            "fdr": 0.33663366336633666
+          },
+          "small": {
+            "tp": 18,
+            "fp": 9,
+            "fn": 27,
+            "gt": 45,
+            "ignored_detections": 97,
+            "precision": 0.6666666666666666,
+            "recall": 0.4
+          },
+          "medium": {
+            "tp": 27,
+            "fp": 8,
+            "fn": 15,
+            "gt": 42,
+            "ignored_detections": 89,
+            "precision": 0.7714285714285715,
+            "recall": 0.6428571428571429
+          },
+          "large": {
+            "tp": 22,
+            "fp": 17,
+            "fn": 8,
+            "gt": 30,
+            "ignored_detections": 85,
+            "precision": 0.5641025641025641,
+            "recall": 0.7333333333333333
+          }
+        }
+      },
+      "error_examples": {
+        "false_positives": [
+          {
+            "image_id": 348488,
+            "category": "vase",
+            "score": 0.956935465335846,
+            "bbox_xywh": [
+              20.133953094482422,
+              213.0,
+              335.8660469055176,
+              266.5672912597656
+            ]
+          },
+          {
+            "image_id": 348488,
+            "category": "vase",
+            "score": 0.9462323188781738,
+            "bbox_xywh": [
+              18.569753646850586,
+              0.0,
+              337.34992408752447,
+              266.9130554199219
+            ]
+          },
+          {
+            "image_id": 458992,
+            "category": "fork",
+            "score": 0.827274739742279,
+            "bbox_xywh": [
+              272.83923721313477,
+              358.0943832397461,
+              87.88290023803711,
+              58.34998321533199
+            ]
+          },
+          {
+            "image_id": 348488,
+            "category": "person",
+            "score": 0.7701259255409241,
+            "bbox_xywh": [
+              42.46536636352539,
+              71.07693481445312,
+              98.40081405639648,
+              167.1379089355469
+            ]
+          },
+          {
+            "image_id": 340175,
+            "category": "chair",
+            "score": 0.7585312128067017,
+            "bbox_xywh": [
+              485.12713623046875,
+              246.3519744873047,
+              82.9967651367187,
+              63.13465881347655
+            ]
+          },
+          {
+            "image_id": 511321,
+            "category": "clock",
+            "score": 0.7467467784881592,
+            "bbox_xywh": [
+              294.4080123901367,
+              221.44204711914062,
+              5.118606567382815,
+              5.610839843749993
+            ]
+          },
+          {
+            "image_id": 377393,
+            "category": "potted plant",
+            "score": 0.7406629920005798,
+            "bbox_xywh": [
+              483.92254638671875,
+              437.11058044433594,
+              21.249969482421918,
+              26.051055908203136
+            ]
+          },
+          {
+            "image_id": 340175,
+            "category": "chair",
+            "score": 0.7372030019760132,
+            "bbox_xywh": [
+              82.35538482666016,
+              240.99624633789062,
+              44.85306549072266,
+              12.29560089111326
+            ]
+          },
+          {
+            "image_id": 458992,
+            "category": "couch",
+            "score": 0.7356078028678894,
+            "bbox_xywh": [
+              0.043430328369140625,
+              70.88990783691406,
+              478.84801864624023,
+              377.6180877685547
+            ]
+          },
+          {
+            "image_id": 377393,
+            "category": "person",
+            "score": 0.6481694579124451,
+            "bbox_xywh": [
+              565.8824157714844,
+              17.071578979492188,
+              3.286956787109361,
+              9.729799270629883
+            ]
+          },
+          {
+            "image_id": 348488,
+            "category": "vase",
+            "score": 0.6447333097457886,
+            "bbox_xywh": [
+              284.19698894023895,
+              213.0,
+              317.7704793214798,
+              250.48971557617188
+            ]
+          },
+          {
+            "image_id": 348488,
+            "category": "horse",
+            "score": 0.6283365488052368,
+            "bbox_xywh": [
+              206.27883911132812,
+              98.66038513183594,
+              85.15625,
+              58.95782470703126
+            ]
+          },
+          {
+            "image_id": 340175,
+            "category": "chair",
+            "score": 0.6162757873535156,
+            "bbox_xywh": [
+              41.875423431396484,
+              219.41539001464844,
+              32.73579788208007,
+              59.882865905761705
+            ]
+          },
+          {
+            "image_id": 348488,
+            "category": "boat",
+            "score": 0.6075491905212402,
+            "bbox_xywh": [
+              21.182880401611328,
+              0.11218070983886719,
+              585.8733940124512,
+              473.16687202453613
+            ]
+          },
+          {
+            "image_id": 513283,
+            "category": "fork",
+            "score": 0.6029886603355408,
+            "bbox_xywh": [
+              287.2002878189087,
+              364.7719268798828,
+              351.19015407562256,
+              80.20663452148435
+            ]
+          },
+          {
+            "image_id": 348488,
+            "category": "horse",
+            "score": 0.6022014617919922,
+            "bbox_xywh": [
+              341.29119873046875,
+              86.36959075927734,
+              132.54806518554688,
+              157.98279571533203
+            ]
+          },
+          {
+            "image_id": 348488,
+            "category": "horse",
+            "score": 0.5949677228927612,
+            "bbox_xywh": [
+              265.3177795410156,
+              88.4436264038086,
+              118.50534057617189,
+              150.60894012451172
+            ]
+          },
+          {
+            "image_id": 327769,
+            "category": "sink",
+            "score": 0.5835026502609253,
+            "bbox_xywh": [
+              284.1560570001602,
+              188.0,
+              302.79245984554285,
+              235.99232482910156
+            ]
+          },
+          {
+            "image_id": 496597,
+            "category": "bird",
+            "score": 0.5651776790618896,
+            "bbox_xywh": [
+              294.8056335449219,
+              422.88941955566406,
+              21.10870361328125,
+              9.154846191406243
+            ]
+          },
+          {
+            "image_id": 377393,
+            "category": "potted plant",
+            "score": 0.5479424595832825,
+            "bbox_xywh": [
+              459.86936950683594,
+              460.7167663574219,
+              20.09255981445314,
+              18.993164062500032
+            ]
+          }
+        ],
+        "false_negatives": [
+          {
+            "image_id": 377393,
+            "category": "person",
+            "bbox_xywh": [
+              565.48,
+              16.35,
+              5.32,
+              12.05
+            ]
+          },
+          {
+            "image_id": 377393,
+            "category": "person",
+            "bbox_xywh": [
+              326.92,
+              0.07,
+              2.86,
+              6.63
+            ]
+          },
+          {
+            "image_id": 377393,
+            "category": "person",
+            "bbox_xywh": [
+              396.01,
+              98.58,
+              4.31,
+              12.9
+            ]
+          },
+          {
+            "image_id": 377393,
+            "category": "person",
+            "bbox_xywh": [
+              100.9,
+              40.63,
+              3.27,
+              8.59
+            ]
+          },
+          {
+            "image_id": 397681,
+            "category": "person",
+            "bbox_xywh": [
+              405.48,
+              129.38,
+              106.42,
+              127.08
+            ]
+          },
+          {
+            "image_id": 513283,
+            "category": "person",
+            "bbox_xywh": [
+              0.0,
+              78.56,
+              222.21,
+              137.49
+            ]
+          },
+          {
+            "image_id": 511321,
+            "category": "boat",
+            "bbox_xywh": [
+              284.73,
+              278.29,
+              15.31,
+              4.57
+            ]
+          },
+          {
+            "image_id": 340175,
+            "category": "bench",
+            "bbox_xywh": [
+              175.3,
+              211.9,
+              113.65,
+              125.3
+            ]
+          },
+          {
+            "image_id": 348488,
+            "category": "horse",
+            "bbox_xywh": [
+              184.45,
+              88.45,
+              369.98,
+              373.21
+            ]
+          },
+          {
+            "image_id": 377393,
+            "category": "umbrella",
+            "bbox_xywh": [
+              572.6,
+              59.57,
+              14.27,
+              7.77
+            ]
+          },
+          {
+            "image_id": 377393,
+            "category": "umbrella",
+            "bbox_xywh": [
+              612.04,
+              66.16,
+              16.1,
+              7.81
+            ]
+          },
+          {
+            "image_id": 340175,
+            "category": "apple",
+            "bbox_xywh": [
+              191.36,
+              194.54,
+              8.15,
+              6.84
+            ]
+          },
+          {
+            "image_id": 397681,
+            "category": "orange",
+            "bbox_xywh": [
+              512.57,
+              525.92,
+              42.95,
+              56.16
+            ]
+          },
+          {
+            "image_id": 397681,
+            "category": "orange",
+            "bbox_xywh": [
+              544.02,
+              512.34,
+              86.01,
+              53.57
+            ]
+          },
+          {
+            "image_id": 397681,
+            "category": "orange",
+            "bbox_xywh": [
+              174.62,
+              424.67,
+              63.14,
+              65.3
+            ]
+          },
+          {
+            "image_id": 397681,
+            "category": "orange",
+            "bbox_xywh": [
+              128.74,
+              394.12,
+              59.36,
+              68.72
+            ]
+          },
+          {
+            "image_id": 397681,
+            "category": "orange",
+            "bbox_xywh": [
+              157.56,
+              384.88,
+              42.9,
+              45.53
+            ]
+          },
+          {
+            "image_id": 397681,
+            "category": "orange",
+            "bbox_xywh": [
+              208.8,
+              472.43,
+              46.32,
+              38.42
+            ]
+          },
+          {
+            "image_id": 397681,
+            "category": "orange",
+            "bbox_xywh": [
+              545.41,
+              521.0,
+              93.5,
+              86.81
+            ]
+          },
+          {
+            "image_id": 397681,
+            "category": "orange",
+            "bbox_xywh": [
+              150.64,
+              490.74,
+              53.07,
+              19.65
+            ]
+          }
+        ],
+        "limit": 20
+      },
+      "occlusion": "Not measured: COCO instance labels do not encode occlusion severity."
+    },
+    "unmapped_visible": {
+      "baseline": {},
+      "candidate": {},
+      "direct": {},
+      "learned": {},
+      "raw_control": {}
+    },
+    "paired_intervals": {
+      "precision": {
+        "delta": 0.004022988505747116,
+        "percentile_95": [
+          0.0,
+          0.01210858585858585
+        ],
+        "valid_resamples": 10000
+      },
+      "recall": {
+        "delta": 0.01709401709401709,
+        "percentile_95": [
+          0.0,
+          0.0505050505050505
+        ],
+        "valid_resamples": 10000
+      },
+      "f1": {
+        "delta": 0.016012913640032322,
+        "percentile_95": [
+          0.0,
+          0.043100268334224284
+        ],
+        "valid_resamples": 10000
+      }
+    },
+    "image_counts": {
+      "327769": {
+        "baseline": [
+          5,
+          1,
+          2
+        ],
+        "candidate": [
+          5,
+          1,
+          2
+        ]
+      },
+      "340175": {
+        "baseline": [
+          8,
+          1,
+          20
+        ],
+        "candidate": [
+          8,
+          1,
+          20
+        ]
+      },
+      "348488": {
+        "baseline": [
+          1,
+          4,
+          4
+        ],
+        "candidate": [
+          1,
+          4,
+          4
+        ]
+      },
+      "368940": {
+        "baseline": [
+          1,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          0,
+          0
+        ]
+      },
+      "372577": {
+        "baseline": [
+          3,
+          0,
+          0
+        ],
+        "candidate": [
+          3,
+          0,
+          0
+        ]
+      },
+      "377393": {
+        "baseline": [
+          4,
+          0,
+          11
+        ],
+        "candidate": [
+          5,
+          0,
+          10
+        ]
+      },
+      "397681": {
+        "baseline": [
+          7,
+          0,
+          21
+        ],
+        "candidate": [
+          7,
+          0,
+          21
+        ]
+      },
+      "410221": {
+        "baseline": [
+          1,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          0,
+          0
+        ]
+      },
+      "438907": {
+        "baseline": [
+          4,
+          0,
+          0
+        ],
+        "candidate": [
+          4,
+          0,
+          0
+        ]
+      },
+      "458992": {
+        "baseline": [
+          4,
+          1,
+          0
+        ],
+        "candidate": [
+          4,
+          1,
+          0
+        ]
+      },
+      "471087": {
+        "baseline": [
+          2,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          0,
+          0
+        ]
+      },
+      "496597": {
+        "baseline": [
+          2,
+          0,
+          1
+        ],
+        "candidate": [
+          3,
+          0,
+          0
+        ]
+      },
+      "511321": {
+        "baseline": [
+          3,
+          0,
+          1
+        ],
+        "candidate": [
+          3,
+          0,
+          1
+        ]
+      },
+      "513283": {
+        "baseline": [
+          2,
+          0,
+          6
+        ],
+        "candidate": [
+          2,
+          0,
+          6
+        ]
+      },
+      "523811": {
+        "baseline": [
+          1,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          0,
+          0
+        ]
+      },
+      "576955": {
+        "baseline": [
+          3,
+          0,
+          0
+        ],
+        "candidate": [
+          3,
+          0,
+          0
+        ]
+      }
+    },
+    "category_counts": {
+      "airplane": {
+        "baseline": [
+          1,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          0,
+          0
+        ]
+      },
+      "apple": {
+        "baseline": [
+          0,
+          0,
+          3
+        ],
+        "candidate": [
+          0,
+          0,
+          3
+        ]
+      },
+      "bench": {
+        "baseline": [
+          0,
+          0,
+          1
+        ],
+        "candidate": [
+          0,
+          0,
+          1
+        ]
+      },
+      "bird": {
+        "baseline": [
+          1,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          0,
+          0
+        ]
+      },
+      "boat": {
+        "baseline": [
+          4,
+          0,
+          1
+        ],
+        "candidate": [
+          4,
+          0,
+          1
+        ]
+      },
+      "book": {
+        "baseline": [
+          0,
+          0,
+          13
+        ],
+        "candidate": [
+          0,
+          0,
+          13
+        ]
+      },
+      "bottle": {
+        "baseline": [
+          1,
+          0,
+          2
+        ],
+        "candidate": [
+          1,
+          0,
+          2
+        ]
+      },
+      "bowl": {
+        "baseline": [
+          1,
+          0,
+          1
+        ],
+        "candidate": [
+          1,
+          0,
+          1
+        ]
+      },
+      "cake": {
+        "baseline": [
+          0,
+          0,
+          1
+        ],
+        "candidate": [
+          0,
+          0,
+          1
+        ]
+      },
+      "carrot": {
+        "baseline": [
+          5,
+          0,
+          8
+        ],
+        "candidate": [
+          5,
+          0,
+          8
+        ]
+      },
+      "cat": {
+        "baseline": [
+          1,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          0,
+          0
+        ]
+      },
+      "chair": {
+        "baseline": [
+          4,
+          1,
+          2
+        ],
+        "candidate": [
+          4,
+          1,
+          2
+        ]
+      },
+      "clock": {
+        "baseline": [
+          2,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          0,
+          0
+        ]
+      },
+      "couch": {
+        "baseline": [
+          1,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          0,
+          0
+        ]
+      },
+      "cup": {
+        "baseline": [
+          2,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          0,
+          0
+        ]
+      },
+      "dining table": {
+        "baseline": [
+          1,
+          0,
+          2
+        ],
+        "candidate": [
+          1,
+          0,
+          2
+        ]
+      },
+      "fork": {
+        "baseline": [
+          2,
+          1,
+          0
+        ],
+        "candidate": [
+          2,
+          1,
+          0
+        ]
+      },
+      "horse": {
+        "baseline": [
+          2,
+          1,
+          3
+        ],
+        "candidate": [
+          2,
+          1,
+          3
+        ]
+      },
+      "knife": {
+        "baseline": [
+          2,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          0,
+          0
+        ]
+      },
+      "orange": {
+        "baseline": [
+          0,
+          0,
+          10
+        ],
+        "candidate": [
+          0,
+          0,
+          10
+        ]
+      },
+      "person": {
+        "baseline": [
+          10,
+          1,
+          12
+        ],
+        "candidate": [
+          12,
+          1,
+          10
+        ]
+      },
+      "pizza": {
+        "baseline": [
+          2,
+          0,
+          1
+        ],
+        "candidate": [
+          2,
+          0,
+          1
+        ]
+      },
+      "potted plant": {
+        "baseline": [
+          1,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          0,
+          0
+        ]
+      },
+      "sink": {
+        "baseline": [
+          2,
+          1,
+          0
+        ],
+        "candidate": [
+          2,
+          1,
+          0
+        ]
+      },
+      "skateboard": {
+        "baseline": [
+          2,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          0,
+          0
+        ]
+      },
+      "tennis racket": {
+        "baseline": [
+          1,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          0,
+          0
+        ]
+      },
+      "tie": {
+        "baseline": [
+          1,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          0,
+          0
+        ]
+      },
+      "toilet": {
+        "baseline": [
+          0,
+          0,
+          1
+        ],
+        "candidate": [
+          0,
+          0,
+          1
+        ]
+      },
+      "toothbrush": {
+        "baseline": [
+          0,
+          0,
+          1
+        ],
+        "candidate": [
+          0,
+          0,
+          1
+        ]
+      },
+      "umbrella": {
+        "baseline": [
+          1,
+          0,
+          2
+        ],
+        "candidate": [
+          1,
+          0,
+          2
+        ]
+      },
+      "vase": {
+        "baseline": [
+          1,
+          2,
+          2
+        ],
+        "candidate": [
+          1,
+          2,
+          2
+        ]
+      }
+    },
+    "score_match_diagnostics": {
+      "baseline": {
+        "scope": "All nonignored same-pool candidates at official IoU .50; score/match diagnostics, not calibrated probabilities",
+        "n": 58,
+        "ece": 0.08469332600462023,
+        "brier": 0.1029559594621631,
+        "bins": [
+          {
+            "score_interval": [
+              0.0,
+              0.1
+            ],
+            "n": 0,
+            "mean_rank_score": null,
+            "matched_fraction": null
+          },
+          {
+            "score_interval": [
+              0.1,
+              0.2
+            ],
+            "n": 0,
+            "mean_rank_score": null,
+            "matched_fraction": null
+          },
+          {
+            "score_interval": [
+              0.2,
+              0.3
+            ],
+            "n": 0,
+            "mean_rank_score": null,
+            "matched_fraction": null
+          },
+          {
+            "score_interval": [
+              0.3,
+              0.4
+            ],
+            "n": 0,
+            "mean_rank_score": null,
+            "matched_fraction": null
+          },
+          {
+            "score_interval": [
+              0.4,
+              0.5
+            ],
+            "n": 1,
+            "mean_rank_score": 0.46165788173675537,
+            "matched_fraction": 0.0
+          },
+          {
+            "score_interval": [
+              0.5,
+              0.6
+            ],
+            "n": 4,
+            "mean_rank_score": 0.5610304921865463,
+            "matched_fraction": 0.75
+          },
+          {
+            "score_interval": [
+              0.6,
+              0.7
+            ],
+            "n": 1,
+            "mean_rank_score": 0.6501645445823669,
+            "matched_fraction": 1.0
+          },
+          {
+            "score_interval": [
+              0.7,
+              0.8
+            ],
+            "n": 11,
+            "mean_rank_score": 0.7631865306334062,
+            "matched_fraction": 0.8181818181818182
+          },
+          {
+            "score_interval": [
+              0.8,
+              0.9
+            ],
+            "n": 20,
+            "mean_rank_score": 0.8519156217575073,
+            "matched_fraction": 0.95
+          },
+          {
+            "score_interval": [
+              0.9,
+              1.0
+            ],
+            "n": 21,
+            "mean_rank_score": 0.9418193243798756,
+            "matched_fraction": 0.9047619047619048
+          }
+        ]
+      },
+      "candidate": {
+        "scope": "All nonignored same-pool candidates at official IoU .50; score/match diagnostics, not calibrated probabilities",
+        "n": 60,
+        "ece": 0.09222392241160075,
+        "brier": 0.10285751598475971,
+        "bins": [
+          {
+            "score_interval": [
+              0.0,
+              0.1
+            ],
+            "n": 0,
+            "mean_rank_score": null,
+            "matched_fraction": null
+          },
+          {
+            "score_interval": [
+              0.1,
+              0.2
+            ],
+            "n": 0,
+            "mean_rank_score": null,
+            "matched_fraction": null
+          },
+          {
+            "score_interval": [
+              0.2,
+              0.3
+            ],
+            "n": 0,
+            "mean_rank_score": null,
+            "matched_fraction": null
+          },
+          {
+            "score_interval": [
+              0.3,
+              0.4
+            ],
+            "n": 0,
+            "mean_rank_score": null,
+            "matched_fraction": null
+          },
+          {
+            "score_interval": [
+              0.4,
+              0.5
+            ],
+            "n": 1,
+            "mean_rank_score": 0.46165788173675537,
+            "matched_fraction": 0.0
+          },
+          {
+            "score_interval": [
+              0.5,
+              0.6
+            ],
+            "n": 4,
+            "mean_rank_score": 0.5610304921865463,
+            "matched_fraction": 0.75
+          },
+          {
+            "score_interval": [
+              0.6,
+              0.7
+            ],
+            "n": 2,
+            "mean_rank_score": 0.6400978565216064,
+            "matched_fraction": 1.0
+          },
+          {
+            "score_interval": [
+              0.7,
+              0.8
+            ],
+            "n": 12,
+            "mean_rank_score": 0.761983186006546,
+            "matched_fraction": 0.8333333333333334
+          },
+          {
+            "score_interval": [
+              0.8,
+              0.9
+            ],
+            "n": 20,
+            "mean_rank_score": 0.8519156217575073,
+            "matched_fraction": 0.95
+          },
+          {
+            "score_interval": [
+              0.9,
+              1.0
+            ],
+            "n": 21,
+            "mean_rank_score": 0.9418193243798756,
+            "matched_fraction": 0.9047619047619048
+          }
+        ]
+      }
+    },
+    "runtime": {
+      "production": {
+        "median_seconds": 8.847622323000905,
+        "p95_seconds": 14.350004841500777,
+        "total_seconds": 114.64986949800732
+      },
+      "RF_extra": {
+        "median_seconds": 1.224787720999302,
+        "p95_seconds": 1.560019060751074,
+        "total_seconds": 19.434453462999954
+      },
+      "combined": {
+        "median_seconds": 10.071622710001975,
+        "p95_seconds": 15.614314383749843,
+        "total_seconds": 134.08432296100727
+      }
+    },
+    "RF_unmapped_placeholders": 0
+  },
+  "test": {
+    "metrics": {
+      "baseline": {
+        "metrics": {
+          "AP": 0.48110268619467617,
+          "AP50": 0.5797408770128734,
+          "AP75": 0.5272914937905981,
+          "AP_small": 0.17063737623762376,
+          "AP_medium": 0.44244893239323935,
+          "AP_large": 0.6521826552403139,
+          "AR1": 0.41376727307578376,
+          "AR10": 0.4923027863453396,
+          "AR100": 0.4934289124714656,
+          "AR_small": 0.17059581043956046,
+          "AR_medium": 0.44490476190476186,
+          "AR_large": 0.6776395173453997
+        },
+        "fixed_score": {
+          "iou": 0.5,
+          "score_threshold": 0.0,
+          "max_detections": 100,
+          "by_area": {
+            "all": {
+              "tp": 85,
+              "fp": 17,
+              "fn": 72,
+              "gt": 157,
+              "ignored_detections": 0,
+              "precision": 0.8333333333333334,
+              "recall": 0.5414012738853503,
+              "f1": 0.6563706563706564,
+              "fdr": 0.16666666666666666
+            },
+            "small": {
+              "tp": 12,
+              "fp": 2,
+              "fn": 39,
+              "gt": 51,
+              "ignored_detections": 88,
+              "precision": 0.8571428571428571,
+              "recall": 0.23529411764705882
+            },
+            "medium": {
+              "tp": 42,
+              "fp": 3,
+              "fn": 24,
+              "gt": 66,
+              "ignored_detections": 57,
+              "precision": 0.9333333333333333,
+              "recall": 0.6363636363636364
+            },
+            "large": {
+              "tp": 31,
+              "fp": 12,
+              "fn": 9,
+              "gt": 40,
+              "ignored_detections": 59,
+              "precision": 0.7209302325581395,
+              "recall": 0.775
+            }
+          }
+        },
+        "error_examples": {
+          "false_positives": [
+            {
+              "image_id": 537802,
+              "category": "teddy bear",
+              "score": 0.9486880302429199,
+              "bbox_xywh": [
+                31.850309371948242,
+                41.27406311035156,
+                267.72351264953613,
+                320.4148406982422
+              ]
+            },
+            {
+              "image_id": 528705,
+              "category": "teddy bear",
+              "score": 0.8997282385826111,
+              "bbox_xywh": [
+                0.0,
+                144.08563232421875,
+                236.93942260742188,
+                211.91436767578125
+              ]
+            },
+            {
+              "image_id": 528705,
+              "category": "person",
+              "score": 0.8749875426292419,
+              "bbox_xywh": [
+                0.0,
+                144.18966674804688,
+                341.86993408203125,
+                493.0024108886719
+              ]
+            },
+            {
+              "image_id": 537802,
+              "category": "teddy bear",
+              "score": 0.8302042484283447,
+              "bbox_xywh": [
+                269.1049499511719,
+                172.65106201171875,
+                184.92669677734372,
+                103.79837036132812
+              ]
+            },
+            {
+              "image_id": 537802,
+              "category": "teddy bear",
+              "score": 0.8071975111961365,
+              "bbox_xywh": [
+                398.89996337890625,
+                19.83920669555664,
+                187.6019897460938,
+                257.02468490600586
+              ]
+            },
+            {
+              "image_id": 433774,
+              "category": "car",
+              "score": 0.7585245966911316,
+              "bbox_xywh": [
+                30.219709396362305,
+                130.08543395996094,
+                38.464975357055664,
+                14.398101806640625
+              ]
+            },
+            {
+              "image_id": 528705,
+              "category": "person",
+              "score": 0.7539828419685364,
+              "bbox_xywh": [
+                330.4954376220703,
+                483.2334899902344,
+                88.052490234375,
+                107.97473144531253
+              ]
+            },
+            {
+              "image_id": 528705,
+              "category": "teddy bear",
+              "score": 0.7097775340080261,
+              "bbox_xywh": [
+                189.0,
+                284.0,
+                151.32272338867188,
+                224.6212310791016
+              ]
+            },
+            {
+              "image_id": 375763,
+              "category": "sheep",
+              "score": 0.6954874396324158,
+              "bbox_xywh": [
+                226.60951232910156,
+                180.88002014160156,
+                84.55021667480466,
+                44.90180969238281
+              ]
+            },
+            {
+              "image_id": 537802,
+              "category": "teddy bear",
+              "score": 0.6228798627853394,
+              "bbox_xywh": [
+                318.1741638183594,
+                89.45330047607422,
+                111.8278503417969,
+                90.9997787475586
+              ]
+            },
+            {
+              "image_id": 528705,
+              "category": "teddy bear",
+              "score": 0.6226266622543335,
+              "bbox_xywh": [
+                189.0,
+                145.76820373535156,
+                127.6061553955078,
+                210.16783142089844
+              ]
+            },
+            {
+              "image_id": 375763,
+              "category": "sheep",
+              "score": 0.6111388206481934,
+              "bbox_xywh": [
+                188.7255096435547,
+                213.0,
+                104.93876647949219,
+                88.56360626220705
+              ]
+            },
+            {
+              "image_id": 537802,
+              "category": "suitcase",
+              "score": 0.5396246314048767,
+              "bbox_xywh": [
+                0.06265401840209961,
+                208.79136657714844,
+                68.20864725112915,
+                133.54283142089844
+              ]
+            },
+            {
+              "image_id": 537802,
+              "category": "teddy bear",
+              "score": 0.5244365334510803,
+              "bbox_xywh": [
+                284.40039670467377,
+                213.14932519197464,
+                310.401544213295,
+                169.2463962435722
+              ]
+            },
+            {
+              "image_id": 442456,
+              "category": "truck",
+              "score": 0.5068716406822205,
+              "bbox_xywh": [
+                85.1573486328125,
+                69.7256088256836,
+                270.83197021484375,
+                205.55982208251953
+              ]
+            },
+            {
+              "image_id": 304365,
+              "category": "backpack",
+              "score": 0.5009121894836426,
+              "bbox_xywh": [
+                524.9944458007812,
+                380.5688171386719,
+                17.116638183593764,
+                13.202346801757782
+              ]
+            },
+            {
+              "image_id": 537802,
+              "category": "teddy bear",
+              "score": 0.4594108462333679,
+              "bbox_xywh": [
+                589.2039794921875,
+                19.43170738220215,
+                50.79602050781247,
+                120.15195655822754
+              ]
+            }
+          ],
+          "false_negatives": [
+            {
+              "image_id": 365521,
+              "category": "person",
+              "bbox_xywh": [
+                268.62,
+                258.29,
+                29.27,
+                61.79
+              ]
+            },
+            {
+              "image_id": 365521,
+              "category": "person",
+              "bbox_xywh": [
+                312.59,
+                289.51,
+                27.81,
+                39.91
+              ]
+            },
+            {
+              "image_id": 365521,
+              "category": "person",
+              "bbox_xywh": [
+                399.19,
+                306.35,
+                25.24,
+                33.87
+              ]
+            },
+            {
+              "image_id": 365521,
+              "category": "person",
+              "bbox_xywh": [
+                240.31,
+                269.93,
+                33.26,
+                44.95
+              ]
+            },
+            {
+              "image_id": 365521,
+              "category": "person",
+              "bbox_xywh": [
+                296.89,
+                289.23,
+                18.38,
+                35.54
+              ]
+            },
+            {
+              "image_id": 365521,
+              "category": "person",
+              "bbox_xywh": [
+                57.88,
+                195.97,
+                43.5,
+                52.65
+              ]
+            },
+            {
+              "image_id": 365521,
+              "category": "person",
+              "bbox_xywh": [
+                200.31,
+                207.7,
+                32.45,
+                32.17
+              ]
+            },
+            {
+              "image_id": 365521,
+              "category": "person",
+              "bbox_xywh": [
+                289.09,
+                281.45,
+                24.41,
+                39.1
+              ]
+            },
+            {
+              "image_id": 384468,
+              "category": "person",
+              "bbox_xywh": [
+                243.84,
+                85.68,
+                113.62,
+                179.36
+              ]
+            },
+            {
+              "image_id": 384468,
+              "category": "person",
+              "bbox_xywh": [
+                184.71,
+                98.42,
+                110.8,
+                159.43
+              ]
+            },
+            {
+              "image_id": 416104,
+              "category": "person",
+              "bbox_xywh": [
+                135.15,
+                239.92,
+                51.28,
+                91.04
+              ]
+            },
+            {
+              "image_id": 416104,
+              "category": "person",
+              "bbox_xywh": [
+                365.95,
+                145.52,
+                84.19,
+                70.3
+              ]
+            },
+            {
+              "image_id": 416104,
+              "category": "person",
+              "bbox_xywh": [
+                98.85,
+                235.42,
+                57.15,
+                105.89
+              ]
+            },
+            {
+              "image_id": 421757,
+              "category": "person",
+              "bbox_xywh": [
+                456.69,
+                218.38,
+                8.53,
+                11.63
+              ]
+            },
+            {
+              "image_id": 446206,
+              "category": "person",
+              "bbox_xywh": [
+                132.94,
+                325.32,
+                8.32,
+                11.81
+              ]
+            },
+            {
+              "image_id": 446206,
+              "category": "person",
+              "bbox_xywh": [
+                150.69,
+                321.12,
+                9.07,
+                13.45
+              ]
+            },
+            {
+              "image_id": 446206,
+              "category": "person",
+              "bbox_xywh": [
+                143.43,
+                320.96,
+                7.38,
+                14.75
+              ]
+            },
+            {
+              "image_id": 446206,
+              "category": "person",
+              "bbox_xywh": [
+                354.18,
+                361.72,
+                13.19,
+                23.28
+              ]
+            },
+            {
+              "image_id": 414385,
+              "category": "car",
+              "bbox_xywh": [
+                127.5,
+                279.73,
+                24.94,
+                19.36
+              ]
+            },
+            {
+              "image_id": 414385,
+              "category": "car",
+              "bbox_xywh": [
+                147.6,
+                281.19,
+                11.46,
+                12.0
+              ]
+            }
+          ],
+          "limit": 20
+        },
+        "occlusion": "Not measured: COCO instance labels do not encode occlusion severity."
+      },
+      "candidate": {
+        "metrics": {
+          "AP": 0.48110268619467617,
+          "AP50": 0.5797408770128734,
+          "AP75": 0.5272914937905981,
+          "AP_small": 0.17063737623762376,
+          "AP_medium": 0.44244893239323935,
+          "AP_large": 0.6521826552403139,
+          "AR1": 0.41376727307578376,
+          "AR10": 0.4923027863453396,
+          "AR100": 0.4934289124714656,
+          "AR_small": 0.17059581043956046,
+          "AR_medium": 0.44490476190476186,
+          "AR_large": 0.6776395173453997
+        },
+        "fixed_score": {
+          "iou": 0.5,
+          "score_threshold": 0.0,
+          "max_detections": 100,
+          "by_area": {
+            "all": {
+              "tp": 85,
+              "fp": 17,
+              "fn": 72,
+              "gt": 157,
+              "ignored_detections": 0,
+              "precision": 0.8333333333333334,
+              "recall": 0.5414012738853503,
+              "f1": 0.6563706563706564,
+              "fdr": 0.16666666666666666
+            },
+            "small": {
+              "tp": 12,
+              "fp": 2,
+              "fn": 39,
+              "gt": 51,
+              "ignored_detections": 88,
+              "precision": 0.8571428571428571,
+              "recall": 0.23529411764705882
+            },
+            "medium": {
+              "tp": 42,
+              "fp": 3,
+              "fn": 24,
+              "gt": 66,
+              "ignored_detections": 57,
+              "precision": 0.9333333333333333,
+              "recall": 0.6363636363636364
+            },
+            "large": {
+              "tp": 31,
+              "fp": 12,
+              "fn": 9,
+              "gt": 40,
+              "ignored_detections": 59,
+              "precision": 0.7209302325581395,
+              "recall": 0.775
+            }
+          }
+        },
+        "error_examples": {
+          "false_positives": [
+            {
+              "image_id": 537802,
+              "category": "teddy bear",
+              "score": 0.9486880302429199,
+              "bbox_xywh": [
+                31.850309371948242,
+                41.27406311035156,
+                267.72351264953613,
+                320.4148406982422
+              ]
+            },
+            {
+              "image_id": 528705,
+              "category": "teddy bear",
+              "score": 0.8997282385826111,
+              "bbox_xywh": [
+                0.0,
+                144.08563232421875,
+                236.93942260742188,
+                211.91436767578125
+              ]
+            },
+            {
+              "image_id": 528705,
+              "category": "person",
+              "score": 0.8749875426292419,
+              "bbox_xywh": [
+                0.0,
+                144.18966674804688,
+                341.86993408203125,
+                493.0024108886719
+              ]
+            },
+            {
+              "image_id": 537802,
+              "category": "teddy bear",
+              "score": 0.8302042484283447,
+              "bbox_xywh": [
+                269.1049499511719,
+                172.65106201171875,
+                184.92669677734372,
+                103.79837036132812
+              ]
+            },
+            {
+              "image_id": 537802,
+              "category": "teddy bear",
+              "score": 0.8071975111961365,
+              "bbox_xywh": [
+                398.89996337890625,
+                19.83920669555664,
+                187.6019897460938,
+                257.02468490600586
+              ]
+            },
+            {
+              "image_id": 433774,
+              "category": "car",
+              "score": 0.7585245966911316,
+              "bbox_xywh": [
+                30.219709396362305,
+                130.08543395996094,
+                38.464975357055664,
+                14.398101806640625
+              ]
+            },
+            {
+              "image_id": 528705,
+              "category": "person",
+              "score": 0.7539828419685364,
+              "bbox_xywh": [
+                330.4954376220703,
+                483.2334899902344,
+                88.052490234375,
+                107.97473144531253
+              ]
+            },
+            {
+              "image_id": 528705,
+              "category": "teddy bear",
+              "score": 0.7097775340080261,
+              "bbox_xywh": [
+                189.0,
+                284.0,
+                151.32272338867188,
+                224.6212310791016
+              ]
+            },
+            {
+              "image_id": 375763,
+              "category": "sheep",
+              "score": 0.6954874396324158,
+              "bbox_xywh": [
+                226.60951232910156,
+                180.88002014160156,
+                84.55021667480466,
+                44.90180969238281
+              ]
+            },
+            {
+              "image_id": 537802,
+              "category": "teddy bear",
+              "score": 0.6228798627853394,
+              "bbox_xywh": [
+                318.1741638183594,
+                89.45330047607422,
+                111.8278503417969,
+                90.9997787475586
+              ]
+            },
+            {
+              "image_id": 528705,
+              "category": "teddy bear",
+              "score": 0.6226266622543335,
+              "bbox_xywh": [
+                189.0,
+                145.76820373535156,
+                127.6061553955078,
+                210.16783142089844
+              ]
+            },
+            {
+              "image_id": 375763,
+              "category": "sheep",
+              "score": 0.6111388206481934,
+              "bbox_xywh": [
+                188.7255096435547,
+                213.0,
+                104.93876647949219,
+                88.56360626220705
+              ]
+            },
+            {
+              "image_id": 537802,
+              "category": "suitcase",
+              "score": 0.5396246314048767,
+              "bbox_xywh": [
+                0.06265401840209961,
+                208.79136657714844,
+                68.20864725112915,
+                133.54283142089844
+              ]
+            },
+            {
+              "image_id": 537802,
+              "category": "teddy bear",
+              "score": 0.5244365334510803,
+              "bbox_xywh": [
+                284.40039670467377,
+                213.14932519197464,
+                310.401544213295,
+                169.2463962435722
+              ]
+            },
+            {
+              "image_id": 442456,
+              "category": "truck",
+              "score": 0.5068716406822205,
+              "bbox_xywh": [
+                85.1573486328125,
+                69.7256088256836,
+                270.83197021484375,
+                205.55982208251953
+              ]
+            },
+            {
+              "image_id": 304365,
+              "category": "backpack",
+              "score": 0.5009121894836426,
+              "bbox_xywh": [
+                524.9944458007812,
+                380.5688171386719,
+                17.116638183593764,
+                13.202346801757782
+              ]
+            },
+            {
+              "image_id": 537802,
+              "category": "teddy bear",
+              "score": 0.4594108462333679,
+              "bbox_xywh": [
+                589.2039794921875,
+                19.43170738220215,
+                50.79602050781247,
+                120.15195655822754
+              ]
+            }
+          ],
+          "false_negatives": [
+            {
+              "image_id": 365521,
+              "category": "person",
+              "bbox_xywh": [
+                268.62,
+                258.29,
+                29.27,
+                61.79
+              ]
+            },
+            {
+              "image_id": 365521,
+              "category": "person",
+              "bbox_xywh": [
+                312.59,
+                289.51,
+                27.81,
+                39.91
+              ]
+            },
+            {
+              "image_id": 365521,
+              "category": "person",
+              "bbox_xywh": [
+                399.19,
+                306.35,
+                25.24,
+                33.87
+              ]
+            },
+            {
+              "image_id": 365521,
+              "category": "person",
+              "bbox_xywh": [
+                240.31,
+                269.93,
+                33.26,
+                44.95
+              ]
+            },
+            {
+              "image_id": 365521,
+              "category": "person",
+              "bbox_xywh": [
+                296.89,
+                289.23,
+                18.38,
+                35.54
+              ]
+            },
+            {
+              "image_id": 365521,
+              "category": "person",
+              "bbox_xywh": [
+                57.88,
+                195.97,
+                43.5,
+                52.65
+              ]
+            },
+            {
+              "image_id": 365521,
+              "category": "person",
+              "bbox_xywh": [
+                200.31,
+                207.7,
+                32.45,
+                32.17
+              ]
+            },
+            {
+              "image_id": 365521,
+              "category": "person",
+              "bbox_xywh": [
+                289.09,
+                281.45,
+                24.41,
+                39.1
+              ]
+            },
+            {
+              "image_id": 384468,
+              "category": "person",
+              "bbox_xywh": [
+                243.84,
+                85.68,
+                113.62,
+                179.36
+              ]
+            },
+            {
+              "image_id": 384468,
+              "category": "person",
+              "bbox_xywh": [
+                184.71,
+                98.42,
+                110.8,
+                159.43
+              ]
+            },
+            {
+              "image_id": 416104,
+              "category": "person",
+              "bbox_xywh": [
+                135.15,
+                239.92,
+                51.28,
+                91.04
+              ]
+            },
+            {
+              "image_id": 416104,
+              "category": "person",
+              "bbox_xywh": [
+                365.95,
+                145.52,
+                84.19,
+                70.3
+              ]
+            },
+            {
+              "image_id": 416104,
+              "category": "person",
+              "bbox_xywh": [
+                98.85,
+                235.42,
+                57.15,
+                105.89
+              ]
+            },
+            {
+              "image_id": 421757,
+              "category": "person",
+              "bbox_xywh": [
+                456.69,
+                218.38,
+                8.53,
+                11.63
+              ]
+            },
+            {
+              "image_id": 446206,
+              "category": "person",
+              "bbox_xywh": [
+                132.94,
+                325.32,
+                8.32,
+                11.81
+              ]
+            },
+            {
+              "image_id": 446206,
+              "category": "person",
+              "bbox_xywh": [
+                150.69,
+                321.12,
+                9.07,
+                13.45
+              ]
+            },
+            {
+              "image_id": 446206,
+              "category": "person",
+              "bbox_xywh": [
+                143.43,
+                320.96,
+                7.38,
+                14.75
+              ]
+            },
+            {
+              "image_id": 446206,
+              "category": "person",
+              "bbox_xywh": [
+                354.18,
+                361.72,
+                13.19,
+                23.28
+              ]
+            },
+            {
+              "image_id": 414385,
+              "category": "car",
+              "bbox_xywh": [
+                127.5,
+                279.73,
+                24.94,
+                19.36
+              ]
+            },
+            {
+              "image_id": 414385,
+              "category": "car",
+              "bbox_xywh": [
+                147.6,
+                281.19,
+                11.46,
+                12.0
+              ]
+            }
+          ],
+          "limit": 20
+        },
+        "occlusion": "Not measured: COCO instance labels do not encode occlusion severity."
+      },
+      "direct": {
+        "metrics": {
+          "AP": 0.5672375815480826,
+          "AP50": 0.700593338090418,
+          "AP75": 0.6100486923549205,
+          "AP_small": 0.2985947076850542,
+          "AP_medium": 0.5261329197667325,
+          "AP_large": 0.6769351304878387,
+          "AR1": 0.48302402983254056,
+          "AR10": 0.5825006970219736,
+          "AR100": 0.5847625333263632,
+          "AR_small": 0.3081759386446887,
+          "AR_medium": 0.5338333333333333,
+          "AR_large": 0.7026395173453998
+        },
+        "fixed_score": {
+          "iou": 0.5,
+          "score_threshold": 0.0,
+          "max_detections": 100,
+          "by_area": {
+            "all": {
+              "tp": 105,
+              "fp": 26,
+              "fn": 52,
+              "gt": 157,
+              "ignored_detections": 0,
+              "precision": 0.8015267175572519,
+              "recall": 0.6687898089171974,
+              "f1": 0.7291666666666666,
+              "fdr": 0.1984732824427481
+            },
+            "small": {
+              "tp": 22,
+              "fp": 8,
+              "fn": 29,
+              "gt": 51,
+              "ignored_detections": 101,
+              "precision": 0.7333333333333333,
+              "recall": 0.43137254901960786
+            },
+            "medium": {
+              "tp": 50,
+              "fp": 5,
+              "fn": 16,
+              "gt": 66,
+              "ignored_detections": 76,
+              "precision": 0.9090909090909091,
+              "recall": 0.7575757575757576
+            },
+            "large": {
+              "tp": 33,
+              "fp": 13,
+              "fn": 7,
+              "gt": 40,
+              "ignored_detections": 85,
+              "precision": 0.717391304347826,
+              "recall": 0.825
+            }
+          }
+        },
+        "error_examples": {
+          "false_positives": [
+            {
+              "image_id": 537802,
+              "category": "teddy bear",
+              "score": 0.9486880302429199,
+              "bbox_xywh": [
+                31.850309371948242,
+                41.27406311035156,
+                267.72351264953613,
+                320.4148406982422
+              ]
+            },
+            {
+              "image_id": 528705,
+              "category": "teddy bear",
+              "score": 0.8997282385826111,
+              "bbox_xywh": [
+                0.0,
+                144.08563232421875,
+                236.93942260742188,
+                211.91436767578125
+              ]
+            },
+            {
+              "image_id": 528705,
+              "category": "person",
+              "score": 0.8749875426292419,
+              "bbox_xywh": [
+                0.0,
+                144.18966674804688,
+                341.86993408203125,
+                493.0024108886719
+              ]
+            },
+            {
+              "image_id": 537802,
+              "category": "teddy bear",
+              "score": 0.8302042484283447,
+              "bbox_xywh": [
+                269.1049499511719,
+                172.65106201171875,
+                184.92669677734372,
+                103.79837036132812
+              ]
+            },
+            {
+              "image_id": 537802,
+              "category": "teddy bear",
+              "score": 0.8071975111961365,
+              "bbox_xywh": [
+                398.89996337890625,
+                19.83920669555664,
+                187.6019897460938,
+                257.02468490600586
+              ]
+            },
+            {
+              "image_id": 433774,
+              "category": "car",
+              "score": 0.7585245966911316,
+              "bbox_xywh": [
+                30.219709396362305,
+                130.08543395996094,
+                38.464975357055664,
+                14.398101806640625
+              ]
+            },
+            {
+              "image_id": 528705,
+              "category": "person",
+              "score": 0.7539828419685364,
+              "bbox_xywh": [
+                330.4954376220703,
+                483.2334899902344,
+                88.052490234375,
+                107.97473144531253
+              ]
+            },
+            {
+              "image_id": 416104,
+              "category": "bottle",
+              "score": 0.7343331575393677,
+              "bbox_xywh": [
+                622.8118896484375,
+                288.1763610839844,
+                16.27410888671875,
+                49.69287109374997
+              ]
+            },
+            {
+              "image_id": 528705,
+              "category": "teddy bear",
+              "score": 0.7097775340080261,
+              "bbox_xywh": [
+                189.0,
+                284.0,
+                151.32272338867188,
+                224.6212310791016
+              ]
+            },
+            {
+              "image_id": 375763,
+              "category": "sheep",
+              "score": 0.6954874396324158,
+              "bbox_xywh": [
+                226.60951232910156,
+                180.88002014160156,
+                84.55021667480466,
+                44.90180969238281
+              ]
+            },
+            {
+              "image_id": 416104,
+              "category": "person",
+              "score": 0.6316803097724915,
+              "bbox_xywh": [
+                527.5025787353516,
+                240.5474681854248,
+                17.81092834472659,
+                24.286222457885742
+              ]
+            },
+            {
+              "image_id": 537802,
+              "category": "teddy bear",
+              "score": 0.6228798627853394,
+              "bbox_xywh": [
+                318.1741638183594,
+                89.45330047607422,
+                111.8278503417969,
+                90.9997787475586
+              ]
+            },
+            {
+              "image_id": 528705,
+              "category": "teddy bear",
+              "score": 0.6226266622543335,
+              "bbox_xywh": [
+                189.0,
+                145.76820373535156,
+                127.6061553955078,
+                210.16783142089844
+              ]
+            },
+            {
+              "image_id": 375763,
+              "category": "sheep",
+              "score": 0.6111388206481934,
+              "bbox_xywh": [
+                188.7255096435547,
+                213.0,
+                104.93876647949219,
+                88.56360626220705
+              ]
+            },
+            {
+              "image_id": 384468,
+              "category": "person",
+              "score": 0.596785306930542,
+              "bbox_xywh": [
+                274.21551513671875,
+                87.37702941894531,
+                73.98165893554688,
+                91.65904235839844
+              ]
+            },
+            {
+              "image_id": 416104,
+              "category": "person",
+              "score": 0.5902702212333679,
+              "bbox_xywh": [
+                511.20790100097656,
+                240.50369834899902,
+                15.918212890625014,
+                23.575395584106467
+              ]
+            },
+            {
+              "image_id": 433774,
+              "category": "car",
+              "score": 0.585804283618927,
+              "bbox_xywh": [
+                67.89285278320312,
+                129.1103973388672,
+                18.71652221679687,
+                10.944290161132821
+              ]
+            },
+            {
+              "image_id": 416104,
+              "category": "dining table",
+              "score": 0.5844398140907288,
+              "bbox_xywh": [
+                507.8376770019531,
+                263.4118843078613,
+                38.90399169921878,
+                36.33758926391604
+              ]
+            },
+            {
+              "image_id": 433774,
+              "category": "traffic light",
+              "score": 0.5635826587677002,
+              "bbox_xywh": [
+                59.96225357055664,
+                74.15313720703125,
+                7.635776519775392,
+                17.62944793701171
+              ]
+            },
+            {
+              "image_id": 537802,
+              "category": "suitcase",
+              "score": 0.5396246314048767,
+              "bbox_xywh": [
+                0.06265401840209961,
+                208.79136657714844,
+                68.20864725112915,
+                133.54283142089844
+              ]
+            }
+          ],
+          "false_negatives": [
+            {
+              "image_id": 365521,
+              "category": "person",
+              "bbox_xywh": [
+                312.59,
+                289.51,
+                27.81,
+                39.91
+              ]
+            },
+            {
+              "image_id": 365521,
+              "category": "person",
+              "bbox_xywh": [
+                296.89,
+                289.23,
+                18.38,
+                35.54
+              ]
+            },
+            {
+              "image_id": 365521,
+              "category": "person",
+              "bbox_xywh": [
+                57.88,
+                195.97,
+                43.5,
+                52.65
+              ]
+            },
+            {
+              "image_id": 365521,
+              "category": "person",
+              "bbox_xywh": [
+                200.31,
+                207.7,
+                32.45,
+                32.17
+              ]
+            },
+            {
+              "image_id": 384468,
+              "category": "person",
+              "bbox_xywh": [
+                243.84,
+                85.68,
+                113.62,
+                179.36
+              ]
+            },
+            {
+              "image_id": 416104,
+              "category": "person",
+              "bbox_xywh": [
+                365.95,
+                145.52,
+                84.19,
+                70.3
+              ]
+            },
+            {
+              "image_id": 421757,
+              "category": "person",
+              "bbox_xywh": [
+                456.69,
+                218.38,
+                8.53,
+                11.63
+              ]
+            },
+            {
+              "image_id": 446206,
+              "category": "person",
+              "bbox_xywh": [
+                132.94,
+                325.32,
+                8.32,
+                11.81
+              ]
+            },
+            {
+              "image_id": 446206,
+              "category": "person",
+              "bbox_xywh": [
+                150.69,
+                321.12,
+                9.07,
+                13.45
+              ]
+            },
+            {
+              "image_id": 446206,
+              "category": "person",
+              "bbox_xywh": [
+                143.43,
+                320.96,
+                7.38,
+                14.75
+              ]
+            },
+            {
+              "image_id": 446206,
+              "category": "person",
+              "bbox_xywh": [
+                354.18,
+                361.72,
+                13.19,
+                23.28
+              ]
+            },
+            {
+              "image_id": 414385,
+              "category": "car",
+              "bbox_xywh": [
+                127.5,
+                279.73,
+                24.94,
+                19.36
+              ]
+            },
+            {
+              "image_id": 414385,
+              "category": "car",
+              "bbox_xywh": [
+                211.45,
+                286.57,
+                3.74,
+                4.98
+              ]
+            },
+            {
+              "image_id": 442456,
+              "category": "car",
+              "bbox_xywh": [
+                209.05,
+                69.54,
+                409.85,
+                177.24
+              ]
+            },
+            {
+              "image_id": 442456,
+              "category": "car",
+              "bbox_xywh": [
+                0.48,
+                41.24,
+                34.75,
+                16.75
+              ]
+            },
+            {
+              "image_id": 336587,
+              "category": "truck",
+              "bbox_xywh": [
+                605.96,
+                286.22,
+                33.82,
+                58.29
+              ]
+            },
+            {
+              "image_id": 377882,
+              "category": "boat",
+              "bbox_xywh": [
+                226.52,
+                4.31,
+                257.79,
+                372.14
+              ]
+            },
+            {
+              "image_id": 377882,
+              "category": "boat",
+              "bbox_xywh": [
+                207.88,
+                162.85,
+                118.71,
+                19.52
+              ]
+            },
+            {
+              "image_id": 377882,
+              "category": "boat",
+              "bbox_xywh": [
+                206.35,
+                182.77,
+                113.86,
+                21.94
+              ]
+            },
+            {
+              "image_id": 377882,
+              "category": "boat",
+              "bbox_xywh": [
+                277.26,
+                146.35,
+                44.16,
+                14.12
+              ]
+            }
+          ],
+          "limit": 20
+        },
+        "occlusion": "Not measured: COCO instance labels do not encode occlusion severity."
+      },
+      "learned": {
+        "metrics": {
+          "AP": 0.48110268619467617,
+          "AP50": 0.5797408770128734,
+          "AP75": 0.5272914937905981,
+          "AP_small": 0.17063737623762376,
+          "AP_medium": 0.44244893239323935,
+          "AP_large": 0.6521826552403139,
+          "AR1": 0.41376727307578376,
+          "AR10": 0.4923027863453396,
+          "AR100": 0.4934289124714656,
+          "AR_small": 0.17059581043956046,
+          "AR_medium": 0.44490476190476186,
+          "AR_large": 0.6776395173453997
+        },
+        "fixed_score": {
+          "iou": 0.5,
+          "score_threshold": 0.0,
+          "max_detections": 100,
+          "by_area": {
+            "all": {
+              "tp": 85,
+              "fp": 17,
+              "fn": 72,
+              "gt": 157,
+              "ignored_detections": 0,
+              "precision": 0.8333333333333334,
+              "recall": 0.5414012738853503,
+              "f1": 0.6563706563706564,
+              "fdr": 0.16666666666666666
+            },
+            "small": {
+              "tp": 12,
+              "fp": 2,
+              "fn": 39,
+              "gt": 51,
+              "ignored_detections": 88,
+              "precision": 0.8571428571428571,
+              "recall": 0.23529411764705882
+            },
+            "medium": {
+              "tp": 42,
+              "fp": 3,
+              "fn": 24,
+              "gt": 66,
+              "ignored_detections": 57,
+              "precision": 0.9333333333333333,
+              "recall": 0.6363636363636364
+            },
+            "large": {
+              "tp": 31,
+              "fp": 12,
+              "fn": 9,
+              "gt": 40,
+              "ignored_detections": 59,
+              "precision": 0.7209302325581395,
+              "recall": 0.775
+            }
+          }
+        },
+        "error_examples": {
+          "false_positives": [
+            {
+              "image_id": 537802,
+              "category": "teddy bear",
+              "score": 0.9486880302429199,
+              "bbox_xywh": [
+                31.850309371948242,
+                41.27406311035156,
+                267.72351264953613,
+                320.4148406982422
+              ]
+            },
+            {
+              "image_id": 528705,
+              "category": "teddy bear",
+              "score": 0.8997282385826111,
+              "bbox_xywh": [
+                0.0,
+                144.08563232421875,
+                236.93942260742188,
+                211.91436767578125
+              ]
+            },
+            {
+              "image_id": 528705,
+              "category": "person",
+              "score": 0.8749875426292419,
+              "bbox_xywh": [
+                0.0,
+                144.18966674804688,
+                341.86993408203125,
+                493.0024108886719
+              ]
+            },
+            {
+              "image_id": 537802,
+              "category": "teddy bear",
+              "score": 0.8302042484283447,
+              "bbox_xywh": [
+                269.1049499511719,
+                172.65106201171875,
+                184.92669677734372,
+                103.79837036132812
+              ]
+            },
+            {
+              "image_id": 537802,
+              "category": "teddy bear",
+              "score": 0.8071975111961365,
+              "bbox_xywh": [
+                398.89996337890625,
+                19.83920669555664,
+                187.6019897460938,
+                257.02468490600586
+              ]
+            },
+            {
+              "image_id": 433774,
+              "category": "car",
+              "score": 0.7585245966911316,
+              "bbox_xywh": [
+                30.219709396362305,
+                130.08543395996094,
+                38.464975357055664,
+                14.398101806640625
+              ]
+            },
+            {
+              "image_id": 528705,
+              "category": "person",
+              "score": 0.7539828419685364,
+              "bbox_xywh": [
+                330.4954376220703,
+                483.2334899902344,
+                88.052490234375,
+                107.97473144531253
+              ]
+            },
+            {
+              "image_id": 528705,
+              "category": "teddy bear",
+              "score": 0.7097775340080261,
+              "bbox_xywh": [
+                189.0,
+                284.0,
+                151.32272338867188,
+                224.6212310791016
+              ]
+            },
+            {
+              "image_id": 375763,
+              "category": "sheep",
+              "score": 0.6954874396324158,
+              "bbox_xywh": [
+                226.60951232910156,
+                180.88002014160156,
+                84.55021667480466,
+                44.90180969238281
+              ]
+            },
+            {
+              "image_id": 537802,
+              "category": "teddy bear",
+              "score": 0.6228798627853394,
+              "bbox_xywh": [
+                318.1741638183594,
+                89.45330047607422,
+                111.8278503417969,
+                90.9997787475586
+              ]
+            },
+            {
+              "image_id": 528705,
+              "category": "teddy bear",
+              "score": 0.6226266622543335,
+              "bbox_xywh": [
+                189.0,
+                145.76820373535156,
+                127.6061553955078,
+                210.16783142089844
+              ]
+            },
+            {
+              "image_id": 375763,
+              "category": "sheep",
+              "score": 0.6111388206481934,
+              "bbox_xywh": [
+                188.7255096435547,
+                213.0,
+                104.93876647949219,
+                88.56360626220705
+              ]
+            },
+            {
+              "image_id": 537802,
+              "category": "suitcase",
+              "score": 0.5396246314048767,
+              "bbox_xywh": [
+                0.06265401840209961,
+                208.79136657714844,
+                68.20864725112915,
+                133.54283142089844
+              ]
+            },
+            {
+              "image_id": 537802,
+              "category": "teddy bear",
+              "score": 0.5244365334510803,
+              "bbox_xywh": [
+                284.40039670467377,
+                213.14932519197464,
+                310.401544213295,
+                169.2463962435722
+              ]
+            },
+            {
+              "image_id": 442456,
+              "category": "truck",
+              "score": 0.5068716406822205,
+              "bbox_xywh": [
+                85.1573486328125,
+                69.7256088256836,
+                270.83197021484375,
+                205.55982208251953
+              ]
+            },
+            {
+              "image_id": 304365,
+              "category": "backpack",
+              "score": 0.5009121894836426,
+              "bbox_xywh": [
+                524.9944458007812,
+                380.5688171386719,
+                17.116638183593764,
+                13.202346801757782
+              ]
+            },
+            {
+              "image_id": 537802,
+              "category": "teddy bear",
+              "score": 0.4594108462333679,
+              "bbox_xywh": [
+                589.2039794921875,
+                19.43170738220215,
+                50.79602050781247,
+                120.15195655822754
+              ]
+            }
+          ],
+          "false_negatives": [
+            {
+              "image_id": 365521,
+              "category": "person",
+              "bbox_xywh": [
+                268.62,
+                258.29,
+                29.27,
+                61.79
+              ]
+            },
+            {
+              "image_id": 365521,
+              "category": "person",
+              "bbox_xywh": [
+                312.59,
+                289.51,
+                27.81,
+                39.91
+              ]
+            },
+            {
+              "image_id": 365521,
+              "category": "person",
+              "bbox_xywh": [
+                399.19,
+                306.35,
+                25.24,
+                33.87
+              ]
+            },
+            {
+              "image_id": 365521,
+              "category": "person",
+              "bbox_xywh": [
+                240.31,
+                269.93,
+                33.26,
+                44.95
+              ]
+            },
+            {
+              "image_id": 365521,
+              "category": "person",
+              "bbox_xywh": [
+                296.89,
+                289.23,
+                18.38,
+                35.54
+              ]
+            },
+            {
+              "image_id": 365521,
+              "category": "person",
+              "bbox_xywh": [
+                57.88,
+                195.97,
+                43.5,
+                52.65
+              ]
+            },
+            {
+              "image_id": 365521,
+              "category": "person",
+              "bbox_xywh": [
+                200.31,
+                207.7,
+                32.45,
+                32.17
+              ]
+            },
+            {
+              "image_id": 365521,
+              "category": "person",
+              "bbox_xywh": [
+                289.09,
+                281.45,
+                24.41,
+                39.1
+              ]
+            },
+            {
+              "image_id": 384468,
+              "category": "person",
+              "bbox_xywh": [
+                243.84,
+                85.68,
+                113.62,
+                179.36
+              ]
+            },
+            {
+              "image_id": 384468,
+              "category": "person",
+              "bbox_xywh": [
+                184.71,
+                98.42,
+                110.8,
+                159.43
+              ]
+            },
+            {
+              "image_id": 416104,
+              "category": "person",
+              "bbox_xywh": [
+                135.15,
+                239.92,
+                51.28,
+                91.04
+              ]
+            },
+            {
+              "image_id": 416104,
+              "category": "person",
+              "bbox_xywh": [
+                365.95,
+                145.52,
+                84.19,
+                70.3
+              ]
+            },
+            {
+              "image_id": 416104,
+              "category": "person",
+              "bbox_xywh": [
+                98.85,
+                235.42,
+                57.15,
+                105.89
+              ]
+            },
+            {
+              "image_id": 421757,
+              "category": "person",
+              "bbox_xywh": [
+                456.69,
+                218.38,
+                8.53,
+                11.63
+              ]
+            },
+            {
+              "image_id": 446206,
+              "category": "person",
+              "bbox_xywh": [
+                132.94,
+                325.32,
+                8.32,
+                11.81
+              ]
+            },
+            {
+              "image_id": 446206,
+              "category": "person",
+              "bbox_xywh": [
+                150.69,
+                321.12,
+                9.07,
+                13.45
+              ]
+            },
+            {
+              "image_id": 446206,
+              "category": "person",
+              "bbox_xywh": [
+                143.43,
+                320.96,
+                7.38,
+                14.75
+              ]
+            },
+            {
+              "image_id": 446206,
+              "category": "person",
+              "bbox_xywh": [
+                354.18,
+                361.72,
+                13.19,
+                23.28
+              ]
+            },
+            {
+              "image_id": 414385,
+              "category": "car",
+              "bbox_xywh": [
+                127.5,
+                279.73,
+                24.94,
+                19.36
+              ]
+            },
+            {
+              "image_id": 414385,
+              "category": "car",
+              "bbox_xywh": [
+                147.6,
+                281.19,
+                11.46,
+                12.0
+              ]
+            }
+          ],
+          "limit": 20
+        },
+        "occlusion": "Not measured: COCO instance labels do not encode occlusion severity."
+      },
+      "raw_control": {
+        "metrics": {
+          "AP": 0.6198904780044224,
+          "AP50": 0.7649025883261128,
+          "AP75": 0.6730677554730156,
+          "AP_small": 0.4141122259547383,
+          "AP_medium": 0.5657917967119067,
+          "AP_large": 0.6769351304878387,
+          "AR1": 0.5346629027480092,
+          "AR10": 0.6363822381375572,
+          "AR100": 0.6396216477599457,
+          "AR_small": 0.4278187957875458,
+          "AR_medium": 0.5740714285714286,
+          "AR_large": 0.7026395173453998
+        },
+        "fixed_score": {
+          "iou": 0.5,
+          "score_threshold": 0.0,
+          "max_detections": 100,
+          "by_area": {
+            "all": {
+              "tp": 112,
+              "fp": 45,
+              "fn": 45,
+              "gt": 157,
+              "ignored_detections": 0,
+              "precision": 0.7133757961783439,
+              "recall": 0.7133757961783439,
+              "f1": 0.7133757961783439,
+              "fdr": 0.28662420382165604
+            },
+            "small": {
+              "tp": 27,
+              "fp": 12,
+              "fn": 24,
+              "gt": 51,
+              "ignored_detections": 118,
+              "precision": 0.6923076923076923,
+              "recall": 0.5294117647058824
+            },
+            "medium": {
+              "tp": 52,
+              "fp": 16,
+              "fn": 14,
+              "gt": 66,
+              "ignored_detections": 89,
+              "precision": 0.7647058823529411,
+              "recall": 0.7878787878787878
+            },
+            "large": {
+              "tp": 33,
+              "fp": 17,
+              "fn": 7,
+              "gt": 40,
+              "ignored_detections": 107,
+              "precision": 0.66,
+              "recall": 0.825
+            }
+          }
+        },
+        "error_examples": {
+          "false_positives": [
+            {
+              "image_id": 537802,
+              "category": "teddy bear",
+              "score": 0.9486880302429199,
+              "bbox_xywh": [
+                31.850309371948242,
+                41.27406311035156,
+                267.72351264953613,
+                320.4148406982422
+              ]
+            },
+            {
+              "image_id": 528705,
+              "category": "teddy bear",
+              "score": 0.8997282385826111,
+              "bbox_xywh": [
+                0.0,
+                144.08563232421875,
+                236.93942260742188,
+                211.91436767578125
+              ]
+            },
+            {
+              "image_id": 528705,
+              "category": "person",
+              "score": 0.8749875426292419,
+              "bbox_xywh": [
+                0.0,
+                144.18966674804688,
+                341.86993408203125,
+                493.0024108886719
+              ]
+            },
+            {
+              "image_id": 537802,
+              "category": "teddy bear",
+              "score": 0.8302042484283447,
+              "bbox_xywh": [
+                269.1049499511719,
+                172.65106201171875,
+                184.92669677734372,
+                103.79837036132812
+              ]
+            },
+            {
+              "image_id": 537802,
+              "category": "teddy bear",
+              "score": 0.8071975111961365,
+              "bbox_xywh": [
+                398.89996337890625,
+                19.83920669555664,
+                187.6019897460938,
+                257.02468490600586
+              ]
+            },
+            {
+              "image_id": 433774,
+              "category": "car",
+              "score": 0.7585245966911316,
+              "bbox_xywh": [
+                30.219709396362305,
+                130.08543395996094,
+                38.464975357055664,
+                14.398101806640625
+              ]
+            },
+            {
+              "image_id": 528705,
+              "category": "person",
+              "score": 0.7539828419685364,
+              "bbox_xywh": [
+                330.4954376220703,
+                483.2334899902344,
+                88.052490234375,
+                107.97473144531253
+              ]
+            },
+            {
+              "image_id": 416104,
+              "category": "bottle",
+              "score": 0.7343331575393677,
+              "bbox_xywh": [
+                622.8118896484375,
+                288.1763610839844,
+                16.27410888671875,
+                49.69287109374997
+              ]
+            },
+            {
+              "image_id": 365521,
+              "category": "person",
+              "score": 0.7334150671958923,
+              "bbox_xywh": [
+                68.32475280761719,
+                195.0189666748047,
+                31.874610900878903,
+                33.0715179443359
+              ]
+            },
+            {
+              "image_id": 528705,
+              "category": "teddy bear",
+              "score": 0.7097775340080261,
+              "bbox_xywh": [
+                189.0,
+                284.0,
+                151.32272338867188,
+                224.6212310791016
+              ]
+            },
+            {
+              "image_id": 433774,
+              "category": "car",
+              "score": 0.7001278400421143,
+              "bbox_xywh": [
+                54.6689567565918,
+                130.42025756835938,
+                15.282878875732422,
+                12.091247558593748
+              ]
+            },
+            {
+              "image_id": 375763,
+              "category": "sheep",
+              "score": 0.6954874396324158,
+              "bbox_xywh": [
+                226.60951232910156,
+                180.88002014160156,
+                84.55021667480466,
+                44.90180969238281
+              ]
+            },
+            {
+              "image_id": 416104,
+              "category": "chair",
+              "score": 0.6676026582717896,
+              "bbox_xywh": [
+                525.6207733154297,
+                272.24561309814453,
+                18.682479858398438,
+                25.917617797851573
+              ]
+            },
+            {
+              "image_id": 416104,
+              "category": "person",
+              "score": 0.6316803097724915,
+              "bbox_xywh": [
+                527.5025787353516,
+                240.5474681854248,
+                17.81092834472659,
+                24.286222457885742
+              ]
+            },
+            {
+              "image_id": 537802,
+              "category": "teddy bear",
+              "score": 0.6228798627853394,
+              "bbox_xywh": [
+                318.1741638183594,
+                89.45330047607422,
+                111.8278503417969,
+                90.9997787475586
+              ]
+            },
+            {
+              "image_id": 528705,
+              "category": "teddy bear",
+              "score": 0.6226266622543335,
+              "bbox_xywh": [
+                189.0,
+                145.76820373535156,
+                127.6061553955078,
+                210.16783142089844
+              ]
+            },
+            {
+              "image_id": 382696,
+              "category": "sink",
+              "score": 0.6135919094085693,
+              "bbox_xywh": [
+                294.0696258544922,
+                424.9078369140625,
+                59.30742645263674,
+                31.8469543457031
+              ]
+            },
+            {
+              "image_id": 375763,
+              "category": "sheep",
+              "score": 0.6111388206481934,
+              "bbox_xywh": [
+                188.7255096435547,
+                213.0,
+                104.93876647949219,
+                88.56360626220705
+              ]
+            },
+            {
+              "image_id": 565469,
+              "category": "clock",
+              "score": 0.6073748469352722,
+              "bbox_xywh": [
+                366.10394287109375,
+                447.5696105957031,
+                17.4066619873047,
+                18.413894653320284
+              ]
+            },
+            {
+              "image_id": 384468,
+              "category": "person",
+              "score": 0.596785306930542,
+              "bbox_xywh": [
+                274.21551513671875,
+                87.37702941894531,
+                73.98165893554688,
+                91.65904235839844
+              ]
+            }
+          ],
+          "false_negatives": [
+            {
+              "image_id": 365521,
+              "category": "person",
+              "bbox_xywh": [
+                296.89,
+                289.23,
+                18.38,
+                35.54
+              ]
+            },
+            {
+              "image_id": 365521,
+              "category": "person",
+              "bbox_xywh": [
+                200.31,
+                207.7,
+                32.45,
+                32.17
+              ]
+            },
+            {
+              "image_id": 384468,
+              "category": "person",
+              "bbox_xywh": [
+                243.84,
+                85.68,
+                113.62,
+                179.36
+              ]
+            },
+            {
+              "image_id": 416104,
+              "category": "person",
+              "bbox_xywh": [
+                365.95,
+                145.52,
+                84.19,
+                70.3
+              ]
+            },
+            {
+              "image_id": 446206,
+              "category": "person",
+              "bbox_xywh": [
+                132.94,
+                325.32,
+                8.32,
+                11.81
+              ]
+            },
+            {
+              "image_id": 446206,
+              "category": "person",
+              "bbox_xywh": [
+                150.69,
+                321.12,
+                9.07,
+                13.45
+              ]
+            },
+            {
+              "image_id": 446206,
+              "category": "person",
+              "bbox_xywh": [
+                143.43,
+                320.96,
+                7.38,
+                14.75
+              ]
+            },
+            {
+              "image_id": 446206,
+              "category": "person",
+              "bbox_xywh": [
+                354.18,
+                361.72,
+                13.19,
+                23.28
+              ]
+            },
+            {
+              "image_id": 414385,
+              "category": "car",
+              "bbox_xywh": [
+                127.5,
+                279.73,
+                24.94,
+                19.36
+              ]
+            },
+            {
+              "image_id": 414385,
+              "category": "car",
+              "bbox_xywh": [
+                211.45,
+                286.57,
+                3.74,
+                4.98
+              ]
+            },
+            {
+              "image_id": 442456,
+              "category": "car",
+              "bbox_xywh": [
+                209.05,
+                69.54,
+                409.85,
+                177.24
+              ]
+            },
+            {
+              "image_id": 442456,
+              "category": "car",
+              "bbox_xywh": [
+                0.48,
+                41.24,
+                34.75,
+                16.75
+              ]
+            },
+            {
+              "image_id": 336587,
+              "category": "truck",
+              "bbox_xywh": [
+                605.96,
+                286.22,
+                33.82,
+                58.29
+              ]
+            },
+            {
+              "image_id": 377882,
+              "category": "boat",
+              "bbox_xywh": [
+                226.52,
+                4.31,
+                257.79,
+                372.14
+              ]
+            },
+            {
+              "image_id": 377882,
+              "category": "boat",
+              "bbox_xywh": [
+                207.88,
+                162.85,
+                118.71,
+                19.52
+              ]
+            },
+            {
+              "image_id": 377882,
+              "category": "boat",
+              "bbox_xywh": [
+                206.35,
+                182.77,
+                113.86,
+                21.94
+              ]
+            },
+            {
+              "image_id": 377882,
+              "category": "boat",
+              "bbox_xywh": [
+                277.26,
+                146.35,
+                44.16,
+                14.12
+              ]
+            },
+            {
+              "image_id": 377882,
+              "category": "boat",
+              "bbox_xywh": [
+                0.0,
+                181.28,
+                67.08,
+                33.41
+              ]
+            },
+            {
+              "image_id": 433774,
+              "category": "traffic light",
+              "bbox_xywh": [
+                59.12,
+                77.1,
+                6.2,
+                11.06
+              ]
+            },
+            {
+              "image_id": 375763,
+              "category": "sheep",
+              "bbox_xywh": [
+                220.76,
+                184.95,
+                57.01,
+                29.93
+              ]
+            }
+          ],
+          "limit": 20
+        },
+        "occlusion": "Not measured: COCO instance labels do not encode occlusion severity."
+      }
+    },
+    "gate": {
+      "passed": false,
+      "checks": {
+        "two_additional_tp": false,
+        "precision_nondecreasing": true,
+        "recall_nondecreasing": true,
+        "small_recall_nondecreasing": true,
+        "ap_nondecreasing": true
+      }
+    },
+    "control_gates": {
+      "direct": {
+        "passed": false,
+        "checks": {
+          "two_additional_tp": true,
+          "precision_nondecreasing": false,
+          "recall_nondecreasing": true,
+          "small_recall_nondecreasing": true,
+          "ap_nondecreasing": true
+        }
+      },
+      "learned": {
+        "passed": false,
+        "checks": {
+          "two_additional_tp": false,
+          "precision_nondecreasing": true,
+          "recall_nondecreasing": true,
+          "small_recall_nondecreasing": true,
+          "ap_nondecreasing": true
+        }
+      },
+      "raw_control": {
+        "passed": false,
+        "checks": {
+          "two_additional_tp": true,
+          "precision_nondecreasing": false,
+          "recall_nondecreasing": true,
+          "small_recall_nondecreasing": true,
+          "ap_nondecreasing": true
+        }
+      }
+    },
+    "emitted_invariant_metrics": {
+      "metrics": {
+        "AP": 0.6249435508792773,
+        "AP50": 0.7768105358776247,
+        "AP75": 0.6797576136480222,
+        "AP_small": 0.41241049328147095,
+        "AP_medium": 0.5657917967119067,
+        "AP_large": 0.6944074659566797,
+        "AR1": 0.5333115513966578,
+        "AR10": 0.6424633192186383,
+        "AR100": 0.6457027288410268,
+        "AR_small": 0.4278187957875458,
+        "AR_medium": 0.5740714285714286,
+        "AR_large": 0.7202865761689291
+      },
+      "fixed_score": {
+        "iou": 0.5,
+        "score_threshold": 0.0,
+        "max_detections": 100,
+        "by_area": {
+          "all": {
+            "tp": 114,
+            "fp": 56,
+            "fn": 43,
+            "gt": 157,
+            "ignored_detections": 0,
+            "precision": 0.6705882352941176,
+            "recall": 0.7261146496815286,
+            "f1": 0.6972477064220184,
+            "fdr": 0.32941176470588235
+          },
+          "small": {
+            "tp": 27,
+            "fp": 14,
+            "fn": 24,
+            "gt": 51,
+            "ignored_detections": 129,
+            "precision": 0.6585365853658537,
+            "recall": 0.5294117647058824
+          },
+          "medium": {
+            "tp": 52,
+            "fp": 16,
+            "fn": 14,
+            "gt": 66,
+            "ignored_detections": 102,
+            "precision": 0.7647058823529411,
+            "recall": 0.7878787878787878
+          },
+          "large": {
+            "tp": 35,
+            "fp": 26,
+            "fn": 5,
+            "gt": 40,
+            "ignored_detections": 109,
+            "precision": 0.5737704918032787,
+            "recall": 0.875
+          }
+        }
+      },
+      "error_examples": {
+        "false_positives": [
+          {
+            "image_id": 537802,
+            "category": "teddy bear",
+            "score": 0.9486880302429199,
+            "bbox_xywh": [
+              31.850309371948242,
+              41.27406311035156,
+              267.72351264953613,
+              320.4148406982422
+            ]
+          },
+          {
+            "image_id": 528705,
+            "category": "teddy bear",
+            "score": 0.8997282385826111,
+            "bbox_xywh": [
+              0.0,
+              144.08563232421875,
+              236.93942260742188,
+              211.91436767578125
+            ]
+          },
+          {
+            "image_id": 528705,
+            "category": "person",
+            "score": 0.8749875426292419,
+            "bbox_xywh": [
+              0.0,
+              144.18966674804688,
+              341.86993408203125,
+              493.0024108886719
+            ]
+          },
+          {
+            "image_id": 537802,
+            "category": "chair",
+            "score": 0.8411387801170349,
+            "bbox_xywh": [
+              284.38599944114685,
+              213.420984685421,
+              323.99241852760315,
+              253.93166118860245
+            ]
+          },
+          {
+            "image_id": 537802,
+            "category": "teddy bear",
+            "score": 0.8302042484283447,
+            "bbox_xywh": [
+              269.1049499511719,
+              172.65106201171875,
+              184.92669677734372,
+              103.79837036132812
+            ]
+          },
+          {
+            "image_id": 537802,
+            "category": "teddy bear",
+            "score": 0.8071975111961365,
+            "bbox_xywh": [
+              398.89996337890625,
+              19.83920669555664,
+              187.6019897460938,
+              257.02468490600586
+            ]
+          },
+          {
+            "image_id": 395343,
+            "category": "potted plant",
+            "score": 0.8021503686904907,
+            "bbox_xywh": [
+              284.0,
+              0.0,
+              324.9344482421875,
+              266.9441223144531
+            ]
+          },
+          {
+            "image_id": 433774,
+            "category": "car",
+            "score": 0.7585245966911316,
+            "bbox_xywh": [
+              30.219709396362305,
+              130.08543395996094,
+              38.464975357055664,
+              14.398101806640625
+            ]
+          },
+          {
+            "image_id": 528705,
+            "category": "person",
+            "score": 0.7539828419685364,
+            "bbox_xywh": [
+              330.4954376220703,
+              483.2334899902344,
+              88.052490234375,
+              107.97473144531253
+            ]
+          },
+          {
+            "image_id": 416104,
+            "category": "bottle",
+            "score": 0.7343331575393677,
+            "bbox_xywh": [
+              622.8118896484375,
+              288.1763610839844,
+              16.27410888671875,
+              49.69287109374997
+            ]
+          },
+          {
+            "image_id": 365521,
+            "category": "person",
+            "score": 0.7334150671958923,
+            "bbox_xywh": [
+              68.32475280761719,
+              195.0189666748047,
+              31.874610900878903,
+              33.0715179443359
+            ]
+          },
+          {
+            "image_id": 528705,
+            "category": "teddy bear",
+            "score": 0.7097775340080261,
+            "bbox_xywh": [
+              189.0,
+              284.0,
+              151.32272338867188,
+              224.6212310791016
+            ]
+          },
+          {
+            "image_id": 433774,
+            "category": "car",
+            "score": 0.7001278400421143,
+            "bbox_xywh": [
+              54.6689567565918,
+              130.42025756835938,
+              15.282878875732422,
+              12.091247558593748
+            ]
+          },
+          {
+            "image_id": 375763,
+            "category": "sheep",
+            "score": 0.6954874396324158,
+            "bbox_xywh": [
+              226.60951232910156,
+              180.88002014160156,
+              84.55021667480466,
+              44.90180969238281
+            ]
+          },
+          {
+            "image_id": 377882,
+            "category": "airplane",
+            "score": 0.6797603368759155,
+            "bbox_xywh": [
+              284.1765866279602,
+              213.52146846055984,
+              355.8234133720398,
+              253.9990546107292
+            ]
+          },
+          {
+            "image_id": 416104,
+            "category": "chair",
+            "score": 0.6676026582717896,
+            "bbox_xywh": [
+              525.6207733154297,
+              272.24561309814453,
+              18.682479858398438,
+              25.917617797851573
+            ]
+          },
+          {
+            "image_id": 416104,
+            "category": "person",
+            "score": 0.6316803097724915,
+            "bbox_xywh": [
+              527.5025787353516,
+              240.5474681854248,
+              17.81092834472659,
+              24.286222457885742
+            ]
+          },
+          {
+            "image_id": 537802,
+            "category": "teddy bear",
+            "score": 0.6228798627853394,
+            "bbox_xywh": [
+              318.1741638183594,
+              89.45330047607422,
+              111.8278503417969,
+              90.9997787475586
+            ]
+          },
+          {
+            "image_id": 528705,
+            "category": "teddy bear",
+            "score": 0.6226266622543335,
+            "bbox_xywh": [
+              189.0,
+              145.76820373535156,
+              127.6061553955078,
+              210.16783142089844
+            ]
+          },
+          {
+            "image_id": 382696,
+            "category": "sink",
+            "score": 0.6135919094085693,
+            "bbox_xywh": [
+              294.0696258544922,
+              424.9078369140625,
+              59.30742645263674,
+              31.8469543457031
+            ]
+          }
+        ],
+        "false_negatives": [
+          {
+            "image_id": 365521,
+            "category": "person",
+            "bbox_xywh": [
+              296.89,
+              289.23,
+              18.38,
+              35.54
+            ]
+          },
+          {
+            "image_id": 365521,
+            "category": "person",
+            "bbox_xywh": [
+              200.31,
+              207.7,
+              32.45,
+              32.17
+            ]
+          },
+          {
+            "image_id": 384468,
+            "category": "person",
+            "bbox_xywh": [
+              243.84,
+              85.68,
+              113.62,
+              179.36
+            ]
+          },
+          {
+            "image_id": 416104,
+            "category": "person",
+            "bbox_xywh": [
+              365.95,
+              145.52,
+              84.19,
+              70.3
+            ]
+          },
+          {
+            "image_id": 446206,
+            "category": "person",
+            "bbox_xywh": [
+              132.94,
+              325.32,
+              8.32,
+              11.81
+            ]
+          },
+          {
+            "image_id": 446206,
+            "category": "person",
+            "bbox_xywh": [
+              150.69,
+              321.12,
+              9.07,
+              13.45
+            ]
+          },
+          {
+            "image_id": 446206,
+            "category": "person",
+            "bbox_xywh": [
+              143.43,
+              320.96,
+              7.38,
+              14.75
+            ]
+          },
+          {
+            "image_id": 446206,
+            "category": "person",
+            "bbox_xywh": [
+              354.18,
+              361.72,
+              13.19,
+              23.28
+            ]
+          },
+          {
+            "image_id": 414385,
+            "category": "car",
+            "bbox_xywh": [
+              127.5,
+              279.73,
+              24.94,
+              19.36
+            ]
+          },
+          {
+            "image_id": 414385,
+            "category": "car",
+            "bbox_xywh": [
+              211.45,
+              286.57,
+              3.74,
+              4.98
+            ]
+          },
+          {
+            "image_id": 442456,
+            "category": "car",
+            "bbox_xywh": [
+              209.05,
+              69.54,
+              409.85,
+              177.24
+            ]
+          },
+          {
+            "image_id": 442456,
+            "category": "car",
+            "bbox_xywh": [
+              0.48,
+              41.24,
+              34.75,
+              16.75
+            ]
+          },
+          {
+            "image_id": 336587,
+            "category": "truck",
+            "bbox_xywh": [
+              605.96,
+              286.22,
+              33.82,
+              58.29
+            ]
+          },
+          {
+            "image_id": 377882,
+            "category": "boat",
+            "bbox_xywh": [
+              226.52,
+              4.31,
+              257.79,
+              372.14
+            ]
+          },
+          {
+            "image_id": 377882,
+            "category": "boat",
+            "bbox_xywh": [
+              207.88,
+              162.85,
+              118.71,
+              19.52
+            ]
+          },
+          {
+            "image_id": 377882,
+            "category": "boat",
+            "bbox_xywh": [
+              206.35,
+              182.77,
+              113.86,
+              21.94
+            ]
+          },
+          {
+            "image_id": 377882,
+            "category": "boat",
+            "bbox_xywh": [
+              277.26,
+              146.35,
+              44.16,
+              14.12
+            ]
+          },
+          {
+            "image_id": 377882,
+            "category": "boat",
+            "bbox_xywh": [
+              0.0,
+              181.28,
+              67.08,
+              33.41
+            ]
+          },
+          {
+            "image_id": 433774,
+            "category": "traffic light",
+            "bbox_xywh": [
+              59.12,
+              77.1,
+              6.2,
+              11.06
+            ]
+          },
+          {
+            "image_id": 375763,
+            "category": "sheep",
+            "bbox_xywh": [
+              220.76,
+              184.95,
+              57.01,
+              29.93
+            ]
+          }
+        ],
+        "limit": 20
+      },
+      "occlusion": "Not measured: COCO instance labels do not encode occlusion severity."
+    },
+    "unmapped_visible": {
+      "baseline": {},
+      "candidate": {},
+      "direct": {},
+      "learned": {},
+      "raw_control": {}
+    },
+    "paired_intervals": {
+      "precision": {
+        "delta": 0.0,
+        "percentile_95": [
+          0.0,
+          0.0
+        ],
+        "valid_resamples": 10000
+      },
+      "recall": {
+        "delta": 0.0,
+        "percentile_95": [
+          0.0,
+          0.0
+        ],
+        "valid_resamples": 10000
+      },
+      "f1": {
+        "delta": 0.0,
+        "percentile_95": [
+          0.0,
+          0.0
+        ],
+        "valid_resamples": 10000
+      }
+    },
+    "image_counts": {
+      "304365": {
+        "baseline": [
+          2,
+          1,
+          2
+        ],
+        "candidate": [
+          2,
+          1,
+          2
+        ]
+      },
+      "309964": {
+        "baseline": [
+          4,
+          0,
+          1
+        ],
+        "candidate": [
+          4,
+          0,
+          1
+        ]
+      },
+      "336587": {
+        "baseline": [
+          1,
+          0,
+          1
+        ],
+        "candidate": [
+          1,
+          0,
+          1
+        ]
+      },
+      "365521": {
+        "baseline": [
+          6,
+          0,
+          8
+        ],
+        "candidate": [
+          6,
+          0,
+          8
+        ]
+      },
+      "372203": {
+        "baseline": [
+          2,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          0,
+          0
+        ]
+      },
+      "375763": {
+        "baseline": [
+          10,
+          2,
+          2
+        ],
+        "candidate": [
+          10,
+          2,
+          2
+        ]
+      },
+      "377882": {
+        "baseline": [
+          0,
+          0,
+          14
+        ],
+        "candidate": [
+          0,
+          0,
+          14
+        ]
+      },
+      "382696": {
+        "baseline": [
+          1,
+          0,
+          2
+        ],
+        "candidate": [
+          1,
+          0,
+          2
+        ]
+      },
+      "384468": {
+        "baseline": [
+          4,
+          0,
+          2
+        ],
+        "candidate": [
+          4,
+          0,
+          2
+        ]
+      },
+      "395343": {
+        "baseline": [
+          3,
+          0,
+          4
+        ],
+        "candidate": [
+          3,
+          0,
+          4
+        ]
+      },
+      "398905": {
+        "baseline": [
+          1,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          0,
+          0
+        ]
+      },
+      "407298": {
+        "baseline": [
+          3,
+          0,
+          0
+        ],
+        "candidate": [
+          3,
+          0,
+          0
+        ]
+      },
+      "414385": {
+        "baseline": [
+          6,
+          0,
+          3
+        ],
+        "candidate": [
+          6,
+          0,
+          3
+        ]
+      },
+      "416104": {
+        "baseline": [
+          18,
+          0,
+          18
+        ],
+        "candidate": [
+          18,
+          0,
+          18
+        ]
+      },
+      "421757": {
+        "baseline": [
+          2,
+          0,
+          1
+        ],
+        "candidate": [
+          2,
+          0,
+          1
+        ]
+      },
+      "433774": {
+        "baseline": [
+          3,
+          1,
+          4
+        ],
+        "candidate": [
+          3,
+          1,
+          4
+        ]
+      },
+      "438876": {
+        "baseline": [
+          3,
+          0,
+          0
+        ],
+        "candidate": [
+          3,
+          0,
+          0
+        ]
+      },
+      "442456": {
+        "baseline": [
+          4,
+          1,
+          5
+        ],
+        "candidate": [
+          4,
+          1,
+          5
+        ]
+      },
+      "442836": {
+        "baseline": [
+          4,
+          0,
+          0
+        ],
+        "candidate": [
+          4,
+          0,
+          0
+        ]
+      },
+      "446206": {
+        "baseline": [
+          2,
+          0,
+          4
+        ],
+        "candidate": [
+          2,
+          0,
+          4
+        ]
+      },
+      "528705": {
+        "baseline": [
+          2,
+          5,
+          0
+        ],
+        "candidate": [
+          2,
+          5,
+          0
+        ]
+      },
+      "537802": {
+        "baseline": [
+          1,
+          7,
+          1
+        ],
+        "candidate": [
+          1,
+          7,
+          1
+        ]
+      },
+      "565469": {
+        "baseline": [
+          1,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          0,
+          0
+        ]
+      },
+      "571264": {
+        "baseline": [
+          2,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          0,
+          0
+        ]
+      }
+    },
+    "category_counts": {
+      "backpack": {
+        "baseline": [
+          1,
+          1,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          0
+        ]
+      },
+      "baseball glove": {
+        "baseline": [
+          1,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          0,
+          0
+        ]
+      },
+      "bench": {
+        "baseline": [
+          1,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          0,
+          0
+        ]
+      },
+      "boat": {
+        "baseline": [
+          2,
+          0,
+          6
+        ],
+        "candidate": [
+          2,
+          0,
+          6
+        ]
+      },
+      "bottle": {
+        "baseline": [
+          4,
+          0,
+          4
+        ],
+        "candidate": [
+          4,
+          0,
+          4
+        ]
+      },
+      "bowl": {
+        "baseline": [
+          0,
+          0,
+          1
+        ],
+        "candidate": [
+          0,
+          0,
+          1
+        ]
+      },
+      "bus": {
+        "baseline": [
+          1,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          0,
+          0
+        ]
+      },
+      "car": {
+        "baseline": [
+          7,
+          1,
+          8
+        ],
+        "candidate": [
+          7,
+          1,
+          8
+        ]
+      },
+      "cell phone": {
+        "baseline": [
+          0,
+          0,
+          1
+        ],
+        "candidate": [
+          0,
+          0,
+          1
+        ]
+      },
+      "chair": {
+        "baseline": [
+          5,
+          0,
+          6
+        ],
+        "candidate": [
+          5,
+          0,
+          6
+        ]
+      },
+      "clock": {
+        "baseline": [
+          1,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          0,
+          0
+        ]
+      },
+      "cup": {
+        "baseline": [
+          0,
+          0,
+          1
+        ],
+        "candidate": [
+          0,
+          0,
+          1
+        ]
+      },
+      "dining table": {
+        "baseline": [
+          1,
+          0,
+          3
+        ],
+        "candidate": [
+          1,
+          0,
+          3
+        ]
+      },
+      "elephant": {
+        "baseline": [
+          1,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          0,
+          0
+        ]
+      },
+      "fire hydrant": {
+        "baseline": [
+          1,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          0,
+          0
+        ]
+      },
+      "frisbee": {
+        "baseline": [
+          1,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          0,
+          0
+        ]
+      },
+      "handbag": {
+        "baseline": [
+          0,
+          0,
+          2
+        ],
+        "candidate": [
+          0,
+          0,
+          2
+        ]
+      },
+      "motorcycle": {
+        "baseline": [
+          1,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          0,
+          0
+        ]
+      },
+      "oven": {
+        "baseline": [
+          0,
+          0,
+          1
+        ],
+        "candidate": [
+          0,
+          0,
+          1
+        ]
+      },
+      "parking meter": {
+        "baseline": [
+          2,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          0,
+          0
+        ]
+      },
+      "person": {
+        "baseline": [
+          29,
+          2,
+          18
+        ],
+        "candidate": [
+          29,
+          2,
+          18
+        ]
+      },
+      "refrigerator": {
+        "baseline": [
+          1,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          0,
+          0
+        ]
+      },
+      "sheep": {
+        "baseline": [
+          10,
+          2,
+          2
+        ],
+        "candidate": [
+          10,
+          2,
+          2
+        ]
+      },
+      "sink": {
+        "baseline": [
+          0,
+          0,
+          1
+        ],
+        "candidate": [
+          0,
+          0,
+          1
+        ]
+      },
+      "skateboard": {
+        "baseline": [
+          2,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          0,
+          0
+        ]
+      },
+      "sports ball": {
+        "baseline": [
+          2,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          0,
+          0
+        ]
+      },
+      "stop sign": {
+        "baseline": [
+          1,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          0,
+          0
+        ]
+      },
+      "suitcase": {
+        "baseline": [
+          0,
+          1,
+          1
+        ],
+        "candidate": [
+          0,
+          1,
+          1
+        ]
+      },
+      "surfboard": {
+        "baseline": [
+          0,
+          0,
+          8
+        ],
+        "candidate": [
+          0,
+          0,
+          8
+        ]
+      },
+      "teddy bear": {
+        "baseline": [
+          2,
+          9,
+          1
+        ],
+        "candidate": [
+          2,
+          9,
+          1
+        ]
+      },
+      "tennis racket": {
+        "baseline": [
+          1,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          0,
+          0
+        ]
+      },
+      "traffic light": {
+        "baseline": [
+          1,
+          0,
+          2
+        ],
+        "candidate": [
+          1,
+          0,
+          2
+        ]
+      },
+      "train": {
+        "baseline": [
+          2,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          0,
+          0
+        ]
+      },
+      "truck": {
+        "baseline": [
+          1,
+          1,
+          1
+        ],
+        "candidate": [
+          1,
+          1,
+          1
+        ]
+      },
+      "umbrella": {
+        "baseline": [
+          0,
+          0,
+          4
+        ],
+        "candidate": [
+          0,
+          0,
+          4
+        ]
+      },
+      "vase": {
+        "baseline": [
+          3,
+          0,
+          0
+        ],
+        "candidate": [
+          3,
+          0,
+          0
+        ]
+      },
+      "wine glass": {
+        "baseline": [
+          0,
+          0,
+          1
+        ],
+        "candidate": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    "score_match_diagnostics": {
+      "baseline": {
+        "scope": "All nonignored same-pool candidates at official IoU .50; score/match diagnostics, not calibrated probabilities",
+        "n": 102,
+        "ece": 0.06688700879321377,
+        "brier": 0.09888491396283013,
+        "bins": [
+          {
+            "score_interval": [
+              0.0,
+              0.1
+            ],
+            "n": 0,
+            "mean_rank_score": null,
+            "matched_fraction": null
+          },
+          {
+            "score_interval": [
+              0.1,
+              0.2
+            ],
+            "n": 0,
+            "mean_rank_score": null,
+            "matched_fraction": null
+          },
+          {
+            "score_interval": [
+              0.2,
+              0.3
+            ],
+            "n": 0,
+            "mean_rank_score": null,
+            "matched_fraction": null
+          },
+          {
+            "score_interval": [
+              0.3,
+              0.4
+            ],
+            "n": 0,
+            "mean_rank_score": null,
+            "matched_fraction": null
+          },
+          {
+            "score_interval": [
+              0.4,
+              0.5
+            ],
+            "n": 1,
+            "mean_rank_score": 0.4594108462333679,
+            "matched_fraction": 0.0
+          },
+          {
+            "score_interval": [
+              0.5,
+              0.6
+            ],
+            "n": 7,
+            "mean_rank_score": 0.5314262679644993,
+            "matched_fraction": 0.42857142857142855
+          },
+          {
+            "score_interval": [
+              0.6,
+              0.7
+            ],
+            "n": 4,
+            "mean_rank_score": 0.6380331963300705,
+            "matched_fraction": 0.0
+          },
+          {
+            "score_interval": [
+              0.7,
+              0.8
+            ],
+            "n": 12,
+            "mean_rank_score": 0.7654952456553777,
+            "matched_fraction": 0.75
+          },
+          {
+            "score_interval": [
+              0.8,
+              0.9
+            ],
+            "n": 26,
+            "mean_rank_score": 0.8661756446728339,
+            "matched_fraction": 0.8461538461538461
+          },
+          {
+            "score_interval": [
+              0.9,
+              1.0
+            ],
+            "n": 52,
+            "mean_rank_score": 0.9349146599952991,
+            "matched_fraction": 0.9807692307692307
+          }
+        ]
+      },
+      "candidate": {
+        "scope": "All nonignored same-pool candidates at official IoU .50; score/match diagnostics, not calibrated probabilities",
+        "n": 102,
+        "ece": 0.06688700879321377,
+        "brier": 0.09888491396283013,
+        "bins": [
+          {
+            "score_interval": [
+              0.0,
+              0.1
+            ],
+            "n": 0,
+            "mean_rank_score": null,
+            "matched_fraction": null
+          },
+          {
+            "score_interval": [
+              0.1,
+              0.2
+            ],
+            "n": 0,
+            "mean_rank_score": null,
+            "matched_fraction": null
+          },
+          {
+            "score_interval": [
+              0.2,
+              0.3
+            ],
+            "n": 0,
+            "mean_rank_score": null,
+            "matched_fraction": null
+          },
+          {
+            "score_interval": [
+              0.3,
+              0.4
+            ],
+            "n": 0,
+            "mean_rank_score": null,
+            "matched_fraction": null
+          },
+          {
+            "score_interval": [
+              0.4,
+              0.5
+            ],
+            "n": 1,
+            "mean_rank_score": 0.4594108462333679,
+            "matched_fraction": 0.0
+          },
+          {
+            "score_interval": [
+              0.5,
+              0.6
+            ],
+            "n": 7,
+            "mean_rank_score": 0.5314262679644993,
+            "matched_fraction": 0.42857142857142855
+          },
+          {
+            "score_interval": [
+              0.6,
+              0.7
+            ],
+            "n": 4,
+            "mean_rank_score": 0.6380331963300705,
+            "matched_fraction": 0.0
+          },
+          {
+            "score_interval": [
+              0.7,
+              0.8
+            ],
+            "n": 12,
+            "mean_rank_score": 0.7654952456553777,
+            "matched_fraction": 0.75
+          },
+          {
+            "score_interval": [
+              0.8,
+              0.9
+            ],
+            "n": 26,
+            "mean_rank_score": 0.8661756446728339,
+            "matched_fraction": 0.8461538461538461
+          },
+          {
+            "score_interval": [
+              0.9,
+              1.0
+            ],
+            "n": 52,
+            "mean_rank_score": 0.9349146599952991,
+            "matched_fraction": 0.9807692307692307
+          }
+        ]
+      }
+    },
+    "runtime": {
+      "production": {
+        "median_seconds": 7.937727921002079,
+        "p95_seconds": 10.999356749499746,
+        "total_seconds": 172.39436905998082
+      },
+      "RF_extra": {
+        "median_seconds": 1.134695955001007,
+        "p95_seconds": 1.4081144530517122,
+        "total_seconds": 27.401494608006033
+      },
+      "combined": {
+        "median_seconds": 8.985336399000516,
+        "p95_seconds": 12.253317577900086,
+        "total_seconds": 199.79586366798685
+      }
+    },
+    "RF_unmapped_placeholders": 0
+  },
+  "both_gates_passed": false,
+  "peak_rss_bytes": 2163200000
+}

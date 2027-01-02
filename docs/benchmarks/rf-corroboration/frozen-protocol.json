@@ -1,0 +1,80 @@
+{
+  "schema": "visual-independent-rf-corroboration-v1",
+  "selection_sha256": "ae8b4f5bc248656a40a79f12837d0cdc131bf40c4940b4d455bb44705ebd39fb",
+  "annotations_sha256": "b8e62755849cf6d7cd4df746dd6da08568d49bb8b71c19942fd8ef9c4fa3c0ed",
+  "previous_integrated_selection_sha256": "9f95fc5629693232d6cdbfba8489d05dd2b0253b9976d9fe467dbeec0194305e",
+  "software": {
+    "script": "4217089b85f1349b6a651632db35e4d446055e6fd4bdb316757cacc1400445d8",
+    "policy": "65cbe793f6aedd0de3439d354c1f4e6db1768c3dd74434b058ac5d1c39d9d344",
+    "engine": "63a66b587477b5f74ea0e27f8b170a5d148e5edb6e93b20ef9dbe605c8bddf7f",
+    "rf_native": "624b66a239747ed1387af3586a55fe0a9bc538721e73775313a54b006518d495",
+    "visibility": "47f6026172927a31efb6e3aaf432d06629ae2c2d09af54b396b048485f5734ed"
+  },
+  "native_model_manifests": {
+    "detector": "fb17d539ed8784f1dc4257ebd7fef8e965142059b179f8cf02a1726a31f88f34",
+    "semantic": "0e80798603a242dd278c38cab7d4935bcdc24b2d46e5120b37c630df96c62f83",
+    "open_vocabulary": null,
+    "open_vocabulary_owl": null,
+    "generative": null,
+    "segmentation": null
+  },
+  "rf_manifest": {
+    "source": "Roboflow/rf-detr-large",
+    "revision": "f62f7dd5252b61097cbace33886045816dadbde9",
+    "license": "Apache-2.0 (official model card and upstream size-specific license table)",
+    "sha256": {
+      "config.json": "6630951d97cc8dd2f32da43df7c79af153b032f6df196bbe9bf9e47bd7be0c0c",
+      "preprocessor_config.json": "7bd6854cb9798f22bb0e1ec3c4e7ae4da9192623c4aee7c3a3991d5fbd9f28f7",
+      "model.safetensors": "1ec604598aea748627eb5755a9989f3c80839fc7fb977a91bfba107ee76fcd7d",
+      "README.md": "1e0d52a66f3b1132c673c29f2bc8b665e03a6b63e5f0bffc4ff4a6823741d1b3"
+    }
+  },
+  "features": [
+    "native_score",
+    "log_area",
+    "log_aspect",
+    "primary_internal_edge",
+    "competing_label_flag",
+    "same_class_RF_iou",
+    "same_class_RF_score",
+    "other_class_RF_iou",
+    "other_class_RF_score",
+    "crop_margin",
+    "has_crop_margin",
+    "person",
+    "primary_global",
+    "primary_tile"
+  ],
+  "minimum_same_class_iou": 0.5,
+  "minimum_RF_score": 0.4,
+  "direct_RF_thresholds": [
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9
+  ],
+  "learned_rank_thresholds": [
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9
+  ],
+  "raw_control_thresholds": [
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7
+  ],
+  "threads": 2,
+  "candidate": "only existing default-hidden mapped native primary rows; actual same-class RF geometry, no stronger competing RF geometry or marked edge/semantic contradiction, no score or geometry changes; no person embeddings",
+  "training": "official COCO emitted actual matched/unmatched hidden rows; group disjoint; regularized logistic head",
+  "validation": "gate then F1 then AP then direct rule then higher threshold; select learned/direct separately; strongest gate-passing rule on validation; no post-test changes; raw control never deployable",
+  "gate": "default-visible >=2 additional TP and no lower precision/recall/small recall/AP; all emitted scores/classes/boxes invariant and prior visible row set preserved; both validation/test required",
+  "scope": "mandatory RT-DETR + SigLIP actual Engine.analyze and independently native RF-DETR global; optional model stages missing, no production activation"
+}

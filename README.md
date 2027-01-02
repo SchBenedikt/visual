@@ -101,6 +101,8 @@ See the [learned multiview proposal admission and native RF-DETR research](docs/
 
 See [actual primary-admission integration](docs/INTEGRATED_MULTIVIEW.md) for the corresponding real production media-entrypoint evaluation, including native SigLIP downstream processing and the default overlay policy. The complete optional hybrid remains unvalidated.
 
+See [independent RF corroboration](docs/RF_CORROBORATION.md) for a separate experiment that provides additional evidence only for existing hidden primary boxes, rather than adding RF-only proposals.
+
 See [source-specialized quality evaluation](docs/SOURCE_SPECIALIZATION.md) for paired actual inference, closed-object invariant, broader event targets, blinded raw error review, and resource limitations.
 
 The historical paired 12-image COCO diagnostic uses an independent seed (2027), fixed

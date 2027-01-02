@@ -40,6 +40,7 @@ jobs:
       - run: OPENBLAS_NUM_THREADS=1 python -m scripts.replay_multiview_admission docs/benchmarks/multiview-admission
       - run: OPENBLAS_NUM_THREADS=1 python -m scripts.replay_rf_detr docs/benchmarks/multiview-admission/rf-detr docs/benchmarks/multiview-admission
       - run: OPENBLAS_NUM_THREADS=1 python -m scripts.replay_integrated_multiview docs/benchmarks/integrated-multiview
+      - run: OPENBLAS_NUM_THREADS=1 python -m scripts.replay_rf_corroboration docs/benchmarks/rf-corroboration
       - run: |
           python -m scripts.replay_quality_archive \
             --coco-annotations docs/benchmarks/source-specialization-independent-coco-annotations.json \

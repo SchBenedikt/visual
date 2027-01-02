@@ -1,0 +1,158 @@
+{
+  "schema": "visual-rf-corroboration-ui-v1",
+  "scope": "Native RF corroboration of existing hidden boxes through actual mandatory Visual pipeline; full optional hybrid unmeasured",
+  "images": {
+    "train": 32,
+    "validation": 16,
+    "test": 24
+  },
+  "training_targets": {
+    "eligible_hidden_rows": 100,
+    "matched": 39,
+    "unmatched": 61,
+    "image_groups": 32
+  },
+  "validation_gate_passed": true,
+  "test_gate_passed": false,
+  "test_checks": {
+    "two_additional_tp": false,
+    "precision_nondecreasing": true,
+    "recall_nondecreasing": true,
+    "small_recall_nondecreasing": true,
+    "ap_nondecreasing": true
+  },
+  "rows": [
+    {
+      "key": "baseline",
+      "rule": null,
+      "precision": 0.8333333333333334,
+      "recall": 0.5414012738853503,
+      "f1": 0.6563706563706564,
+      "tp": 85,
+      "fp": 17,
+      "fn": 72,
+      "gt": 157,
+      "small_recall": 0.23529411764705882,
+      "ap": 0.48110268619467617,
+      "ap50": 0.5797408770128734
+    },
+    {
+      "key": "candidate",
+      "rule": {
+        "kind": "learned",
+        "threshold": 0.9
+      },
+      "precision": 0.8333333333333334,
+      "recall": 0.5414012738853503,
+      "f1": 0.6563706563706564,
+      "tp": 85,
+      "fp": 17,
+      "fn": 72,
+      "gt": 157,
+      "small_recall": 0.23529411764705882,
+      "ap": 0.48110268619467617,
+      "ap50": 0.5797408770128734
+    },
+    {
+      "key": "direct",
+      "rule": {
+        "kind": "direct",
+        "threshold": 0.4
+      },
+      "precision": 0.8015267175572519,
+      "recall": 0.6687898089171974,
+      "f1": 0.7291666666666666,
+      "tp": 105,
+      "fp": 26,
+      "fn": 52,
+      "gt": 157,
+      "small_recall": 0.43137254901960786,
+      "ap": 0.5672375815480826,
+      "ap50": 0.700593338090418
+    },
+    {
+      "key": "learned",
+      "rule": {
+        "kind": "learned",
+        "threshold": 0.9
+      },
+      "precision": 0.8333333333333334,
+      "recall": 0.5414012738853503,
+      "f1": 0.6563706563706564,
+      "tp": 85,
+      "fp": 17,
+      "fn": 72,
+      "gt": 157,
+      "small_recall": 0.23529411764705882,
+      "ap": 0.48110268619467617,
+      "ap50": 0.5797408770128734
+    },
+    {
+      "key": "raw_control",
+      "rule": {
+        "kind": "raw_control",
+        "threshold": 0.45
+      },
+      "precision": 0.7133757961783439,
+      "recall": 0.7133757961783439,
+      "f1": 0.7133757961783439,
+      "tp": 112,
+      "fp": 45,
+      "fn": 45,
+      "gt": 157,
+      "small_recall": 0.5294117647058824,
+      "ap": 0.6198904780044224,
+      "ap50": 0.7649025883261128
+    }
+  ],
+  "paired_intervals": {
+    "precision": {
+      "delta": 0.0,
+      "percentile_95": [
+        0.0,
+        0.0
+      ],
+      "valid_resamples": 10000
+    },
+    "recall": {
+      "delta": 0.0,
+      "percentile_95": [
+        0.0,
+        0.0
+      ],
+      "valid_resamples": 10000
+    },
+    "f1": {
+      "delta": 0.0,
+      "percentile_95": [
+        0.0,
+        0.0
+      ],
+      "valid_resamples": 10000
+    }
+  },
+  "runtime": {
+    "production": {
+      "median_seconds": 7.937727921002079,
+      "p95_seconds": 10.999356749499746,
+      "total_seconds": 172.39436905998082
+    },
+    "RF_extra": {
+      "median_seconds": 1.134695955001007,
+      "p95_seconds": 1.4081144530517122,
+      "total_seconds": 27.401494608006033
+    },
+    "combined": {
+      "median_seconds": 8.985336399000516,
+      "p95_seconds": 12.253317577900086,
+      "total_seconds": 199.79586366798685
+    }
+  },
+  "peak_rss_bytes": 2163200000,
+  "source_hashes": {
+    "selection.json": "ae8b4f5bc248656a40a79f12837d0cdc131bf40c4940b4d455bb44705ebd39fb",
+    "report.json": "93f335561694720f916f366af59f237e08b41ff2b3c4dbeb51be3fb3b6b264ac",
+    "frozen-protocol.json": "029f17c5e0d9699f496e32dab16e5f2725bdd9e6285e90d455a5f22f5ac4b42e",
+    "frozen-choice.json": "a03fcd8788fb6ef9ba779555f79a353fbe5ade703e7d2bcfd6d7bf9b7e97457c"
+  }
+}

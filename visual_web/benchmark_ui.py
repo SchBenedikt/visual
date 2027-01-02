@@ -512,3 +512,81 @@ def integrated_research_card(path: Path, *, performance=False):
             )
         with st.expander("Integrated trial provenance"):
             st.json(report["source_hashes"])
+
+
+def rf_corroboration_card(path: Path, *, performance=False):
+    """Independent evidence-only experiment, never a deployment claim."""
+    if not path.is_file():
+        return
+    report = json.loads(path.read_text(encoding="utf-8"))
+    if report.get("schema") != "visual-rf-corroboration-ui-v1":
+        st.warning("Unsupported RF corroboration report schema.")
+        return
+    with st.container(border=True):
+        st.subheader("Independent RF corroboration — research")
+        sizes = report["images"]
+        st.caption(
+            f"{sizes['train']} training · {sizes['validation']} validation · {sizes['test']} new held-out images · actual native RT-DETR + SigLIP with RF-DETR evidence"
+        )
+        st.caption(
+            "Only supports existing hidden primary boxes. No new geometry, no identity embeddings, no score inflation. Optional full-hybrid stages not measured."
+        )
+        if report["validation_gate_passed"] and report["test_gate_passed"]:
+            st.info(
+                "Both partial-pipeline point gates passed. Production recognition is unchanged pending full-hybrid validation."
+            )
+        else:
+            st.warning(
+                "Corroboration quality gate failed on at least one split; production recognition is unchanged."
+            )
+        if performance:
+            _table(
+                [
+                    {
+                        "Stage": label,
+                        "Median": f"{r['median_seconds']:.2f} s",
+                        "P95": f"{r['p95_seconds']:.2f} s",
+                    }
+                    for k, label in (
+                        ("production", "Actual mandatory pipeline"),
+                        ("RF_extra", "Extra RF forward"),
+                        ("combined", "Combined native inference"),
+                    )
+                    for r in [report["runtime"][k]]
+                ]
+            )
+            st.metric("Peak shared process RSS", f"{report['peak_rss_bytes'] / 1024**3:.2f} GiB")
+            st.caption(
+                "Two CPU threads; actual native inference wall time, no GPU performance claim."
+            )
+        else:
+            labels = {
+                "baseline": "Existing default overlay",
+                "candidate": "Frozen selected candidate",
+                "direct": "Independent RF control",
+                "learned": "Learned corroboration",
+                "raw_control": "Raw threshold diagnostic",
+            }
+            _table(
+                [
+                    {
+                        "Report": labels[r["key"]],
+                        "Rule cutoff": f"{r['rule']['kind']} {r['rule']['threshold']:.2f}"
+                        if r["rule"]
+                        else "Current",
+                        "Precision": _percent(r["precision"]),
+                        "Recall": _percent(r["recall"]),
+                        "F1": _percent(r["f1"]),
+                        "Small recall": _percent(r["small_recall"]),
+                        "AP50:95": _percent(r["ap"]),
+                        "TP": r["tp"],
+                        "FP": r["fp"],
+                    }
+                    for r in report["rows"]
+                ]
+            )
+            st.caption(
+                "All preexisting visible rows and emitted geometry, scores and classes are invariant. Universal 90–99% accuracy has not been demonstrated."
+            )
+        with st.expander("RF corroboration provenance"):
+            st.json(report["source_hashes"])
